@@ -42,6 +42,10 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .next ol{margin:0;padding-left:22px}
 .next li{margin:3px 0}
 .next small{opacity:.8}
+.upd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:16px}
+.upd button{min-height:44px;padding:8px 16px;border:1px solid rgba(255,255,255,.55);background:transparent;color:var(--bandink);border-radius:2px;cursor:pointer;font-weight:600}
+.upd button:disabled{opacity:.6;cursor:default}
+.upd span{font-size:14px;opacity:.85}
 .lsub{margin:0 0 6px;font-size:14px;opacity:.85}
 #lampBox{margin-top:12px}
 .lampadv{background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:8px 10px;margin:0 0 10px;font-size:15px}
@@ -67,6 +71,7 @@ header h1{font-size:clamp(34px,6vw,52px)}
    <div class="fig"><b id="fQp">..</b><span>quest points</span></div>
    <div class="fig"><b id="fSync">..</b><span>last sync</span></div>
   </div>
+  <div class="upd"><button type="button" id="updBtn">Update now</button><span id="updMsg" role="status"></span></div>
   <div class="next" id="next"><h2>Start with these</h2><ol id="top"></ol></div>
   <div class="next" id="lampBox"><h2>Where to use your XP lamps</h2><p class="lsub">Lamps where you choose the skill are best used on these skills, in this order:</p><ol id="lamps"></ol><p class="lsub" id="lampNote"></p></div>
  </div>
@@ -531,6 +536,18 @@ async function initDb(want){
   options();if(want&&want!=="me"&&PL[want])setPlayer(want);if(tab==="team")renderTeam();
  }catch(e){alertBox("The team data could not load.")}
 }
+
+let updTimer=null;const um=t=>{$("updMsg").textContent=t};
+async function pollLog(start,was){
+ if(Date.now()-start>12*60*1000){um("No new data yet. Check the run on GitHub, or reload the page later.");$("updBtn").disabled=false;return}
+ try{const l=await fetch("data/log.json?"+Date.now()).then(r=>r.json());if(l.checked!==was){location.reload();return}}catch(e){}
+ updTimer=setTimeout(()=>pollLog(start,was),30000)}
+$("updBtn").addEventListener("click",async()=>{
+ let was=null;try{was=(await fetch("data/log.json?"+Date.now()).then(r=>r.json())).checked}catch(e){}
+ window.open("https://github.com/Irianveensma/RS3-Planner/actions/workflows/sync.yml","_blank","noopener");
+ $("updBtn").disabled=true;um("On GitHub, click \"Run workflow\" (you need to be signed in). This page reloads by itself when the new data is in, usually within 3 to 5 minutes.");
+ clearTimeout(updTimer);pollLog(Date.now(),was);
+});
 $("tQuests").addEventListener("click",()=>setTab("quests"));$("tTeam").addEventListener("click",()=>setTab("team"));$("tGear").addEventListener("click",()=>setTab("gear"));
 $("who2").addEventListener("change",e=>setPlayer(e.target.value));
 $("teamGrid").addEventListener("click",async e=>{const g=e.target.closest("[data-gear]");if(g){setPlayer(g.dataset.gear);setTab("gear");return}const o=e.target.closest("[data-open]");if(o){setPlayer(o.dataset.open);setTab("quests");return}const d=e.target.closest("[data-del]");if(d&&dbRef){try{await dbRef.doc("team/"+d.dataset.del).delete();if(cur===d.dataset.del)setPlayer("me")}catch(err){alertBox("Removing failed.")}}});
