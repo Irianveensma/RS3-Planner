@@ -3,7 +3,7 @@
 // with the official hiscores as a fallback when a RuneMetrics profile is private.
 import fs from "node:fs";
 
-const UA = { "user-agent": "rs3-planner (github.com/Irianveensma/rs3-planner)" };
+const UA = { "user-agent": "rs3-planner (github.com/Irianveensma/RS3-Planner)" };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const team = JSON.parse(fs.readFileSync("team.json", "utf8"));
 const slug = n => n.trim().toLowerCase().replace(/\s+/g, "_");
