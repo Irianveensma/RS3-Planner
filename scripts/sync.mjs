@@ -2,6 +2,7 @@
 // Runs in GitHub Actions every 6 hours. Data: Runepixels (reads the official hiscores and RuneMetrics),
 // with the official hiscores as a fallback when a RuneMetrics profile is private.
 import fs from "node:fs";
+const LOG = { checked: new Date().toISOString(), results: {} };
 
 const UA = { "user-agent": "rs3-planner (github.com/Irianveensma/RS3-Planner)" };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -45,7 +46,8 @@ try {
   const old = read("data/status.json", null);
   if (!same(me, old)) { fs.writeFileSync("data/status.json", JSON.stringify(me)); console.log("owner updated"); }
   else console.log("owner unchanged");
-} catch (e) { console.log("owner skipped:", e.message); }
+  LOG.results[team.owner] = "runepixels";
+} catch (e) { console.log("owner skipped:", e.message); LOG.results[team.owner] = "failed: " + e.message; }
 
 // Team: Runepixels, then hiscores. Keep old data for a player if both fail.
 const oldP = read("data/players.json", {});
@@ -53,12 +55,14 @@ const out = {};
 for (const name of team.team) {
   const id = slug(name);
   let v = null;
-  try { v = await fromRunepixels(name); }
+  try { v = await fromRunepixels(name); LOG.results[name] = "runepixels"; }
   catch (e) {
     console.log(name, "Runepixels failed:", e.message);
-    try { v = await fromHiscores(name); } catch (e2) { console.log(name, "hiscores failed:", e2.message); }
+    try { v = await fromHiscores(name); LOG.results[name] = "hiscores (Runepixels: " + e.message + ")"; }
+    catch (e2) { console.log(name, "hiscores failed:", e2.message); LOG.results[name] = "failed: " + e.message + " / " + e2.message; }
   }
   out[id] = v ? (same(v, oldP[id]) ? oldP[id] : v) : (oldP[id] || { player: name, pending: true });
 }
 fs.writeFileSync("data/players.json", JSON.stringify(out));
 console.log("team done:", Object.keys(out).join(", "));
+fs.writeFileSync("data/log.json", JSON.stringify(LOG, null, 1));
