@@ -31,10 +31,10 @@ jobs:
         run: node scripts/sync.mjs
       - name: Commit data if changed
         run: |
-          if ! git diff --quiet -- data; then
+          git add data
+          if ! git diff --cached --quiet; then
             git config user.name "rs3-planner sync"
             git config user.email "actions@users.noreply.github.com"
-            git add data
             git commit -m "Sync player data [skip ci]"
             git push
           fi
