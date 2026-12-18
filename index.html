@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RS3 quest planner</title>
+<meta name="claude:search" content="Personal RuneScape 3 quest planner with every quest still open, sorted with short quests with good rewards first. For each quest you see the requirements, what you are still missing, the quests to do first, items needed and rewards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ecebe6,#141819);--card:light-dark(#f7f6f2,#1c2224);--ink:light-dark(#1b1d1f,#e7e5df);--mute:light-dark(#5d6266,#9aa1a4);--line:light-dark(#d3d1ca,#2c3437);--band:light-dark(#1d3a44,#16323b);--bandink:#eef3f2;--acc:#d9532b;--ok:light-dark(#2f6b4f,#7cc39e);--miss:light-dark(#b23a1c,#f08a68)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+button,input,select{font:inherit;font-size:16px}
+.wl{font:500 13px/1.4 Barlow,sans-serif;color:inherit;opacity:.8;text-decoration:underline;white-space:nowrap}
+.tc h3 .wl{font-weight:500}
+.i{width:1.05em;height:1.05em;vertical-align:-.16em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sb{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:2px;font:700 11px/1 Barlow,sans-serif;color:#fff;margin-right:6px;vertical-align:-.35em;letter-spacing:.02em}
+.sb.c{background:#a23b2a}.sb.g{background:#2f6b4f}.sb.a{background:#b26a1d}.sb.s{background:#2c5b8a}.sb.e{background:#5a4b8c}
+h2 .i,h1 .i{margin-right:8px;width:.9em;height:.9em;vertical-align:-.08em}
+.tag{display:inline-flex;gap:5px;align-items:center}
+.seg button{display:inline-flex;gap:7px;align-items:center}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:var(--bandink);padding:34px 0 26px}
+header .k{font-size:15px;opacity:.8;margin-bottom:8px}
+header h1{font-size:clamp(34px,6vw,52px)}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:24px}
+.fig b{display:block;font:700 40px/1 "Barlow Semi Condensed",sans-serif}
+.fig span{font-size:14px;opacity:.85}
+.fig.hot b{color:#ffb39a}
+.next{margin-top:24px;background:rgba(255,255,255,.08);padding:14px 16px;border-radius:2px}
+.next h2{font-size:20px;margin-bottom:6px}
+.next ol{margin:0;padding-left:22px}
+.next li{margin:3px 0}
+.next small{opacity:.8}
+.lsub{margin:0 0 6px;font-size:14px;opacity:.85}
+#lampBox{margin-top:12px}
+.lampadv{background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:8px 10px;margin:0 0 10px;font-size:15px}
+</style>
+<style>
+.tabs{background:var(--band);color:var(--bandink);border-bottom:1px solid rgba(255,255,255,.12)}
+.tabs .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.tabs .seg{border-color:rgba(255,255,255,.3)}
+.tabs .seg button{color:var(--bandink)}
+.tabs .seg button[aria-pressed=true]{background:var(--bandink);color:var(--band)}
+.tabs label{display:flex;gap:8px;align-items:center;font-size:15px}
+.tabs select{min-height:44px;padding:6px 10px;border-radius:2px;border:1px solid rgba(255,255,255,.3);background:var(--band);color:var(--bandink);font-size:16px}
+</style>
+<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tTeam" aria-pressed="false">Team</button><button id="tGear" aria-pressed="false">Gear</button></div><label>View as <select id="who2" aria-label="Player"></select></label></div></nav>
+<div id="pQuests">
+<header>
+ <div class="wrap">
+  <div class="k" id="who">IJzerIriyin, RuneScape 3</div>
+  <h1>Open quests, short ones with good rewards first</h1>
+  <div class="figs">
+   <div class="fig hot"><b id="fNow">..</b><span>doable right now</span></div>
+   <div class="fig"><b id="fOpen">..</b><span>quests still open</span></div>
+   <div class="fig"><b id="fQp">..</b><span>quest points</span></div>
+   <div class="fig"><b id="fSync">..</b><span>last sync</span></div>
+  </div>
+  <div class="next" id="next"><h2>Start with these</h2><ol id="top"></ol></div>
+  <div class="next" id="lampBox"><h2>Where to use your XP lamps</h2><p class="lsub">Lamps where you choose the skill are best used on these skills, in this order:</p><ol id="lamps"></ol><p class="lsub" id="lampNote"></p></div>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--ink);padding:9px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:var(--bandink)}
+.bar label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.bar input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.bar input[type=search],.bar select{min-height:44px;padding:8px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px}
+.bar input[type=search]{flex:1 1 180px}
+.count{color:var(--mute);font-size:14px;margin-left:auto}
+</style>
+<div class="bar"><div class="wrap">
+ <div class="seg" role="group" aria-label="View">
+  <button id="vNow" aria-pressed="true">Doable now</button>
+  <button id="vLater" aria-pressed="false">Needs something first</button>
+  <button id="vAll" aria-pressed="false">All</button>
+ </div>
+ <label><input type="checkbox" id="hideLong" checked> Hide quests longer than ~1 hour</label>
+ <select id="sort" aria-label="Sort">
+  <option value="best">Best mix first</option>
+  <option value="short">Shortest first</option>
+  <option value="reward">Most reward first</option>
+  <option value="name">By name</option>
+ </select>
+ <input type="search" id="q" placeholder="Search quest or reward" aria-label="Search">
+ <span class="count" id="count"></span>
+</div></div>
+
+<style>
+main{padding:18px 0 40px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:2px;margin-bottom:8px}
+.row summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.row summary::-webkit-details-marker{display:none}
+.row h3{font-size:21px}
+.why{grid-column:1/-1;color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:13px;padding:3px 8px;border:1px solid var(--line);border-radius:2px;white-space:nowrap}
+.tag.r3{background:var(--acc);border-color:var(--acc);color:#fff}
+.tag.r2{border-color:var(--acc);color:var(--acc)}
+.tag.prog{background:var(--band);color:var(--bandink);border-color:var(--band)}
+.tag.block{color:var(--miss);border-color:var(--miss)}
+.body{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 28px;border-top:1px solid var(--line);padding-top:14px}
+.body h4{margin:0 0 4px;font:600 13px/1.3 Barlow,sans-serif;color:var(--mute)}
+.body p,.body ul{margin:0 0 10px;font-size:15px}
+.body ul{padding-left:18px}
+.need{color:var(--miss);font-weight:600}
+.have{color:var(--ok)}
+.chain{counter-reset:c;list-style:none;padding:0}
+.chain li{counter-increment:c;padding-left:26px;position:relative;margin-bottom:4px}
+.chain li::before{content:counter(c);position:absolute;left:0;top:1px;width:19px;height:19px;font-size:12px;text-align:center;line-height:19px;background:var(--band);color:var(--bandink);border-radius:2px}
+.lead{color:var(--ink);font-weight:500}
+.tagbtn{font:inherit;font-size:13px;cursor:pointer;background:none;color:inherit;min-height:28px}
+.tag.tagbtn.r3{background:var(--acc);color:#fff}
+.leads{grid-column:1/-1;border:1px solid var(--line);border-radius:2px;padding:12px 14px;background:var(--bg)}
+.ld{padding:10px 0;border-top:1px solid var(--line)}
+.ld:first-of-type{border-top:0;padding-top:4px}
+.ldh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.ldh .lnk{font:600 18px/1.2 "Barlow Semi Condensed",sans-serif}
+.path{margin:0 0 6px}
+.ld ul{margin:0}
+.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font-size:15px}
+.chain button{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font-size:15px}
+.links a{margin-right:14px;font-size:15px}
+.sk{height:64px;margin-bottom:8px;border-radius:2px;background:var(--line);animation:p 1.2s ease-in-out infinite}
+@keyframes p{50%{opacity:.45}}
+.empty{color:var(--mute);padding:30px 0}
+</style>
+<style>
+.train{padding:18px 0 0}
+.train>details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:2px}
+.train>details>summary::-webkit-details-marker{display:none}
+.train h2{font-size:24px}
+.train .sub{color:var(--mute);font-size:14px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin-top:10px}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 16px}
+.tc h3{font-size:21px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tc h3 span{font:500 14px/1.4 Barlow,sans-serif;color:var(--mute)}
+.tc h3 .sb{font:700 11px/1 Barlow,sans-serif;color:#fff}
+.tc .gap{font-weight:600;color:var(--acc);margin:4px 0 6px}
+.tc p{margin:0 0 8px;font-size:15px}
+.tc ul{margin:0 0 8px;padding-left:18px;font-size:15px}
+.tc li{margin-bottom:3px}
+.tc .unl{font-size:14px;color:var(--mute)}
+</style>
+<section class="train"><div class="wrap"><details id="trainBox"><summary><h2>Training skills for your quests</h2><span class="sub" id="trainSub">Where you fall short, and the fastest way to train</span></summary><div class="tgrid" id="tgrid"></div><p class="sub" style="margin-top:8px">Tuned for ironman: no methods that need buying from the GE. Training methods and XP per hour come from the RuneScape Wiki training guides. The time is an estimate based on those rates, without XP boosts. A skill disappears from here once you reach the level.</p></details></div></section>
+<main><div class="wrap" id="list">
+ <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px 0 40px}
+footer p{margin:0 0 6px}
+</style>
+</div>
+<style>
+.pane{padding:28px 0 40px}
+.pane h1{font-size:clamp(30px,5vw,44px);margin-bottom:6px}
+.pane .lead2{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.addp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.addp input{flex:1 1 220px;min-height:44px;padding:8px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--band);background:var(--band);color:var(--bandink);border-radius:2px;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px}
+.pc h2{font-size:24px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pc h2 span{font:500 14px/1.4 Barlow,sans-serif;color:var(--mute)}
+.pc .nums{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 10px}
+.pc .nums b{display:block;font:700 26px/1 "Barlow Semi Condensed",sans-serif}
+.pc .nums span{font-size:13px;color:var(--mute)}
+.pc h4{margin:10px 0 4px;font:600 13px/1.3 Barlow,sans-serif;color:var(--mute)}
+.pc ol,.pc ul{margin:0 0 6px;padding-left:20px;font-size:15px}
+[data-del]{display:none!important}
+.pc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gsec{margin-bottom:26px}
+.gsec h2{font-size:26px;margin-bottom:8px}
+.gt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:15px}
+.gt th,.gt td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.gt th{font:600 13px/1.3 Barlow,sans-serif;color:var(--mute)}
+.ok{color:var(--ok);font-weight:600}
+.no{color:var(--miss);font-weight:600}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 16px;margin-bottom:18px}
+.pick h3{font-size:20px;margin-bottom:6px}
+.pick ul{margin:0;padding-left:20px}
+@media(max-width:600px){.gt.stack thead{display:none}.gt.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.gt.stack td{display:flow-root;border:0;padding:3px 10px 3px 7.5em}.gt.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7em;color:var(--mute);font-size:13px}}
+</style>
+<div id="pTeam" hidden><section class="pane"><div class="wrap">
+ <h1>Team</h1>
+ <p class="lead2">Your Group Ironman team at a glance: for each player, what they should pick up next. Click "Open planner" to see the full quest list, lamp advice and training tips for that player.</p>
+ <p class="lead2">To add or remove a teammate, edit <a href="https://github.com/Irianveensma/rs3-planner/edit/main/team.json" target="_blank" rel="noopener">team.json on GitHub</a>. Their data arrives within a few minutes.</p>
+ <p class="lead2" id="teamNote"></p>
+ <div class="pgrid" id="teamGrid"><div class="sk"></div><div class="sk"></div></div>
+</div></section></div>
+<div id="pGear" hidden><section class="pane"><div class="wrap">
+ <h1>Gear guide: all combat styles</h1>
+ <p class="lead2" id="gearLead"></p>
+ <div id="gearPick"></div>
+ <div id="gearBody"></div>
+ <p class="sub">Everything comes from the RuneScape Wiki ironman guides and item pages. As an ironman you have to get every drop or make everything yourself, but within your Group Ironman team you can share items.</p>
+</div></section></div>
+<footer><div class="wrap">
+ <p>Your progress and levels, and those of your team, come automatically from Runepixels every 6 hours (which reads the official hiscores and RuneMetrics). A quest you finish drops off the list after the next sync.</p>
+ <p>Requirements, items and rewards come from the RuneScape Wiki. The time per quest is an estimate, not an official figure: Jagex only gives a length category (shown on each quest under "How long"). The estimate assumes a high-level account that follows the quick guide and skips dialogue. If you need to gather items or walk a lot first, it takes longer. "Best mix" weighs reward more heavily, penalises long quests and gives a small bonus to quests that unlock a good quest. Seasonal quests (Christmas, Easter, Halloween) are not included.</p>
+</div></footer>
+
+<script>
+{
+
+const IP={
+scroll:'<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M6 4a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2z"/><path d="M8 8v10a2 2 0 0 1-4 0v-1"/><path d="M11 9h5M11 13h5"/>',
+team:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c.6-3.2 2.6-5 5-5s4.4 1.8 5 5"/><path d="M13.5 15.2c.9-.8 1.9-1.2 3-1.2 2 0 3.6 1.5 4 4"/>',
+shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 11.5l2 2 4-4"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
+chest:'<path d="M4 10h16v9H4z"/><path d="M4 10a8 5 0 0 1 16 0"/><path d="M10.5 12h3v3h-3z"/>',
+lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="1"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+hourglass:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/>',
+route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+lamp:'<path d="M4 15h13a3 3 0 0 0 3-3V11"/><path d="M6 15c0-3 2.5-5 6-5s5 2 5 5"/><path d="M12 10V8M10 8h4M8 19h8"/>',
+dumbbell:'<path d="M6 8v8M18 8v8M3.5 10v4M20.5 10v4M6 12h12"/>',
+sword:'<path d="M14.5 4H20v5.5L10 19.5 4.5 14z"/><path d="M7 16.5l-3 3M5.5 13l5.5 5.5"/>',
+armour:'<path d="M8 4l4 2 4-2 4 3-2 4v9H6v-9L4 7z"/><path d="M12 6v14"/>',
+arrow:'<path d="M4 20L18 6"/><path d="M14 5h5v5"/><path d="M4 20l1-4M4 20l4-1"/>',
+ring:'<circle cx="12" cy="14" r="6"/><path d="M9.5 6l2.5-3 2.5 3-2.5 2z"/>',
+sync:'<path d="M20 11a8 8 0 0 0-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4.5L20 15"/><path d="M20 20v-5h-5"/>',
+qp:'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.5 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IP[n]||""}</svg>`;
+const SKC={Attack:"c",Strength:"c",Defence:"c",Constitution:"c",Ranged:"c",Prayer:"c",Magic:"c",Summoning:"c",Necromancy:"c",Mining:"g",Fishing:"g",Woodcutting:"g",Farming:"g",Hunter:"g",Divination:"g",Archaeology:"g",Smithing:"a",Crafting:"a",Fletching:"a",Herblore:"a",Runecrafting:"a",Cooking:"a",Construction:"a",Firemaking:"a",Invention:"e",Agility:"s",Thieving:"s",Slayer:"s",Dungeoneering:"s"};
+const SKA={Attack:"At",Strength:"St",Defence:"De",Constitution:"Hp",Ranged:"Ra",Prayer:"Pr",Magic:"Ma",Summoning:"Su",Necromancy:"Ne",Mining:"Mi",Fishing:"Fi",Woodcutting:"Wc",Farming:"Fa",Hunter:"Hu",Divination:"Dv",Archaeology:"Ar",Smithing:"Sm",Crafting:"Cr",Fletching:"Fl",Herblore:"He",Runecrafting:"Rc",Cooking:"Co",Construction:"Cn",Firemaking:"Fm",Invention:"In",Agility:"Ag",Thieving:"Th",Slayer:"Sl",Dungeoneering:"Dg"};
+const wq=n=>`https://runescape.wiki/?search=${encodeURIComponent(n.replace(/ \(.*?\)/g,'').split(/ en | \/ /)[0].trim())}`;
+const wk=k=>`<a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(k)}" target="_blank" rel="noopener" title="${esc(k)} on the wiki">wiki</a>`;
+const sb=k=>`<span class="sb ${SKC[k]||"s"}" aria-hidden="true">${SKA[k]||esc(k.slice(0,2))}</span>`;
+function staticIcons(){
+ [["tQuests","scroll"],["tTeam","team"],["tGear","shield"]].forEach(([id,n])=>$(id).insertAdjacentHTML("afterbegin",ic(n)));
+ document.querySelector("#next h2").insertAdjacentHTML("afterbegin",ic("flag"));
+ document.querySelector("#lampBox h2").insertAdjacentHTML("afterbegin",ic("lamp"));
+ document.querySelector("#trainBox h2").insertAdjacentHTML("afterbegin",ic("dumbbell"));
+ [["fNow","scroll"],["fOpen","flag"],["fQp","qp"],["fSync","sync"]].forEach(([id,n])=>$(id).nextElementSibling.insertAdjacentHTML("afterbegin",ic(n)+" "));
+ document.querySelector("#pTeam h1").insertAdjacentHTML("afterbegin",ic("team"));
+ document.querySelector("#pGear h1").insertAdjacentHTML("afterbegin",ic("shield"));
+}
+const SK=["Attack","Defence","Strength","Constitution","Ranged","Prayer","Magic","Cooking","Woodcutting","Fletching","Fishing","Firemaking","Crafting","Smithing","Mining","Herblore","Agility","Thieving","Slayer","Farming","Runecrafting","Hunter","Construction","Summoning","Dungeoneering","Divination","Invention","Archaeology","Necromancy"];
+const LEN=["Short","Short to Medium","Medium","Medium to Long","Long","Long to Very Long","Very Long","Very, Very Long"];
+const LNL={};
+const T=m=>m<60?"~"+m+" min":"~"+(Math.round(m/30)/2)+(m<75?" hour":" hours");
+const LI=x=>{const m=x.m||45;return m<=15?0:m<=25?1:m<=45?2:m<=60?3:m<=90?4:m<=120?5:m<=180?6:7};
+const TIER={3:"Top reward",2:"Good reward",1:"Small reward"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wiki=n=>"https://runescape.wiki/w/"+encodeURIComponent(n.replace(/^(Recipe for Disaster|Dimension of Disaster): /,"$1/").replace(/ /g,"_"));
+let Q=[],ST=null,byName={},view="now",openSet=new Set();
+try{const v=localStorage.getItem("rs3v");if(v)view=v;const h=localStorage.getItem("rs3h");if(h!==null)$("hideLong").checked=h==="1";const s=localStorage.getItem("rs3s");if(s)$("sort").value=s}catch(e){}
+
+const wy=x=>ST&&ST.open&&ST.open[x.n]===1?x.why:x.why.replace(/^In progress\.\s*/,'');
+function lvl(sk){if(sk==="quest points")return ST.qp;const i=SK.indexOf(sk);return i<0?0:ST.levels[i]}
+function isOpen(n){return !!ST.open&&n in ST.open}
+function missing(x){return{s:x.s.filter(([k,v])=>lvl(k)<v),q:x.q.filter(isOpen)}}
+function chain(x){const out=[],seen=new Set();(function walk(n){if(seen.has(n))return;seen.add(n);const y=byName[n];const pre=y?y.q.filter(isOpen):[];pre.forEach(walk);if(n!==x.n)out.push(n)})(x.n);return out}
+function skillGaps(x){const m={};for(const n of [...chain(x),x.n]){const y=byName[n];if(!y)continue;for(const [k,v] of y.s)if(lvl(k)<v&&(!m[k]||m[k]<v))m[k]=v}return Object.entries(m)}
+function score(x){let s=x.t*3-LI(x);const b=x.lead.length?x.lead[0].t:0;if(b===3)s+=x.t===1?3:x.t===2?2:1;else if(b===2&&x.t===1)s+=1;return s}
+
+
+const COMBAT=["Attack","Strength","Defence","Constitution","Ranged","Magic","Prayer","Summoning","Necromancy"];
+const MED=(()=>{try{return 0}catch(e){return 0}})();
+let RANK=[];
+const XPL=(()=>{const t=[0,0];let p=0;for(let n=1;n<=120;n++){p+=Math.floor(n+300*Math.pow(2,n/7));t.push(Math.floor(p/4))}return t})();
+const kXP=n=>n>=1e6?(Math.round(n/1e5)/10)+'M':Math.round(n/1000)+'k';
+const gapXP=(l,v)=>Math.max(0,XPL[v]-XPL[l]);
+function rankSkills(){
+ const lv=SK.map((k,i)=>[k,ST.levels[i]]).filter(([k,l])=>l<99);
+ const sorted=ST.levels.slice().sort((a,b)=>a-b),med=sorted[Math.floor(sorted.length/2)];
+ const need={};
+ Q.filter(x=>isOpen(x.n)).forEach(x=>{const g=skillGaps(x);const tot=g.reduce((a,[k,v])=>a+gapXP(lvl(k),v),0)/1e6;for(const [k,v] of g){const n=need[k]||(need[k]={v:0,w:0,q:[]});n.w+=x.t/(tot+0.3);if(v>n.v)n.v=v;n.q.push([x.t,x.n,v])}});
+ RANK=lv.filter(([k])=>k!=="Invention").map(([k,l])=>{const n=need[k];const dis=Math.max(0,med-l);const sc=(n?n.w*10+5:0)+dis*0.5;let why=[];
+  if(n){const best=n.q.sort((a,b)=>b[0]-a[0]||a[2]-b[2]).slice(0,2);why.push(`~${kXP(gapXP(l,n.v))} XP to go to ${n.v}, needed for ${best.map(q=>esc(q[1])+" ("+q[2]+")").join(", ")}${n.q.length>2?` and ${n.q.length-2} more`:""}`)}
+  if(dis>=4)why.push("one of your lowest skills, so probably one you enjoy less");
+  return {k,l,need:n,sc,why:why.join("; ")}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc||a.l-b.l);
+}
+function lampKind(r){
+ if(!/lamp|tome|book of equilibrium|touched|xp lamp|experience lamp/i.test(r))return null;
+ if(/combat/i.test(r))return "combat";
+ if(/any skill|skills experience|\bskill\b|antique lamp|small xp lamp|medium xp lamp|large xp lamp|lamps? of [\d,]+ (xp|experience)|tome of xp|touched lamp|three [\d,]+ (xp|skills)/i.test(r))return "any";
+ if(/^(small|medium|large) xp lamp$/i.test(r.trim()))return "any";
+ return null}
+function lampMin(r){const m=r.match(/level (\d+)/i)||r.match(/\((\d+)\+\)/)||r.match(/level (\d+) or higher/i);return m?+m[1]:0}
+function pickFor(kind,min){const pool=RANK.filter(x=>(kind!=="combat"||COMBAT.includes(x.k))&&x.l>=min);if(pool.length)return pool[0];
+ if(min&&kind!=="combat"){const c=SK.filter(k=>k!=="Invention").map(k=>({k,l:lvl(k),why:`your lowest skill that is already level ${min}`})).filter(x=>x.l<99&&x.l>=min).sort((a,b)=>a.l-b.l);if(c[0])return c[0]}
+ if(kind==="combat"){const c=COMBAT.map(k=>({k,l:lvl(k),why:"your lowest combat skill"})).filter(x=>x.l<99&&x.l>=min).sort((a,b)=>a.l-b.l);return c[0]||null}return null}
+function lampAdvice(x){const out=[];x.r.forEach(r=>{const k=lampKind(r);if(!k)return;const p=pickFor(k,lampMin(r));if(p)out.push(`<li><b>${esc(r)}</b>: use on <b>${esc(p.k)}</b> (you: ${p.l})${p.why?`, ${p.why}`:""}${lampMin(r)?`. This lamp needs level ${lampMin(r)} in that skill`:""}</li>`)});return out.length?`<div class="lampadv"><h4>Lamp advice</h4><ul>${out.join("")}</ul></div>`:""}
+function renderLamps(){
+ rankSkills();
+ $("lamps").innerHTML=RANK.slice(0,6).map(r=>`<li>${sb(r.k)}<b>${esc(r.k)}</b> ${wk(r.k)} <small>(level ${r.l}) ${r.why}</small></li>`).join("");
+ const n=Q.filter(x=>isOpen(x.n)).reduce((a,x)=>a+x.r.filter(lampKind).length,0);
+ const c=pickFor("combat",0);
+ $("lampNote").textContent=`Your open quests give ${n} lamps where you choose the skill. Combat lamps: ${c?c.k+" ("+c.l+")"+(c.why?", "+c.why:""):"all 99 already"}. Invention is left out on purpose: it is an elite skill and many lamps only give half there, so it is better trained yourself. Each quest shows under "Lamp advice" where to use its lamps.`;
+}
+
+const TR={
+"Archaeology":{from:76,wiki:"Archaeology_training",rate:0,tips:["Only do the mysteries you need: Out of the Crucible (83, mining the barricade in Warforge) and Time Served (needed for The Vault of Shadows). The rest can wait.","Now: gladiatorial goblin remains in Warforge, and hand in artefacts as collections, not one by one.","From 83: alternate gladiatorial goblin remains and goblin dorm debris and keep handing in Green Gobbo Goodies I: 34.5k XP each time, plus tetracompass tomes of over 22k.","Charge pylons (Protection of Zaros, +10% XP), Archaeologist's outfit (+6%), Balarak's sash brush from 80. Porters or Grace of the Elves for AFK digging."]},
+"Hunter":{from:67,wiki:"Hunter_training",rate:150000,tips:["Black salamanders in the Boneyard (Wilderness): 110k to 186k XP per hour. Bring a small fishing net and a rope per trap. Careful: it is the Wilderness.","Birdhouse runs on Havenhythe: active running around, but you make everything you need yourself.","From 75 Hunter (and 55 Slayer) you can do Big Game Hunter on Anachronia. It also has a chance at a dragon mattock, useful for Archaeology.","Hasty whirligigs are faster, but you have to grow hydrangeas yourself. As an ironman that is often not worth it."]},
+"Dungeoneering":{from:1,wiki:"Pay-to-play_Dungeoneering_training",rate:0,tips:["The gap is small: a few dungeons in Daemonheim is enough. World 77 often has groups.","You can do Sinkholes twice a day for DG lamps, but you need a group of five."]},
+"Strength":{from:70,wiki:"Pay-to-play_Melee_training",rate:0,tips:["Use your combat lamps here. The Brink of Extinction gives a 275k combat lamp, and The Mighty Fall gives 80k Strength plus combat lamps.","Training it yourself: sanguine bogolins give the best XP per hour with melee."]},
+"Thieving":{from:76,wiki:"Thieving_training",rate:400000,tips:["Safecracking in Asgarnia (76 to 83): first the two safes in the Black Knights' Fortress (quick with the Skull of Remembrance), then Burthorpe Castle, then Port Sarim.","From 83: safes in Kandarin, up to about 500k XP per hour. Click the safes when they light up blue to reach up to 600k."]},
+"Firemaking":{from:74,wiki:"Pay-to-play_Firemaking_training",rate:0,tips:["Finish The Firemaker's Curse first: you get 80k Firemaking and unlock the Book of Char.","The Book of Char Distraction & Diversion gives up to 1.6M XP per hour, so the gap closes fast. Chop your own logs and drop them in a row by filling your Beast of Burden and dismissing it."]},
+"Agility":{from:77,wiki:"Agility_training",rate:100000,tips:["Hefin Agility Course in Prifddinas: around 100k XP per hour and you can't fail.","Pharaoh's Folly later gives a 60k Agility lamp, if you're heading that way anyway."]},
+"Crafting":{from:75,wiki:"Pay-to-play_Crafting_training",rate:80000,tips:["Playing harps in Prifddinas (from 75): about 80k to 100k XP per hour, almost AFK, and no materials needed. Ideal as an ironman.","Cut the gems you collect along the way (drops, mining, clues).","After Ode of the Devourer you can collect moonstone fragments at the Gate of Elidinis for AFK Crafting XP."]},
+"Smithing":{from:1,wiki:"Pay-to-play_Smithing_training",rate:0,tips:["As an ironman you mine and smelt everything yourself, so smith from your own stock of bars. Pick the highest metal you have enough of.","Only smith the last step of an item (for example +4 to +5): much faster for the same bars. With a large stock, burial armour in the Artisans' Workshop is fastest.","Quests help too: King of the Dwarves gives 50k Smithing, Birthright of the Dwarves 100k."]},
+"Runecrafting":{from:1,wiki:"Pay-to-play_Runecrafting_training",rate:0,tips:["Long gap. This level is only needed for Sins of the Father, which also needs 85 Invention.","The Runespan is the best choice as an ironman: no essence needed and fairly AFK. From 66 you can use the top floor.","Crafting necrotic runes also works and gives runes you use yourself for Necromancy, but you need to gather your own essence."]},
+"Invention":{from:27,wiki:"Invention_training",rate:0,tips:["Long gap. Only needed for Sins of the Father, but that is the key to Extinction and Twilight of the Gods.","Do it passively: augment your gear and siphon the item XP while you're fighting or doing Slayer anyway. Disassembling items on their own is too slow."]}
+};
+function renderTrain(){
+ const need={};
+ Q.filter(x=>isOpen(x.n)).forEach(x=>{for(const [k,v] of x.s){if(lvl(k)<v&&k!=="quest points"){const n=need[k]||(need[k]={v:0,q:[]});n.a=n.a||[];n.a.push([v,x])}}});
+ Object.values(need).forEach(n=>{n.v=Math.min(...n.a.map(a=>a[0]));n.q=[...new Set(n.a.filter(a=>a[0]===n.v).map(a=>a[1]))];n.max=Math.max(...n.a.map(a=>a[0]));n.more=n.a.filter(a=>a[0]>n.v).length});
+ const order=Object.keys(need).map(k=>{const l=lvl(k),n=need[k],xp=gapXP(l,n.v);const val=n.q.reduce((a,x)=>a+x.t,0)+n.q.reduce((a,x)=>a+x.lead.reduce((b,y)=>b+y.t,0),0)*0.3;return {k,l,v:n.v,xp,q:n.q,sc:val/(xp/1e6+0.3)}}).sort((a,b)=>b.sc-a.sc);
+ $("trainSub").textContent=order.length+" skills are blocking quests";
+ $("tgrid").innerHTML=order.map(o=>{const t0=TR[o.k];const fits=t0&&o.l>=t0.from;const t=fits?t0:{tips:[],rate:0};const wl=`https://runescape.wiki/w/${(t0&&t0.wiki)||(o.k+"_training")}`;const lead=[...new Set(o.q.flatMap(x=>[x,...x.lead]))].sort((a,b)=>b.t-a.t);const hrs=t.rate?` (about ${T(Math.round(o.xp/t.rate*60))} of training)`:"";
+  return `<div class="tc"><h3><span style="font:inherit;color:inherit">${sb(o.k)}${esc(o.k)} ${wk(o.k)}</span> <span>${o.l} to ${o.v}</span></h3><p class="gap">~${kXP(o.xp)} XP to go${hrs}</p>${need[o.k]&&need[o.k].max>o.v?`<p class="unl">After that needed up to ${need[o.k].max} for ${need[o.k].more} more quest${need[o.k].more>1?"s":""}.</p>`:""}<p class="unl">Unlocks: ${o.q.map(x=>`<button class="lnk" data-go="${esc(x.n)}">${esc(x.n)}</button>`).join(", ")}${lead.length>o.q.length?` and later e.g. ${lead.filter(y=>!o.q.includes(y)&&y.t===3).slice(0,3).map(y=>esc(y.n)).join(", ")||"more"}`:""}</p>${fits?`<ul>${t.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>For this level, the best method is in the <a href="${wl}" target="_blank" rel="noopener">training guide on the wiki</a>.</p>`}${fits?`<p class="unl"><a href="${wl}" target="_blank" rel="noopener">Full training guide</a></p>`:""}</div>`}).join("");
+}
+
+const GEAR={
+ranged:[
+ ["Armour",70,"Armadyl armour",[["Defence",70]],"Kree'arra (God Wars Dungeon). Does not degrade.","Power"],
+ ["Armour",80,"Pernix armour",[["Defence",80],["Constitution",80]],"Nex (rare drops). Degrades.","Power"],
+ ["Armour",80,"Anima core of Zamorak",[["Defence",80]],"Heart of Gielinor: dormant anima core + crests of Zamorak. Does not degrade.","Power"],
+ ["Armour",80,"Fleeting boots",[["Defence",80]],"Raksha, the Shadow Colossus.","Power"],
+ ["Armour",85,"Death Lotus armour",[["Defence",85]],"Player-owned Ports, made with 90 Crafting.",""],
+ ["Armour",90,"Dracolich armour",[["Defence",90]],"Undead dragonhide and Vorkath's spikes from Zemouregal & Vorkath, made with 90 Crafting (or a teammate makes it). Bonus for bows.","Power","Battle of Forinthry"],
+ ["Armour",90,"Sirenic armour",[["Defence",90]],"Sirenic scales from various high-level bosses. Degrades.","Power"],
+ ["Armour",92,"Elite Dracolich armour",[["Defence",92]],"Upgrade Dracolich with ancient scales, algarum thread and ranged praesulic essence.","Power"],
+ ["Armour",92,"Elite sirenic armour",[["Defence",92]],"Sirenic + ancient scales + ranged praesulic essence. Degrades.","Power"],
+ ["Armour",100,"Masterwork ranged armour",[["Defence",99]],"Crafted at 110 Crafting after It Should Have Been Called Chinskin. Very long term.","Power"],
+ ["Weapon",85,"Shadow glaives",[["Ranged",85]],"Gregorovic (Heart of Gielinor). Dual wield, no ammo needed.",""],
+ ["Weapon",87,"Decimation",[["Ranged",87]],"Wilderness Slayer chest. Chargebow, no ammo needed.",""],
+ ["Weapon",90,"Noxious longbow",[["Ranged",90]],"Araxxor and Araxxi (spider leg + Araxxi's web, made with 90 Crafting). Fires araxyte arrows.",""],
+ ["Weapon",90,"Ascension crossbows",[["Ranged",90]],"Six Ascension signets from the Legiones in the Monastery of Ascension.",""],
+ ["Weapon",92,"Seren godbow",[["Ranged",92]],"Telos, the Warden (dormant bow + three orbs, 92 Crafting).",""],
+ ["Weapon",92,"Eldritch crossbow",[["Ranged",92]],"The Ambassador (Shadow Reef), assembled at 96 Fletching.",""],
+ ["Weapon",92,"Blightbound crossbows",[["Ranged",92]],"Solak (rare drop).",""],
+ ["Weapon",95,"Bow of the Last Guardian",[["Ranged",95]],"Zamorak, Lord of Chaos. Assembled with 95 Fletching.","","Twilight of the Gods"],
+ ["Weapon",99,"Eternal magic shortbow",[["Ranged",99]],"Made at 100 Fletching, upgrade to Mk. 5 for top stats.",""],
+ ["Ammo",80,"Bakriminel bolts",[["Ranged",80]],"Bloodwood tree + bolt tips from Mami Rimba, 93 Fletching.",""],
+ ["Ammo",90,"Araxyte arrows",[["Ranged",90]],"Common drop from Araxxi.",""],
+ ["Ammo",90,"Ascension bolts",[["Ranged",90]],"Fletched from ascension shards (Legiones), 90 Fletching.",""],
+ ["Ammo",95,"Deathspore arrows / Dinarrows",[["Ranged",95]],"Deathspore: arrow tips + elder headless shafts. Dinarrows: 'Accidental' Fletching and Firemaking, 95 Fletching.",""],
+ ["Other",90,"Vengeful kiteshield",[["Defence",90]],"Barrows: Rise of the Six. Best ranged shield outside Daemonheim.",""]
+],
+magic:[
+ ["Armour",70,"Subjugation robes",[["Defence",70]],"K'ril Tsutsaroth (God Wars Dungeon). Does not degrade.","Power"],
+ ["Armour",75,"Ganodermic armour",[["Defence",75]],"Ganodermic beasts in the Polypore Dungeon.","Tank"],
+ ["Armour",80,"Virtus armour",[["Defence",80],["Constitution",80]],"Nex (rare drops). Degrades.","Power"],
+ ["Armour",80,"Anima core of Seren",[["Defence",80]],"Heart of Gielinor: dormant anima core + crests of Seren. Does not degrade.","Power"],
+ ["Armour",80,"Blast diffusion boots",[["Defence",80]],"Vile blooms on Anachronia.","Power"],
+ ["Armour",85,"Kerapac's wrist wraps",[["Defence",85]],"Kerapac, the bound.","Power"],
+ ["Armour",90,"Tectonic robes",[["Defence",90]],"Tectonic energy from Vorago + stones of binding, made with 91-93 Runecrafting. Degrades.","Power"],
+ ["Armour",90,"Cryptbloom armour",[["Defence",90]],"Croesus (restore with croesus flakes). Degrades.","Tank"],
+ ["Armour",92,"Elite tectonic robes",[["Defence",92]],"Tectonic + draconic energies + magic praesulic essence. Degrades.","Power"],
+ ["Armour",99,"Masterwork magic armour",[["Defence",99]],"Crafted at 110 Crafting after It Should Have Been Called Ancestral. Very long term.","Power"],
+ ["Weapon",85,"Wand of the Cywir elders",[["Magic",85]],"Helwyr (Heart of Gielinor). Tier 90 accuracy.",""],
+ ["Weapon",87,"Obliteration",[["Magic",87]],"Wilderness Slayer chest. Two-handed.",""],
+ ["Weapon",90,"Noxious staff",[["Magic",90]],"Araxxor and Araxxi (spider leg + Araxxi's eye, made with 90 Crafting).",""],
+ ["Weapon",90,"Seismic wand and singularity",[["Magic",90]],"Vorago. Dual wield.",""],
+ ["Weapon",92,"Staff of Sliske",[["Magic",92]],"Telos, the Warden (dormant staff + three orbs).",""],
+ ["Weapon",92,"Wand of the praesul and Imperium core",[["Magic",92]],"Nex: Angel of Death. Dual wield.",""],
+ ["Weapon",95,"Fractured Staff of Armadyl",[["Magic",95]],"Kerapac hard mode, assembled with 95 Crafting.",""],
+ ["Weapon",95,"Roar of Awakening and Ode to Deceit",[["Magic",95]],"Nakatra, Devourer Eternal (Sanctum of Rebirth). Does not degrade.","","Soul Searching"],
+ ["Other",90,"Merciless kiteshield",[["Defence",90]],"Barrows: Rise of the Six. Best magic shield outside Daemonheim.",""]
+],
+melee:[
+ ["Armour",70,"Bandos armour",[["Defence",70]],"General Graardor (God Wars Dungeon). Does not degrade.","Power"],
+ ["Armour",80,"Torva armour",[["Defence",80],["Constitution",80]],"Nex (rare drops). Degrades.","Power"],
+ ["Armour",80,"Laceration boots",[["Defence",80]],"Slayer dinosaurs on Anachronia.","Power"],
+ ["Armour",90,"Malevolent armour",[["Defence",90]],"Barrows: Rise of the Six (malevolent energy), smithed at an anvil.","Power"],
+ ["Armour",90,"Masterwork melee armour",[["Defence",90]],"Smithed at 99 Smithing after It Should Have Been Called Aetherium. A classic ironman goal.","Power"],
+ ["Armour",95,"Vestments of havoc",[["Defence",95]],"Zamorak, Lord of Chaos (rare drops).","Power","Twilight of the Gods"],
+ ["Armour",99,"Trimmed masterwork armour",[["Defence",99]],"Smithed at 110 Smithing after It Still Should Have Been Called Aetherium. Degrades.","Power"],
+ ["Weapon",80,"Terrasaur maul",[["Strength",80]],"Big Game Hunter parts (96 Hunter, 76 Slayer), made with 93 Crafting and Smithing.",""],
+ ["Weapon",87,"Annihilation",[["Attack",87]],"Wilderness Slayer chest. Two-handed.",""],
+ ["Weapon",90,"Drygore rapier / longsword",[["Attack",90]],"Kalphite King. Dual wield with an off-hand drygore.",""],
+ ["Weapon",90,"Noxious scythe",[["Attack",90]],"Araxxor and Araxxi (spider leg + Araxxi's fang, made with 90 Crafting). Hits an area.",""],
+ ["Weapon",92,"Zaros godsword",[["Attack",92]],"Telos, the Warden (orbs of pure, volcanic and corrupted anima).",""],
+ ["Weapon",95,"Dark Shard of Leng",[["Attack",95]],"Arch-Glacor (dark ice shard) + Frozen Core of Leng. Strongest main-hand.",""],
+ ["Weapon",95,"Tumeken's Light",[["Attack",95]],"Amascut, the Devourer. Does not degrade.","","Eclipse of the Heart"],
+ ["Weapon",95,"Ek-ZekKil",[["Strength",95]],"TzKal-Zuk. Seen as the strongest two-handed melee weapon.",""],
+ ["Other",90,"Malevolent kiteshield",[["Defence",90]],"Barrows: Rise of the Six. Best melee shield outside Daemonheim.",""]
+],
+necro:[
+ ["Weapon",90,"Death guard and Skull lantern (tier 90)",[["Necromancy",90]],"Make it yourself after Kili's Knowledge VII.",""],
+ ["Armour",90,"Deathdealer robes (tier 90)",[["Defence",90],["Necromancy",90]],"Make it yourself after Kili's Knowledge VII. 2% chance per piece for Death Mark.","Power"],
+ ["Armour",90,"Deathwarden robes (tier 90)",[["Defence",90]],"Make it yourself after Kili's Knowledge VII. 2% dodge chance per piece.","Tank"],
+ ["Weapon",95,"Omni guard and Soulbound lantern",[["Necromancy",95]],"Rasial, the First Necromancer. Strongest necro main-hand and off-hand.","","Alpha vs Omega"],
+ ["Armour",95,"First Necromancer's robes",[["Defence",95],["Necromancy",95]],"Rasial (rare drops).","Power","Alpha vs Omega"],
+ ["Weapon",95,"Devourer's Guard",[["Necromancy",95]],"Amascut, the Devourer. As strong as the Omni guard, but without an off-hand.","","Eclipse of the Heart"]
+]};
+let PL={},cur="me",tab="quests",dbRef=null,TEAM=[];
+const slug=n=>n.trim().toLowerCase().replace(/\s+/g,"_");
+function derive(){
+ Q.forEach(x=>{x.unl=Q.filter(y=>y.q.includes(x.n)&&isOpen(y.n)).map(y=>y.n)});
+ Q.forEach(y=>{y.ch=isOpen(y.n)?chain(y):[]});
+ Q.forEach(x=>{x.next=Q.filter(y=>y!==x&&y.ch.includes(x.n)).sort((a,b)=>(b.q.includes(x.n)-a.q.includes(x.n))||b.t-a.t||a.ch.length-b.ch.length)});
+ Q.forEach(x=>{x.lead=Q.filter(y=>y!==x&&y.t>x.t&&y.ch.includes(x.n)).sort((a,b)=>b.t-a.t||(b.q.includes(x.n)-a.q.includes(x.n))||a.ch.length-b.ch.length||a.m-b.m)});
+ Q.filter(x=>isOpen(x.n)).forEach(x=>{const m=missing(x);x.ready=!m.s.length&&!m.q.length;x.sc=score(x)});
+}
+function trainOrder(){const need={};
+ Q.filter(x=>isOpen(x.n)).forEach(x=>{for(const [k,v] of x.s){if(lvl(k)<v&&k!=="quest points"){const n=need[k]||(need[k]={v:0,q:[]});n.a=n.a||[];n.a.push([v,x])}}});
+ Object.values(need).forEach(n=>{n.v=Math.min(...n.a.map(a=>a[0]));n.q=[...new Set(n.a.filter(a=>a[0]===n.v).map(a=>a[1]))];n.max=Math.max(...n.a.map(a=>a[0]));n.more=n.a.filter(a=>a[0]>n.v).length});
+ return Object.keys(need).map(k=>{const l=lvl(k),n=need[k],xp=gapXP(l,n.v);const val=n.q.reduce((a,x)=>a+x.t,0)+n.q.reduce((a,x)=>a+x.lead.reduce((b,y)=>b+y.t,0),0)*0.3;return {k,l,v:n.v,xp,q:n.q,sc:val/(xp/1e6+0.3)}}).sort((a,b)=>b.sc-a.sc)}
+function options(){const sel=$("who2");const keys=["me",...TEAM.map(t=>t.id)];sel.innerHTML=keys.map(k=>`<option value="${esc(k)}"${k===cur?" selected":""}>${esc(k==="me"?(PL.me?PL.me.player:"Me"):(TEAM.find(t=>t.id===k)||{}).name||k)}${k!=="me"&&!PL[k]?" (no data yet)":""}</option>`).join("")}
+function setPlayer(k){if(k!=="me"&&!PL[k]){alertBox(`No data for this player yet. It arrives with the next sync.`);options();return}cur=k;ST=PL[k];try{localStorage.setItem("rs3p",k)}catch(e){}build();if(tab==="gear")renderGear();options()}
+function alertBox(t){$("teamNote").textContent=t}
+function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
+function summary(st){if(!st.open)return null;const keep=ST;ST=st;derive();const live=Q.filter(x=>isOpen(x.n));const top=live.filter(x=>x.ready&&x.m<=60).sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,4).map(x=>({n:x.n,m:x.m,t:x.t}));const tr=trainOrder().slice(0,2).map(o=>({k:o.k,l:o.l,v:o.v,xp:o.xp,q:o.q[0]&&o.q[0].n}));const out={open:live.length,ready:live.filter(x=>x.ready).length,top,tr,total:st.levels.reduce((a,b)=>a+Math.min(b,99),0)};ST=keep;derive();return out}
+function renderTeam(){
+ const keys=["me",...TEAM.map(t=>t.id)];
+ $("teamGrid").innerHTML=keys.map(k=>{const st=PL[k];const nm=k==="me"?(st?st.player:"Me"):(TEAM.find(t=>t.id===k)||{}).name||k;
+  if(!st)return `<div class="pc"><h2>${esc(nm)}</h2><p class="sub">No data yet. The next sync fetches this player from Runepixels. If RuneMetrics is set to private, the planner only sees levels and no quests.</p>${k!=="me"?`<div class="acts"><button class="btn ghost" data-del="${esc(k)}">Remove</button></div>`:""}</div>`;
+  const s=summary(st);const d=new Date(st.synced);
+  if(!s){const tl=st.levels.reduce((a,b)=>a+Math.min(b,99),0);const low=SK.map((k,i)=>[k,st.levels[i]]).sort((a,b)=>a[1]-b[1]).slice(0,4);return `<div class="pc"><h2>${esc(st.player||nm)} <span>sync ${d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</span></h2><div class="nums"><div><b>${tl}</b><span>total level</span></div></div><p class="sub">Quests are not visible: the RuneMetrics profile is probably set to private. Set it to public in game and the next sync will also show what ${esc(st.player||nm)} should do next.</p><h4>${ic("dumbbell")} Lowest skills</h4><ul>${low.map(([k,l])=>`<li>${sb(k)}${esc(k)} ${l}</li>`).join("")}</ul><div class="acts"><button class="btn" data-gear="${esc(k)}">Gear guide</button>${k!=="me"?`<button class="btn ghost" data-del="${esc(k)}">Remove</button>`:""}</div></div>`}
+  return `<div class="pc"><h2>${esc(st.player||nm)} <span>sync ${d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})} ${d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span></h2>
+  <div class="nums"><div><b>${s.ready}</b><span>doable now</span></div><div><b>${s.open}</b><span>quests open</span></div><div><b>${st.qp}</b><span>QP</span></div><div><b>${s.total}</b><span>total level</span></div></div>
+  <h4>${ic("flag")} Pick up now</h4><ol>${s.top.map(x=>`<li><b>${esc(x.n)}</b> <span class="sub">${T(x.m)}, ${TIER[x.t].toLowerCase()}</span></li>`).join("")||"<li>No short quests left that can be done right away</li>"}</ol>
+  <h4>${ic("dumbbell")} Train first</h4><ul>${s.tr.map(o=>`<li>${sb(o.k)}<b>${esc(o.k)}</b> ${o.l} to ${o.v} (~${kXP(o.xp)} XP) for ${esc(o.q||"")}</li>`).join("")||"<li>Nothing blocking quests</li>"}</ul>
+  <div class="acts"><button class="btn" data-open="${esc(k)}">Open planner</button>${k!=="me"?`<button class="btn ghost" data-del="${esc(k)}">Remove</button>`:""}</div></div>`}).join("");
+}
+function renderGear(){
+ const nm=ST.player||"this player";
+ $("gearLead").textContent=cur==="me"?`For ${nm}. You are the group's ranged player, but mostly boss with Necromancy. This guide goes by your levels: what you can already wear is in green, what you can't yet is in red, with what you are missing.`:`For ${nm}. This guide goes by levels: what ${nm} can already wear is in green, what not yet is in red, with what is missing.`;
+ const ok=req=>req.every(([k,v])=>lvl(k)>=v);
+ const miss=req=>req.filter(([k,v])=>lvl(k)<v).map(([k,v])=>`${k} ${v} (now ${lvl(k)})`).join(", ");
+ const qlink=q=>q?` <button class="lnk" data-goq="${esc(q)}">${esc(q)}</button>${isOpen(q)?" (to do)":" (done)"}`:"";
+ const picks=[];
+ if(lvl("Ranged")>=90&&isOpen("Battle of Forinthry"))picks.push(`<li><b>Ranged:</b> do Battle of Forinthry. It opens Zemouregal & Vorkath, where you get the parts for Dracolich armour. Making it needs 90 Crafting${lvl("Crafting")<90?` (you: ${lvl("Crafting")}, so have a teammate make it or train Crafting)`:""}.</li>`);
+ if(lvl("Ranged")>=90)picks.push(`<li><b>Ranged weapon:</b> Noxious longbow (Araxxor) or Ascension crossbows (Legiones) are the first big step at tier 90. Araxxor also drops your araxyte arrows.</li>`);
+ if(lvl("Necromancy")>=95)picks.push(`<li><b>Necromancy:</b> the big upgrade is Rasial (Omni guard, Soulbound lantern, First Necromancer's armour). For that you need to do Alpha vs Omega${isOpen("Alpha vs Omega")?", which sits behind Remains of the Necrolord (Archaeology 86 via Tomes of the Warlock)":""}.</li>`);
+ {const m=lvl("Magic"),a=lvl("Attack"),d=lvl("Defence");
+ if(m>=90)picks.push(`<li><b>Magic:</b> ${m>=95?"Roar of Awakening and Ode to Deceit (Nakatra) do not degrade, so they suit an ironman well":"the Noxious staff (Araxxor) is the easiest tier 90 step, with Seismic wand and singularity (Vorago) as the dual-wield option"}. For armour, ${d>=90?"Tectonic robes (Vorago) are tier 90":"Anima core of Seren (Heart of Gielinor) does not degrade"}.</li>`);
+ else picks.push(`<li><b>Magic:</b> ${m>=85?`at ${m} Magic you can already use the Wand of the Cywir elders (Helwyr); at 90 the Noxious staff opens up`:`at ${m} Magic, aim for 85 (Wand of the Cywir elders from Helwyr) and 90 (Noxious staff)`}. Anima core of Seren is good armour that does not degrade.</li>`);
+ if(a>=90)picks.push(`<li><b>Melee:</b> Drygore weapons (Kalphite King) or the Noxious scythe are the first tier 90 step. For armour, Masterwork melee armour is a classic ironman goal if your team smiths.</li>`);
+ else picks.push(`<li><b>Melee:</b> at ${a} Attack, the Terrasaur maul only needs ${lvl("Strength")>=80?"80 Strength, which you already have":"80 Strength"}, and Bandos or Torva armour cover you until tier 90.</li>`);}
+ if(lvl("Necromancy")>=95&&isOpen("Eclipse of the Heart"))picks.push(`<li><b>Later:</b> Eclipse of the Heart opens Amascut, for the Devourer's Guard.</li>`);
+ $("gearPick").innerHTML=picks.length?`<div class="pick"><h3>Recommended for now</h3><ul>${picks.join("")}</ul></div>`:"";
+ const table=(title,rows)=>`<section class="gsec"><h2>${ic({Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"}[title])}${title}</h2><div class="scroll"><table class="gt stack"><thead><tr><th>Tier</th><th>Type</th><th>Item</th><th>How to get it</th><th>Can you wear it</th></tr></thead><tbody>${rows.map(([sl,t,n,req,how,typ,q])=>`<tr><td data-l="Tier">${t}</td><td data-l="Type">${ic({Armour:"armour",Weapon:"sword",Ammo:"arrow",Other:"ring"}[sl]||"ring")} ${esc(sl)}${typ?" ("+esc(typ)+")":""}</td><td data-l="Item"><b>${esc(n)}</b><br><a class="wl" href="${wq(n)}" target="_blank" rel="noopener">view on the wiki</a></td><td data-l="How">${esc(how)}${qlink(q)}</td><td data-l="Wear">${ok(req)?'<span class="ok">Yes</span>':`<span class="no">Missing ${esc(miss(req))}</span>`}</td></tr>`).join("")}</tbody></table></div></section>`;
+ const dl=lvl("Divination");const tiers=[[95,"Incandescent",225],[90,"Luminous",350],[85,"Radiant",400],[80,"Brilliant",450],[75,"Elder",500],[70,"Lustrous",550]];const best=tiers.find(t=>dl>=t[0])||[0,"lower energy",650];const nxt=tiers.slice().reverse().find(t=>t[0]>dl);
+ const div=`<section class="gsec"><h2>${ic("lamp")}Divine charges</h2><div class="pick"><p style="margin:0 0 8px">You make a divine charge anywhere by weaving divine energy with 20 simple parts (Invention 4). Each one adds 3,000 charges to your charge pack. The higher the energy, the less you need per charge.</p><ul>
+ <li><b>Your best energy now:</b> ${esc(best[1])} (${best[2]} per charge, from Divination ${best[0]}). You have Divination ${dl}.${nxt?` At ${nxt[0]} you get ${esc(nxt[1])}: ${nxt[2]} per charge.`:""}</li>
+ <li><b>Use energy you already have:</b> you can also use higher energy than your Divination level. Incandescent only needs 225 per charge.</li>
+ <li><b>Divine-o-matic vacuum:</b> put empty divine charges in it (up to 100). They fill while you gather energy, so it all happens in one go.</li>
+ <li><b>Simple parts as an ironman:</b> disassemble maple logs. You get them in bulk from Managing Miscellania${isOpen("Throne of Miscellania")?`, so <button class="lnk" data-goq="Throne of Miscellania">Throne of Miscellania</button> pays off twice here`:""}.</li>
+ <li><b>Later:</b> at 98 Archaeology you get the Divine Conversion relic, which makes energy and charges much faster.</li></ul></div></section>`;
+ $("gearBody").innerHTML=table("Necromancy",GEAR.necro)+table("Ranged",GEAR.ranged)+table("Magic",GEAR.magic)+table("Melee",GEAR.melee)+div;
+}
+function build(){
+ if(!ST.open){$("fOpen").textContent="?";$("fNow").textContent="?";$("fQp").textContent="?";$("who").textContent=ST.player+", RuneScape 3";$("top").innerHTML=`<li>Quest progress for ${esc(ST.player)} is not visible. The RuneMetrics profile is probably private. Set it to public and it arrives with the next sync. Levels and the gear guide still work.</li>`;$("lamps").innerHTML="";$("lampNote").textContent="";$("tgrid").innerHTML="";$("list").innerHTML=`<p class="empty">No quest data for ${esc(ST.player)}.</p>`;return}
+ derive();
+ const live=Q.filter(x=>isOpen(x.n));
+ $("fOpen").textContent=live.length;
+ $("fNow").textContent=live.filter(x=>x.ready).length;
+ $("fQp").textContent=ST.qp;
+ const d=new Date(ST.synced);$("fSync").textContent=d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+ $("who").textContent=ST.player+", RuneScape 3";
+ const top=live.filter(x=>x.ready&&x.m<=60).sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,5);
+ $("top").innerHTML=top.map(x=>`<li><b>${esc(x.n)}</b> <small>${T(x.m)}. ${esc(wy(x))}${x.lead.length&&x.t<3&&!wy(x).includes(x.lead[0].n)?`. Leads to ${esc(x.lead[0].n)}`:""}</small></li>`).join("");
+ renderLamps();
+ renderTrain();
+ render();
+}
+
+function leadPath(x,y){return [...y.ch.filter(n=>n!==x.n&&byName[n]&&byName[n].ch.includes(x.n)),y.n]}
+function leadPanel(x){const A=x.next,L=A.slice(0,6);return `<section class="leads"><h4>Where this quest leads</h4>${L.map(y=>{const p=leadPath(x,y);const tot=p.reduce((a,n)=>a+(byName[n]?byName[n].m:0),0);const g=skillGaps(y);return `<div class="ld"><div class="ldh"><button class="lnk" data-go="${esc(y.n)}">${esc(y.n)}</button><span class="tag r${y.t}">${TIER[y.t]}</span><span class="tag">${T(y.m)}</span></div>
+<p class="path"><b>Route:</b> ${esc(x.n)} &rarr; ${p.map(n=>n===y.n?`<b>${esc(n)}</b>`:esc(n)).join(" &rarr; ")} <span style="color:var(--mute)">(${p.length===1?"right after":p.length+" quests"}, ${T(tot)} total)</span></p>
+${(o=>o.length?`<p><b>Also needed (apart from this quest):</b> ${o.map(esc).join(", ")} <span style="color:var(--mute)">(${T(o.reduce((a,n)=>a+(byName[n]?byName[n].m:0),0))} total)</span></p>`:"")(y.ch.filter(n=>n!==x.n&&!p.includes(n)&&!x.ch.includes(n)))}${g.length?`<p class="need">Still needed for this route: ${g.map(([k,v])=>`${esc(k)} ${v} (you: ${lvl(k)})`).join(", ")}</p>`:""}
+<ul>${y.r.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`}).join("")}${A.length>L.length?`<p style="color:var(--mute)">And ${A.length-L.length} more: ${A.slice(L.length).map(y=>esc(y.n)).join(", ")}.</p>`:""}</section>`}
+function row(x){
+ const m=missing(x),ch=chain(x),gaps=skillGaps(x),prog=ST.open[x.n]===1;
+ const req=x.s.length?x.s.map(([k,v])=>lvl(k)<v?`<li class="need">${esc(k)} ${v} (you: ${lvl(k)})</li>`:`<li class="have">${esc(k)} ${v}</li>`).join(""):"<li>No skill requirements</li>";
+ const qreq=x.q.length?x.q.map(n=>isOpen(n)?`<li class="need">${esc(n)} (not done yet)</li>`:`<li class="have">${esc(n)}</li>`).join(""):"<li>No quest requirements</li>";
+ const todo=ch.length?`<h4>Do first, in this order</h4><ol class="chain">${ch.map(n=>{const y=byName[n];return `<li><button data-go="${esc(n)}">${esc(n)}</button>${y?` <span style="color:var(--mute)">(${T(y.m)})</span>`:""}</li>`}).join("")}</ol>`:"";
+ const gap=gaps.length?`<h4>Levels you still need for this whole route</h4><p class="need">${gaps.map(([k,v])=>`${esc(k)} ${v} (you: ${lvl(k)})`).join(", ")}</p>`:"";
+ const tags=`${prog?`<span class="tag prog">${ic("hourglass")}In progress</span>`:""}${!x.ready?`<span class="tag block">${ic("lock")}${m.q.length?m.q.length+" quest"+(m.q.length>1?"s":"")+" first":""}${m.q.length&&m.s.length?", ":""}${m.s.length?m.s.length+" level"+(m.s.length>1?"s":""):""}</span>`:""}<span class="tag" title="Wiki length: ${esc(x.l)}">${ic("clock")}${T(x.m)}</span><span class="tag r${x.t}">${ic("chest")}${TIER[x.t]}</span>${x.lead.length&&x.t<3?`<button type="button" class="tag tagbtn r${x.lead[0].t}" data-lead="1" aria-label="Show where this quest leads">${ic("route")}Step to a ${x.lead[0].t===3?"top":"good"} quest</button>`:""}`;
+ return `<details class="row" id="q-${esc(x.n.replace(/[^a-z0-9]/gi,"-"))}"><summary><h3>${esc(x.n)}</h3><div class="tags">${tags}</div><div class="why">${esc(wy(x))}${x.lead.length&&x.t<3?`. <span class="lead">Leads to: ${x.lead.slice(0,3).map(y=>esc(y.n)).join(", ")}${x.lead.length>3?` and ${x.lead.length-3} more`:""}.</span>`:""}</div></summary><div class="body">${x.next.length?leadPanel(x):""}
+ <div>${todo}${gap}<h4>Skill-eisen</h4><ul>${req}</ul><h4>Quest-eisen</h4><ul>${qreq}</ul>${x.o?`<h4>Other requirements</h4><p>${esc(x.o)}</p>`:""}</div>
+ <div><h4>How long</h4><p>${T(x.m)} (estimate). Wiki length: ${esc(x.l)}.${ch.length?` Whole route including earlier quests: ${T(ch.reduce((a,n)=>a+(byName[n]?byName[n].m:0),x.m))}.`:""}</p><h4>Where to start</h4><p>${esc(x.st)}</p><h4>Bring</h4><p>${esc(x.i)}</p>${lampAdvice(x)}<h4>Rewards</h4><ul>${x.r.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>${x.unl.length?`<h4>Unlocks directly</h4><p>${x.unl.map(esc).join(", ")}</p>`:""}
+ <p class="links"><a href="${wiki(x.n)}" target="_blank" rel="noopener">Wiki page</a><a href="${wiki(x.n)}/Quick_guide" target="_blank" rel="noopener">Quick guide (step by step)</a></p></div>
+ </div></details>`;
+}
+
+function render(){
+ const hide=$("hideLong").checked,term=$("q").value.trim().toLowerCase(),srt=$("sort").value;
+ ["vNow","vLater","vAll"].forEach(id=>$(id).setAttribute("aria-pressed",String(id==="v"+view[0].toUpperCase()+view.slice(1))));
+ let L=Q.filter(x=>isOpen(x.n));
+ if(view==="now")L=L.filter(x=>x.ready);else if(view==="later")L=L.filter(x=>!x.ready);
+ if(hide)L=L.filter(x=>x.m<=60||ST.open[x.n]===1);
+ if(term)L=L.filter(x=>(x.n+" "+x.why+" "+x.r.join(" ")+" "+x.se).toLowerCase().includes(term));
+ const by={best:(a,b)=>b.sc-a.sc||a.m-b.m,short:(a,b)=>a.m-b.m||b.t-a.t,reward:(a,b)=>b.t-a.t||a.m-b.m,name:(a,b)=>a.n.localeCompare(b.n)}[srt];
+ L.sort(by);
+ $("count").textContent=L.length+" quests";
+ $("list").innerHTML=L.length?L.map(row).join(""):`<p class="empty">Nothing found with these filters.${hide?" Turn off 'Hide quests longer than ~1 hour' to see the long ones too.":""}</p>`;
+ window.__rows=L;
+}
+
+function go(n){view="all";$("hideLong").checked=false;$("q").value="";render();const el=$("q-"+n.replace(/[^a-z0-9]/gi,"-"));if(el){el.open=true;el.scrollIntoView({block:"start"})}}
+$("tgrid").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
+$("list").addEventListener("click",e=>{const t=e.target.closest("button[data-lead]");if(t){e.preventDefault();const d=t.closest("details");d.open=true;const p=d.querySelector(".leads");if(p)p.scrollIntoView({block:"nearest"});return}const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
+[["vNow","now"],["vLater","later"],["vAll","all"]].forEach(([id,v])=>$(id).addEventListener("click",()=>{view=v;try{localStorage.setItem("rs3v",v)}catch(e){}render()}));
+$("hideLong").addEventListener("change",()=>{try{localStorage.setItem("rs3h",$("hideLong").checked?"1":"0")}catch(e){}render()});
+$("sort").addEventListener("change",()=>{try{localStorage.setItem("rs3s",$("sort").value)}catch(e){}render()});
+$("q").addEventListener("input",render);
+addEventListener("claude:export",e=>e.detail.setRows("#list",(window.__rows||[]).map(x=>({Quest:x.n,Time:T(x.m),Reward:TIER[x.t],Why:x.why,"Doable now":x.ready?"yes":"no","Do first":chain(x).join(", "),"Leads to":x.lead.map(y=>y.n).join(", "),Start:x.st,Rewards:x.r.join("; ")}))));
+
+staticIcons();
+Promise.all([fetch("data/quests.json").then(r=>r.json()),fetch("data/status.json?"+Date.now()).then(r=>r.json())]).then(([q,s])=>{Q=q;PL.me=s;ST=s;Q.forEach(x=>byName[x.n]=x);let p="me",t="quests";try{p=localStorage.getItem("rs3p")||"me";t=localStorage.getItem("rs3t")||"quests"}catch(e){}build();options();setTab(t);initDb(p)}).catch(()=>{$("list").innerHTML='<p class="empty">The quest data could not load. Try reopening the page.</p>'});
+async function initDb(want){
+ try{const [tm,pl]=await Promise.all([fetch("team.json?"+Date.now()).then(r=>r.json()),fetch("data/players.json?"+Date.now()).then(r=>r.json())]);
+  TEAM=tm.team.map(n=>({id:slug(n),name:n}));
+  for(const [k,v] of Object.entries(pl))if(v&&v.levels)PL[k]=v;
+  options();if(want&&want!=="me"&&PL[want])setPlayer(want);if(tab==="team")renderTeam();
+ }catch(e){alertBox("The team data could not load.")}
+}
+$("tQuests").addEventListener("click",()=>setTab("quests"));$("tTeam").addEventListener("click",()=>setTab("team"));$("tGear").addEventListener("click",()=>setTab("gear"));
+$("who2").addEventListener("change",e=>setPlayer(e.target.value));
+$("teamGrid").addEventListener("click",async e=>{const g=e.target.closest("[data-gear]");if(g){setPlayer(g.dataset.gear);setTab("gear");return}const o=e.target.closest("[data-open]");if(o){setPlayer(o.dataset.open);setTab("quests");return}const d=e.target.closest("[data-del]");if(d&&dbRef){try{await dbRef.doc("team/"+d.dataset.del).delete();if(cur===d.dataset.del)setPlayer("me")}catch(err){alertBox("Removing failed.")}}});
+$("gearBody").addEventListener("click",e=>{const b=e.target.closest("[data-goq]");if(b){setTab("quests");go(b.dataset.goq)}});
+$("gearPick").addEventListener("click",e=>{const b=e.target.closest("[data-goq]");if(b){setTab("quests");go(b.dataset.goq)}});
+}
+</script>
+</body>
+</html>
