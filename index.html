@@ -234,6 +234,12 @@ footer p{margin:0 0 6px}
 .as i{position:absolute;left:3px;top:1px;font:700 13px/1 "Barlow Semi Condensed",sans-serif;font-style:normal;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000}
 .as.kb{opacity:.72}
 .as.empty{background:#1c2123}
+.as u{position:absolute;right:2px;bottom:1px;text-decoration:none;font:700 12px/1 Barlow,sans-serif;color:#ffd58a;text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000}
+.kbl{list-style:none;margin:6px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px}
+.kbl li{display:flex;align-items:center;gap:10px;min-height:46px}
+.kbl kbd{min-width:52px;text-align:center;padding:5px 6px;border:1px solid var(--line);border-bottom-width:3px;border-radius:2px;background:var(--bg);font:700 14px/1 Barlow,sans-serif}
+.kbl .gi{width:38px;height:38px;object-fit:contain;image-rendering:auto;background:#22282b;border-color:#444c50}
+.kbl span:last-child{font-size:14.5px}
 .ablg{list-style:none;margin:0 0 8px;padding:0;columns:220px;column-gap:18px;font-size:14.5px}
 .ablg li{break-inside:avoid;padding:1px 0}
 .ablg b{display:inline-block;min-width:1.8em;color:var(--mute);font-weight:600}
@@ -606,6 +612,10 @@ let RB=null,RBI={},rbSit="Bossing",rbStyle="Necromancy",rbLoad=null;
 try{const v=JSON.parse(localStorage.getItem("rs3rb")||"{}");if(v.s)rbSit=v.s;if(v.t)rbStyle=v.t}catch(e){}
 const SITNOTE={Bossing:"Single target: for bosses and Slayer monsters you fight one at a time. Revolution++ is the bar for Revolution; the manual bar is for endgame PvM where you press most abilities yourself.",AoE:"Multiple targets: for Slayer tasks with groups and combat training.",AFK:"Low effort AoE training, as in the Abyss: Revolution does the work.",Levelling:"Bars while you are still unlocking abilities. Pick the one for your level range."};
 function loadRev(){if(rbLoad)return rbLoad;rbLoad=Promise.all([fetch("data/revbars.json").then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/abilities.json").then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([b,a])=>{RB=b;RBI=a}).catch(()=>{rbLoad=null;throw 0});return rbLoad}
+// Keybinds (WoW style): fixed keys for prayers, mobility, food, taunt and defensives; rotation keys fill the keybind slots of a manual bar in order
+const ROTKEYS=["1","2","3","4","5","A","G","Z","X","C","V","B"];
+const CURSE={Necromancy:["Ruination","Sorrow"],Ranged:["Desolation","Anguish"],Magic:["Affliction","Torment"],Melee:["Malevolence","Turmoil"]};
+const kbUtil=st=>[["Q",CURSE[st][0],`Damage curse (${CURSE[st][1]} until you have ${CURSE[st][0]})`],["W","Soul Split","Soul Split"],["E","Deflect Melee","Protection prayer for the boss's style"],["R","Bladed Dive","Rush: Bladed Dive"],["D","Surge","Dash: Surge"],["S","Escape","Disengage: Escape"],["F","","Eat food"],["T","Provoke","Taunt: Provoke"],["Alt+1","Freedom","Freedom"],["Alt+2","Resonance","Resonance"],["Alt+3","Devotion","Devotion"]];
 function renderRev(){
  ["rSit","rStyle"].forEach(id=>$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===(id==="rSit"?rbSit:rbStyle)))));
  $("rSitNote").textContent=SITNOTE[rbSit]||"";
@@ -613,10 +623,10 @@ function renderRev(){
  const L=RB.filter(b=>b.sit===rbSit&&b.style===rbStyle);
  const nm=a=>a.replace(/ \(ability\)$/,"");
  const icon=a=>{const f=RBI[a];return f?`<img class="gi" src="${esc(f)}" width="46" height="46" alt="${esc(nm(a))}" loading="lazy" decoding="async" data-sl="Weapon">`:`<span class="gi gx" role="img" aria-label="${esc(nm(a))}">${ic("bar")}</span>`};
- const bar=b=>{const n=b.abilities.length,rev=b.revolution&&b.revolution<n?b.revolution:n;
+ const bar=b=>{const n=b.abilities.length,rev=b.revolution&&b.revolution<n?b.revolution:n;const man=/manual/i.test(b.label);let k=0;const keys=b.abilities.map((a,i)=>man&&a&&i>=rev?ROTKEYS[k++]||"":"");
   const head=`<span class="abrev" style="grid-column:1 / span ${rev}">${b.revolution?`Revolution: slot 1 to ${rev}`:"Revolution"}</span>`+(rev<n?`<span class="abkb" style="grid-column:${rev+1} / span ${n-rev}">Keybind</span>`:"");
-  const slots=b.abilities.map((a,i)=>`<div class="as${a?"":" empty"}${i>=rev?" kb":""}" style="grid-column:${i+1}"${a?` title="${i+1}. ${esc(nm(a))}"`:""}><i>${i+1}</i>${a?icon(a):""}</div>`).join("");
-  const lg=b.abilities.map((a,i)=>a?`<li><b>${i+1}</b>${esc(nm(a))}${i>=rev?` <span class="kbt">(keybind)</span>`:""}</li>`:"").join("");
+  const slots=b.abilities.map((a,i)=>`<div class="as${a?"":" empty"}${i>=rev?" kb":""}" style="grid-column:${i+1}"${a?` title="${i+1}. ${esc(nm(a))}${keys[i]?` (key ${keys[i]})`:""}"`:""}><i>${i+1}</i>${a?icon(a):""}${keys[i]?`<u>${esc(keys[i])}</u>`:""}</div>`).join("");
+  const lg=b.abilities.map((a,i)=>a?`<li><b>${i+1}</b>${esc(nm(a))}${keys[i]?` <span class="kbt">key ${esc(keys[i])}</span>`:i>=rev?` <span class="kbt">(keybind)</span>`:""}</li>`:"").join("");
   return `<div class="abw"><div class="abar" role="img" aria-label="Action bar with ${b.abilities.filter(Boolean).length} abilities">${head}${slots}</div></div><ol class="ablg">${lg}</ol>`};
  const card=(b,from)=>{const t=[b.weapon,b.label].filter(Boolean).join(": ");
   return `<article class="rb"><h2>${esc(t||"Revolution bar")}</h2><p class="rbm">${b.revolution?`Set the Revolution size to ${b.revolution}.`:"Revolution uses the whole bar."}${from?" From the bossing guide.":""}</p>${b.intro?`<p class="rbi">${esc(b.intro)}</p>`:""}${bar(b)}${b.notes.length?`<ul>${b.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</article>`};
@@ -626,8 +636,8 @@ function renderRev(){
  const learn=man.length?`<section class="rman"><h2>${ic("bar")}Manual bar</h2><div class="pick"><h3>How to move to manual</h3><ol>
   <li>Start with the Revolution bar above until you know what each ability does.</li>
   <li>Put the manual bar below on your action bar in exactly this order and set the Revolution size to ${man[0].revolution||"the number shown"}. Revolution keeps doing slot 1 to ${man[0].revolution||"that number"} for you.</li>
-  <li>Bind the keybind slots to keys you can reach easily (Settings, Controls, Keybinds). Press them yourself: your big hitters and ultimates as soon as they are off cooldown, defensives when you need them.</li>
-  <li>Practise on a combat dummy or an easy boss until it feels natural. Then lower the Revolution size step by step until you play fully manual.</li></ol></div>${man.map(b=>card(b,!own.length)).join("")}</section>`:"";
+  <li>Bind the keybind slots to the keys shown in their corner (Settings, Controls, Keybinds), and the rest of your kit to the keys below. Press them yourself: your big hitters and ultimates as soon as they are off cooldown, defensives when you need them.</li>
+  <li>Practise on a combat dummy or an easy boss until it feels natural. Then lower the Revolution size step by step until you play fully manual.</li></ol></div><div class="rb"><h2>Keybinds</h2><p class="rbm">The same keys in every combat style, so switching styles does not mean learning everything again.</p><ul class="kbl">${kbUtil(rbStyle).map(([key,a,t])=>`<li><kbd>${esc(key)}</kbd>${a?icon(a):`<span class="gi gx">${ic("chest")}</span>`}<span>${esc(t)}</span></li>`).join("")}</ul><p class="rbm">Rotation abilities on your manual bar go on ${ROTKEYS.slice(0,6).join(", ")}, ${ROTKEYS.slice(6,10).join(", ")} in that order (shown in the corner of each slot).</p></div>${man.map(b=>card(b,!own.length)).join("")}</section>`:"";
  $("revBody").innerHTML=(auto.length?auto.map(b=>card(b,false)).join(""):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+learn;
  $("revBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
