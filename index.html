@@ -64,7 +64,7 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .tabs select{min-height:44px;padding:6px 10px;border-radius:2px;border:1px solid rgba(255,255,255,.3);background:var(--band);color:var(--bandink);font-size:16px}
 </style>
 <div id="toast" role="status" aria-live="polite"></div>
-<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tTeam" aria-pressed="false">Team</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Rev bars</button></div><label>View as <select id="who2" aria-label="Player"></select></label></div></nav>
+<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tTeam" aria-pressed="false">Team</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Rev bars</button><button id="tBoss" aria-pressed="false">Bosses</button></div><label>View as <select id="who2" aria-label="Player"></select></label></div></nav>
 <div id="pQuests">
 <header>
  <div class="wrap">
@@ -270,6 +270,24 @@ footer p{margin:0 0 6px}
 .ablg .kbt{color:var(--mute);font-size:12.5px}
 .rb ul{margin:4px 0 0;padding-left:20px;font-size:14.5px}
 .rsk{height:84px;width:min(760px,100%);background:light-dark(#e2e0d9,#242b2e);border-radius:2px;animation:gpulse 1.2s ease-in-out infinite}
+.bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.bc{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.bh{display:flex;gap:10px;align-items:center}
+.bimg{width:52px;height:52px;object-fit:contain;flex:none;background:light-dark(#e2e0d9,#242b2e);border:1px solid var(--line);border-radius:2px}
+.bc h2{font-size:21px;margin:0}
+.breq{margin:0;padding-left:18px;font-size:14px}
+.breq0{margin:0;font-size:14px;color:var(--mute)}
+.bteam{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.bteam li{display:grid;grid-template-columns:7.5em 1fr auto;gap:8px;align-items:center;font-size:14px;padding:3px 6px;border-radius:2px;background:var(--bg)}
+.bteam li.yes .bs{color:var(--ok);font-weight:600}
+.bteam li.unk .bs{color:var(--ok)}
+.bteam li.no .bs{color:var(--miss)}
+.bn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bkc{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--mute)}
+.bkc input{width:64px;min-height:36px;padding:4px 6px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);font-size:16px}
+.bdrops{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px;color:var(--mute)}
+.bdrops .gi{width:32px;height:32px}
+.bdrops span{flex:1 1 100%}
 #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;max-width:min(560px,calc(100vw - 32px));background:var(--band);color:var(--bandink);padding:10px 14px;border-radius:2px;font-size:15px}
 #toast:empty{display:none}
 .gi{width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;background:light-dark(#e2e0d9,#242b2e);border:1px solid var(--line);border-radius:2px}
@@ -308,6 +326,20 @@ img.gi.ld{animation:none}
  <form class="addp" id="addForm"><input id="addName" placeholder="Add RS3 name" aria-label="RS3 name" autocomplete="off"><button class="btn" type="submit">Add</button></form>
  <p class="lead2" id="teamNote"></p>
  <div class="pgrid" id="teamGrid"><div class="sk"></div><div class="sk"></div></div>
+</div></section></div>
+<div id="pBoss" hidden><section class="pane"><div class="wrap">
+ <h1>Bosses</h1>
+ <p class="lead2">Every combat boss, with what you need to fight it and who in the team can already go. Kill counts are not public in RS3, so everyone fills in their own.</p>
+ <div id="bossTop"></div>
+ <div class="gbar">
+  <input type="search" id="bq" placeholder="Search boss or drop" aria-label="Search bosses">
+  <select id="bTier" aria-label="Difficulty"><option value="">All difficulties</option><option>Free tier</option><option>Low tier</option><option>Mid tier</option><option>High tier</option></select>
+  <select id="bSort" aria-label="Sort"><option value="close">Closest for the group first</option><option value="name">By name</option><option value="tier">By difficulty</option></select>
+  <label><input type="checkbox" id="bAll"> Only where everyone can go</label>
+  <span class="count" id="bCount"></span>
+ </div>
+ <div id="bossBody"></div>
+ <p class="sub">Bosses, requirements and special drops come from the RuneScape Wiki and refresh every week. "Can go" checks the quests and levels the wiki lists; other unlocks (like access to Morytania) are shown as text.</p>
 </div></section></div>
 <div id="pRev" hidden><section class="pane"><div class="wrap">
  <h1>Revolution bars</h1>
@@ -370,7 +402,7 @@ const wq=n=>`https://runescape.wiki/?search=${encodeURIComponent(n.replace(/ \(.
 const wk=k=>`<a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(k)}" target="_blank" rel="noopener" title="${esc(k)} on the wiki">wiki</a>`;
 const sb=k=>`<span class="sb ${SKC[k]||"s"}" aria-hidden="true">${SKA[k]||esc(k.slice(0,2))}</span>`;
 function staticIcons(){
- [["tQuests","scroll"],["tTeam","team"],["tGear","shield"],["tRev","bar"]].forEach(([id,n])=>$(id).insertAdjacentHTML("afterbegin",ic(n)));
+ [["tQuests","scroll"],["tTeam","team"],["tGear","shield"],["tRev","bar"],["tBoss","flag"]].forEach(([id,n])=>$(id).insertAdjacentHTML("afterbegin",ic(n)));
  document.querySelector("#next h2").insertAdjacentHTML("afterbegin",ic("flag"));
  document.querySelector("#lampBox h2").insertAdjacentHTML("afterbegin",ic("lamp"));
  document.querySelector("#trainBox h2").insertAdjacentHTML("afterbegin",ic("dumbbell"));
@@ -378,6 +410,7 @@ function staticIcons(){
  document.querySelector("#pTeam h1").insertAdjacentHTML("afterbegin",ic("team"));
  document.querySelector("#pGear h1").insertAdjacentHTML("afterbegin",ic("shield"));
  document.querySelector("#pRev h1").insertAdjacentHTML("afterbegin",ic("bar"));
+ document.querySelector("#pBoss h1").insertAdjacentHTML("afterbegin",ic("flag"));
 }
 const SK=["Attack","Defence","Strength","Constitution","Ranged","Prayer","Magic","Cooking","Woodcutting","Fletching","Fishing","Firemaking","Crafting","Smithing","Mining","Herblore","Agility","Thieving","Slayer","Farming","Runecrafting","Hunter","Construction","Summoning","Dungeoneering","Divination","Invention","Archaeology","Necromancy"];
 const LEN=["Short","Short to Medium","Medium","Medium to Long","Long","Long to Very Long","Very Long","Very, Very Long"];
@@ -561,7 +594,7 @@ function options(){const sel=$("who2");const keys=["me",...TEAM.map(t=>t.id)];se
 function setPlayer(k){if(k!=="me"&&!PL[k]){alertBox(`No data for this player yet. It arrives with the next sync.`);options();return}cur=k;ST=PL[k];loadOwn();loadUnl();try{localStorage.setItem("rs3p",k)}catch(e){}build();if(tab==="gear")renderGear();options()}
 let toastT=null;
 function alertBox(t){$("teamNote").textContent=t;const el=$("toast");el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=""},7000)}
-function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"],["rev","pRev","tRev"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();if(t==="rev")renderRev();try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
+function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"],["rev","pRev","tRev"],["boss","pBoss","tBoss"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();if(t==="rev")renderRev();if(t==="boss")renderBoss();try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
 function summary(st){if(!st.open)return null;const keep=ST;ST=st;derive();const live=Q.filter(x=>isOpen(x.n));const top=live.filter(x=>x.ready&&x.m<=60).sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,4).map(x=>({n:x.n,m:x.m,t:x.t}));const tr=trainOrder().slice(0,2).map(o=>({k:o.k,l:o.l,v:o.v,xp:o.xp,q:o.q[0]&&o.q[0].n}));const out={open:live.length,ready:live.filter(x=>x.ready).length,top,tr,total:st.levels.reduce((a,b)=>a+Math.min(b,99),0)};ST=keep;derive();return out}
 function renderTeam(){
  const keys=["me",...TEAM.map(t=>t.id)];
@@ -695,6 +728,39 @@ function renderRev(){
  $("revBody").innerHTML=(auto.length?auto.map(b=>card(b,false)).join(""):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+learn+unl;
  $("revBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
+// Bosses (data/bosses.json, made by scripts/bosses.mjs). Kill counts: this browser, plus one db doc per player and boss in Claude (kc/<player>/items/<slug>)
+let BS=null,bsLoad=null,KC={},kcUnsub=[];
+function loadBoss(){if(bsLoad)return bsLoad;bsLoad=fetch("data/bosses.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{BS=b}).catch(()=>{bsLoad=null;throw 0});return bsLoad}
+const teamKeys=()=>["me",...TEAM.map(t=>t.id)].filter(k=>PL[k]&&PL[k].levels);
+function loadKC(){try{KC=JSON.parse(localStorage.getItem("rs3kc")||"{}")}catch(e){KC={}}
+ kcUnsub.forEach(u=>{try{u()}catch(e){}});kcUnsub=[];if(!dbRef)return;
+ for(const k of teamKeys()){try{kcUnsub.push(dbRef.collection("kc/"+k+"/items").onSnapshot(sn=>{if(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length)return;sn.docs.forEach(d=>{const v=d.data();if(v&&v.b)(KC[k]||(KC[k]={}))[v.b]=v.kc|0});try{localStorage.setItem("rs3kc",JSON.stringify(KC))}catch(e){}if(tab==="boss"&&BS&&!document.activeElement.matches("[data-kc]"))renderBoss()}))}catch(e){}}}
+async function setKC(k,b,n){(KC[k]||(KC[k]={}))[b]=n;try{localStorage.setItem("rs3kc",JSON.stringify(KC))}catch(e){}if(dbRef){try{await dbRef.doc("kc/"+k+"/items/"+b).set({b,kc:n,updated:new Date().toISOString()})}catch(e){alertBox("Saving the kill count failed. It is saved in this browser.")}}}
+const qDone=(st,q)=>!st.open?null:!byName[q]?null:!(q in st.open);
+function access(st,b){const miss=[];let unknown=false;
+ for(const q of b.quests){const d=qDone(st,q);if(d===null)unknown=true;else if(!d)miss.push(q)}
+ for(const [sk,v] of b.skills){const i=SK.indexOf(sk);if(i>=0&&st.levels[i]<v)miss.push(`${sk} ${v}`)}
+ return {ok:!miss.length,miss,unknown}}
+const TORD={"Free tier":0,"Low tier":1,"Mid tier":2,"High tier":3};
+function renderBoss(){
+ if(!BS){$("bossBody").innerHTML='<div class="rb"><div class="rsk"></div></div>'.repeat(3);loadBoss().then(()=>{loadKC();renderBoss()}).catch(()=>{$("bossBody").innerHTML='<p class="empty">The boss list could not load. Try again later.</p>'});return}
+ const keys=teamKeys(),nm=k=>(PL[k].player||k);
+ const rows=BS.map(b=>{const acc=keys.map(k=>[k,access(PL[k],b)]);return {b,acc,n:acc.filter(([,a])=>a.ok).length,missN:acc.reduce((x,[,a])=>x+a.miss.length,0)}});
+ const q=$("bq").value.trim().toLowerCase(),tr=$("bTier").value,all=$("bAll").checked,srt=$("bSort").value;
+ let L=rows.filter(r=>(!tr||r.b.tier===tr)&&(!all||r.n===keys.length)&&(!q||(r.b.name+" "+r.b.rewards.join(" ")).toLowerCase().includes(q)));
+ L.sort(srt==="name"?(a,b)=>a.b.name.localeCompare(b.b.name):srt==="tier"?(a,b)=>(TORD[a.b.tier]??9)-(TORD[b.b.tier]??9)||a.b.name.localeCompare(b.b.name):(a,b)=>b.n-a.n||a.missN-b.missN||(TORD[a.b.tier]??9)-(TORD[b.b.tier]??9));
+ $("bCount").textContent=`${L.length} of ${BS.length} bosses`;
+ const everyone=rows.filter(r=>r.n===keys.length&&r.b.tier!=="Free tier").length;
+ const almost=rows.filter(r=>r.n<keys.length&&r.n>0).sort((a,b)=>a.missN-b.missN).slice(0,3);
+ $("bossTop").innerHTML=`<div class="pick"><h3>For the group</h3><p style="margin:0 0 6px">The whole team can already fight <b>${everyone}</b> bosses (not counting free-to-play ones).</p>${almost.length?`<ul>${almost.map(r=>`<li><b>${esc(r.b.name)}</b>: ${r.acc.filter(([,a])=>!a.ok).map(([k,a])=>`${esc(nm(k))} needs ${esc(a.miss.join(", "))}`).join("; ")}</li>`).join("")}</ul>`:""}</div>`;
+ const dropIcon=d=>`<img class="gi" src="icons/drops/${islug(d)}.png" width="32" height="32" alt="" title="${esc(d)}" loading="lazy" decoding="async" data-sl="Other">`;
+ $("bossBody").innerHTML=`<div class="bcards">${L.map(({b,acc})=>`<article class="bc"><div class="bh">${b.icon?`<img class="bimg" src="icons/bosses/${b.slug}.png" alt="" loading="lazy" decoding="async">`:""}<div><h2>${esc(b.name)}</h2><p class="gm">${esc(b.tier)} · ${esc(b.type)}${b.level?" · level "+esc(b.level):""}</p></div></div>
+  ${b.req.length?`<ul class="breq">${b.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="breq0">No quest or level requirements.</p>`}
+  <ul class="bteam">${acc.map(([k,a])=>`<li class="${a.ok?a.unknown?"unk":"yes":"no"}"><span class="bn">${esc(nm(k))}</span><span class="bs">${a.ok?a.unknown?"Can go (quests not visible)":"Can go":"Needs "+esc(a.miss.join(", "))}</span><label class="bkc">KC <input type="number" min="0" inputmode="numeric" data-kc="${esc(k)}" data-b="${esc(b.slug)}" value="${(KC[k]&&KC[k][b.slug])||""}" placeholder="0" aria-label="${esc(nm(k))} kill count for ${esc(b.name)}"></label></li>`).join("")}</ul>
+  ${b.rewards.length?`<div class="bdrops">${b.rewards.map(dropIcon).join("")}<span>${esc(b.rewards.join(", "))}</span></div>`:""}
+  <p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(b.name.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></article>`).join("")}</div>`;
+ $("bossBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else i.remove()}});
+}
 function build(){
  if(!ST.open){$("fOpen").textContent="?";$("fNow").textContent="?";$("fQp").textContent="?";$("who").textContent=ST.player+", RuneScape 3";$("top").innerHTML=`<li>Quest progress for ${esc(ST.player)} is not visible. The RuneMetrics profile is probably private. Set it to public and it arrives with the next sync. Levels and the gear guide still work.</li>`;$("lamps").innerHTML="";$("lampNote").textContent="";$("tgrid").innerHTML="";$("list").innerHTML=`<p class="empty">No quest data for ${esc(ST.player)}.</p>`;return}
  derive();
@@ -782,9 +848,9 @@ Promise.all([fetch("data/quests.json").then(r=>r.json()),fetch("data/status.json
 const SITE=/github\.io$/.test(location.hostname)||(!window.claude&&!/claude/i.test(location.hostname));
 document.documentElement.classList.add(SITE?"site":"in-claude");
 async function initDbClaude(want){
- try{const db=await window.claude?.use?.("db");if(!db){alertBox("Adding teammates only works when you are signed in to claude.ai.");return}dbRef=db;loadOwn();loadUnl();if(tab==="gear")renderGear();if(tab==="rev"&&RB)renderRev();
+ try{const db=await window.claude?.use?.("db");if(!db){alertBox("Adding teammates only works when you are signed in to claude.ai.");return}dbRef=db;loadOwn();loadUnl();if(BS)loadKC();if(tab==="gear")renderGear();if(tab==="rev"&&RB)renderRev();
   db.collection("team").onSnapshot(sn=>{TEAM=sn.docs.map(d=>({id:d.id,...d.data()}));options();if(tab==="team")renderTeam()});
-  db.collection("players").onSnapshot(sn=>{sn.docs.forEach(d=>{const v=d.data();if(v&&v.levels)PL[d.id]=v});options();if(want&&want!=="me"&&PL[want]&&cur!==want){setPlayer(want)}if(tab==="team")renderTeam()});
+  db.collection("players").onSnapshot(sn=>{sn.docs.forEach(d=>{const v=d.data();if(v&&v.levels)PL[d.id]=v});options();if(want&&want!=="me"&&PL[want]&&cur!==want){setPlayer(want)}if(tab==="team")renderTeam();if(BS){loadKC();if(tab==="boss"&&!document.activeElement.matches("[data-kc]"))renderBoss()}});
  }catch(e){alertBox("The team data could not load.")}
 }
 
@@ -792,7 +858,7 @@ async function initDbSite(want){
  try{const [tm,pl]=await Promise.all([fetch("team.json?"+Date.now()).then(r=>r.json()),fetch("data/players.json?"+Date.now()).then(r=>r.json())]);
   TEAM=tm.team.map(n=>({id:slug(n),name:n}));
   for(const [k,v] of Object.entries(pl))if(v&&v.levels)PL[k]=v;
-  options();if(want&&want!=="me"&&PL[want])setPlayer(want);if(tab==="team")renderTeam();
+  options();if(want&&want!=="me"&&PL[want])setPlayer(want);if(tab==="team")renderTeam();if(BS){loadKC();if(tab==="boss")renderBoss()}
  }catch(e){alertBox("The team data could not load.")}
 }
 
@@ -827,6 +893,11 @@ const updSite=async()=>{
 };
 $("updBtn").addEventListener("click",()=>SITE?updSite():updClaude());
 $("tRev").addEventListener("click",()=>setTab("rev"));
+$("tBoss").addEventListener("click",()=>setTab("boss"));
+["bq","bTier","bSort","bAll"].forEach(id=>$(id).addEventListener(id==="bq"?"input":"change",()=>{if(BS)renderBoss()}));
+$("bossBody").addEventListener("change",e=>{const i=e.target.closest("[data-kc]");if(i)setKC(i.dataset.kc,i.dataset.b,Math.max(0,parseInt(i.value,10)||0))});
+$("bossBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
+$("bossBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi,img.bimg"))e.target.remove()},true);
 [["rSit",v=>rbSit=v],["rStyle",v=>rbStyle=v]].forEach(([id,f])=>$(id).addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;f(b.dataset.v);try{localStorage.setItem("rs3rb",JSON.stringify({s:rbSit,t:rbStyle}))}catch(e){}renderRev()}));
 $("revBody").addEventListener("change",e=>{const c=e.target.closest("[data-unl]");if(c)setUnl(c.dataset.unl,c.checked)});
 $("revBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
