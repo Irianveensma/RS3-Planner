@@ -1,4 +1,4 @@
-// Pulls every combat boss from the RuneScape Wiki's "Bosses" page into data/bosses.json:
+// Pulls every combat and skilling boss from the RuneScape Wiki's "Bosses" page into data/bosses.json:
 // [{name, slug, level, tier, type, quests: [...], skills: [[skill, level]], req: [text...], rewards: [item...], release}]
 // Boss pictures go to icons/bosses/<slug>.png, special drop icons to icons/drops/<slug>.png.
 // Run by .github/workflows/revbars.yml (weekly, together with the revolution bars).
@@ -26,9 +26,9 @@ const clean = s => s
   .replace(/&#0?39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
 const text = (await api({ action: "parse", prop: "wikitext", redirects: "1", page: "Bosses" })).parse.wikitext;
-const sec = text.slice(text.indexOf("==Combat bosses=="), text.indexOf("==Skilling bosses=="));
+const SECS = [["Combat", text.slice(text.indexOf("==Combat bosses=="), text.indexOf("==Skilling bosses=="))], ["Skilling", text.slice(text.indexOf("==Skilling bosses=="), text.indexOf("==Minigame bosses=="))]];
 const bosses = [];
-for (const r of sec.split(/\n\|-\s*\n/).slice(1)) {
+for (const [kind, sec] of SECS) for (const r of sec.split(/\n\|-\s*\n/).slice(1)) {
   const cells = []; let cur = null;
   for (const l of r.split("\n")) { if (/^\|[^-}]/.test(l) || l === "|") { if (cur !== null) cells.push(cur); cur = l.replace(/^\|\s?/, ""); } else if (cur !== null) cur += "\n" + l; }
   if (cur !== null) cells.push(cur);
@@ -39,7 +39,7 @@ for (const r of sec.split(/\n\|-\s*\n/).slice(1)) {
     img: (cells[0].match(/\[\[File:([^|\]]+)/) || [])[1] || "",
     level: clean(cells[2]),
     tier: clean(cells[3].replace(/^.*\|/, "")),
-    type: clean(cells[4]),
+    type: clean(cells[4]) + (kind === "Skilling" ? ", skilling boss" : ""),
     quests: [...cells[5].matchAll(/\{\{QuestIcon\|([^}|]+)/gi)].map(m => m[1].trim().replace(/ \(quest\)$/, "")),
     skills: [...cells[5].matchAll(/\{\{(?:skillreq|scp|sc)\|([^|}]+)\|(\d+)/gi)].map(m => [m[1].trim(), +m[2]]),
     req: cells[5].split("\n").filter(l => l.trim().startsWith("*")).map(l => clean(l.replace(/^\s*\*+/, ""))).filter(Boolean),

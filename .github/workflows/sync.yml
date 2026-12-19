@@ -29,6 +29,8 @@ jobs:
           node-version: 20
       - name: Fetch latest player data
         run: node scripts/sync.mjs
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
       - name: Commit data if changed
         run: |
           git add data

@@ -73,6 +73,7 @@ async function fromHiscores(name) {
 
 const same = (a, b) => a && b && JSON.stringify([a.qp, a.levels, a.open]) === JSON.stringify([b.qp, b.levels, b.open]);
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
+const OLD_ME = read("data/status.json", null), OLD_P = read("data/players.json", {});
 
 // RuneMetrics first, then Runepixels. Returns [data, source].
 async function fromBest(name) {
@@ -107,3 +108,37 @@ for (const name of team.team) {
 fs.writeFileSync("data/players.json", JSON.stringify(out));
 console.log("team done:", Object.keys(out).join(", "));
 fs.writeFileSync("data/log.json", JSON.stringify(LOG, null, 1));
+
+// Discord: post what changed since the previous sync to the team channel (only when the DISCORD_WEBHOOK secret is set)
+const HOOK = process.env.DISCORD_WEBHOOK;
+if (HOOK) {
+  const SKILLS = ["Attack","Defence","Strength","Constitution","Ranged","Prayer","Magic","Cooking","Woodcutting","Fletching","Fishing","Firemaking","Crafting","Smithing","Mining","Herblore","Agility","Thieving","Slayer","Farming","Runecrafting","Hunter","Construction","Summoning","Dungeoneering","Divination","Invention","Archaeology","Necromancy"];
+  const NEW_ME = read("data/status.json", null), NEW_P = read("data/players.json", {});
+  const pairs = [["me", OLD_ME, NEW_ME], ...Object.keys(NEW_P).map(k => [k, OLD_P[k], NEW_P[k]])];
+  const lines = [];
+  for (const [, o, n] of pairs) {
+    if (!o || !n || !o.levels || !n.levels || n.pending) continue;
+    const bits = [];
+    if (o.open && n.open) {
+      const done = Object.keys(o.open).filter(q => !(q in n.open));
+      if (done.length) bits.push("finished " + done.map(q => `**${q}**`).join(", "));
+    }
+    const ups = SKILLS.map((s, i) => [s, o.levels[i], n.levels[i]]).filter(([, a, b]) => b > a);
+    if (ups.length) bits.push(ups.map(([s, a, b]) => `${s} ${b}` + (b >= 99 && a < 99 ? " (99!)" : b >= 120 && a < 120 ? " (120!)" : "")).join(", "));
+    if (bits.length) lines.push(`**${n.player}**: ${bits.join("; ")}`);
+  }
+  // Bosses the whole team can now fight that it couldn't before
+  try {
+    const bosses = read("data/bosses.json", []);
+    const can = (st, b) => st && st.levels && st.open && b.quests.every(q => !(q in st.open)) && b.skills.every(([sk, v]) => { const i = SKILLS.indexOf(sk); return i < 0 || st.levels[i] >= v; });
+    const all = (set, b) => set.every(st => can(st, b));
+    const oldSet = pairs.map(p => p[1]).filter(Boolean), newSet = pairs.map(p => p[2]).filter(x => x && !x.pending);
+    const opened = bosses.filter(b => b.tier !== "Free tier" && !all(oldSet, b) && all(newSet, b));
+    if (opened.length) lines.push(`Now open for the whole team: ${opened.map(b => `**${b.name}**`).join(", ")}`);
+  } catch (e) { console.log("boss check failed:", e.message); }
+  if (lines.length) {
+    const content = lines.join("\n").slice(0, 1900) + "\n<https://irianveensma.github.io/RS3-Planner/>";
+    try { const r = await fetch(HOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username: "RS3 planner", content, allowed_mentions: { parse: [] } }) }); console.log("discord:", r.status); }
+    catch (e) { console.log("discord failed:", e.message); }
+  } else console.log("discord: nothing new");
+}
