@@ -771,7 +771,9 @@ function renderRev(){
 let BS=null,bsLoad=null,KC={},kcUnsub=[];
 function loadBoss(){if(bsLoad)return bsLoad;bsLoad=fetch("data/bosses.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{BS=b}).catch(()=>{bsLoad=null;throw 0});return bsLoad}
 const teamKeys=()=>["me",...TEAM.map(t=>t.id)].filter(k=>PL[k]&&PL[k].levels);
+let KCB={};fetch("data/kc.json?"+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{KCB=j||{};for(const [k,v] of Object.entries(KCB)){const m=KC[k]||(KC[k]={});for(const [b,n] of Object.entries(v.kc||{}))if(!(b in m))m[b]=n}if(tab==="boss"&&BS&&!document.activeElement.matches("[data-kc]"))renderBoss()}).catch(()=>{});
 function loadKC(){try{KC=JSON.parse(localStorage.getItem("rs3kc")||"{}")}catch(e){KC={}}
+ for(const [k,v] of Object.entries(KCB)){const m=KC[k]||(KC[k]={});for(const [b,n] of Object.entries(v.kc||{}))if(!(b in m))m[b]=n}
  kcUnsub.forEach(u=>{try{u()}catch(e){}});kcUnsub=[];if(!dbRef)return;
  for(const k of teamKeys()){try{kcUnsub.push(dbRef.collection("kc/"+k+"/items").onSnapshot(sn=>{if(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length)return;sn.docs.forEach(d=>{const v=d.data();if(v&&v.b)(KC[k]||(KC[k]={}))[v.b]=v.kc|0});try{localStorage.setItem("rs3kc",JSON.stringify(KC))}catch(e){}if(tab==="boss"&&BS&&!document.activeElement.matches("[data-kc]"))renderBoss()}))}catch(e){}}}
 async function setKC(k,b,n){(KC[k]||(KC[k]={}))[b]=n;try{localStorage.setItem("rs3kc",JSON.stringify(KC))}catch(e){}if(dbRef){try{await dbRef.doc("kc/"+k+"/items/"+b).set({b,kc:n,updated:new Date().toISOString()})}catch(e){alertBox("Saving the kill count failed. It is saved in this browser.")}}}
@@ -791,7 +793,7 @@ function renderBoss(){
  $("bCount").textContent=`${L.length} of ${BS.length} bosses`;
  const everyone=rows.filter(r=>r.n===keys.length&&r.b.tier!=="Free tier").length;
  const almost=rows.filter(r=>r.n<keys.length&&r.n>0).sort((a,b)=>a.missN-b.missN).slice(0,3);
- $("bossTop").innerHTML=`<div class="pick"><h3>For the group</h3><p style="margin:0 0 6px">The whole team can already fight <b>${everyone}</b> bosses (not counting free-to-play ones).</p>${almost.length?`<ul>${almost.map(r=>`<li><b>${esc(r.b.name)}</b>: ${r.acc.filter(([,a])=>!a.ok).map(([k,a])=>`${esc(nm(k))} needs ${esc(a.miss.join(", "))}`).join("; ")}</li>`).join("")}</ul>`:""}</div>`;
+ $("bossTop").innerHTML=`<div class="pick"><h3>For the group</h3><p style="margin:0 0 6px">The whole team can already fight <b>${everyone}</b> bosses (not counting free-to-play ones).</p>${(t=>t?`<p style="margin:0 0 6px">Kills logged: ${t}.</p>`:"")(keys.map(k=>[nm(k),Object.values(KC[k]||{}).reduce((x,y)=>x+(+y||0),0)]).filter(x=>x[1]).map(([n,v])=>`${esc(n)} <b>${v.toLocaleString("en-GB")}</b>`).join(", "))}${almost.length?`<ul>${almost.map(r=>`<li><b>${esc(r.b.name)}</b>: ${r.acc.filter(([,a])=>!a.ok).map(([k,a])=>`${esc(nm(k))} needs ${esc(a.miss.join(", "))}`).join("; ")}</li>`).join("")}</ul>`:""}</div>`;
  const dropIcon=d=>`<img class="gi" src="icons/drops/${islug(d)}.png" width="32" height="32" alt="" title="${esc(d)}" loading="lazy" decoding="async" data-sl="Other">`;
  $("bossBody").innerHTML=`<div class="bcards">${L.map(({b,acc})=>`<article class="bc"><div class="bh">${b.icon?`<img class="bimg" src="icons/bosses/${b.slug}.png" alt="" loading="lazy" decoding="async">`:""}<div><h2>${esc(b.name)}</h2><p class="gm">${esc(b.tier)} · ${esc(b.type)}${b.level?" · level "+esc(b.level):""}</p></div></div>
   ${b.req.length?`<ul class="breq">${b.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="breq0">No quest or level requirements.</p>`}
