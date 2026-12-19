@@ -76,7 +76,11 @@ for (const b of bars) if (b.sit === "Levelling") b.label = b.label.replace(/, yo
 console.log("bars:", bars.length, Object.entries(bars.reduce((a, b) => (a[b.sit + "/" + b.style] = (a[b.sit + "/" + b.style] || 0) + 1, a), {})).map(x => x.join(" ")).join(", "));
 
 // Ability icons: File:<ability>.png, as a 60px thumbnail so all icons are the same size
-const names = [...new Set(bars.flatMap(b => b.abilities).filter(Boolean))];
+// Extra icons for the keybind block on the page: mobility, defensives, taunt and prayers
+const EXTRA = ["Bladed Dive", "Surge", "Escape", "Provoke", "Freedom", "Resonance", "Devotion", "Soul Split",
+  "Sorrow", "Ruination", "Anguish", "Desolation", "Torment", "Affliction", "Turmoil", "Malevolence",
+  "Deflect Melee", "Deflect Magic", "Deflect Ranged", "Deflect Necromancy"];
+const names = [...new Set([...bars.flatMap(b => b.abilities), ...EXTRA].filter(Boolean))];
 const files = {};
 for (let i = 0; i < names.length; i += 50) {
   const batch = names.slice(i, i + 50), titles = batch.map(n => "File:" + n + ".png");
