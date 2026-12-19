@@ -6,5 +6,6 @@ Personal RuneScape 3 quest planner for a Group Ironman team: open quests sorted 
 - **Sync:** a GitHub Action fetches progress and levels every 6 hours from [Runepixels](https://runepixels.com) (official hiscores and RuneMetrics), with the official hiscores as a fallback for private profiles.
 - **Team:** edit `team.json` to add or remove teammates. The sync runs right after you save it.
 - **Manual sync:** Actions tab, "Sync and deploy", Run workflow.
+- **Item icons:** `scripts/icons.mjs` downloads icons for all tier 70+ armour pieces and weapons into `icons/`, with an index in `data/icons.json` and Base64 data URIs in `data/icons_base64.json`. Run it again via Actions, "Item icons".
 
 Quest data, requirements and training methods come from the [RuneScape Wiki](https://runescape.wiki). Fan project, not affiliated with Jagex.
