@@ -35,25 +35,28 @@ const KNOWN = new Set(JSON.parse(fs.readFileSync("data/quests.json", "utf8")).ma
 
 async function fromRuneMetrics(name) {
   const enc = encodeURIComponent(name);
-  const p = await getJson(`https://apps.runescape.com/runemetrics/profile/profile?user=${enc}&activities=0`);
-  if (p.error) throw new Error("RuneMetrics profile: " + p.error);
-  const sv = (p.skillvalues || []).slice().sort((a, b) => a.id - b.id);
-  if (sv.length < 29) throw new Error("RuneMetrics profile: " + sv.length + " skills");
-  await sleep(1000);
-  const q = await getJson(`https://apps.runescape.com/runemetrics/quests?user=${enc}`);
-  const list = q.quests || [];
+  // Same endpoints the RuneScape Wiki's quest checker uses (secure.runescape.com, live data)
+  const q = await getJson(`https://secure.runescape.com/m=adventurers-log/api/v1/playerQuests/${enc}`);
+  const list = Object.values(q.quests || {});
   if (!list.length) throw new Error("RuneMetrics quests empty (private profile?)");
-  const open = {}; let qp = 0, known = 0, unknown = [];
+  await sleep(1000);
+  const h = await getJson(`https://secure.runescape.com/m=hiscore/index_lite.json?player=${enc}`);
+  if (h.error || !Array.isArray(h.skills)) throw new Error("hiscore json: " + (h.error || "no skills"));
+  const sk = h.skills.filter(x => x.id >= 1 && x.id <= 29).sort((a, b) => a.id - b.id);
+  if (sk.length !== 29) throw new Error("hiscore json: " + sk.length + " skills");
+  const open = {}, titles = new Set();
+  let qp = 0;
   for (const x of list) {
     const n = x.title.replace(/ \(miniquest\)$/, "");
-    if (x.status === "COMPLETED") qp += x.questPoints || 0;
+    titles.add(n);
+    if (x.status === "COMPLETED") qp += x.qp || 0;
     else open[n] = x.status === "STARTED" ? 1 : 2;
-    if (KNOWN.has(n)) known++; else unknown.push(n);
   }
-  // If many names don't match the planner's quest list, the format has changed: let the next source take over
-  if (known < list.length * 0.8) throw new Error(`RuneMetrics quest names don't match (${unknown.slice(0, 5).join(", ")})`);
-  if (unknown.length) console.log(name, "quests not in planner:", unknown.join(", "));
-  return { synced: new Date().toISOString(), player: p.name || name, qp, levels: sv.slice(0, 29).map(s => s.level), open };
+  // If the planner's quests mostly don't show up, the names have changed: let the next source take over
+  const missing = [...KNOWN].filter(n => !titles.has(n));
+  if (missing.length > KNOWN.size * 0.1) throw new Error(`quest names don't match (${missing.slice(0, 5).join(", ")})`);
+  if (missing.length) console.log(name, "planner quests not in RuneMetrics:", missing.join(", "));
+  return { synced: new Date().toISOString(), player: q.name || h.name || name, qp: q.qp ?? qp, levels: sk.map(x => Math.max(1, x.level)), open };
 }
 
 async function fromHiscores(name) {
