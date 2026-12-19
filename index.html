@@ -21,7 +21,7 @@ button,input,select{font:inherit;font-size:16px}
 .wl{font:500 14.5px/1.4 "Alegreya Sans",sans-serif;color:var(--acc);text-decoration:underline;white-space:nowrap}
 .tc h3 .wl{font-weight:500}
 .i{width:1.05em;height:1.05em;vertical-align:-.16em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sb{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:2px;font:700 12px/1 "Alegreya Sans",sans-serif;color:#fff;margin-right:6px;vertical-align:-.35em;letter-spacing:.02em}
+.sb{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:2px;font:700 12px/1 "Alegreya Sans",sans-serif;color:#fff;margin-right:6px;vertical-align:middle;position:relative;top:-.08em;letter-spacing:.02em}
 .sb.c{background:#a23b2a}.sb.g{background:#2f6b4f}.sb.a{background:#b26a1d}.sb.s{background:#2c5b8a}.sb.e{background:#5a4b8c}
 h2 .i,h1 .i{margin-right:8px;width:.9em;height:.9em;vertical-align:-.08em}
 .tag{display:inline-flex;gap:5px;align-items:center}
@@ -91,7 +91,7 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
 .seg button{background:none;border:0;color:var(--ink);padding:9px 14px;min-height:44px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--band);color:var(--bandink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bar label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 .bar input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
 .bar input[type=search],.bar select{min-height:44px;padding:8px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px}
@@ -159,8 +159,8 @@ main{padding:18px 0 40px}
 </style>
 <style>
 .train{padding:18px 0 0}
-.train>details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:2px}
-.train>details>summary::-webkit-details-marker{display:none}
+#trainBox>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:2px}
+#trainBox>summary::-webkit-details-marker{display:none}
 .train h2{font-size:24px}
 .train .sub{color:var(--mute);font-size:15.5px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin-top:10px}
@@ -193,10 +193,13 @@ footer p{margin:0 0 6px}
 .btn{min-height:44px;padding:8px 14px;border:1px solid var(--band);background:var(--band);color:var(--bandink);border-radius:2px;cursor:pointer}
 .btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px;display:flex;flex-direction:column}
+.pc .acts{margin-top:auto;padding-top:10px}
 .pc h2{font-size:24px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pc h2 span{font:500 15.5px/1.4 "Alegreya Sans",sans-serif;color:var(--mute)}
-.pc .nums{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 10px}
+.pc .nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px 10px;margin:8px 0 10px}
+.pc .nums span{white-space:nowrap}
+.pc .nums>div:nth-child(6){grid-column:span 3}
 .pc .nums b{display:block;font:700 26px/1 Alegreya,Georgia,serif}
 .pc .nums span{font-size:14.5px;color:var(--mute)}
 .pc h4{margin:10px 0 4px;font:700 14.5px/1.3 "Alegreya Sans",sans-serif;color:var(--mute)}
@@ -234,8 +237,8 @@ footer p{margin:0 0 6px}
 .pb em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--mute)}
 .pn.done .pb em{color:var(--ok)}
 .pn.done .gi{border-color:var(--ok)}
-.pn.next .pb{border-color:var(--acc);background:light-dark(#f6e6de,#2e2320)}
-.pn.next .pb em{color:var(--acc)}
+.pn.nx .pb{border-color:var(--acc);background:light-dark(#f6e6de,#2e2320)}
+.pn.nx .pb em{color:var(--acc)}
 .pn.skip{color:var(--mute)}.pn.skip .gi{opacity:.6}
 .pn.later .gi{opacity:.75}
 .pnx{margin:2px 0 10px;font-size:14.5px}
@@ -245,8 +248,8 @@ footer p{margin:0 0 6px}
 .rb h2{font-size:22px;margin:0 0 2px}
 .rman{margin-top:26px}
 .rman>h2{font-size:26px;margin-bottom:10px}
-.rman ol{margin:0;padding-left:22px}
-.rman li{margin:3px 0}
+.rman ol:not(.ablg){margin:0;padding-left:22px}
+.rman ol:not(.ablg) li{margin:3px 0}
 .rb .rbm{font-size:15.5px;color:var(--mute);margin:0 0 6px}
 .rb .rbi{margin:0 0 10px;font-size:16px}
 .abw{overflow-x:auto;padding-bottom:4px;margin:0 0 10px}
@@ -269,9 +272,10 @@ footer p{margin:0 0 6px}
 .kbl .gi{width:38px;height:38px;object-fit:contain;image-rendering:auto;background:#22282b;border-color:#444c50}
 .kbl span:last-child{font-size:14.5px}
 .ablg{list-style:none;margin:0 0 8px;padding:0;columns:220px;column-gap:18px;font-size:14.5px}
-.ablg li{break-inside:avoid;padding:1px 0}
+.ablg li{break-inside:avoid;padding:1px 0;line-height:24px}
+.ablg li:first-child{margin-top:0}
 .ablg b{display:inline-block;min-width:1.8em;color:var(--mute);font-weight:600}
-.ablg .kbt{color:var(--mute);font-size:12.5px}
+.ablg .kbt{color:var(--mute);font-size:12.5px;line-height:1;white-space:nowrap}
 .rb ul{margin:4px 0 0;padding-left:20px;font-size:14.5px}
 .rsk{height:84px;width:min(760px,100%);background:light-dark(#e2e0d9,#242b2e);border-radius:2px;animation:gpulse 1.2s ease-in-out infinite}
 .bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
@@ -287,7 +291,7 @@ footer p{margin:0 0 6px}
 .bteam li.unk .bs{color:var(--ok)}
 .bteam li.no .bs{color:var(--miss)}
 .bn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bkc{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--mute)}
+.bkc{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1;color:var(--mute)}
 .bkc input{width:64px;min-height:36px;padding:4px 6px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);font-size:16px}
 .bdrops{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:14.5px;color:var(--mute)}
 .bdrops .gi{width:32px;height:32px}
@@ -310,7 +314,7 @@ img.gi.ld{animation:none}
 .hv{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;white-space:nowrap}
 .hv input{width:20px;height:20px;accent-color:var(--acc)}
 .ownc{font-size:15.5px;font-weight:500;color:var(--mute);margin-left:8px}
-.pc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pc .acts{display:flex;gap:8px;flex-wrap:wrap}
 .gsec{margin-bottom:26px}
 .gsec h2{font-size:26px;margin-bottom:8px}
 .gt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:16px}
@@ -343,7 +347,7 @@ img.gi.ld{animation:none}
 <div id="pTeam" hidden><section class="pane"><div class="wrap">
  <h1>Team</h1>
  <p class="lead2">Your Group Ironman team at a glance: for each player, what they should pick up next. Click "Open planner" to see the full quest list, lamp advice and training tips for that player.</p>
- <p class="lead2" id="siteTeamNote">To add or remove a teammate, edit <a href="https://github.com/Irianveensma/RS3-Planner/edit/main/team.json" target="_blank" rel="noopener">team.json on GitHub</a>. Their data arrives within a few minutes.</p>
+ <p class="lead2" id="siteTeamNote">To add or remove a teammate, edit <a href="https://github.com/Irianveensma/RS3-Planner/edit/main/team.json" target="_blank" rel="noopener">team.json on GitHub</a>. Their data arrives with the next hourly sync.</p>
  <form class="addp" id="addForm"><input id="addName" placeholder="Add RS3 name" aria-label="RS3 name" autocomplete="off"><button class="btn" type="submit">Add</button></form>
  <p class="lead2" id="teamNote"></p>
  <div class="pgrid" id="teamGrid"><div class="sk"></div><div class="sk"></div></div>
@@ -402,8 +406,8 @@ img.gi.ld{animation:none}
 <footer><div class="wrap">
  <p>Your progress and levels, and those of your team, come automatically from RuneMetrics every hour (with Runepixels and the official hiscores as a fallback). A quest you finish drops off the list after the next sync.</p>
  <p>Requirements, items and rewards come from the RuneScape Wiki. The time per quest is an estimate, not an official figure: Jagex only gives a length category (shown on each quest under "How long"). The estimate assumes a high-level account that follows the quick guide and skips dialogue. If you need to gather items or walk a lot first, it takes longer. "Best mix" weighs reward more heavily, penalises long quests and gives a small bonus to quests that unlock a good quest. Seasonal quests (Christmas, Easter, Halloween) are not included.</p>
-</div><p class="disc">RuneScape and RuneScape 3 are trademarks of Jagex Ltd. This is an unofficial fan project and is not affiliated with or endorsed by Jagex.</p>
-</footer>
+<p class="disc">RuneScape and RuneScape 3 are trademarks of Jagex Ltd. This is an unofficial fan project and is not affiliated with or endorsed by Jagex.</p>
+</div></footer>
 
 <script>
 {
@@ -709,9 +713,9 @@ function renderGear(){
  // Progression: per style an armour lane and a weapon lane, in tier order. "Next" is the first item above your best owned tier that you don't have yet.
  const face=n=>{const P=piecesOf(n);return P.find(p=>/body|top|chest|cuirass|platebody|hauberk|garb|poncho|torso|robe top/i.test(p))||P[0]};
  const lane=(label,L)=>{if(!L.length)return "";const top=Math.max(0,...L.filter(r=>own(r[2])).map(r=>r[1]));const nx=L.find(r=>!own(r[2])&&r[1]>top)||null;
-  const node=r=>{const [sl,t,n,req,how,typ,q]=r;const h=own(n),w=ok(req),st=h?"done":r===nx?"next":t<=top?"skip":"later";const part=ownN(n),all=piecesOf(n).length;
-   return `<li class="pn ${st}"><button type="button" class="pb" data-goto="${esc(n)}" title="${esc(n)}">${gicon(face(n),sl)}<b>T${t}</b><span>${esc(n)}</span><em>${h?"Have it":st==="next"?(w?"Next step":"Next: "+esc(miss(req))):st==="skip"?"Skipped":part?`${part} of ${all}`:w?"Can wear":"Locked"}</em></button></li>`};
-  const nxt=nx?`<p class="pnx"><b>${label} next:</b> ${esc(nx[2])} (tier ${nx[1]}). ${ok(nx[3])?"You can wear it now.":"Missing "+esc(miss(nx[3]))+"."} ${esc(nx[4])}${qlink(nx[6])}</p>`:`<p class="pnx"><b>${label}:</b> you have the top of this list.</p>`;
+  const node=r=>{const [sl,t,n,req,how,typ,q]=r;const h=own(n),w=ok(req),st=h?"done":r===nx?"nx":t<=top?"skip":"later";const part=ownN(n),all=piecesOf(n).length;
+   return `<li class="pn ${st}"><button type="button" class="pb" data-goto="${esc(n)}" title="${esc(n)}">${gicon(face(n),sl)}<b>T${t}</b><span>${esc(n)}</span><em>${h?"Have it":st==="nx"?(w?"Next step":"Next: "+esc(miss(req))):st==="skip"?"Skipped":part?`${part} of ${all}`:w?"Can wear":"Locked"}</em></button></li>`};
+  const nxt=nx?`<p class="pnx"><b>${label} next:</b> ${esc(nx[2])}${/tier \d/i.test(nx[2])?"":` (tier ${nx[1]})`}. ${ok(nx[3])?"You can wear it now.":"Missing "+esc(miss(nx[3]))+"."} ${esc(nx[4])}${qlink(nx[6])}</p>`:`<p class="pnx"><b>${label}:</b> you have the top of this list.</p>`;
   return `<div class="plane"><h4>${label}</h4><ol class="ptrack">${L.map(node).join("")}</ol>${nxt}</div>`};
  const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>a[1]-b[1]);
   return `<section class="pstyle"><h3>${ic({Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"}[t])}${t}</h3>${lane("Armour",R.filter(r=>r[0]==="Armour"&&r[5]!=="Tank"))}${lane("Weapon",R.filter(r=>r[0]==="Weapon"))}</section>`}).join("");
@@ -956,17 +960,28 @@ const updClaude=async()=>{
   b.disabled=false}
 };
 
-async function pollLog(start,was){
- if(Date.now()-start>12*60*1000){um("No new data yet. Check the run on GitHub, or reload the page later.");$("updBtn").disabled=false;return}
- try{const l=await fetch("data/log.json?"+Date.now()).then(r=>r.json());if(l.checked!==was){location.reload();return}}catch(e){}
- updTimer=setTimeout(()=>pollLog(start,was),30000)}
-const updSite=async()=>{
- let was=null;try{was=(await fetch("data/log.json?"+Date.now()).then(r=>r.json())).checked}catch(e){}
- window.open("https://github.com/Irianveensma/RS3-Planner/actions/workflows/sync.yml","_blank","noopener");
- $("updBtn").disabled=true;um("On GitHub, click \"Run workflow\" (you need to be signed in). This page reloads by itself when the new data is in, usually within 3 to 5 minutes.");
- clearTimeout(updTimer);pollLog(Date.now(),was);
-};
-$("updBtn").addEventListener("click",()=>SITE?updSite():updClaude());
+// Live update: fetch quests and levels straight from RuneMetrics through the RuneScape Wiki's public relay (same source the wiki's quest checker uses). No GitHub step; the hourly sync stores it for everyone.
+const RW="https://runescape.wiki/cors/m=";
+async function liveFetch(name){const enc=encodeURIComponent(name);
+ const h=await fetch(`${RW}hiscore/index_lite.json?player=${enc}`).then(r=>{if(!r.ok)throw new Error("hiscore "+r.status);return r.json()});
+ if(h.error||!Array.isArray(h.skills))throw new Error("no hiscore data");
+ const sk=h.skills.filter(x=>x.id>=1&&x.id<=29).sort((a,b)=>a.id-b.id);if(sk.length!==29)throw new Error("hiscore data incomplete");
+ const act=Object.fromEntries((h.activities||[]).map(a=>[a.name,Math.max(0,a.score)]));
+ const v={synced:new Date().toISOString(),player:h.name||name,levels:sk.map(x=>Math.max(1,x.level)),runescore:act.RuneScore||0,clues:["easy","medium","hard","elite","master"].map(t=>act[`Clue Scrolls (${t})`]||0),open:null,qp:null};
+ try{const q=await fetch(`${RW}adventurers-log/api/v1/playerQuests/${enc}`).then(r=>{if(!r.ok)throw 0;return r.json()});const L=Object.values(q.quests||{});
+  if(L.length){const open={};let qp=0;for(const x of L){const n=x.title.replace(/ \(miniquest\)$/,"");if(x.status==="COMPLETED")qp+=x.qp||0;else open[n]=x.status==="STARTED"?1:2}v.open=open;v.qp=q.qp??qp;if(q.name)v.player=q.name}}catch(e){}
+ return v}
+async function updLive(){
+ const b=$("updBtn");b.disabled=true;um("Fetching the latest quests and levels...");
+ const who=[["me",(PL.me&&PL.me.player)||ST.player],...TEAM.map(t=>[t.id,t.name])].filter(([,n])=>n);
+ let ok=0,priv=[],fail=[];
+ for(const [k,n] of who){try{const v=await liveFetch(n);const old=PL[k];if(!v.open&&old&&old.open){v.open=old.open;v.qp=old.qp;priv.push(v.player)}else if(!v.open)priv.push(v.player);PL[k]=v;ok++;
+   if(!SITE&&dbRef&&k!=="me"){try{await dbRef.doc("players/"+k).set(v)}catch(e){}}}catch(e){fail.push(n)}}
+ if(!ok){b.disabled=false;if(!SITE)return updClaude();um("RuneMetrics could not be reached. Try again in a minute.");return}
+ if(PL[cur])ST=PL[cur];build();options();if(tab==="team")renderTeam();if(tab==="gear")renderGear();if(tab==="boss"&&BS)renderBoss();if(tab==="dia"&&DI)renderDia();if(tab==="rev"&&RB)renderRev();
+ const t=new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+ um(`Updated at ${t}.`+(priv.length?` Quests for ${priv.join(", ")} are not visible (private RuneMetrics profile), levels are new.`:"")+(fail.length?` Could not reach ${fail.join(", ")}.`:""));b.disabled=false}
+$("updBtn").addEventListener("click",updLive);
 $("tRev").addEventListener("click",()=>setTab("rev"));
 $("tBoss").addEventListener("click",()=>setTab("boss"));
 $("tDia").addEventListener("click",()=>setTab("dia"));
