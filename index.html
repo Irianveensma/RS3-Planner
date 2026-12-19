@@ -234,6 +234,9 @@ footer p{margin:0 0 6px}
 .as i{position:absolute;left:3px;top:1px;font:700 13px/1 "Barlow Semi Condensed",sans-serif;font-style:normal;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000}
 .as.kb{opacity:.72}
 .as.empty{background:#1c2123}
+.as s{position:absolute;right:1px;top:1px;color:#ffd58a;line-height:0;filter:drop-shadow(0 0 1px #000)}
+.as s .i{width:14px;height:14px}
+.ablg .lk{color:var(--miss)}
 .as u{position:absolute;right:2px;bottom:1px;text-decoration:none;font:700 12px/1 Barlow,sans-serif;color:#ffd58a;text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000}
 .kbl{list-style:none;margin:6px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px}
 .kbl li{display:flex;align-items:center;gap:10px;min-height:46px}
@@ -534,7 +537,7 @@ function trainOrder(){const need={};
  Object.values(need).forEach(n=>{n.v=Math.min(...n.a.map(a=>a[0]));n.q=[...new Set(n.a.filter(a=>a[0]===n.v).map(a=>a[1]))];n.max=Math.max(...n.a.map(a=>a[0]));n.more=n.a.filter(a=>a[0]>n.v).length});
  return Object.keys(need).map(k=>{const l=lvl(k),n=need[k],xp=gapXP(l,n.v);const val=n.q.reduce((a,x)=>a+x.t,0)+n.q.reduce((a,x)=>a+x.lead.reduce((b,y)=>b+y.t,0),0)*0.3;return {k,l,v:n.v,xp,q:n.q,sc:val/(xp/1e6+0.3)}}).sort((a,b)=>b.sc-a.sc)}
 function options(){const sel=$("who2");const keys=["me",...TEAM.map(t=>t.id)];sel.innerHTML=keys.map(k=>`<option value="${esc(k)}"${k===cur?" selected":""}>${esc(k==="me"?(PL.me?PL.me.player:"Me"):(TEAM.find(t=>t.id===k)||{}).name||k)}${k!=="me"&&!PL[k]?" (no data yet)":""}</option>`).join("")}
-function setPlayer(k){if(k!=="me"&&!PL[k]){alertBox(`No data for this player yet. It arrives with the next sync.`);options();return}cur=k;ST=PL[k];loadOwn();try{localStorage.setItem("rs3p",k)}catch(e){}build();if(tab==="gear")renderGear();options()}
+function setPlayer(k){if(k!=="me"&&!PL[k]){alertBox(`No data for this player yet. It arrives with the next sync.`);options();return}cur=k;ST=PL[k];loadOwn();loadUnl();try{localStorage.setItem("rs3p",k)}catch(e){}build();if(tab==="gear")renderGear();options()}
 let toastT=null;
 function alertBox(t){$("teamNote").textContent=t;const el=$("toast");el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=""},7000)}
 function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"],["rev","pRev","tRev"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();if(t==="rev")renderRev();try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
@@ -619,14 +622,20 @@ function renderGear(){
  $("gearBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
 // Revolution bars (data/revbars.json, made by scripts/revbars.mjs)
-let RB=null,RBI={},rbSit="Bossing",rbStyle="Necromancy",rbLoad=null;
+let CDX=[],CDXA={},UNL={},unlUnsub=null,RB=null,RBI={},rbSit="Bossing",rbStyle="Necromancy",rbLoad=null;
 try{const v=JSON.parse(localStorage.getItem("rs3rb")||"{}");if(v.s)rbSit=v.s;if(v.t)rbStyle=v.t}catch(e){}
 const SITNOTE={Bossing:"Single target: for bosses and Slayer monsters you fight one at a time. Revolution++ is the bar for Revolution; the manual bar is for endgame PvM where you press most abilities yourself.",AoE:"Multiple targets: for Slayer tasks with groups and combat training.",AFK:"Low effort AoE training, as in the Abyss: Revolution does the work.",Levelling:"Bars while you are still unlocking abilities. Pick the one for your level range."};
-function loadRev(){if(rbLoad)return rbLoad;rbLoad=Promise.all([fetch("data/revbars.json").then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/abilities.json").then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([b,a])=>{RB=b;RBI=a}).catch(()=>{rbLoad=null;throw 0});return rbLoad}
+function loadRev(){if(rbLoad)return rbLoad;rbLoad=Promise.all([fetch("data/revbars.json").then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/abilities.json").then(r=>r.ok?r.json():{}).catch(()=>({})),fetch("data/codices.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([b,a,c])=>{RB=b;RBI=a;CDX=c;CDXA={};c.forEach(x=>x.abilities.forEach(n=>CDXA[n]=x.codex))}).catch(()=>{rbLoad=null;throw 0});return rbLoad}
 // Keybinds (WoW style): fixed keys for prayers, mobility, food, taunt and defensives; rotation keys fill the keybind slots of a manual bar in order
 const ROTKEYS=["1","2","3","4","5","6","Z","X","C","V","Shift+Z","Shift+X"];
 const CURSE={Necromancy:["Ruination","Sorrow"],Ranged:["Desolation","Anguish"],Magic:["Affliction","Torment"],Melee:["Malevolence","Turmoil"]};
 const kbUtil=st=>[["Q",CURSE[st][0],`Damage curse (${CURSE[st][1]} until you have ${CURSE[st][0]})`],["W","Soul Split","Soul Split"],["E","Deflect Melee","Protection prayer for the boss's style"],["R","Bladed Dive","Rush: Bladed Dive"],["D","Surge","Dash: Surge"],["S","Escape","Disengage: Escape"],["F","","Eat food"],["T","Provoke","Taunt: Provoke"],["Alt+1","Freedom","Freedom"],["Alt+2","Resonance","Resonance"],["Alt+3","Devotion","Devotion"]];
+// Unlocked codices per player: this browser, plus one db doc per codex in Claude (unl/<player>/items/<slug>)
+function loadUnl(){const k=ownKey();try{UNL=JSON.parse(localStorage.getItem("rs3unl_"+k)||"{}")}catch(e){UNL={}}
+ if(unlUnsub){try{unlUnsub()}catch(e){}unlUnsub=null}
+ if(dbRef){try{unlUnsub=dbRef.collection("unl/"+k+"/items").onSnapshot(sn=>{if(k!==ownKey()||(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length))return;const m={};sn.docs.forEach(d=>{const v=d.data();if(v&&v.n)m[v.n]=!!v.have});UNL=m;try{localStorage.setItem("rs3unl_"+k,JSON.stringify(UNL))}catch(e){}if(tab==="rev"&&RB)renderRev()})}catch(e){}}}
+async function setUnl(n,v){const k=ownKey();UNL[n]=v;try{localStorage.setItem("rs3unl_"+k,JSON.stringify(UNL))}catch(e){}const y=scrollY;renderRev();scrollTo(0,y);const f=[...document.querySelectorAll("#rUnl [data-unl]")].find(x=>x.dataset.unl===n);if(f)f.focus();if(dbRef){try{await dbRef.doc("unl/"+k+"/items/"+islug(n)).set({n,have:v,updated:new Date().toISOString()})}catch(e){alertBox("Saving for the team failed. It is saved in this browser.")}}}
+const locked=a=>CDXA[a]&&!UNL[CDXA[a]];
 function renderRev(){
  ["rSit","rStyle"].forEach(id=>$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===(id==="rSit"?rbSit:rbStyle)))));
  $("rSitNote").textContent=SITNOTE[rbSit]||"";
@@ -636,8 +645,8 @@ function renderRev(){
  const icon=a=>{const f=RBI[a];return f?`<img class="gi" src="${esc(f)}" width="46" height="46" alt="${esc(nm(a))}" loading="lazy" decoding="async" data-sl="Weapon">`:`<span class="gi gx" role="img" aria-label="${esc(nm(a))}">${ic("bar")}</span>`};
  const bar=b=>{const n=b.abilities.length,rev=b.revolution&&b.revolution<n?b.revolution:n;const man=/manual/i.test(b.label);let k=0;const keys=b.abilities.map((a,i)=>man&&a&&i>=rev?ROTKEYS[k++]||"":"");
   const head=`<span class="abrev" style="grid-column:1 / span ${rev}">${b.revolution?`Revolution: slot 1 to ${rev}`:"Revolution"}</span>`+(rev<n?`<span class="abkb" style="grid-column:${rev+1} / span ${n-rev}">Keybind</span>`:"");
-  const slots=b.abilities.map((a,i)=>`<div class="as${a?"":" empty"}${i>=rev?" kb":""}" style="grid-column:${i+1}"${a?` title="${i+1}. ${esc(nm(a))}${keys[i]?` (key ${keys[i]})`:""}"`:""}><i>${i+1}</i>${a?icon(a):""}${keys[i]?`<u>${esc(keys[i])}</u>`:""}</div>`).join("");
-  const lg=b.abilities.map((a,i)=>a?`<li><b>${i+1}</b>${esc(nm(a))}${keys[i]?` <span class="kbt">key ${esc(keys[i])}</span>`:i>=rev?` <span class="kbt">(keybind)</span>`:""}</li>`:"").join("");
+  const slots=b.abilities.map((a,i)=>`<div class="as${a?"":" empty"}${i>=rev?" kb":""}" style="grid-column:${i+1}"${a?` title="${i+1}. ${esc(nm(a))}${keys[i]?` (key ${keys[i]})`:""}"`:""}><i>${i+1}</i>${a?icon(a):""}${keys[i]?`<u>${esc(keys[i])}</u>`:""}${a&&locked(a)?`<s title="Needs ${esc(CDXA[a])}">${ic("lock")}</s>`:""}</div>`).join("");
+  const lg=b.abilities.map((a,i)=>a?`<li><b>${i+1}</b>${esc(nm(a))}${locked(a)?` <span class="kbt lk">needs codex</span>`:""}${keys[i]?` <span class="kbt">key ${esc(keys[i])}</span>`:i>=rev?` <span class="kbt">(keybind)</span>`:""}</li>`:"").join("");
   return `<div class="abw"><div class="abar" role="img" aria-label="Action bar with ${b.abilities.filter(Boolean).length} abilities">${head}${slots}</div></div><ol class="ablg">${lg}</ol>`};
  const card=(b,from)=>{const t=[b.weapon,b.label].filter(Boolean).join(": ");
   return `<article class="rb"><h2>${esc(t||"Revolution bar")}</h2><p class="rbm">${b.revolution?`Set the Revolution size to ${b.revolution}.`:"Revolution uses the whole bar."}${from?" From the bossing guide.":""}</p>${b.intro?`<p class="rbi">${esc(b.intro)}</p>`:""}${bar(b)}${b.notes.length?`<ul>${b.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</article>`};
@@ -649,7 +658,10 @@ function renderRev(){
   <li>Put the manual bar below on your action bar in exactly this order and set the Revolution size to ${man[0].revolution||"the number shown"}. Revolution keeps doing slot 1 to ${man[0].revolution||"that number"} for you.</li>
   <li>Bind the keybind slots to the keys shown in their corner (Settings, Controls, Keybinds), and the rest of your kit to the keys below. Press them yourself: your big hitters and ultimates as soon as they are off cooldown, defensives when you need them.</li>
   <li>Practise on a combat dummy or an easy boss until it feels natural. Then lower the Revolution size step by step until you play fully manual.</li></ol></div><div class="rb"><h2>Keybinds</h2><p class="rbm">The same keys in every combat style, so switching styles does not mean learning everything again.</p><ul class="kbl">${kbUtil(rbStyle).map(([key,a,t])=>`<li><kbd>${esc(key)}</kbd>${a?icon(a):`<span class="gi gx">${ic("chest")}</span>`}<span>${esc(t)}</span></li>`).join("")}</ul><p class="rbm">Rotation abilities on your manual bar go on 1 to 6, then Z, X, C and V: the bottom row your hand already rests above, so nothing sits on far keys like G, H or B. Shown in the corner of each slot.</p></div>${man.map(b=>card(b,!own.length)).join("")}</section>`:"";
- $("revBody").innerHTML=(auto.length?auto.map(b=>card(b,false)).join(""):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+learn;
+ const cx=CDX.filter(c=>c.style===rbStyle||c.style==="All").sort((a,b)=>(a.style==="All")-(b.style==="All")||a.codex.localeCompare(b.codex));
+ const nCx=cx.filter(c=>UNL[c.codex]).length;
+ const unl=cx.length?`<section class="rman" id="rUnl"><h2>${ic("lock")}Ability unlocks <span class="ownc">${nCx} of ${cx.length} unlocked</span></h2><p class="sub" style="margin:0 0 10px">Codices for ${esc(rbStyle)} and the ones every style uses. Tick what you have; abilities you still need show a lock on the bars above. As an ironman you need the untradeable version or your own drop.</p><div class="gcards">${cx.map(c=>`<article class="gc${UNL[c.codex]?" owned":""}"><div class="gis">${c.abilities.filter(a=>RBI[a]).map(a=>icon(a).replace('class="gi"','class="gi ld" title="'+esc(nm(a))+'"')).join("")||icon(c.codex)}</div><div class="gch"><b class="gn">${esc(c.abilities.map(nm).join(", "))}</b><span class="gm">${esc(c.codex)} · ${esc(c.skill)}</span></div><label class="hv"><input type="checkbox" data-unl="${esc(c.codex)}"${UNL[c.codex]?" checked":""}><span>${UNL[c.codex]?"Unlocked":"Not yet"}</span></label>${c.how?`<p class="gh">${esc(c.how.replace(/\s+[a-z]{2}:\S.*$/,"").replace(/&#0?39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,"&"))}</p>`:""}<p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(c.codex.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></article>`).join("")}</div></section>`:"";
+ $("revBody").innerHTML=(auto.length?auto.map(b=>card(b,false)).join(""):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+learn+unl;
  $("revBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
 function build(){
@@ -735,11 +747,11 @@ $("postOnly").addEventListener("change",render);
 addEventListener("claude:export",e=>e.detail.setRows("#list",(window.__rows||[]).map(x=>({Quest:x.n,Time:T(x.m),Reward:TIER[x.t],Why:x.why,"Doable now":x.ready?"yes":"no","Do first":chain(x).join(", "),"Leads to":x.lead.map(y=>y.n).join(", "),Start:x.st,Rewards:x.r.join("; ")}))));
 
 staticIcons();
-Promise.all([fetch("data/quests.json").then(r=>r.json()),fetch("data/status.json?"+Date.now()).then(r=>r.json())]).then(([q,s])=>{Q=q;PL.me=s;ST=s;Q.forEach(x=>byName[x.n]=x);let p="me",t="quests";try{p=localStorage.getItem("rs3p")||"me";t=localStorage.getItem("rs3t")||"quests"}catch(e){}build();options();loadOwn();setTab(t);initDb(p)}).catch(()=>{$("list").innerHTML='<p class="empty">The quest data could not load. Try reopening the page.</p>'});
+Promise.all([fetch("data/quests.json").then(r=>r.json()),fetch("data/status.json?"+Date.now()).then(r=>r.json())]).then(([q,s])=>{Q=q;PL.me=s;ST=s;Q.forEach(x=>byName[x.n]=x);let p="me",t="quests";try{p=localStorage.getItem("rs3p")||"me";t=localStorage.getItem("rs3t")||"quests"}catch(e){}build();options();loadOwn();loadUnl();setTab(t);initDb(p)}).catch(()=>{$("list").innerHTML='<p class="empty">The quest data could not load. Try reopening the page.</p>'});
 const SITE=/github\.io$/.test(location.hostname)||(!window.claude&&!/claude/i.test(location.hostname));
 document.documentElement.classList.add(SITE?"site":"in-claude");
 async function initDbClaude(want){
- try{const db=await window.claude?.use?.("db");if(!db){alertBox("Adding teammates only works when you are signed in to claude.ai.");return}dbRef=db;loadOwn();if(tab==="gear")renderGear();
+ try{const db=await window.claude?.use?.("db");if(!db){alertBox("Adding teammates only works when you are signed in to claude.ai.");return}dbRef=db;loadOwn();loadUnl();if(tab==="gear")renderGear();if(tab==="rev"&&RB)renderRev();
   db.collection("team").onSnapshot(sn=>{TEAM=sn.docs.map(d=>({id:d.id,...d.data()}));options();if(tab==="team")renderTeam()});
   db.collection("players").onSnapshot(sn=>{sn.docs.forEach(d=>{const v=d.data();if(v&&v.levels)PL[d.id]=v});options();if(want&&want!=="me"&&PL[want]&&cur!==want){setPlayer(want)}if(tab==="team")renderTeam()});
  }catch(e){alertBox("The team data could not load.")}
@@ -785,6 +797,7 @@ const updSite=async()=>{
 $("updBtn").addEventListener("click",()=>SITE?updSite():updClaude());
 $("tRev").addEventListener("click",()=>setTab("rev"));
 [["rSit",v=>rbSit=v],["rStyle",v=>rbStyle=v]].forEach(([id,f])=>$(id).addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;f(b.dataset.v);try{localStorage.setItem("rs3rb",JSON.stringify({s:rbSit,t:rbStyle}))}catch(e){}renderRev()}));
+$("revBody").addEventListener("change",e=>{const c=e.target.closest("[data-unl]");if(c)setUnl(c.dataset.unl,c.checked)});
 $("revBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
 $("revBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
 $("tQuests").addEventListener("click",()=>setTab("quests"));$("tTeam").addEventListener("click",()=>setTab("team"));$("tGear").addEventListener("click",()=>setTab("gear"));

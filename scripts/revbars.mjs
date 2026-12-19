@@ -23,10 +23,11 @@ const wikitext = async page => (await api({ action: "parse", prop: "wikitext", r
 const clean = s => s
   .replace(/\[\[File:[^\]]*\]\]/gi, "")
   .replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, "")
+  .replace(/\[\[[a-z]{2}(?:-[a-z]+)?:[^\]]*\]\]/g, "")
   .replace(/\{\{(?:plink|ilink|pilink|plinkt|plinkp|ability link|spell)\|\s*([^|}]+)[^}]*\}\}/gi, "$1")
   .replace(/\{\{skillreq\|([^|}]+)\|([^|}]+)[^}]*\}\}/gi, "$2 $1")
   .replace(/\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g, "$1")
-  .replace(/\{\{[^}]*\}\}/g, "").replace(/'''?/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  .replace(/\{\{[^}]*\}\}/g, "").replace(/'''?/g, "").replace(/<[^>]+>/g, "").replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
 const STYLES = ["Necromancy", "Ranged", "Magic", "Melee"];
 const styleOf = s => STYLES.find(x => new RegExp(x, "i").test(s || "")) || (/attack|strength/i.test(s || "") ? "Melee" : "");
