@@ -1,4 +1,543 @@
 {
+ "Primal arrow": {
+  "file": "icons/primal_arrow.png",
+  "tier": 100,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Primal bolts": {
+  "file": "icons/primal_bolts.png",
+  "tier": 100,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Sagittarian arrows": {
+  "file": "icons/sagittarian_arrows.png",
+  "tier": 99,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Bik arrow": {
+  "file": "icons/bik_arrow.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Deathspore arrows": {
+  "file": "icons/deathspore_arrows.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Diamond bakriminel bolts (e)": {
+  "file": "icons/diamond_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Dinarrow": {
+  "file": "icons/dinarrow.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Dragonstone bakriminel bolts (e)": {
+  "file": "icons/dragonstone_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Emerald bakriminel bolts (e)": {
+  "file": "icons/emerald_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Ful arrow": {
+  "file": "icons/ful_arrow.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Hydrix bakriminel bolts (e)": {
+  "file": "icons/hydrix_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Jade bakriminel bolts (e)": {
+  "file": "icons/jade_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Jas demonbane arrow": {
+  "file": "icons/jas_demonbane_arrow.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Jas dragonbane arrow": {
+  "file": "icons/jas_dragonbane_arrow.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Onyx bakriminel bolts (e)": {
+  "file": "icons/onyx_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Opal bakriminel bolts (e)": {
+  "file": "icons/opal_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Pearl bakriminel bolts (e)": {
+  "file": "icons/pearl_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Red topaz bakriminel bolts (e)": {
+  "file": "icons/red_topaz_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Ruby bakriminel bolts (e)": {
+  "file": "icons/ruby_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Sapphire bakriminel bolts (e)": {
+  "file": "icons/sapphire_bakriminel_bolts_e.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Splintering arrows": {
+  "file": "icons/splintering_arrows.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Wen arrow": {
+  "file": "icons/wen_arrow.png",
+  "tier": 95,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Ascendri bolts": {
+  "file": "icons/ascendri_bolts.png",
+  "tier": 94,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Ascendri bolts (e)": {
+  "file": "icons/ascendri_bolts_e.png",
+  "tier": 94,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Black stone arrows": {
+  "file": "icons/black_stone_arrows.png",
+  "tier": 92,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Blight bolts": {
+  "file": "icons/blight_bolts.png",
+  "tier": 92,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Araxyte arrow": {
+  "file": "icons/araxyte_arrow.png",
+  "tier": 90,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Ascension bolts": {
+  "file": "icons/ascension_bolts.png",
+  "tier": 90,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Elder rune arrow": {
+  "file": "icons/elder_rune_arrow.png",
+  "tier": 90,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Elder rune bolts": {
+  "file": "icons/elder_rune_bolts.png",
+  "tier": 90,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Promethium arrows": {
+  "file": "icons/promethium_arrows.png",
+  "tier": 90,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Diamond bakriminel bolts": {
+  "file": "icons/diamond_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Dragonstone bakriminel bolts": {
+  "file": "icons/dragonstone_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Emerald bakriminel bolts": {
+  "file": "icons/emerald_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Grasping rune pouch": {
+  "file": "icons/grasping_rune_pouch.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Grasping rune pouch (orange)": {
+  "file": "icons/grasping_rune_pouch_orange.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Grasping rune pouch (pink)": {
+  "file": "icons/grasping_rune_pouch_pink.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Hydrix bakriminel bolts": {
+  "file": "icons/hydrix_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Jade bakriminel bolts": {
+  "file": "icons/jade_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Onyx bakriminel bolts": {
+  "file": "icons/onyx_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Opal bakriminel bolts": {
+  "file": "icons/opal_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Pearl bakriminel bolts": {
+  "file": "icons/pearl_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Red topaz bakriminel bolts": {
+  "file": "icons/red_topaz_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Ruby bakriminel bolts": {
+  "file": "icons/ruby_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Sapphire bakriminel bolts": {
+  "file": "icons/sapphire_bakriminel_bolts.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Wild arrow": {
+  "file": "icons/wild_arrow.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Wyvern spines": {
+  "file": "icons/wyvern_spines.png",
+  "tier": 85,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Abyssalbane arrow": {
+  "file": "icons/abyssalbane_arrow.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Abyssalbane bolts": {
+  "file": "icons/abyssalbane_bolts.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Bane arrow": {
+  "file": "icons/bane_arrow.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Bane bolts": {
+  "file": "icons/bane_bolts.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Basiliskbane arrow": {
+  "file": "icons/basiliskbane_arrow.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Basiliskbane bolts": {
+  "file": "icons/basiliskbane_bolts.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Dragonbane arrow": {
+  "file": "icons/dragonbane_arrow.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Dragonbane bolts": {
+  "file": "icons/dragonbane_bolts.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Gorgonite arrows": {
+  "file": "icons/gorgonite_arrows.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Onyx bolts (e)": {
+  "file": "icons/onyx_bolts_e.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Royal bolts": {
+  "file": "icons/royal_bolts.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Stalker arrow": {
+  "file": "icons/stalker_arrow.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "The Devourer's nexus": {
+  "file": "icons/the_devourer_s_nexus.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Wallasalkibane arrow": {
+  "file": "icons/wallasalkibane_arrow.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Wallasalkibane bolts": {
+  "file": "icons/wallasalkibane_bolts.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Zemouregal's nexus": {
+  "file": "icons/zemouregal_s_nexus.png",
+  "tier": 80,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Bakriminel bolts": {
+  "file": "icons/bakriminel_bolts.png",
+  "tier": 75,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Hand cannon shot": {
+  "file": "icons/hand_cannon_shot.png",
+  "tier": 75,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Blisterwood stakes (ammo)": {
+  "file": "icons/blisterwood_stakes_ammo.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Bolt rack": {
+  "file": "icons/bolt_rack.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Dark arrow": {
+  "file": "icons/dark_arrow.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Diamond bolts (e)": {
+  "file": "icons/diamond_bolts_e.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Dragon bolts (e)": {
+  "file": "icons/dragon_bolts_e.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Harralander tar": {
+  "file": "icons/harralander_tar.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Katagon arrows": {
+  "file": "icons/katagon_arrows.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Lit dark fire arrows": {
+  "file": "icons/lit_dark_fire_arrows.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Necronium arrow": {
+  "file": "icons/necronium_arrow.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Necronium bolts": {
+  "file": "icons/necronium_bolts.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Onyx bolts": {
+  "file": "icons/onyx_bolts.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Unlit dark fire arrows": {
+  "file": "icons/unlit_dark_fire_arrows.png",
+  "tier": 70,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
  "Mod body": {
   "file": "icons/mod_body.png",
   "tier": 114,
@@ -13,6 +552,13 @@
   "style": "Hybrid",
   "slot": "Feet"
  },
+ "Mod gloves": {
+  "file": "icons/mod_gloves.png",
+  "tier": 114,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
+ },
  "Mod legs": {
   "file": "icons/mod_legs.png",
   "tier": 114,
@@ -26,6 +572,13 @@
   "type": "armour",
   "style": "Hybrid",
   "slot": "Feet"
+ },
+ "Battle-mage gloves": {
+  "file": "icons/battle_mage_gloves.png",
+  "tier": 100,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
  },
  "Battle-mage helm": {
   "file": "icons/battle_mage_helm.png",
@@ -54,6 +607,13 @@
   "type": "armour",
   "style": "Hybrid",
   "slot": "Feet"
+ },
+ "Trickster gloves": {
+  "file": "icons/trickster_gloves.png",
+  "tier": 100,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
  },
  "Trickster helm": {
   "file": "icons/trickster_helm.png",
@@ -90,6 +650,13 @@
   "style": "Hybrid",
   "slot": "Feet"
  },
+ "Vanguard gloves": {
+  "file": "icons/vanguard_gloves.png",
+  "tier": 100,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
+ },
  "Vanguard helm": {
   "file": "icons/vanguard_helm.png",
   "tier": 100,
@@ -117,6 +684,13 @@
   "type": "armour",
   "style": "Hybrid",
   "slot": "Legs"
+ },
+ "Cinderbane gloves": {
+  "file": "icons/cinderbane_gloves.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
  },
  "Corrupted slayer helmet": {
   "file": "icons/corrupted_slayer_helmet.png",
@@ -265,6 +839,13 @@
   "style": "Hybrid",
   "slot": "Legs"
  },
+ "Atrocious rogue gloves": {
+  "file": "icons/atrocious_rogue_gloves.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
+ },
  "Attuned crystal body": {
   "file": "icons/attuned_crystal_body.png",
   "tier": 80,
@@ -278,6 +859,13 @@
   "type": "armour",
   "style": "Hybrid",
   "slot": "Feet"
+ },
+ "Attuned crystal gloves": {
+  "file": "icons/attuned_crystal_gloves.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
  },
  "Attuned crystal helm": {
   "file": "icons/attuned_crystal_helm.png",
@@ -314,6 +902,13 @@
   "style": "Hybrid",
   "slot": "Feet"
  },
+ "Gemstone gauntlets": {
+  "file": "icons/gemstone_gauntlets.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
+ },
  "Gemstone greaves": {
   "file": "icons/gemstone_greaves.png",
   "tier": 80,
@@ -335,6 +930,13 @@
   "style": "Hybrid",
   "slot": "Head"
  },
+ "Globetrotter arm guards": {
+  "file": "icons/globetrotter_arm_guards.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
+ },
  "Globetrotter boots": {
   "file": "icons/globetrotter_boots.png",
   "tier": 75,
@@ -355,6 +957,13 @@
   "type": "armour",
   "style": "Hybrid",
   "slot": "Legs"
+ },
+ "Loathsome rogue gloves": {
+  "file": "icons/loathsome_rogue_gloves.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
  },
  "Mask of the Araxytes": {
   "file": "icons/mask_of_the_araxytes.png",
@@ -391,6 +1000,13 @@
   "style": "Hybrid",
   "slot": "Torso"
  },
+ "Warpriest of Armadyl gauntlets": {
+  "file": "icons/warpriest_of_armadyl_gauntlets.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
+ },
  "Warpriest of Armadyl greaves": {
   "file": "icons/warpriest_of_armadyl_greaves.png",
   "tier": 75,
@@ -418,6 +1034,13 @@
   "type": "armour",
   "style": "Hybrid",
   "slot": "Torso"
+ },
+ "Warpriest of Bandos gauntlets": {
+  "file": "icons/warpriest_of_bandos_gauntlets.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
  },
  "Warpriest of Bandos greaves": {
   "file": "icons/warpriest_of_bandos_greaves.png",
@@ -447,6 +1070,13 @@
   "style": "Hybrid",
   "slot": "Torso"
  },
+ "Warpriest of Saradomin gauntlets": {
+  "file": "icons/warpriest_of_saradomin_gauntlets.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
+ },
  "Warpriest of Saradomin greaves": {
   "file": "icons/warpriest_of_saradomin_greaves.png",
   "tier": 75,
@@ -475,6 +1105,13 @@
   "style": "Hybrid",
   "slot": "Torso"
  },
+ "Warpriest of Tuska gauntlets": {
+  "file": "icons/warpriest_of_tuska_gauntlets.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
+ },
  "Warpriest of Tuska helm": {
   "file": "icons/warpriest_of_tuska_helm.png",
   "tier": 75,
@@ -502,6 +1139,13 @@
   "type": "armour",
   "style": "Hybrid",
   "slot": "Torso"
+ },
+ "Warpriest of Zamorak gauntlets": {
+  "file": "icons/warpriest_of_zamorak_gauntlets.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
  },
  "Warpriest of Zamorak greaves": {
   "file": "icons/warpriest_of_zamorak_greaves.png",
@@ -580,6 +1224,13 @@
   "style": "Hybrid",
   "slot": "Feet"
  },
+ "Crystal gloves": {
+  "file": "icons/crystal_gloves.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
+ },
  "Crystal helm": {
   "file": "icons/crystal_helm.png",
   "tier": 70,
@@ -593,6 +1244,13 @@
   "type": "armour",
   "style": "Hybrid",
   "slot": "Legs"
+ },
+ "Culinaromancer's gloves 10": {
+  "file": "icons/culinaromancer_s_gloves_10.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
  },
  "Dragon Rider body": {
   "file": "icons/dragon_rider_body.png",
@@ -635,6 +1293,13 @@
   "type": "armour",
   "style": "Hybrid",
   "slot": "Torso"
+ },
+ "High Armour of Hanto handguards": {
+  "file": "icons/high_armour_of_hanto_handguards.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
  },
  "High Armour of Hanto headpiece": {
   "file": "icons/high_armour_of_hanto_headpiece.png",
@@ -685,12 +1350,33 @@
   "style": "Hybrid",
   "slot": "Legs"
  },
+ "Malicious rogue gloves": {
+  "file": "icons/malicious_rogue_gloves.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
+ },
+ "Profound decorative shield": {
+  "file": "icons/profound_decorative_shield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Off-hand"
+ },
  "Superior Dragon Rider boots": {
   "file": "icons/superior_dragon_rider_boots.png",
   "tier": 70,
   "type": "armour",
   "style": "Hybrid",
   "slot": "Feet"
+ },
+ "Superior Dragon Rider gloves": {
+  "file": "icons/superior_dragon_rider_gloves.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Hybrid",
+  "slot": "Hand"
  },
  "Augmented custom-fit masterwork magic robe bottom": {
   "file": "icons/augmented_custom_fit_masterwork_magic_robe_bottom.png",
@@ -727,6 +1413,13 @@
   "style": "Magic",
   "slot": "Feet"
  },
+ "Custom-fit masterwork magic gloves": {
+  "file": "icons/custom_fit_masterwork_magic_gloves.png",
+  "tier": 100,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Custom-fit masterwork magic hat": {
   "file": "icons/custom_fit_masterwork_magic_hat.png",
   "tier": 100,
@@ -755,6 +1448,13 @@
   "style": "Magic",
   "slot": "Feet"
  },
+ "Masterwork magic gloves": {
+  "file": "icons/masterwork_magic_gloves.png",
+  "tier": 100,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Masterwork magic hat": {
   "file": "icons/masterwork_magic_hat.png",
   "tier": 100,
@@ -776,6 +1476,13 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Celestial gloves": {
+  "file": "icons/celestial_gloves.png",
+  "tier": 99,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Celestial hood": {
   "file": "icons/celestial_hood.png",
   "tier": 99,
@@ -796,6 +1503,13 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Torso"
+ },
+ "Celestial shield": {
+  "file": "icons/celestial_shield.png",
+  "tier": 99,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
  },
  "Celestial shoes": {
   "file": "icons/celestial_shoes.png",
@@ -825,6 +1539,13 @@
   "style": "Magic",
   "slot": "Feet"
  },
+ "Gloves of Tumeken's resplendence": {
+  "file": "icons/gloves_of_tumeken_s_resplendence.png",
+  "tier": 95,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Mask of Tumeken's resplendence": {
   "file": "icons/mask_of_tumeken_s_resplendence.png",
   "tier": 95,
@@ -845,6 +1566,13 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Torso"
+ },
+ "Guardian's ward": {
+  "file": "icons/guardian_s_ward.png",
+  "tier": 94,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
  },
  "Augmented elite tectonic robe bottom": {
   "file": "icons/augmented_elite_tectonic_robe_bottom.png",
@@ -887,6 +1615,13 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Feet"
+ },
+ "Achto Primeval gloves": {
+  "file": "icons/achto_primeval_gloves.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
  },
  "Achto Primeval mask": {
   "file": "icons/achto_primeval_mask.png",
@@ -937,6 +1672,13 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Augmented merciless kiteshield": {
+  "file": "icons/augmented_merciless_kiteshield.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
  "Augmented tectonic robe bottom": {
   "file": "icons/augmented_tectonic_robe_bottom.png",
   "tier": 90,
@@ -951,6 +1693,13 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Celestial handwraps": {
+  "file": "icons/celestial_handwraps.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Cryptbloom boots": {
   "file": "icons/cryptbloom_boots.png",
   "tier": 90,
@@ -964,6 +1713,13 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Legs"
+ },
+ "Cryptbloom gloves": {
+  "file": "icons/cryptbloom_gloves.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
  },
  "Cryptbloom helm": {
   "file": "icons/cryptbloom_helm.png",
@@ -986,6 +1742,13 @@
   "style": "Magic",
   "slot": "Feet"
  },
+ "Enhanced Kerapac's wrist wraps": {
+  "file": "icons/enhanced_kerapac_s_wrist_wraps.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Hailfire boots": {
   "file": "icons/hailfire_boots.png",
   "tier": 90,
@@ -993,12 +1756,26 @@
   "style": "Magic",
   "slot": "Feet"
  },
+ "Merciless kiteshield": {
+  "file": "icons/merciless_kiteshield.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
  "Primeval boots": {
   "file": "icons/primeval_boots.png",
   "tier": 90,
   "type": "armour",
   "style": "Magic",
   "slot": "Feet"
+ },
+ "Primeval gloves": {
+  "file": "icons/primeval_gloves.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
  },
  "Primeval mask": {
   "file": "icons/primeval_mask.png",
@@ -1021,6 +1798,13 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Spiritbloom gloves": {
+  "file": "icons/spiritbloom_gloves.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Spiritbloom hood": {
   "file": "icons/spiritbloom_hood.png",
   "tier": 90,
@@ -1042,6 +1826,13 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Spiritbloom shield": {
+  "file": "icons/spiritbloom_shield.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
  "Spiritbloom shoes": {
   "file": "icons/spiritbloom_shoes.png",
   "tier": 90,
@@ -1055,6 +1846,13 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Feet"
+ },
+ "Starbloom gloves + 5": {
+  "file": "icons/starbloom_gloves_plus_5.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
  },
  "Starbloom hat + 5": {
   "file": "icons/starbloom_hat_plus_5.png",
@@ -1105,6 +1903,13 @@
   "style": "Magic",
   "slot": "Feet"
  },
+ "Starbloom gloves + 4": {
+  "file": "icons/starbloom_gloves_plus_4.png",
+  "tier": 89,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Starbloom hat + 4": {
   "file": "icons/starbloom_hat_plus_4.png",
   "tier": 89,
@@ -1146,6 +1951,13 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Feet"
+ },
+ "Starbloom gloves + 3": {
+  "file": "icons/starbloom_gloves_plus_3.png",
+  "tier": 88,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
  },
  "Starbloom hat + 3": {
   "file": "icons/starbloom_hat_plus_3.png",
@@ -1196,6 +2008,13 @@
   "style": "Magic",
   "slot": "Feet"
  },
+ "Starbloom gloves + 2": {
+  "file": "icons/starbloom_gloves_plus_2.png",
+  "tier": 87,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Starbloom hat + 2": {
   "file": "icons/starbloom_hat_plus_2.png",
   "tier": 87,
@@ -1223,6 +2042,13 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Feet"
+ },
+ "Starbloom gloves + 1": {
+  "file": "icons/starbloom_gloves_plus_1.png",
+  "tier": 86,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
  },
  "Starbloom hat + 1": {
   "file": "icons/starbloom_hat_plus_1.png",
@@ -1273,6 +2099,13 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Kerapac's wrist wraps": {
+  "file": "icons/kerapac_s_wrist_wraps.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Ragefire boots": {
   "file": "icons/ragefire_boots.png",
   "tier": 85,
@@ -1308,6 +2141,13 @@
   "style": "Magic",
   "slot": "Feet"
  },
+ "Starbloom gloves": {
+  "file": "icons/starbloom_gloves.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Starbloom hat": {
   "file": "icons/starbloom_hat.png",
   "tier": 85,
@@ -1328,6 +2168,20 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Torso"
+ },
+ "Static gloves": {
+  "file": "icons/static_gloves.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
+ "Superior seasinger aonori": {
+  "file": "icons/superior_seasinger_aonori.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
  },
  "Superior seasinger asari": {
   "file": "icons/superior_seasinger_asari.png",
@@ -1399,6 +2253,13 @@
   "style": "Magic",
   "slot": "Legs"
  },
+ "Attuned crystal ward": {
+  "file": "icons/attuned_crystal_ward.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
  "Augmented anima core body of Seren": {
   "file": "icons/augmented_anima_core_body_of_seren.png",
   "tier": 80,
@@ -1412,6 +2273,20 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Legs"
+ },
+ "Augmented attuned crystal ward": {
+  "file": "icons/augmented_attuned_crystal_ward.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
+ "Augmented farseer kiteshield": {
+  "file": "icons/augmented_farseer_kiteshield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
  },
  "Augmented Second-Age robe bottom": {
   "file": "icons/augmented_second_age_robe_bottom.png",
@@ -1448,6 +2323,20 @@
   "style": "Magic",
   "slot": "Feet"
  },
+ "Farseer kiteshield": {
+  "file": "icons/farseer_kiteshield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
+ "Runic gloves": {
+  "file": "icons/runic_gloves.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Runic hood": {
   "file": "icons/runic_hood.png",
   "tier": 80,
@@ -1468,6 +2357,13 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Torso"
+ },
+ "Runic shield": {
+  "file": "icons/runic_shield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
  },
  "Runic shoes": {
   "file": "icons/runic_shoes.png",
@@ -1504,6 +2400,13 @@
   "style": "Magic",
   "slot": "Feet"
  },
+ "Shadow gem Virtus gloves": {
+  "file": "icons/shadow_gem_virtus_gloves.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Shadow gem Virtus mask": {
   "file": "icons/shadow_gem_virtus_mask.png",
   "tier": 80,
@@ -1525,12 +2428,26 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Spellcaster gloves": {
+  "file": "icons/spellcaster_gloves.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Virtus boots": {
   "file": "icons/virtus_boots.png",
   "tier": 80,
   "type": "armour",
   "style": "Magic",
   "slot": "Feet"
+ },
+ "Virtus gloves": {
+  "file": "icons/virtus_gloves.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
  },
  "Virtus mask": {
   "file": "icons/virtus_mask.png",
@@ -1574,6 +2491,20 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Arcane spirit shield": {
+  "file": "icons/arcane_spirit_shield.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
+ "Augmented arcane spirit shield": {
+  "file": "icons/augmented_arcane_spirit_shield.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
  "Augmented ganodermic leggings": {
   "file": "icons/augmented_ganodermic_leggings.png",
   "tier": 75,
@@ -1594,6 +2525,13 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Feet"
+ },
+ "Ganodermic gloves": {
+  "file": "icons/ganodermic_gloves.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
  },
  "Ganodermic leggings": {
   "file": "icons/ganodermic_leggings.png",
@@ -1651,6 +2589,20 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Augmented crystal ward": {
+  "file": "icons/augmented_crystal_ward.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
+ "Augmented dragonfire ward": {
+  "file": "icons/augmented_dragonfire_ward.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
  "Augmented garb of subjugation": {
   "file": "icons/augmented_garb_of_subjugation.png",
   "tier": 70,
@@ -1665,12 +2617,40 @@
   "style": "Magic",
   "slot": "Legs"
  },
+ "Augmented ward of subjugation": {
+  "file": "icons/augmented_ward_of_subjugation.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
  "Boots of subjugation": {
   "file": "icons/boots_of_subjugation.png",
   "tier": 70,
   "type": "armour",
   "style": "Magic",
   "slot": "Feet"
+ },
+ "Crystal ward": {
+  "file": "icons/crystal_ward.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
+ "Dragonfire ward": {
+  "file": "icons/dragonfire_ward.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
+ "Ectogloves": {
+  "file": "icons/ectogloves.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
  },
  "Ectohood": {
   "file": "icons/ectohood.png",
@@ -1693,6 +2673,13 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Ectoshield": {
+  "file": "icons/ectoshield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
+ },
  "Ectoshoes": {
   "file": "icons/ectoshoes.png",
   "tier": 70,
@@ -1707,6 +2694,13 @@
   "style": "Magic",
   "slot": "Torso"
  },
+ "Gloves of subjugation": {
+  "file": "icons/gloves_of_subjugation.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Hand"
+ },
  "Gown of subjugation": {
   "file": "icons/gown_of_subjugation.png",
   "tier": 70,
@@ -1720,6 +2714,13 @@
   "type": "armour",
   "style": "Magic",
   "slot": "Head"
+ },
+ "Ward of subjugation": {
+  "file": "icons/ward_of_subjugation.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Magic",
+  "slot": "Off-hand"
  },
  "Augmented custom-fit trimmed masterwork melee platebody": {
   "file": "icons/augmented_custom_fit_trimmed_masterwork_melee_platebody.png",
@@ -1770,6 +2771,13 @@
   "style": "Melee",
   "slot": "Feet"
  },
+ "Custom-fit trimmed masterwork melee gloves": {
+  "file": "icons/custom_fit_trimmed_masterwork_melee_gloves.png",
+  "tier": 100,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Custom-fit trimmed masterwork melee helm": {
   "file": "icons/custom_fit_trimmed_masterwork_melee_helm.png",
   "tier": 100,
@@ -1798,6 +2806,13 @@
   "style": "Melee",
   "slot": "Feet"
  },
+ "Custom-fit trimmed spiked masterwork melee gloves": {
+  "file": "icons/custom_fit_trimmed_spiked_masterwork_melee_gloves.png",
+  "tier": 100,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Custom-fit trimmed spiked masterwork melee helm": {
   "file": "icons/custom_fit_trimmed_spiked_masterwork_melee_helm.png",
   "tier": 100,
@@ -1825,6 +2840,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Feet"
+ },
+ "Trimmed masterwork melee gloves": {
+  "file": "icons/trimmed_masterwork_melee_gloves.png",
+  "tier": 100,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
  },
  "Trimmed masterwork melee helm": {
   "file": "icons/trimmed_masterwork_melee_helm.png",
@@ -1924,6 +2946,13 @@
   "style": "Melee",
   "slot": "Torso"
  },
+ "Achto Teralith gauntlets": {
+  "file": "icons/achto_teralith_gauntlets.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Achto Teralith helmet": {
   "file": "icons/achto_teralith_helmet.png",
   "tier": 90,
@@ -1966,6 +2995,13 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Augmented malevolent kiteshield": {
+  "file": "icons/augmented_malevolent_kiteshield.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Augmented masterwork melee platebody": {
   "file": "icons/augmented_masterwork_melee_platebody.png",
   "tier": 90,
@@ -1986,6 +3022,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Feet"
+ },
+ "Enhanced gloves of passage": {
+  "file": "icons/enhanced_gloves_of_passage.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
  },
  "Enhanced laceration boots": {
   "file": "icons/enhanced_laceration_boots.png",
@@ -2015,12 +3058,26 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Malevolent kiteshield": {
+  "file": "icons/malevolent_kiteshield.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Masterwork melee boots": {
   "file": "icons/masterwork_melee_boots.png",
   "tier": 90,
   "type": "armour",
   "style": "Melee",
   "slot": "Feet"
+ },
+ "Masterwork melee gloves": {
+  "file": "icons/masterwork_melee_gloves.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
  },
  "Masterwork melee helm": {
   "file": "icons/masterwork_melee_helm.png",
@@ -2057,6 +3114,20 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Primal gauntlets + 5": {
+  "file": "icons/primal_gauntlets_plus_5.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Primal kiteshield + 5": {
+  "file": "icons/primal_kiteshield_plus_5.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Primal platebody + 5": {
   "file": "icons/primal_platebody_plus_5.png",
   "tier": 90,
@@ -2085,6 +3156,20 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Promethium gauntlets": {
+  "file": "icons/promethium_gauntlets.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Promethium kiteshield": {
+  "file": "icons/promethium_kiteshield.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Promethium platebody": {
   "file": "icons/promethium_platebody.png",
   "tier": 90,
@@ -2106,6 +3191,13 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Razorback gauntlets": {
+  "file": "icons/razorback_gauntlets.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Teralith boots": {
   "file": "icons/teralith_boots.png",
   "tier": 90,
@@ -2119,6 +3211,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Torso"
+ },
+ "Teralith gauntlets": {
+  "file": "icons/teralith_gauntlets.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
  },
  "Teralith helmet": {
   "file": "icons/teralith_helmet.png",
@@ -2147,6 +3246,20 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Primal gauntlets + 4": {
+  "file": "icons/primal_gauntlets_plus_4.png",
+  "tier": 89,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Primal kiteshield + 4": {
+  "file": "icons/primal_kiteshield_plus_4.png",
+  "tier": 89,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Primal platebody + 4": {
   "file": "icons/primal_platebody_plus_4.png",
@@ -2203,6 +3316,20 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Primal gauntlets + 3": {
+  "file": "icons/primal_gauntlets_plus_3.png",
+  "tier": 88,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Primal kiteshield + 3": {
+  "file": "icons/primal_kiteshield_plus_3.png",
+  "tier": 88,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Primal platebody + 3": {
   "file": "icons/primal_platebody_plus_3.png",
@@ -2274,6 +3401,20 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Primal gauntlets + 2": {
+  "file": "icons/primal_gauntlets_plus_2.png",
+  "tier": 87,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Primal kiteshield + 2": {
+  "file": "icons/primal_kiteshield_plus_2.png",
+  "tier": 87,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Primal platebody + 2": {
   "file": "icons/primal_platebody_plus_2.png",
   "tier": 87,
@@ -2301,6 +3442,20 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Primal gauntlets + 1": {
+  "file": "icons/primal_gauntlets_plus_1.png",
+  "tier": 86,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Primal kiteshield + 1": {
+  "file": "icons/primal_kiteshield_plus_1.png",
+  "tier": 86,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Primal platebody + 1": {
   "file": "icons/primal_platebody_plus_1.png",
@@ -2358,6 +3513,13 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Elder rune gauntlets + 5": {
+  "file": "icons/elder_rune_gauntlets_plus_5.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Elder rune platebody + 5": {
   "file": "icons/elder_rune_platebody_plus_5.png",
   "tier": 85,
@@ -2372,12 +3534,33 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Elder rune round shield + 5": {
+  "file": "icons/elder_rune_round_shield_plus_5.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Gloves of passage": {
+  "file": "icons/gloves_of_passage.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Jaws of the Abyss": {
   "file": "icons/jaws_of_the_abyss.png",
   "tier": 85,
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Pneumatic gloves": {
+  "file": "icons/pneumatic_gloves.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
  },
  "Primal armoured boots": {
   "file": "icons/primal_armoured_boots.png",
@@ -2392,6 +3575,20 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Primal gauntlets": {
+  "file": "icons/primal_gauntlets.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Primal kiteshield": {
+  "file": "icons/primal_kiteshield.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Primal platebody": {
   "file": "icons/primal_platebody.png",
@@ -2456,6 +3653,13 @@
   "style": "Melee",
   "slot": "Feet"
  },
+ "Superior tetsu kote": {
+  "file": "icons/superior_tetsu_kote.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Superior tetsu platelegs": {
   "file": "icons/superior_tetsu_platelegs.png",
   "tier": 85,
@@ -2477,6 +3681,13 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Elder rune gauntlets + 4": {
+  "file": "icons/elder_rune_gauntlets_plus_4.png",
+  "tier": 84,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Elder rune platebody + 4": {
   "file": "icons/elder_rune_platebody_plus_4.png",
   "tier": 84,
@@ -2490,6 +3701,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Legs"
+ },
+ "Elder rune round shield + 4": {
+  "file": "icons/elder_rune_round_shield_plus_4.png",
+  "tier": 84,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Elder rune armoured boots + 3": {
   "file": "icons/elder_rune_armoured_boots_plus_3.png",
@@ -2505,6 +3723,13 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Elder rune gauntlets + 3": {
+  "file": "icons/elder_rune_gauntlets_plus_3.png",
+  "tier": 83,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Elder rune platebody + 3": {
   "file": "icons/elder_rune_platebody_plus_3.png",
   "tier": 83,
@@ -2518,6 +3743,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Legs"
+ },
+ "Elder rune round shield + 3": {
+  "file": "icons/elder_rune_round_shield_plus_3.png",
+  "tier": 83,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Tetsu body": {
   "file": "icons/tetsu_body.png",
@@ -2554,6 +3786,13 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Elder rune gauntlets + 2": {
+  "file": "icons/elder_rune_gauntlets_plus_2.png",
+  "tier": 82,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Elder rune platebody + 2": {
   "file": "icons/elder_rune_platebody_plus_2.png",
   "tier": 82,
@@ -2567,6 +3806,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Legs"
+ },
+ "Elder rune round shield + 2": {
+  "file": "icons/elder_rune_round_shield_plus_2.png",
+  "tier": 82,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Elder rune armoured boots + 1": {
   "file": "icons/elder_rune_armoured_boots_plus_1.png",
@@ -2582,6 +3828,13 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Elder rune gauntlets + 1": {
+  "file": "icons/elder_rune_gauntlets_plus_1.png",
+  "tier": 81,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Elder rune platebody + 1": {
   "file": "icons/elder_rune_platebody_plus_1.png",
   "tier": 81,
@@ -2595,6 +3848,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Legs"
+ },
+ "Elder rune round shield + 1": {
+  "file": "icons/elder_rune_round_shield_plus_1.png",
+  "tier": 81,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Anima core body of Zaros": {
   "file": "icons/anima_core_body_of_zaros.png",
@@ -2617,6 +3877,20 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Attuned crystal shield": {
+  "file": "icons/attuned_crystal_shield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Augmented abyssal bane square shield": {
+  "file": "icons/augmented_abyssal_bane_square_shield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Augmented anima core body of Zaros": {
   "file": "icons/augmented_anima_core_body_of_zaros.png",
   "tier": 80,
@@ -2631,6 +3905,27 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Augmented attuned crystal shield": {
+  "file": "icons/augmented_attuned_crystal_shield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Augmented chaotic kiteshield": {
+  "file": "icons/augmented_chaotic_kiteshield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Augmented dragon bane square shield": {
+  "file": "icons/augmented_dragon_bane_square_shield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Augmented Linza's greaves": {
   "file": "icons/augmented_linza_s_greaves.png",
   "tier": 80,
@@ -2644,6 +3939,20 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Torso"
+ },
+ "Augmented Linza's shield": {
+  "file": "icons/augmented_linza_s_shield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Augmented revenant bane square shield": {
+  "file": "icons/augmented_revenant_bane_square_shield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Augmented Second-Age platebody": {
   "file": "icons/augmented_second_age_platebody.png",
@@ -2673,6 +3982,13 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Chaotic kiteshield": {
+  "file": "icons/chaotic_kiteshield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Elder rune armoured boots": {
   "file": "icons/elder_rune_armoured_boots.png",
   "tier": 80,
@@ -2686,6 +4002,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Elder rune gauntlets": {
+  "file": "icons/elder_rune_gauntlets.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
  },
  "Elder rune platebody": {
   "file": "icons/elder_rune_platebody.png",
@@ -2701,6 +4024,13 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Elder rune round shield": {
+  "file": "icons/elder_rune_round_shield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Gorgonite boots": {
   "file": "icons/gorgonite_boots.png",
   "tier": 80,
@@ -2714,6 +4044,20 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Gorgonite gauntlets": {
+  "file": "icons/gorgonite_gauntlets.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Gorgonite kiteshield": {
+  "file": "icons/gorgonite_kiteshield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Gorgonite platebody": {
   "file": "icons/gorgonite_platebody.png",
@@ -2763,6 +4107,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Linza's shield": {
+  "file": "icons/linza_s_shield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Second-Age full helm": {
   "file": "icons/second_age_full_helm.png",
@@ -2820,6 +4171,13 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Torva gloves": {
+  "file": "icons/torva_gloves.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Torva platebody": {
   "file": "icons/torva_platebody.png",
   "tier": 80,
@@ -2848,6 +4206,13 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Abyssal bane square shield": {
+  "file": "icons/abyssal_bane_square_shield.png",
+  "tier": 79,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Bane armoured boots + 4": {
   "file": "icons/bane_armoured_boots_plus_4.png",
   "tier": 79,
@@ -2861,6 +4226,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Bane gauntlets + 4": {
+  "file": "icons/bane_gauntlets_plus_4.png",
+  "tier": 79,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
  },
  "Bane platebody + 4": {
   "file": "icons/bane_platebody_plus_4.png",
@@ -2876,6 +4248,27 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Bane square shield + 4": {
+  "file": "icons/bane_square_shield_plus_4.png",
+  "tier": 79,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Dragon bane square shield": {
+  "file": "icons/dragon_bane_square_shield.png",
+  "tier": 79,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Revenant bane square shield": {
+  "file": "icons/revenant_bane_square_shield.png",
+  "tier": 79,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Bane armoured boots + 3": {
   "file": "icons/bane_armoured_boots_plus_3.png",
   "tier": 78,
@@ -2890,6 +4283,13 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Bane gauntlets + 3": {
+  "file": "icons/bane_gauntlets_plus_3.png",
+  "tier": 78,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Bane platebody + 3": {
   "file": "icons/bane_platebody_plus_3.png",
   "tier": 78,
@@ -2903,6 +4303,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Legs"
+ },
+ "Bane square shield + 3": {
+  "file": "icons/bane_square_shield_plus_3.png",
+  "tier": 78,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Gorgonite chainbody": {
   "file": "icons/gorgonite_chainbody.png",
@@ -2925,6 +4332,13 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Bane gauntlets + 2": {
+  "file": "icons/bane_gauntlets_plus_2.png",
+  "tier": 77,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Bane platebody + 2": {
   "file": "icons/bane_platebody_plus_2.png",
   "tier": 77,
@@ -2938,6 +4352,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Legs"
+ },
+ "Bane square shield + 2": {
+  "file": "icons/bane_square_shield_plus_2.png",
+  "tier": 77,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Bane armoured boots + 1": {
   "file": "icons/bane_armoured_boots_plus_1.png",
@@ -2953,6 +4374,13 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Bane gauntlets + 1": {
+  "file": "icons/bane_gauntlets_plus_1.png",
+  "tier": 76,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Bane platebody + 1": {
   "file": "icons/bane_platebody_plus_1.png",
   "tier": 76,
@@ -2966,6 +4394,20 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Legs"
+ },
+ "Bane square shield + 1": {
+  "file": "icons/bane_square_shield_plus_1.png",
+  "tier": 76,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Augmented divine spirit shield": {
+  "file": "icons/augmented_divine_spirit_shield.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Bane armoured boots": {
   "file": "icons/bane_armoured_boots.png",
@@ -2981,6 +4423,13 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Bane gauntlets": {
+  "file": "icons/bane_gauntlets.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Bane platebody": {
   "file": "icons/bane_platebody.png",
   "tier": 75,
@@ -2995,6 +4444,20 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Bane square shield": {
+  "file": "icons/bane_square_shield.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Divine spirit shield": {
+  "file": "icons/divine_spirit_shield.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Necronium armoured boots + 4": {
   "file": "icons/necronium_armoured_boots_plus_4.png",
   "tier": 74,
@@ -3008,6 +4471,20 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Necronium gauntlets + 4": {
+  "file": "icons/necronium_gauntlets_plus_4.png",
+  "tier": 74,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Necronium kiteshield + 4": {
+  "file": "icons/necronium_kiteshield_plus_4.png",
+  "tier": 74,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Necronium platebody + 4": {
   "file": "icons/necronium_platebody_plus_4.png",
@@ -3037,6 +4514,20 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Necronium gauntlets + 3": {
+  "file": "icons/necronium_gauntlets_plus_3.png",
+  "tier": 73,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Necronium kiteshield + 3": {
+  "file": "icons/necronium_kiteshield_plus_3.png",
+  "tier": 73,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Necronium platebody + 3": {
   "file": "icons/necronium_platebody_plus_3.png",
   "tier": 73,
@@ -3064,6 +4555,20 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Necronium gauntlets + 2": {
+  "file": "icons/necronium_gauntlets_plus_2.png",
+  "tier": 72,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Necronium kiteshield + 2": {
+  "file": "icons/necronium_kiteshield_plus_2.png",
+  "tier": 72,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Necronium platebody + 2": {
   "file": "icons/necronium_platebody_plus_2.png",
@@ -3093,6 +4598,20 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Necronium gauntlets + 1": {
+  "file": "icons/necronium_gauntlets_plus_1.png",
+  "tier": 71,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Necronium kiteshield + 1": {
+  "file": "icons/necronium_kiteshield_plus_1.png",
+  "tier": 71,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Necronium platebody + 1": {
   "file": "icons/necronium_platebody_plus_1.png",
   "tier": 71,
@@ -3121,6 +4640,27 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Augmented Bandos warshield": {
+  "file": "icons/augmented_bandos_warshield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Augmented blessed spirit shield": {
+  "file": "icons/augmented_blessed_spirit_shield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Augmented crystal shield": {
+  "file": "icons/augmented_crystal_shield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Augmented Dharok's platebody": {
   "file": "icons/augmented_dharok_s_platebody.png",
   "tier": 70,
@@ -3134,6 +4674,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Legs"
+ },
+ "Augmented dragonfire shield": {
+  "file": "icons/augmented_dragonfire_shield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Augmented Guthan's chainskirt": {
   "file": "icons/augmented_guthan_s_chainskirt.png",
@@ -3191,6 +4738,13 @@
   "style": "Melee",
   "slot": "Torso"
  },
+ "Bandos gloves": {
+  "file": "icons/bandos_gloves.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
  "Bandos helmet": {
   "file": "icons/bandos_helmet.png",
   "tier": 70,
@@ -3204,6 +4758,27 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Legs"
+ },
+ "Bandos warshield": {
+  "file": "icons/bandos_warshield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Blessed spirit shield": {
+  "file": "icons/blessed_spirit_shield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
+ "Crystal shield": {
+  "file": "icons/crystal_shield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Dharok's helm": {
   "file": "icons/dharok_s_helm.png",
@@ -3225,6 +4800,13 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Legs"
+ },
+ "Dragonfire shield": {
+  "file": "icons/dragonfire_shield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Guthan's chainskirt": {
   "file": "icons/guthan_s_chainskirt.png",
@@ -3261,6 +4843,20 @@
   "style": "Melee",
   "slot": "Head"
  },
+ "Katagon gauntlets": {
+  "file": "icons/katagon_gauntlets.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Katagon kiteshield": {
+  "file": "icons/katagon_kiteshield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
+ },
  "Katagon platebody": {
   "file": "icons/katagon_platebody.png",
   "tier": 70,
@@ -3295,6 +4891,20 @@
   "type": "armour",
   "style": "Melee",
   "slot": "Head"
+ },
+ "Necronium gauntlets": {
+  "file": "icons/necronium_gauntlets.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Hand"
+ },
+ "Necronium kiteshield": {
+  "file": "icons/necronium_kiteshield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Melee",
+  "slot": "Off-hand"
  },
  "Necronium platebody": {
   "file": "icons/necronium_platebody.png",
@@ -3352,6 +4962,13 @@
   "style": "Melee",
   "slot": "Legs"
  },
+ "Entropic gloves": {
+  "file": "icons/entropic_gloves.png",
+  "tier": 99,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
+ },
  "Entropic hood": {
   "file": "icons/entropic_hood.png",
   "tier": 99,
@@ -3407,6 +5024,13 @@
   "type": "armour",
   "style": "Necromancy",
   "slot": "Feet"
+ },
+ "Hand wrap of the First Necromancer": {
+  "file": "icons/hand_wrap_of_the_first_necromancer.png",
+  "tier": 95,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
  },
  "Misalionar's death mask": {
   "file": "icons/misalionar_s_death_mask.png",
@@ -3464,6 +5088,13 @@
   "style": "Necromancy",
   "slot": "Torso"
  },
+ "Deathbloom gloves": {
+  "file": "icons/deathbloom_gloves.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
+ },
  "Deathbloom hood": {
   "file": "icons/deathbloom_hood.png",
   "tier": 90,
@@ -3499,6 +5130,13 @@
   "style": "Necromancy",
   "slot": "Feet"
  },
+ "Deathdealer gloves (tier 90)": {
+  "file": "icons/deathdealer_gloves_tier_90.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
+ },
  "Deathdealer hood (tier 90)": {
   "file": "icons/deathdealer_hood_tier_90.png",
   "tier": 90,
@@ -3526,6 +5164,13 @@
   "type": "armour",
   "style": "Necromancy",
   "slot": "Feet"
+ },
+ "Deathwarden gloves (tier 90)": {
+  "file": "icons/deathwarden_gloves_tier_90.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
  },
  "Deathwarden hood (tier 90)": {
   "file": "icons/deathwarden_hood_tier_90.png",
@@ -3583,6 +5228,13 @@
   "style": "Necromancy",
   "slot": "Feet"
  },
+ "Deathdealer gloves (tier 80)": {
+  "file": "icons/deathdealer_gloves_tier_80.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
+ },
  "Deathdealer hood (tier 80)": {
   "file": "icons/deathdealer_hood_tier_80.png",
   "tier": 80,
@@ -3611,6 +5263,13 @@
   "style": "Necromancy",
   "slot": "Feet"
  },
+ "Deathwarden gloves (tier 80)": {
+  "file": "icons/deathwarden_gloves_tier_80.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
+ },
  "Deathwarden hood (tier 80)": {
   "file": "icons/deathwarden_hood_tier_80.png",
   "tier": 80,
@@ -3631,6 +5290,13 @@
   "type": "armour",
   "style": "Necromancy",
   "slot": "Torso"
+ },
+ "Soulrune gloves": {
+  "file": "icons/soulrune_gloves.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
  },
  "Soulrune hood": {
   "file": "icons/soulrune_hood.png",
@@ -3660,6 +5326,20 @@
   "style": "Necromancy",
   "slot": "Feet"
  },
+ "Augmented spectral spirit shield": {
+  "file": "icons/augmented_spectral_spirit_shield.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Off-hand"
+ },
+ "Spectral spirit shield": {
+  "file": "icons/spectral_spirit_shield.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Off-hand"
+ },
  "Augmented Deathdealer robe bottom (tier 70)": {
   "file": "icons/augmented_deathdealer_robe_bottom_tier_70.png",
   "tier": 70,
@@ -3688,12 +5368,26 @@
   "style": "Necromancy",
   "slot": "Torso"
  },
+ "Augmented dragonfire shroud": {
+  "file": "icons/augmented_dragonfire_shroud.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Off-hand"
+ },
  "Deathdealer boots (tier 70)": {
   "file": "icons/deathdealer_boots_tier_70.png",
   "tier": 70,
   "type": "armour",
   "style": "Necromancy",
   "slot": "Feet"
+ },
+ "Deathdealer gloves (tier 70)": {
+  "file": "icons/deathdealer_gloves_tier_70.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
  },
  "Deathdealer hood (tier 70)": {
   "file": "icons/deathdealer_hood_tier_70.png",
@@ -3723,6 +5417,13 @@
   "style": "Necromancy",
   "slot": "Feet"
  },
+ "Deathwarden gloves (tier 70)": {
+  "file": "icons/deathwarden_gloves_tier_70.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
+ },
  "Deathwarden hood (tier 70)": {
   "file": "icons/deathwarden_hood_tier_70.png",
   "tier": 70,
@@ -3743,6 +5444,20 @@
   "type": "armour",
   "style": "Necromancy",
   "slot": "Torso"
+ },
+ "Dragonfire shroud": {
+  "file": "icons/dragonfire_shroud.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Off-hand"
+ },
+ "Nectrogloves": {
+  "file": "icons/nectrogloves.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Necromancy",
+  "slot": "Hand"
  },
  "Nectrohood": {
   "file": "icons/nectrohood.png",
@@ -3828,6 +5543,13 @@
   "style": "Ranged",
   "slot": "Head"
  },
+ "Custom-fit masterwork ranged vambraces": {
+  "file": "icons/custom_fit_masterwork_ranged_vambraces.png",
+  "tier": 100,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Masterwork ranged body": {
   "file": "icons/masterwork_ranged_body.png",
   "tier": 100,
@@ -3856,6 +5578,13 @@
   "style": "Ranged",
   "slot": "Head"
  },
+ "Masterwork ranged vambraces": {
+  "file": "icons/masterwork_ranged_vambraces.png",
+  "tier": 100,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Sagittarian body": {
   "file": "icons/sagittarian_body.png",
   "tier": 99,
@@ -3883,6 +5612,20 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Head"
+ },
+ "Sagittarian shield": {
+  "file": "icons/sagittarian_shield.png",
+  "tier": 99,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
+ "Sagittarian vambraces": {
+  "file": "icons/sagittarian_vambraces.png",
+  "tier": 99,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
  },
  "Augmented elite Dracolich chaps": {
   "file": "icons/augmented_elite_dracolich_chaps.png",
@@ -3940,6 +5683,13 @@
   "style": "Ranged",
   "slot": "Torso"
  },
+ "Elite Dracolich vambraces": {
+  "file": "icons/elite_dracolich_vambraces.png",
+  "tier": 92,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Elite sirenic chaps": {
   "file": "icons/elite_sirenic_chaps.png",
   "tier": 92,
@@ -3989,6 +5739,13 @@
   "style": "Ranged",
   "slot": "Head"
  },
+ "Achto Tempest gloves": {
+  "file": "icons/achto_tempest_gloves.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Apex hide body + 5": {
   "file": "icons/apex_hide_body_plus_5.png",
   "tier": 90,
@@ -4016,6 +5773,20 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Head"
+ },
+ "Apex hide vambraces + 5": {
+  "file": "icons/apex_hide_vambraces_plus_5.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
+ "Ascension grips": {
+  "file": "icons/ascension_grips.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
  },
  "Augmented Achto Tempest body": {
   "file": "icons/augmented_achto_tempest_body.png",
@@ -4059,6 +5830,13 @@
   "style": "Ranged",
   "slot": "Torso"
  },
+ "Augmented vengeful kiteshield": {
+  "file": "icons/augmented_vengeful_kiteshield.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
  "Dracolich boots": {
   "file": "icons/dracolich_boots.png",
   "tier": 90,
@@ -4087,12 +5865,26 @@
   "style": "Ranged",
   "slot": "Torso"
  },
+ "Dracolich vambraces": {
+  "file": "icons/dracolich_vambraces.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Enhanced fleeting boots": {
   "file": "icons/enhanced_fleeting_boots.png",
   "tier": 90,
   "type": "armour",
   "style": "Ranged",
   "slot": "Feet"
+ },
+ "Enhanced nightmare gauntlets": {
+  "file": "icons/enhanced_nightmare_gauntlets.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
  },
  "Flarefrost boots": {
   "file": "icons/flarefrost_boots.png",
@@ -4150,6 +5942,13 @@
   "style": "Ranged",
   "slot": "Head"
  },
+ "Tempest gloves": {
+  "file": "icons/tempest_gloves.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Tyrannoleather body": {
   "file": "icons/tyrannoleather_body.png",
   "tier": 90,
@@ -4177,6 +5976,27 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Head"
+ },
+ "Tyrannoleather shield": {
+  "file": "icons/tyrannoleather_shield.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
+ "Tyrannoleather vambraces": {
+  "file": "icons/tyrannoleather_vambraces.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
+ "Vengeful kiteshield": {
+  "file": "icons/vengeful_kiteshield.png",
+  "tier": 90,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
  },
  "Apex hide body + 4": {
   "file": "icons/apex_hide_body_plus_4.png",
@@ -4206,6 +6026,13 @@
   "style": "Ranged",
   "slot": "Head"
  },
+ "Apex hide vambraces + 4": {
+  "file": "icons/apex_hide_vambraces_plus_4.png",
+  "tier": 89,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Apex hide body + 3": {
   "file": "icons/apex_hide_body_plus_3.png",
   "tier": 88,
@@ -4233,6 +6060,13 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Head"
+ },
+ "Apex hide vambraces + 3": {
+  "file": "icons/apex_hide_vambraces_plus_3.png",
+  "tier": 88,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
  },
  "Augmented superior Morrigan's leather body": {
   "file": "icons/augmented_superior_morrigan_s_leather_body.png",
@@ -4297,6 +6131,13 @@
   "style": "Ranged",
   "slot": "Head"
  },
+ "Apex hide vambraces + 2": {
+  "file": "icons/apex_hide_vambraces_plus_2.png",
+  "tier": 87,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Apex hide body + 1": {
   "file": "icons/apex_hide_body_plus_1.png",
   "tier": 86,
@@ -4325,6 +6166,13 @@
   "style": "Ranged",
   "slot": "Head"
  },
+ "Apex hide vambraces + 1": {
+  "file": "icons/apex_hide_vambraces_plus_1.png",
+  "tier": 86,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Apex hide body": {
   "file": "icons/apex_hide_body.png",
   "tier": 85,
@@ -4352,6 +6200,13 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Head"
+ },
+ "Apex hide vambraces": {
+  "file": "icons/apex_hide_vambraces.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
  },
  "Augmented Death Lotus chaps": {
   "file": "icons/augmented_death_lotus_chaps.png",
@@ -4387,6 +6242,13 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Feet"
+ },
+ "Nightmare gauntlets": {
+  "file": "icons/nightmare_gauntlets.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
  },
  "Refined anima core body of Zamorak": {
   "file": "icons/refined_anima_core_body_of_zamorak.png",
@@ -4436,6 +6298,20 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Feet"
+ },
+ "Superior Death Lotus tekoh": {
+  "file": "icons/superior_death_lotus_tekoh.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
+ "Tracking gloves": {
+  "file": "icons/tracking_gloves.png",
+  "tier": 85,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
  },
  "Death Lotus chaps": {
   "file": "icons/death_lotus_chaps.png",
@@ -4528,6 +6404,13 @@
   "style": "Ranged",
   "slot": "Legs"
  },
+ "Attuned crystal deflector": {
+  "file": "icons/attuned_crystal_deflector.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
  "Augmented anima core body of Zamorak": {
   "file": "icons/augmented_anima_core_body_of_zamorak.png",
   "tier": 80,
@@ -4541,6 +6424,20 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Legs"
+ },
+ "Augmented attuned crystal deflector": {
+  "file": "icons/augmented_attuned_crystal_deflector.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
+ "Augmented eagle-eye kiteshield": {
+  "file": "icons/augmented_eagle_eye_kiteshield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
  },
  "Augmented Pernix body": {
   "file": "icons/augmented_pernix_body.png",
@@ -4569,6 +6466,13 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Torso"
+ },
+ "Eagle-eye kiteshield": {
+  "file": "icons/eagle_eye_kiteshield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
  },
  "Fleeting boots": {
   "file": "icons/fleeting_boots.png",
@@ -4604,6 +6508,20 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Head"
+ },
+ "Megaleather shield": {
+  "file": "icons/megaleather_shield.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
+ "Megaleather vambraces": {
+  "file": "icons/megaleather_vambraces.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
  },
  "Morrigan's coif": {
   "file": "icons/morrigan_s_coif.png",
@@ -4654,6 +6572,13 @@
   "style": "Ranged",
   "slot": "Head"
  },
+ "Pernix gloves": {
+  "file": "icons/pernix_gloves.png",
+  "tier": 80,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Second-Age range coif": {
   "file": "icons/second_age_range_coif.png",
   "tier": 80,
@@ -4689,6 +6614,13 @@
   "style": "Ranged",
   "slot": "Legs"
  },
+ "Augmented elysian spirit shield": {
+  "file": "icons/augmented_elysian_spirit_shield.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
  "Dinosaurhide body": {
   "file": "icons/dinosaurhide_body.png",
   "tier": 75,
@@ -4716,6 +6648,20 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Head"
+ },
+ "Dinosaurhide gloves": {
+  "file": "icons/dinosaurhide_gloves.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
+ "Elysian spirit shield": {
+  "file": "icons/elysian_spirit_shield.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
  },
  "Undead dragonhide body": {
   "file": "icons/undead_dragonhide_body.png",
@@ -4745,12 +6691,33 @@
   "style": "Ranged",
   "slot": "Head"
  },
+ "Undead dragonhide vambraces": {
+  "file": "icons/undead_dragonhide_vambraces.png",
+  "tier": 75,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
+ "Mercenary's gloves": {
+  "file": "icons/mercenary_s_gloves.png",
+  "tier": 73,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
+ },
  "Armadyl boots": {
   "file": "icons/armadyl_boots.png",
   "tier": 70,
   "type": "armour",
   "style": "Ranged",
   "slot": "Feet"
+ },
+ "Armadyl buckler": {
+  "file": "icons/armadyl_buckler.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
  },
  "Armadyl chainskirt": {
   "file": "icons/armadyl_chainskirt.png",
@@ -4765,6 +6732,13 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Torso"
+ },
+ "Armadyl gloves": {
+  "file": "icons/armadyl_gloves.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
  },
  "Armadyl helmet": {
   "file": "icons/armadyl_helmet.png",
@@ -4787,6 +6761,13 @@
   "style": "Ranged",
   "slot": "Head"
  },
+ "Augmented Armadyl buckler": {
+  "file": "icons/augmented_armadyl_buckler.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
  "Augmented Armadyl chainskirt": {
   "file": "icons/augmented_armadyl_chainskirt.png",
   "tier": 70,
@@ -4801,6 +6782,20 @@
   "style": "Ranged",
   "slot": "Torso"
  },
+ "Augmented crystal deflector": {
+  "file": "icons/augmented_crystal_deflector.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
+ "Augmented dragonfire deflector": {
+  "file": "icons/augmented_dragonfire_deflector.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
  "Augmented Karil's skirt": {
   "file": "icons/augmented_karil_s_skirt.png",
   "tier": 70,
@@ -4814,6 +6809,20 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Torso"
+ },
+ "Crystal deflector": {
+  "file": "icons/crystal_deflector.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
+ "Dragonfire deflector": {
+  "file": "icons/dragonfire_deflector.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
  },
  "Karil's coif": {
   "file": "icons/karil_s_coif.png",
@@ -4863,6 +6872,20 @@
   "type": "armour",
   "style": "Ranged",
   "slot": "Head"
+ },
+ "Stegoleather shield": {
+  "file": "icons/stegoleather_shield.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Off-hand"
+ },
+ "Stegoleather vambraces": {
+  "file": "icons/stegoleather_vambraces.png",
+  "tier": 70,
+  "type": "armour",
+  "style": "Ranged",
+  "slot": "Hand"
  },
  "Augmented Masterwork staff": {
   "file": "icons/augmented_masterwork_staff.png",
