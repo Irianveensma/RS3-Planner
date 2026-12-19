@@ -1,0 +1,374 @@
+[
+ {
+  "codex": "Codex Ultimatus",
+  "skill": "Varied",
+  "abilities": [
+   "Shadow Tendrils",
+   "Smoke Tendrils",
+   "Ice Asylum"
+  ],
+  "tradeable": false,
+  "how": "The Codex Ultimatus, Infernal for \"last notebook\", is a book that can be obtained at the Exam Centre by talking to Terry Balando after completion of The Dig Site. It contains information about Zaros and Loarnab. It can be placed into a bookshelf in your player-owned house.",
+  "style": "All"
+ },
+ {
+  "codex": "Tuska's Wrath ability codex (untradeable)",
+  "skill": "Constitution",
+  "abilities": [
+   "Tuska's Wrath"
+  ],
+  "tradeable": true,
+  "geCodex": "Tuska's Wrath ability codex",
+  "how": "The Tuska's Wrath ability codex (untradeable) is an ability codex. It can be read to unlock the Tuska's Wrath ability, consuming the codex.",
+  "style": "All"
+ },
+ {
+  "codex": "Corruption Blast ability codex",
+  "skill": "Magic",
+  "abilities": [
+   "Corruption Blast"
+  ],
+  "tradeable": false,
+  "how": "A Corruption Blast ability codex can used to unlock the Corruption Blast Ability. It can be bought from the Armoursmith on Mazcab for 15,000 Teci, or alternatively can be purchased on the Grand Exchange via the Mazcab ability codex.",
+  "style": "Magic"
+ },
+ {
+  "codex": "Corruption Shot ability codex",
+  "skill": "Ranged",
+  "abilities": [
+   "Corruption Shot"
+  ],
+  "tradeable": false,
+  "how": "A Corruption Shot ability codex is used to unlock the Corruption Shot Ability. It can be bought from the Armoursmith on Mazcab for 15,000 Teci, or alternatively can be purchased on the Grand Exchange via the Mazcab ability codex.",
+  "style": "Ranged"
+ },
+ {
+  "codex": "Storm Shards and Shatter ability codex",
+  "skill": "Constitution",
+  "abilities": [
+   "Storm Shards",
+   "Shatter"
+  ],
+  "tradeable": false,
+  "how": "A Storm Shards and Shatter ability codex is an item used to unlock the Storm Shards and Shatter abilities. It can be bought from the Armoursmith in Mazcab for 15,000 teci. Contrary to what the Constitution levelling guide suggests, the codex is not a direct drop from Liberation of Mazcab raids.",
+  "style": "All"
+ },
+ {
+  "codex": "Onslaught ability codex",
+  "skill": "Constitution",
+  "abilities": [
+   "Onslaught"
+  ],
+  "tradeable": false,
+  "how": "The Onslaught ability codex is a book that can be used to unlock the Onslaught Ability. It can be bought from the Armoursmith on Mazcab for 15,000 Teci.",
+  "style": "All"
+ },
+ {
+  "codex": "Reprisal ability codex",
+  "skill": "Constitution",
+  "abilities": [
+   "Reprisal"
+  ],
+  "tradeable": true,
+  "how": "The Reprisal ability codex is used to unlock the Reprisal ability, requiring level 85 Constitution. It is obtained as a rare drop from Telos. Level 85 Constitution is not required to read the codex and unlock the ability, but it is required to use the ability.",
+  "style": "All"
+ },
+ {
+  "codex": "Praesul codex",
+  "skill": "Prayer",
+  "abilities": [
+   "Malevolence",
+   "Desolation",
+   "Affliction",
+   "Ruination"
+  ],
+  "tradeable": true,
+  "how": "The praesul codex is an item dropped by Nex, Angel of Death. It can be used to unlock one of four curses: Malevolence, Desolation, Affliction, or Ruination. These curses require level 99 Prayer to use.",
+  "style": "All"
+ },
+ {
+  "codex": "Golden Touch ability codex",
+  "skill": "Magic",
+  "abilities": [
+   "Golden Touch"
+  ],
+  "tradeable": false,
+  "how": "The Golden Touch ability codex can be made by combining 2,000 vital sparks. It can be read to unlock the Golden Touch ability. The ability replaced the Golden touch sigil on 19 August 2019 when the sigil slot was removed.",
+  "style": "Magic"
+ },
+ {
+  "codex": "Limitless ability codex",
+  "skill": "Constitution",
+  "abilities": [
+   "Limitless"
+  ],
+  "tradeable": false,
+  "how": "The limitless ability codex can be made by combining 2,000 vital sparks. It can be read to unlock the Limitless ability. The ability replaced the Limitless sigil on 19 August 2019 when the sigil slot was removed.",
+  "style": "All"
+ },
+ {
+  "codex": "Unsullied ability codex",
+  "skill": "Defence",
+  "abilities": [
+   "Unsullied"
+  ],
+  "tradeable": false,
+  "how": "The unsullied ability codex can be made by combining 2,000 vital sparks. It can be read to unlock the Unsullied ability. The ability replaced the Unsullied sigil on 19 August 2019 when the sigil slot was removed.",
+  "style": "All"
+ },
+ {
+  "codex": "Greater Flurry ability codex",
+  "skill": "Attack",
+  "abilities": [
+   "Greater Flurry"
+  ],
+  "tradeable": true,
+  "how": "The Greater Flurry ability codex is dropped by Astellarn in the Dragonkin Laboratory. It can be used to unlock the Greater Flurry ability. While the ability requires level 45 Attack, this is not required to unlock it.",
+  "style": "Melee"
+ },
+ {
+  "codex": "Greater Fury ability codex",
+  "skill": "Attack",
+  "abilities": [
+   "Greater Fury"
+  ],
+  "tradeable": true,
+  "how": "The Greater Fury ability codex can be obtained from killing Verak Lith. It can be used to unlock the Greater Fury ability. The ability requires level 21 Attack to use but not to unlock.",
+  "style": "Melee"
+ },
+ {
+  "codex": "Greater Barge ability codex",
+  "skill": "Attack",
+  "abilities": [
+   "Greater Barge"
+  ],
+  "tradeable": true,
+  "how": "The Greater Barge ability codex can be obtained from killing the black stone dragon in the Dragonkin Laboratory. It can be read to unlock the Greater Barge ability, destroying the codex in the process. While the ability requires level 65 Attack, this is not required to unlock it.",
+  "style": "Melee"
+ },
+ {
+  "codex": "Ingenuity of the Humans ability codex",
+  "skill": "Constitution",
+  "abilities": [
+   "Ingenuity of the Humans"
+  ],
+  "tradeable": true,
+  "how": "The Ingenuity of the Humans ability codex is an ability codex that unlocks the Ingenuity of the Humans ability when read, destroying the codex in the process. When activated, the next ability or spell (but not auto-attack) used within 6 seconds has 100% hit chance, ensuring that it will hit and not have reduced damage potential. To be able to manufacture the ability codex, the blueprint must be discovered at an inventor's workbench with level 114 Invention.",
+  "style": "All"
+ },
+ {
+  "codex": "Demon Slayer ability codex",
+  "skill": "Constitution",
+  "abilities": [
+   "Demon Slayer (ability)"
+  ],
+  "tradeable": true,
+  "how": "The Demon Slayer ability codex is an ability codex that unlocks the Demon Slayer ability when consumed. The ability increases the damage done to demons by 15% for 10 seconds. The blueprint must be purchased from the Elite Dungeon Reward Shop for 100,000 Dungeoneering tokens prior to being able to discover it at an inventor's workbench with level 88 Invention.",
+  "style": "All"
+ },
+ {
+  "codex": "Dragon Slayer ability codex",
+  "skill": "Constitution",
+  "abilities": [
+   "Dragon Slayer (ability)"
+  ],
+  "tradeable": true,
+  "how": "The Dragon Slayer ability codex is an ability codex that unlocks the Dragon Slayer ability when consumed. The ability increases the damage done to dragons by 15% for 10 seconds. The blueprint must be purchased from the Elite Dungeon Reward Shop for 100,000 Dungeoneering tokens prior to being able to discover it at an Inventor's workbench with level 88 Invention.",
+  "style": "All"
+ },
+ {
+  "codex": "Undead Slayer ability codex",
+  "skill": "Constitution",
+  "abilities": [
+   "Undead Slayer (ability)"
+  ],
+  "tradeable": true,
+  "how": "The Undead Slayer ability codex is an ability codex that unlocks the Undead Slayer ability when consumed. The ability increases the damage done to the undead by 15% for 10 seconds. The blueprint must be purchased from the Elite Dungeon Reward Shop for 100,000 Dungeoneering tokens prior to being able to discover it at an Inventor's workbench with level 88 Invention.",
+  "style": "All"
+ },
+ {
+  "codex": "Double Surge codex (untradeable)",
+  "skill": "Magic",
+  "abilities": [
+   "Surge"
+  ],
+  "tradeable": true,
+  "geCodex": "Double Surge codex",
+  "how": "The Double Surge codex (untradeable) is an item that can be read to unlock an upgrade to the Surge ability, giving it an extra charge with a separate independent and hidden cooldown. The double Surge ability is not functional in the Wilderness with PVP enabled. It can be created with 500 codex pages using the lectern on Anachronia.",
+  "style": "Magic"
+ },
+ {
+  "codex": "Double Escape codex (untradeable)",
+  "skill": "Ranged",
+  "abilities": [
+   "Escape"
+  ],
+  "tradeable": true,
+  "geCodex": "Double Escape codex",
+  "how": "The Double Escape codex (untradeable) is an item that can be used to unlock an upgrade to the Escape ability, giving it an extra charge with a separate independent and hidden cooldown. It can be created with 500 codex pages using the lectern. It is consumed upon reading, after a confirmation prompt.",
+  "style": "Ranged"
+ },
+ {
+  "codex": "Greater Ricochet ability codex",
+  "skill": "Ranged",
+  "abilities": [
+   "Greater Ricochet"
+  ],
+  "tradeable": true,
+  "how": "The Greater Ricochet ability codex is an ability codex drop from Raksha. It can be read to unlock the Greater Ricochet ability, consuming the codex. pt:Códex do Recurso Ricochete Superior",
+  "style": "Ranged"
+ },
+ {
+  "codex": "Greater Chain ability codex",
+  "skill": "Magic",
+  "abilities": [
+   "Greater Chain"
+  ],
+  "tradeable": true,
+  "how": "The Greater Chain ability codex is an ability codex drop from Raksha, the Shadow Colossus. It can be read to unlock the Greater Chain ability, consuming the codex. pt:Códex do Recurso Encadeação Superior",
+  "style": "Magic"
+ },
+ {
+  "codex": "Divert ability codex",
+  "skill": "Defence",
+  "abilities": [
+   "Divert"
+  ],
+  "tradeable": true,
+  "how": "A Divert ability codex is an ability codex drop from Raksha, the Shadow Colossus. It can be read to unlock the Divert ability, consuming the codex after a confirmation prompt. pt:Códex do Recurso Distração",
+  "style": "All"
+ },
+ {
+  "codex": "Greater Concentrated blast ability codex",
+  "skill": "Magic",
+  "abilities": [
+   "Greater Concentrated Blast"
+  ],
+  "tradeable": true,
+  "how": "The Greater Concentrated blast ability codex is a rare drop from Kerapac, the bound. It can be read to unlock the Greater Concentrated Blast ability, destroying the codex in the process. pt:Códex de Explosão Concentrada Superior",
+  "style": "Magic"
+ },
+ {
+  "codex": "Magma Tempest ability codex",
+  "skill": "Magic",
+  "abilities": [
+   "Magma Tempest",
+   "Magma Tempest (Targeted)"
+  ],
+  "tradeable": true,
+  "how": "The Magma Tempest ability codex is a rare drop from TzKal-Zuk. It can be read to unlock the Magma Tempest and Magma Tempest (Targeted) abilities, destroying the codex in the process. pt:Códex do recurso Tempestade de Magma",
+  "style": "Magic"
+ },
+ {
+  "codex": "Chaos Roar ability codex",
+  "skill": "Attack",
+  "abilities": [
+   "Chaos Roar"
+  ],
+  "tradeable": true,
+  "how": "The Chaos Roar ability codex is an ability codex that unlocks the Chaos Roar ability when consumed. It is a reward from Zamorak, Lord of Chaos.",
+  "style": "Melee"
+ },
+ {
+  "codex": "Greater Death's Swiftness ability codex (untradeable)",
+  "skill": "Ranged",
+  "abilities": [
+   "Greater Death's Swiftness"
+  ],
+  "tradeable": true,
+  "geCodex": "Greater Death's Swiftness ability codex",
+  "how": "The Greater Death&#39;s Swiftness ability codex (untradeable) is an untradeable variant of the Greater Death's Swiftness ability codex. Consuming it unlocks the Greater Death's Swiftness ability upgrade. This codex (untradeable variant) can only be created if the player does not have Greater Death's Swiftness unlocked.",
+  "style": "Ranged"
+ },
+ {
+  "codex": "Greater Sunshine ability codex (untradeable)",
+  "skill": "Magic",
+  "abilities": [
+   "Greater Sunshine"
+  ],
+  "tradeable": true,
+  "geCodex": "Greater Sunshine ability codex",
+  "how": "The Greater Sunshine ability codex (untradeable) is an untradeable variant of the Greater Sunshine ability codex. Consuming it unlocks the Greater Sunshine ability upgrade. This codex (untradeable variant) can only be created if the player does not have Greater Sunshine unlocked.",
+  "style": "Magic"
+ },
+ {
+  "codex": "Greater Sonic Wave ability codex",
+  "skill": "Magic",
+  "abilities": [
+   "Greater Sonic Wave"
+  ],
+  "tradeable": true,
+  "how": "The Greater Sonic Wave ability codex is an ability codex that is dropped by risen ghosts and armoured phantoms. It can be read to unlock the Greater Sonic Wave ability, consuming the codex.",
+  "style": "Magic"
+ },
+ {
+  "codex": "Invoke Lord of Bones incantation codex",
+  "skill": "Necromancy",
+  "abilities": [
+   "Invoke Lord of Bones"
+  ],
+  "tradeable": true,
+  "how": "An Invoke Lord of Bones incantation codex is an item that can be read to unlock Invoke Lord of Bones, an incantation used in the Necromancy skill. It can be obtained as a drop from a loot chest given as a reward from the Zemouregal & Vorkath boss encounter. The codex can only be read once, unlocking the incantation after a confirmation prompt and consuming the codex in the process.",
+  "style": "Necromancy"
+ },
+ {
+  "codex": "Divine Rage prayer codex",
+  "skill": "Prayer",
+  "abilities": [
+   "Divine Rage"
+  ],
+  "tradeable": true,
+  "how": "A Divine Rage prayer codex is an item dropped by bosses in the Sanctum of Rebirth. It is used to unlock the Divine Rage prayer on the standard prayer book.",
+  "style": "All"
+ },
+ {
+  "codex": "Eclipsed Soul prayer codex",
+  "skill": "Prayer",
+  "abilities": [
+   "Eclipsed Soul"
+  ],
+  "tradeable": true,
+  "how": "An Eclipsed Soul prayer codex is an item dropped from the Gate of Elidinis. When read, it unlocks the Eclipsed Soul prayer on the standard prayer book after a confirmation prompt, destroying the item in the process.",
+  "style": "All"
+ },
+ {
+  "codex": "Sanguine Offering ability codex",
+  "skill": "Magic",
+  "abilities": [
+   "Sanguine offering"
+  ],
+  "tradeable": true,
+  "how": "The Sanguine Offering ability codex is an ability codex that unlocks the Sanguine offering ability when consumed. The ability requires level 96 Magic to use. When activated, the player is damaged for 40% of their base life points and in return, the cooldown of Runic Charge is reset.",
+  "style": "Magic"
+ },
+ {
+  "codex": "Vampyre Slayer ability codex",
+  "skill": "Constitution",
+  "abilities": [
+   "Vampyre Slayer (ability)"
+  ],
+  "tradeable": true,
+  "how": "The Vampyre Slayer ability codex is an ability codex that unlocks the Vampyre Slayer ability when consumed. The ability requires level 82 Constitution to use. When activated, all damage against vampyres is increased by 15% for .",
+  "style": "All"
+ },
+ {
+  "codex": "Vital Drain ability codex",
+  "skill": "Constitution",
+  "abilities": [
+   "Vital Drain"
+  ],
+  "tradeable": true,
+  "how": "The Vital Drain ability codex is an ability codex that unlocks the Vital Drain ability when consumed. The ability requires level 74 Constitution to use. When activated, the player is healed for 8% of damage dealt for .",
+  "style": "All"
+ },
+ {
+  "codex": "Invoke Arisen Flesh incantation codex",
+  "skill": "Necromancy",
+  "abilities": [
+   "Invoke Arisen Flesh"
+  ],
+  "tradeable": true,
+  "how": "An Invoke Arisen Flesh incantation codex is an item that can be read to unlock Invoke Arisen Flesh, an incantation used in the Necromancy skill. It is obtained as a drop from the Ghrazi Blood Knights boss encounter. The codex can only be read once, unlocking the incantation after a confirmation prompt and consuming the codex in the process.",
+  "style": "Necromancy"
+ }
+]
