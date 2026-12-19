@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-19T15:21:06.765Z",
+ "checked": "2026-12-19T15:26:24.124Z",
  "results": {
   "IJzerIriyin": "runepixels",
   "K UMA": "runepixels",
-  "The Bertimus": "failed: https://api.runepixels.com/api/v1/players/the%20bertimus -> 404 / hiscores 404",
+  "TheBertimus": "hiscores (Runepixels: https://api.runepixels.com/api/v1/players/thebertimus -> 404)",
   "Windwastaken": "runepixels"
  }
 }
