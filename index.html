@@ -196,7 +196,7 @@ footer p{margin:0 0 6px}
 .pc .nums span{font-size:13px;color:var(--mute)}
 .pc h4{margin:10px 0 4px;font:600 13px/1.3 Barlow,sans-serif;color:var(--mute)}
 .pc ol,.pc ul{margin:0 0 6px;padding-left:20px;font-size:15px}
-[data-del]{display:none!important}
+.site [data-del],.site #addForm,.in-claude #siteTeamNote{display:none!important}
 .pc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .gsec{margin-bottom:26px}
 .gsec h2{font-size:26px;margin-bottom:8px}
@@ -213,7 +213,8 @@ footer p{margin:0 0 6px}
 <div id="pTeam" hidden><section class="pane"><div class="wrap">
  <h1>Team</h1>
  <p class="lead2">Your Group Ironman team at a glance: for each player, what they should pick up next. Click "Open planner" to see the full quest list, lamp advice and training tips for that player.</p>
- <p class="lead2">To add or remove a teammate, edit <a href="https://github.com/Irianveensma/RS3-Planner/edit/main/team.json" target="_blank" rel="noopener">team.json on GitHub</a>. Their data arrives within a few minutes.</p>
+ <p class="lead2" id="siteTeamNote">To add or remove a teammate, edit <a href="https://github.com/Irianveensma/RS3-Planner/edit/main/team.json" target="_blank" rel="noopener">team.json on GitHub</a>. Their data arrives within a few minutes.</p>
+ <form class="addp" id="addForm"><input id="addName" placeholder="Add RS3 name" aria-label="RS3 name" autocomplete="off"><button class="btn" type="submit">Add</button></form>
  <p class="lead2" id="teamNote"></p>
  <div class="pgrid" id="teamGrid"><div class="sk"></div><div class="sk"></div></div>
 </div></section></div>
@@ -559,7 +560,16 @@ addEventListener("claude:export",e=>e.detail.setRows("#list",(window.__rows||[])
 
 staticIcons();
 Promise.all([fetch("data/quests.json").then(r=>r.json()),fetch("data/status.json?"+Date.now()).then(r=>r.json())]).then(([q,s])=>{Q=q;PL.me=s;ST=s;Q.forEach(x=>byName[x.n]=x);let p="me",t="quests";try{p=localStorage.getItem("rs3p")||"me";t=localStorage.getItem("rs3t")||"quests"}catch(e){}build();options();setTab(t);initDb(p)}).catch(()=>{$("list").innerHTML='<p class="empty">The quest data could not load. Try reopening the page.</p>'});
-async function initDb(want){
+const SITE=/github\.io$/.test(location.hostname)||(!window.claude&&!/claude/i.test(location.hostname));
+document.documentElement.classList.add(SITE?"site":"in-claude");
+async function initDbClaude(want){
+ try{const db=await window.claude?.use?.("db");if(!db){alertBox("Adding teammates only works when you are signed in to claude.ai.");return}dbRef=db;
+  db.collection("team").onSnapshot(sn=>{TEAM=sn.docs.map(d=>({id:d.id,...d.data()}));options();if(tab==="team")renderTeam()});
+  db.collection("players").onSnapshot(sn=>{sn.docs.forEach(d=>{const v=d.data();if(v&&v.levels)PL[d.id]=v});options();if(want&&want!=="me"&&PL[want]&&cur!==want){setPlayer(want)}if(tab==="team")renderTeam()});
+ }catch(e){alertBox("The team data could not load.")}
+}
+
+async function initDbSite(want){
  try{const [tm,pl]=await Promise.all([fetch("team.json?"+Date.now()).then(r=>r.json()),fetch("data/players.json?"+Date.now()).then(r=>r.json())]);
   TEAM=tm.team.map(n=>({id:slug(n),name:n}));
   for(const [k,v] of Object.entries(pl))if(v&&v.levels)PL[k]=v;
@@ -567,22 +577,42 @@ async function initDb(want){
  }catch(e){alertBox("The team data could not load.")}
 }
 
-let updTimer=null;const um=t=>{$("updMsg").textContent=t};
+function initDb(want){return SITE?initDbSite(want):initDbClaude(want)}
+const TRIG="trig_01BGpP9fgGU9pxNU5iuisorc";let updTimer=null;
+const um=t=>{$("updMsg").textContent=t};
+async function pollStatus(start,was){
+ if(Date.now()-start>10*60*1000){um("No new data yet. If you changed nothing in game since the last sync, the data stays the same.");$("updBtn").disabled=false;return}
+ try{const s=await fetch("data/status.json?"+Date.now()).then(r=>r.json());if(s.synced!==was){PL.me=s;if(cur==="me"){ST=s;build()}um("Updated just now.");$("updBtn").disabled=false;return}}catch(e){}
+ updTimer=setTimeout(()=>pollStatus(start,was),30000)}
+const updClaude=async()=>{
+ const b=$("updBtn");b.disabled=true;um("Starting the update...");
+ try{const m=await window.claude?.use?.("mcp");
+  if(!m){um("This button only works in the planner on claude.ai.");b.disabled=false;return}
+  await m.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIG,text:"Manual update from the planner's Update now button."});
+  um("Update started for you and your team. It takes about 3 to 5 minutes; this page refreshes by itself.");
+  clearTimeout(updTimer);pollStatus(Date.now(),PL.me&&PL.me.synced);
+ }catch(e){const c=e&&e.code;
+  um(c==="approval_required"||c==="consent_required"||c==="not_granted"?"Claude needs your OK to start the update. Allow it in the prompt on claude.ai, then click again.":c==="needs_reauth"||c==="server_not_connected"?"The Claude Code connection needs to be signed in again on claude.ai, then click again.":c==="rate_limited"?"Too many updates in a short time. Try again in a few minutes.":"The update could not start"+(c?` (${c})`:"")+". Try again later.");
+  b.disabled=false}
+};
+
 async function pollLog(start,was){
  if(Date.now()-start>12*60*1000){um("No new data yet. Check the run on GitHub, or reload the page later.");$("updBtn").disabled=false;return}
  try{const l=await fetch("data/log.json?"+Date.now()).then(r=>r.json());if(l.checked!==was){location.reload();return}}catch(e){}
  updTimer=setTimeout(()=>pollLog(start,was),30000)}
-$("updBtn").addEventListener("click",async()=>{
+const updSite=async()=>{
  let was=null;try{was=(await fetch("data/log.json?"+Date.now()).then(r=>r.json())).checked}catch(e){}
  window.open("https://github.com/Irianveensma/RS3-Planner/actions/workflows/sync.yml","_blank","noopener");
  $("updBtn").disabled=true;um("On GitHub, click \"Run workflow\" (you need to be signed in). This page reloads by itself when the new data is in, usually within 3 to 5 minutes.");
  clearTimeout(updTimer);pollLog(Date.now(),was);
-});
+};
+$("updBtn").addEventListener("click",()=>SITE?updSite():updClaude());
 $("tQuests").addEventListener("click",()=>setTab("quests"));$("tTeam").addEventListener("click",()=>setTab("team"));$("tGear").addEventListener("click",()=>setTab("gear"));
 $("who2").addEventListener("change",e=>setPlayer(e.target.value));
 $("teamGrid").addEventListener("click",async e=>{const g=e.target.closest("[data-gear]");if(g){setPlayer(g.dataset.gear);setTab("gear");return}const o=e.target.closest("[data-open]");if(o){setPlayer(o.dataset.open);setTab("quests");return}const d=e.target.closest("[data-del]");if(d&&dbRef){try{await dbRef.doc("team/"+d.dataset.del).delete();if(cur===d.dataset.del)setPlayer("me")}catch(err){alertBox("Removing failed.")}}});
 $("gearBody").addEventListener("click",e=>{const b=e.target.closest("[data-goq]");if(b){setTab("quests");go(b.dataset.goq)}});
 $("gearPick").addEventListener("click",e=>{const b=e.target.closest("[data-goq]");if(b){setTab("quests");go(b.dataset.goq)}});
+$("addForm").addEventListener("submit",async e=>{e.preventDefault();const n=$("addName").value.trim();if(!n)return;if(!dbRef){alertBox("Adding teammates only works when you are signed in to claude.ai.");return}if(!/^[A-Za-z0-9 _-]{1,12}$/.test(n)){alertBox("An RS3 name is at most 12 characters: letters, numbers, spaces, - or _.");return}try{await dbRef.doc("team/"+slug(n)).set({name:n,added:new Date().toISOString()});$("addName").value="";alertBox(`${n} has been added. The data arrives with the next sync.`)}catch(err){alertBox("Adding failed.")}});
 }
 </script>
 </body>
