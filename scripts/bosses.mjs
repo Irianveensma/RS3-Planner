@@ -80,3 +80,8 @@ const nd = await download(dropUrls, "icons/drops", f => slug(f.replace(/\.png$/,
 for (const b of bosses) { b.icon = fs.existsSync(`icons/bosses/${b.slug}.png`); delete b.img; }
 fs.writeFileSync("data/bosses.json", JSON.stringify(bosses, null, 1));
 console.log(`boss pictures: ${nb} of ${bossFiles.length}, drop icons: ${nd} of ${drops.length}`);
+
+// One file with every boss picture and drop icon as data URLs, for the Claude version of the planner (artifact file limit)
+const pack = { bosses: {}, drops: {} };
+for (const dir of ["bosses", "drops"]) for (const f of fs.readdirSync("icons/" + dir)) if (f.endsWith(".png")) pack[dir][f.slice(0, -4)] = "data:image/png;base64," + fs.readFileSync(`icons/${dir}/${f}`).toString("base64");
+fs.writeFileSync("data/boss_icons.json", JSON.stringify(pack));

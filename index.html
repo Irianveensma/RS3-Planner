@@ -780,7 +780,9 @@ function renderRev(){
 }
 // Bosses (data/bosses.json, made by scripts/bosses.mjs). Kill counts: this browser, plus one db doc per player and boss in Claude (kc/<player>/items/<slug>)
 let BS=null,bsLoad=null,KC={},kcUnsub=[];
-function loadBoss(){if(bsLoad)return bsLoad;bsLoad=fetch("data/bosses.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{BS=b}).catch(()=>{bsLoad=null;throw 0});return bsLoad}
+// In Claude the boss pictures and drop icons come from one file (data/boss_icons.json), to stay under the artifact's file limit; on the website they are separate files
+let BI=null;const bIcon=(dir,sl)=>BI?((BI[dir]||{})[sl]||""):`icons/${dir}/${sl}.png`;
+function loadBoss(){if(bsLoad)return bsLoad;bsLoad=(SITE?Promise.resolve():fetch("data/boss_icons.json").then(r=>r.ok?r.json():null).then(j=>{BI=j}).catch(()=>{})).then(()=>fetch("data/bosses.json")).then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{BS=b}).catch(()=>{bsLoad=null;throw 0});return bsLoad}
 const teamKeys=()=>["me",...TEAM.map(t=>t.id)].filter(k=>PL[k]&&PL[k].levels);
 let KCB={};fetch("data/kc.json?"+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{KCB=j||{};for(const [k,v] of Object.entries(KCB)){const m=KC[k]||(KC[k]={});for(const [b,n] of Object.entries(v.kc||{}))if(!(b in m))m[b]=n}if(tab==="boss"&&BS&&!document.activeElement.matches("[data-kc]"))renderBoss()}).catch(()=>{});
 function loadKC(){try{KC=JSON.parse(localStorage.getItem("rs3kc")||"{}")}catch(e){KC={}}
@@ -805,8 +807,8 @@ function renderBoss(){
  const everyone=rows.filter(r=>r.n===keys.length&&r.b.tier!=="Free tier").length;
  const almost=rows.filter(r=>r.n<keys.length&&r.n>0).sort((a,b)=>a.missN-b.missN).slice(0,3);
  $("bossTop").innerHTML=`<div class="pick"><h3>For the group</h3><p style="margin:0 0 6px">The whole team can already fight <b>${everyone}</b> bosses (not counting free-to-play ones).</p>${(t=>t?`<p style="margin:0 0 6px">Kills logged: ${t}.</p>`:"")(keys.map(k=>[nm(k),Object.values(KC[k]||{}).reduce((x,y)=>x+(+y||0),0)]).filter(x=>x[1]).map(([n,v])=>`${esc(n)} <b>${v.toLocaleString("en-GB")}</b>`).join(", "))}${almost.length?`<ul>${almost.map(r=>`<li><b>${esc(r.b.name)}</b>: ${r.acc.filter(([,a])=>!a.ok).map(([k,a])=>`${esc(nm(k))} needs ${esc(a.miss.join(", "))}`).join("; ")}</li>`).join("")}</ul>`:""}</div>`;
- const dropIcon=d=>`<img class="gi" src="icons/drops/${islug(d)}.png" width="32" height="32" alt="" title="${esc(d)}" loading="lazy" decoding="async" data-sl="Other">`;
- $("bossBody").innerHTML=`<div class="bcards">${L.map(({b,acc})=>`<article class="bc"><div class="bh">${b.icon?`<img class="bimg" src="icons/bosses/${b.slug}.png" alt="" loading="lazy" decoding="async">`:""}<div><h2>${esc(b.name)}</h2><p class="gm">${esc(b.tier)} · ${esc(b.type)}${b.level?" · level "+esc(b.level):""}</p></div></div>
+ const dropIcon=d=>`<img class="gi" src="${bIcon("drops",islug(d))}" width="32" height="32" alt="" title="${esc(d)}" loading="lazy" decoding="async" data-sl="Other">`;
+ $("bossBody").innerHTML=`<div class="bcards">${L.map(({b,acc})=>`<article class="bc"><div class="bh">${b.icon?`<img class="bimg" src="${bIcon("bosses",b.slug)}" alt="" loading="lazy" decoding="async">`:""}<div><h2>${esc(b.name)}</h2><p class="gm">${esc(b.tier)} · ${esc(b.type)}${b.level?" · level "+esc(b.level):""}</p></div></div>
   ${b.req.length?`<ul class="breq">${b.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="breq0">No quest or level requirements.</p>`}
   <ul class="bteam">${acc.map(([k,a])=>`<li class="${a.ok?a.unknown?"unk":"yes":"no"}"><span class="bn">${esc(nm(k))}</span><span class="bs">${a.ok?a.unknown?"Can go (quests not visible)":"Can go":"Needs "+esc(a.miss.join(", "))}</span><label class="bkc">KC <input type="number" min="0" inputmode="numeric" data-kc="${esc(k)}" data-b="${esc(b.slug)}" value="${(KC[k]&&KC[k][b.slug])||""}" placeholder="0" aria-label="${esc(nm(k))} kill count for ${esc(b.name)}"></label></li>`).join("")}</ul>
   ${b.rewards.length?`<div class="bdrops">${b.rewards.map(dropIcon).join("")}<span>${esc(b.rewards.join(", "))}</span></div>`:""}
