@@ -22,7 +22,7 @@ jobs:
       - run: node scripts/revbars.mjs
       - name: Commit if changed
         run: |
-          git add data/revbars.json data/abilities.json icons/abilities
+          git add data/revbars.json data/abilities.json data/codices.json icons/abilities
           if ! git diff --cached --quiet; then
             git config user.name "rs3-planner sync"
             git config user.email "actions@users.noreply.github.com"

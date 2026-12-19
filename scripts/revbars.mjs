@@ -1,6 +1,7 @@
 // Pulls recommended Revolution bars from the RuneScape Wiki into data/revbars.json, plus the ability icons (60px)
 // into icons/abilities/ (index in data/abilities.json). Run by .github/workflows/revbars.yml.
 // Output: [{sit, style, weapon, label, intro, abilities: ["name" or "" for an empty slot], revolution: N, notes: [...]}]
+// Also data/codices.json: every ability codex from the wiki's "Ability codex" page, with where to get it.
 import fs from "node:fs";
 
 const API = "https://runescape.wiki/api.php";
@@ -21,7 +22,8 @@ const wikitext = async page => (await api({ action: "parse", prop: "wikitext", r
 // Wiki markup to plain text
 const clean = s => s
   .replace(/\[\[File:[^\]]*\]\]/gi, "")
-  .replace(/\{\{(?:plink|ilink|pilink)\|([^|}]+)[^}]*\}\}/gi, "$1")
+  .replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, "")
+  .replace(/\{\{(?:plink|ilink|pilink|plinkt|plinkp|ability link|spell)\|\s*([^|}]+)[^}]*\}\}/gi, "$1")
   .replace(/\{\{skillreq\|([^|}]+)\|([^|}]+)[^}]*\}\}/gi, "$2 $1")
   .replace(/\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g, "$1")
   .replace(/\{\{[^}]*\}\}/g, "").replace(/'''?/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
@@ -75,12 +77,43 @@ bars = bars.filter(b => b.style && b.abilities.some(Boolean));
 for (const b of bars) if (b.sit === "Levelling") b.label = b.label.replace(/, your (.*?)bar should look like this/i, (m, k) => k ? ` (${k.trim()})` : "").replace(/^At level/, "Level");
 console.log("bars:", bars.length, Object.entries(bars.reduce((a, b) => (a[b.sit + "/" + b.style] = (a[b.sit + "/" + b.style] || 0) + 1, a), {})).map(x => x.join(" ")).join(", "));
 
+// Ability codices: the table on the wiki's "Ability codex" page (codex, skill, abilities, price), then each codex page for where to get it
+const codexText = await wikitext("Ability codex");
+const tbl = codexText.slice(codexText.indexOf("{|"), codexText.lastIndexOf("|}"));
+const codices = []; let lastSkill = "";
+for (const r of tbl.split(/\n\|-\s*\n/).slice(1)) {
+  const cells = r.split("\n").filter(l => l.startsWith("|")).map(l => l.replace(/^\|\s*/, "").replace(/^[a-z-]+="[^"]*"\s*\|\s*/i, "").replace(/^rowspan="\d+"\s*\|\s*/i, ""));
+  const codex = ((cells[0] || "").match(/\{\{plinkt\|([^}|]+)/) || [])[1];
+  if (!codex) continue;
+  if (cells.length >= 4) {
+    lastSkill = clean(cells[1]);
+    const abilities = [...cells[2].matchAll(/\{\{(?:ability link|spell)\|\s*([^}|]+)/gi)].map(m => m[1].trim());
+    codices.push({ codex: codex.trim(), skill: lastSkill, abilities, tradeable: !/Untradeable/i.test(cells[3]) });
+  } else { const prev = codices[codices.length - 1]; if (prev && !/Untradeable/i.test(cells[cells.length - 1])) { prev.tradeable = true; prev.geCodex = codex.trim(); } }
+}
+// Teleport scrolls, the choose-one Mazcab codex (its codices are listed one by one) and the knockback toggle are left out
+const keep = codices.filter(c => c.skill !== "Spell" && !/^Mazcab ability codex$|^Scare Tactics$/i.test(c.codex));
+for (let i = 0; i < keep.length; i += 50) {
+  const d = await api({ action: "query", prop: "revisions", rvprop: "content", rvslots: "main", redirects: "1", titles: keep.slice(i, i + 50).map(c => c.codex).join("|") });
+  const back = {}; for (const c of keep.slice(i, i + 50)) back[c.codex] = c;
+  for (const x of [...(d.query.normalized || []), ...(d.query.redirects || [])]) back[x.to] = back[x.from];
+  for (const p of d.query.pages) {
+    const c = back[p.title]; if (!c || !p.revisions) continue;
+    const lines = p.revisions[0].slots.main.content.split("\n").filter(l => /^[A-Z'\[]/.test(l) && !/^\{\{|^\[\[File|^\[\[Category|^==/.test(l));
+    c.how = clean(lines.slice(0, 2).join(" ")).split(/(?<=\.)\s+/).slice(0, 3).join(" ");
+  }
+}
+const codexStyle = s => /Attack|Strength/.test(s) ? "Melee" : ["Ranged", "Magic", "Necromancy"].includes(s) ? s : "All";
+for (const c of keep) c.style = codexStyle(c.skill);
+fs.writeFileSync("data/codices.json", JSON.stringify(keep, null, 1));
+console.log("codices:", keep.length);
+
 // Ability icons: File:<ability>.png, as a 60px thumbnail so all icons are the same size
 // Extra icons for the keybind block on the page: mobility, defensives, taunt and prayers
 const EXTRA = ["Bladed Dive", "Surge", "Escape", "Provoke", "Freedom", "Resonance", "Devotion", "Soul Split",
   "Sorrow", "Ruination", "Anguish", "Desolation", "Torment", "Affliction", "Turmoil", "Malevolence",
   "Deflect Melee", "Deflect Magic", "Deflect Ranged", "Deflect Necromancy"];
-const names = [...new Set([...bars.flatMap(b => b.abilities), ...EXTRA].filter(Boolean))];
+const names = [...new Set([...bars.flatMap(b => b.abilities), ...EXTRA, ...keep.flatMap(c => c.abilities), ...keep.map(c => c.codex)].filter(Boolean))];
 const files = {};
 for (let i = 0; i < names.length; i += 50) {
   const batch = names.slice(i, i + 50), titles = batch.map(n => "File:" + n + ".png");
