@@ -1183,5 +1183,47 @@
   ],
   "release": "20 November 2023 |}",
   "icon": true
+ },
+ {
+  "name": "Croesus",
+  "slug": "croesus",
+  "level": "6000",
+  "tier": "High tier",
+  "type": "Solo or group, skilling boss",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Cryptbloom armour",
+   "Sana's fyrtorch",
+   "Tagga's corehammer",
+   "Seed bag",
+   "Scripture of Bik"
+  ],
+  "release": "27 September 2021",
+  "icon": true
+ },
+ {
+  "name": "The Gate of Elidinis",
+  "slug": "the_gate_of_elidinis",
+  "level": "650",
+  "tier": "Mid tier",
+  "type": "Solo or group, skilling boss",
+  "quests": [
+   "Ode of the Devourer"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Ode of the Devourer"
+  ],
+  "rewards": [
+   "Runic attuner",
+   "Memory dowser",
+   "Scripture of Elidinis",
+   "Latent Offering",
+   "Eclipsed Soul prayer codex"
+  ],
+  "release": "16 September 2024 |}",
+  "icon": true
  }
 ]
