@@ -1,0 +1,1048 @@
+[
+ {
+  "sit": "Bossing",
+  "style": "Melee",
+  "weapon": "Dual-wield melee",
+  "label": "Revolution++",
+  "intro": "",
+  "abilities": [
+   "Berserk",
+   "Meteor Strike",
+   "Chaos Roar",
+   "Overpower",
+   "Rend",
+   "Dismember",
+   "Flurry",
+   "Adaptive Strike",
+   "Greater Fury",
+   "Assault"
+  ],
+  "revolution": 10,
+  "notes": [
+   "Replace Greater Fury with Fury if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "Bossing",
+  "style": "Melee",
+  "weapon": "Dual-wield melee",
+  "label": "Manual bar for endgame PvM",
+  "intro": "",
+  "abilities": [
+   "Rend",
+   "Adaptive Strike",
+   "Greater Fury",
+   "Punish",
+   "Attack (ability)",
+   "Berserk",
+   "Overpower",
+   "Meteor Strike",
+   "Chaos Roar",
+   "Flurry",
+   "Dismember",
+   "Assault"
+  ],
+  "revolution": 5,
+  "notes": [
+   "Important: Set revolution size to 5, and keybind the extra abilities.",
+   "Replace Greater Fury with Fury if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "Bossing",
+  "style": "Melee",
+  "weapon": "Two-handed melee",
+  "label": "Revolution++",
+  "intro": "",
+  "abilities": [
+   "Berserk",
+   "Meteor Strike",
+   "Chaos Roar",
+   "Overpower",
+   "Rend",
+   "Dismember",
+   "Hurricane",
+   "Adaptive Strike",
+   "Greater Fury",
+   "Assault"
+  ],
+  "revolution": 10,
+  "notes": [
+   "Replace Greater Fury with Fury if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "Bossing",
+  "style": "Melee",
+  "weapon": "Two-handed melee",
+  "label": "Manual bar for endgame PvM",
+  "intro": "",
+  "abilities": [
+   "Rend",
+   "Adaptive Strike",
+   "Greater Fury",
+   "Punish",
+   "Attack (ability)",
+   "Berserk",
+   "Overpower",
+   "Meteor Strike",
+   "Chaos Roar",
+   "Hurricane",
+   "Dismember",
+   "Assault"
+  ],
+  "revolution": 5,
+  "notes": [
+   "Important: Set revolution size to 5, and keybind the extra abilities.",
+   "Replace Greater Fury with Fury if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "Bossing",
+  "style": "Ranged",
+  "weapon": "",
+  "label": "Revolution++",
+  "intro": "These work with bows and crossbows.",
+  "abilities": [
+   "Greater Death's Swiftness",
+   "Greater Ricochet",
+   "Sacrifice",
+   "Imbue: Shadows",
+   "Shadow Tendrils",
+   "Galeshot",
+   "Rapid Fire",
+   "Deadshot",
+   "Snap Shot",
+   "Piercing Shot"
+  ],
+  "revolution": 10,
+  "notes": [
+   "Replace Greater Death's Swiftness with Death's Swiftness if the greater version is not yet unlocked.",
+   "Replace Greater Ricochet with Ricochet if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "Bossing",
+  "style": "Ranged",
+  "weapon": "",
+  "label": "Manual bar for endgame PvM",
+  "intro": "These work with bows and crossbows.",
+  "abilities": [
+   "Greater Ricochet",
+   "Piercing Shot",
+   "Ranged (ability)",
+   "Greater Death's Swiftness",
+   "Deadshot",
+   "Rapid Fire",
+   "Snap Shot",
+   "Galeshot",
+   "Imbue: Shadows",
+   "Shadow Tendrils"
+  ],
+  "revolution": 3,
+  "notes": [
+   "Important: Set revolution size to 3, and keybind the extra abilities.",
+   "Replace Greater Death's Swiftness with Death's Swiftness if the greater version is not yet unlocked.",
+   "Replace Greater Ricochet with Ricochet if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "Bossing",
+  "style": "Magic",
+  "weapon": "",
+  "label": "Revolution++",
+  "intro": "These work with staff and wand/orb setups.",
+  "abilities": [
+   "Greater Sunshine",
+   "Tsunami",
+   "Greater Concentrated Blast",
+   "Asphyxiate",
+   "Combust",
+   "Omnipower",
+   "Smoke Tendrils",
+   "Greater Sonic Wave",
+   "Wild Magic",
+   "Dragon Breath"
+  ],
+  "revolution": 10,
+  "notes": [
+   "Replace Greater Sunshine with Sunshine if the greater version is not yet unlocked.",
+   "Replace Greater Concentrated Blast with Concentrated Blast if the greater version is not yet unlocked.",
+   "Replace Greater Sonic Wave with sonic Wave if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "Bossing",
+  "style": "Magic",
+  "weapon": "",
+  "label": "Manual bar for endgame PvM",
+  "intro": "These work with staff and wand/orb setups.",
+  "abilities": [
+   "Greater Concentrated Blast",
+   "Dragon Breath",
+   "Magic (ability)",
+   "Greater Sonic Wave",
+   "Combust",
+   "Greater Sunshine",
+   "Tsunami",
+   "Omnipower",
+   "Asphyxiate",
+   "Smoke Tendrils",
+   "Wild Magic",
+   "Corruption Blast"
+  ],
+  "revolution": 5,
+  "notes": [
+   "Important: Set revolution size to 5, and keybind the extra abilities.",
+   "Replace Greater Sunshine with Sunshine if the greater version is not yet unlocked.",
+   "Replace Greater Concentrated Blast with Concentrated Blast if the greater version is not yet unlocked.",
+   "Replace Greater Sonic Wave with sonic Wave if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "Bossing",
+  "style": "Necromancy",
+  "weapon": "",
+  "label": "Revolution++",
+  "intro": "",
+  "abilities": [
+   "Conjure Undead Army",
+   "Death Skulls",
+   "Conjure Vengeful Ghost",
+   "Living Death",
+   "Soul Sap",
+   "Conjure Skeleton Warrior",
+   "Touch of Death",
+   "Sacrifice",
+   "Volley of Souls",
+   "Finger of Death",
+   "Bloat"
+  ],
+  "revolution": 11,
+  "notes": [
+   "Ensure that Conjure Undead Army has at least Conjure Skeleton Warrior, Conjure Vengeful Ghost, and Conjure Putrid Zombie selected.",
+   "Conjure Phantom Guardian is not required but useful when tackling more difficult encounters."
+  ]
+ },
+ {
+  "sit": "Bossing",
+  "style": "Necromancy",
+  "weapon": "",
+  "label": "Manual bar for endgame PvM",
+  "intro": "",
+  "abilities": [
+   "Conjure Undead Army",
+   "Soul Sap",
+   "Touch of Death",
+   "Necromancy (ability)",
+   "Split Soul",
+   "Death Skulls",
+   "Living Death",
+   "Finger of Death",
+   "Volley of Souls",
+   "Bloat",
+   "Spectral Scythe",
+   "Command Vengeful Ghost",
+   "Command Skeleton Warrior"
+  ],
+  "revolution": 4,
+  "notes": [
+   "Important: Set revolution size to 4, and keybind the extra abilities."
+  ]
+ },
+ {
+  "sit": "AoE",
+  "style": "Melee",
+  "weapon": "",
+  "label": "Two-handed melee (higher damage)",
+  "intro": "",
+  "abilities": [
+   "Chaos Roar",
+   "Meteor Strike",
+   "Hurricane",
+   "Adaptive Strike",
+   "Berserk",
+   "Overpower",
+   "Greater Fury",
+   "Rend",
+   "Sacrifice",
+   "Assault"
+  ],
+  "revolution": 10,
+  "notes": [
+   "Omit Chaos Roar if not owned.",
+   "Replace Greater Fury with Fury if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "AoE",
+  "style": "Melee",
+  "weapon": "",
+  "label": "Two-handed melee (higher healing)",
+  "intro": "",
+  "abilities": [
+   "Chaos Roar",
+   "Meteor Strike",
+   "Hurricane",
+   "Sacrifice",
+   "Adaptive Strike",
+   "Berserk",
+   "Overpower",
+   "Greater Fury",
+   "Rend",
+   "Assault"
+  ],
+  "revolution": 10,
+  "notes": [
+   "Omit Chaos Roar if not owned.",
+   "Replace Greater Fury with Fury if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "AoE",
+  "style": "Ranged",
+  "weapon": "",
+  "label": "Revolution++",
+  "intro": "",
+  "abilities": [
+   "Imbue: Shadows",
+   "Greater Death's Swiftness",
+   "Corruption Shot",
+   "Bombardment",
+   "Greater Ricochet",
+   "Galeshot",
+   "Sacrifice",
+   "Piercing Shot",
+   "Binding Shot"
+  ],
+  "revolution": 9,
+  "notes": [
+   "Replace Greater Death's Swiftness with Death's Swiftness if the greater version is not yet unlocked.",
+   "Replace Greater Ricochet with Ricochet if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "AoE",
+  "style": "Magic",
+  "weapon": "",
+  "label": "For staves and wands/orbs",
+  "intro": "",
+  "abilities": [
+   "Greater Sunshine",
+   "Tsunami",
+   "Greater Chain",
+   "Omnipower",
+   "Magma Tempest",
+   "Corruption Blast",
+   "Greater Concentrated Blast",
+   "Dragon Breath",
+   "Wild Magic"
+  ],
+  "revolution": 9,
+  "notes": [
+   "Omit Magma Tempest if not owned",
+   "Omit Corruption Blast if not owned",
+   "Replace Greater Sunshine with sunshine if the greater version is not yet unlocked.",
+   "Replace Greater Chain with Chain if the greater version is not yet unlocked.",
+   "Replace Greater Concentrated Blast with Concentrated Blast if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "AoE",
+  "style": "Necromancy",
+  "weapon": "",
+  "label": "Low hourly cost without conjures (Optimal for enemies with >10K life points)",
+  "intro": "",
+  "abilities": [
+   "Blood Siphon",
+   "Spectral Scythe",
+   "Volley of Souls",
+   "Touch of Death",
+   "Finger of Death",
+   "Soul Sap",
+   "Sacrifice",
+   "Necromancy (ability)"
+  ],
+  "revolution": 8,
+  "notes": [
+   "Spectral Scythe is main damage source, along with Volley of Souls used with the Zorgoth's soul ring",
+   "This bar is optimal for killing Abyssal savages or harder enemies",
+   "Healing is prioritised with Blood Siphon kept as the first ability"
+  ]
+ },
+ {
+  "sit": "AoE",
+  "style": "Necromancy",
+  "weapon": "",
+  "label": "Low hourly cost without conjures (Optimal for enemies with <10K life points)",
+  "intro": "",
+  "abilities": [
+   "Spectral Scythe",
+   "Soul Strike",
+   "Touch of Death",
+   "Finger of Death",
+   "Soul Sap",
+   "Necromancy (ability)",
+   "Blood Siphon",
+   "Sacrifice"
+  ],
+  "revolution": 8,
+  "notes": [
+   "Spectral Scythe is main damage source, along with Soul Strike used with the Zorgoth's soul ring",
+   "This bar is optimal for killing Abyssal demons or similar tier monsters along with Aggression potions",
+   "Damage output is prioritised, while optimising on soul usage by using Soul Strike rather than Volley of Souls due to the enemy's low life points"
+  ]
+ },
+ {
+  "sit": "AoE",
+  "style": "Necromancy",
+  "weapon": "",
+  "label": "High hourly cost with conjures",
+  "intro": "",
+  "abilities": [
+   "Conjure Undead Army",
+   "Conjure Putrid Zombie",
+   "Death Skulls",
+   "Touch of Death",
+   "Spectral Scythe",
+   "Soul Sap",
+   "Soul Strike",
+   "Blood Siphon",
+   "Finger of Death"
+  ],
+  "revolution": 9,
+  "notes": [
+   "Spectral Scythe is the main damage source, alongside Finger of Death as a supportive damage source. Soul Strike is three times more effective since you'll have more stacks, and Sacrifice builds extra adrenaline for more casts of Spectral Scythe.",
+   "Death Skulls & Blood Siphon will very rarely activate. Finger of Death will only take effect with Necrosis stacks, and Blood Siphon works on cooldown.",
+   "Ensure that Conjure Undead Army has at least Conjure Skeleton Warrior, Conjure Vengeful Ghost, and Conjure Putrid Zombie selected.",
+   "Conjure Phantom Guardian is not required but useful when tackling more difficult encounters."
+  ]
+ },
+ {
+  "sit": "AFK",
+  "style": "Melee",
+  "weapon": "Two-handed melee",
+  "label": "Revolution++",
+  "intro": "",
+  "abilities": [
+   "Meteor Strike",
+   "Hurricane",
+   "Adaptive Strike",
+   "Tuska's Wrath",
+   "Dismember",
+   "Sacrifice",
+   "Devotion",
+   "Berserk",
+   "Assault"
+  ],
+  "revolution": 9,
+  "notes": []
+ },
+ {
+  "sit": "AFK",
+  "style": "Ranged",
+  "weapon": "",
+  "label": "Revolution++",
+  "intro": "Using Corruption Shot will increase experience per hour by up to 30%.",
+  "abilities": [
+   "Corruption Shot",
+   "Ricochet",
+   "Death's Swiftness",
+   "Bombardment",
+   "Snap Shot",
+   "Rapid Fire",
+   "Piercing Shot",
+   "Sacrifice",
+   "Snipe"
+  ],
+  "revolution": 9,
+  "notes": []
+ },
+ {
+  "sit": "AFK",
+  "style": "Ranged",
+  "weapon": "",
+  "label": "Revolution++",
+  "intro": "Using Corruption Shot will increase experience per hour by up to 30%.",
+  "abilities": [
+   "Greater Death's Swiftness",
+   "Greater Ricochet",
+   "Sacrifice",
+   "Imbue: Shadows",
+   "Shadow Tendrils",
+   "Galeshot",
+   "Rapid Fire",
+   "Deadshot",
+   "Snap Shot",
+   "Piercing Shot"
+  ],
+  "revolution": 10,
+  "notes": [
+   "Replace Greater Death's Swiftness with Death's Swiftness if the greater version is not yet unlocked.",
+   "Replace Greater Ricochet with Ricochet if the greater version is not yet unlocked."
+  ]
+ },
+ {
+  "sit": "AFK",
+  "style": "Magic",
+  "weapon": "",
+  "label": "Revolution++",
+  "intro": "Using Corruption Blast will increase experience per hour by up to 30%.",
+  "abilities": [
+   "Corruption Blast",
+   "Chain",
+   "Dragon Breath",
+   "Sunshine",
+   "Wild Magic",
+   "Asphyxiate",
+   "Sonic Wave",
+   "Impact",
+   "Combust"
+  ],
+  "revolution": 9,
+  "notes": []
+ },
+ {
+  "sit": "AFK",
+  "style": "Necromancy",
+  "weapon": "",
+  "label": "Revolution++",
+  "intro": "",
+  "abilities": [
+   "Spectral Scythe",
+   "Soul Strike",
+   "Soul Sap",
+   "Blood Siphon",
+   "Bloat"
+  ],
+  "revolution": 5,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Necromancy",
+  "weapon": "Levels 1–20",
+  "label": "Level 20 Necromancy",
+  "intro": "",
+  "abilities": [
+   "",
+   "Conjure Skeleton Warrior",
+   "Touch of Death",
+   "Finger of Death"
+  ],
+  "revolution": 5,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Necromancy",
+  "weapon": "Levels 20–50",
+  "label": "Level 50 Necromancy",
+  "intro": "Single target",
+  "abilities": [
+   "",
+   "Conjure Skeleton Warrior",
+   "Touch of Death",
+   "Finger of Death",
+   "Bloat"
+  ],
+  "revolution": 5,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Necromancy",
+  "weapon": "Levels 20–50",
+  "label": "Level 50 Necromancy",
+  "intro": "Single target",
+  "abilities": [
+   "Blood Siphon",
+   "Conjure Skeleton Warrior",
+   "Touch of Death",
+   "Finger of Death",
+   "Bloat"
+  ],
+  "revolution": 5,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Necromancy",
+  "weapon": "Levels 50–70 (single target)",
+  "label": "Level 50 Necromancy",
+  "intro": "Single Target",
+  "abilities": [
+   "",
+   "Conjure Skeleton Warrior",
+   "",
+   "Touch of Death",
+   "Finger of Death",
+   "Bloat"
+  ],
+  "revolution": 10,
+  "notes": [
+   "At level 52 Necromancy, you gain the ability to have two conjures at once. Add to position 1.",
+   "At level 54 Necromancy, add to position 3.",
+   "At level 60 Necromancy, you should unlock the ability to command your ghost from the talent tree.",
+   "At level 66 Necromancy, add to position 7."
+  ]
+ },
+ {
+  "sit": "Levelling",
+  "style": "Necromancy",
+  "weapon": "Levels 50–70 (single target)",
+  "label": "Level 70 Necromancy (single target)",
+  "intro": "Single Target",
+  "abilities": [
+   "Conjure Vengeful Ghost",
+   "Conjure Skeleton Warrior",
+   "Soul Sap",
+   "Touch of Death",
+   "Finger of Death",
+   "Bloat",
+   "Volley of Souls"
+  ],
+  "revolution": 10,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Necromancy",
+  "weapon": "Levels 50–70 (multiple targets)",
+  "label": "Level 50 Necromancy",
+  "intro": "Multiple targets",
+  "abilities": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Blood Siphon",
+   "Conjure Skeleton Warrior",
+   "Touch of Death",
+   "Finger of Death",
+   "Bloat"
+  ],
+  "revolution": 10,
+  "notes": [
+   "At level 52 Necromancy, you gain the ability to have two conjures at once. You should:",
+   "Add to position 1.",
+   "Add to position 2.",
+   "Move to position 7 and remove .",
+   "At level 54 Necromancy, add to position 4 and to position 5.",
+   "At level 60 Necromancy, you should unlock the ability to command your ghost and zombie from the talent tree.",
+   "At level 62 Necromancy, you should unlock the talent from the talent tree and add it to your bar on position 6.",
+   "At level 66 Necromancy, add to position 3.",
+   "At level 70 Necromancy, you should unlock the talent from the talent tree, which will add a secondary cast to your ability."
+  ]
+ },
+ {
+  "sit": "Levelling",
+  "style": "Necromancy",
+  "weapon": "Levels 50–70 (multiple targets)",
+  "label": "Level 70 Necromancy (multi-target)",
+  "intro": "Multiple targets",
+  "abilities": [
+   "Conjure Vengeful Ghost",
+   "Conjure Putrid Zombie",
+   "Death Skulls",
+   "Soul Strike",
+   "Soul Sap",
+   "Spectral Scythe",
+   "Blood Siphon",
+   "Touch of Death",
+   "Finger of Death",
+   "Bloat"
+  ],
+  "revolution": 10,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Magic",
+  "weapon": "Levels 1–20",
+  "label": "Level 20 Magic",
+  "intro": "",
+  "abilities": [
+   "",
+   "",
+   "Sonic Wave",
+   "Omnipower",
+   "",
+   "",
+   "",
+   "",
+   "Dragon Breath",
+   "",
+   "Wild Magic"
+  ],
+  "revolution": 11,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Magic",
+  "weapon": "Levels 20–50",
+  "label": "Level 50 Magic",
+  "intro": "",
+  "abilities": [
+   "",
+   "",
+   "Sonic Wave",
+   "Omnipower",
+   "",
+   "Combust",
+   "",
+   "",
+   "Dragon Breath",
+   "",
+   "Wild Magic"
+  ],
+  "revolution": 11,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Magic",
+  "weapon": "Levels 50–76 (single target)",
+  "label": "Level 76 Magic (single target)",
+  "intro": "Single Target",
+  "abilities": [
+   "Sunshine",
+   "Asphyxiate",
+   "Concentrated Blast",
+   "Omnipower",
+   "",
+   "Combust",
+   "",
+   "Sonic Wave",
+   "Dragon Breath",
+   "Chain",
+   "Wild Magic"
+  ],
+  "revolution": 11,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Magic",
+  "weapon": "Levels 50–76 (multiple targets)",
+  "label": "Level 76 Magic (multi-target)",
+  "intro": "Multiple targets",
+  "abilities": [
+   "Sunshine",
+   "Dragon Breath",
+   "Chain",
+   "Omnipower",
+   "",
+   "Concentrated Blast",
+   "Asphyxiate",
+   "Sonic Wave",
+   "",
+   "Combust",
+   "Wild Magic"
+  ],
+  "revolution": 11,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Melee",
+  "weapon": "Levels 1–20",
+  "label": "Level 20 Attack",
+  "intro": "",
+  "abilities": [
+   "",
+   "Rend",
+   "",
+   "",
+   "",
+   "Overpower",
+   "",
+   "",
+   "",
+   "",
+   "Adaptive Strike",
+   "Assault"
+  ],
+  "revolution": 12,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Melee",
+  "weapon": "Multi-target / 2-handed",
+  "label": "Level 20 Attack",
+  "intro": "",
+  "abilities": [
+   "",
+   "Overpower",
+   "",
+   "",
+   "Adaptive Strike",
+   "",
+   "Rend",
+   "",
+   "",
+   "",
+   "",
+   "Assault"
+  ],
+  "revolution": 12,
+  "notes": [
+   "At level 21 Attack, add to position 6.",
+   "At level 37 Attack, add to position 4."
+  ]
+ },
+ {
+  "sit": "Levelling",
+  "style": "Melee",
+  "weapon": "Multi-target / 2-handed",
+  "label": "Level 50 Attack",
+  "intro": "",
+  "abilities": [
+   "",
+   "Overpower",
+   "",
+   "Hurricane",
+   "Adaptive Strike",
+   "Fury",
+   "Rend",
+   "",
+   "",
+   "",
+   "",
+   "Assault"
+  ],
+  "revolution": 12,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Melee",
+  "weapon": "Single target / 2-handed",
+  "label": "Level 50 Attack",
+  "intro": "",
+  "abilities": [
+   "",
+   "Rend",
+   "",
+   "",
+   "",
+   "Overpower",
+   "Fury",
+   "Hurricane",
+   "Dismember",
+   "Punish",
+   "Adaptive Strike",
+   "Assault"
+  ],
+  "revolution": 12,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Melee",
+  "weapon": "Single target / Dual wielding",
+  "label": "Level 20 Attack",
+  "intro": "",
+  "abilities": [
+   "",
+   "Rend",
+   "",
+   "",
+   "Overpower",
+   "",
+   "",
+   "",
+   "Adaptive Strike",
+   "",
+   "Assault"
+  ],
+  "revolution": 12,
+  "notes": [
+   "At level 21 Attack, add to position 6.",
+   "At level 31 Attack, you unlock , but don't add it to your bar.",
+   "At level 45 Attack, add to position 4.",
+   "At level 50 Attack, add to position 7."
+  ]
+ },
+ {
+  "sit": "Levelling",
+  "style": "Melee",
+  "weapon": "Single target / Dual wielding",
+  "label": "Level 50 Attack",
+  "intro": "",
+  "abilities": [
+   "",
+   "Rend",
+   "",
+   "Flurry",
+   "Overpower",
+   "Fury",
+   "Dismember",
+   "",
+   "Adaptive Strike",
+   "",
+   "",
+   "Assault"
+  ],
+  "revolution": 12,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Melee",
+  "weapon": "Levels 50–76",
+  "label": "Level 76 Attack",
+  "intro": "Single-target / 2-handed",
+  "abilities": [
+   "",
+   "Rend",
+   "",
+   "Berserk",
+   "Pulverise",
+   "Overpower",
+   "Fury",
+   "Hurricane",
+   "Dismember",
+   "Punish",
+   "Adaptive Strike",
+   "Assault"
+  ],
+  "revolution": 12,
+  "notes": [
+   "At level 60 Attack, add to position 8.",
+   "At level 65 Attack, you unlock , but it does not work with Revolution.",
+   "At level 60 Attack, you can unlock , but it does not work with Revolution.",
+   "At level 76 Attack, add to position 3."
+  ]
+ },
+ {
+  "sit": "Levelling",
+  "style": "Melee",
+  "weapon": "Levels 50–76",
+  "label": "Level 76 Attack",
+  "intro": "Single-target / 2-handed",
+  "abilities": [
+   "",
+   "Rend",
+   "Berserk",
+   "Flurry",
+   "Overpower",
+   "Fury",
+   "Dismember",
+   "Punish",
+   "Adaptive Strike",
+   "",
+   "",
+   "Assault"
+  ],
+  "revolution": 12,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Ranged",
+  "weapon": "Levels 1–20",
+  "label": "Level 20 Ranged",
+  "intro": "",
+  "abilities": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Snipe",
+   "Snap Shot",
+   "Piercing Shot"
+  ],
+  "revolution": 10,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Ranged",
+  "weapon": "Levels 20–50",
+  "label": "Level 50 Ranged",
+  "intro": "Single target",
+  "abilities": [
+   "",
+   "",
+   "",
+   "",
+   "Deadshot",
+   "",
+   "",
+   "Snipe",
+   "Snap Shot",
+   "Piercing Shot"
+  ],
+  "revolution": 10,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Ranged",
+  "weapon": "Levels 20–50",
+  "label": "Level 50 Ranged",
+  "intro": "Single target",
+  "abilities": [
+   "",
+   "",
+   "",
+   "",
+   "Deadshot",
+   "Bombardment",
+   "",
+   "Snipe",
+   "Snap Shot",
+   "Piercing Shot"
+  ],
+  "revolution": 10,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Ranged",
+  "weapon": "Levels 50–76 (single target)",
+  "label": "Level 76 Ranged (single target)",
+  "intro": "Single Target",
+  "abilities": [
+   "",
+   "Galeshot",
+   "Death's Swiftness",
+   "Rapid Fire",
+   "Deadshot",
+   "Ricochet",
+   "",
+   "Snipe",
+   "Snap Shot",
+   "Piercing Shot"
+  ],
+  "revolution": 10,
+  "notes": []
+ },
+ {
+  "sit": "Levelling",
+  "style": "Ranged",
+  "weapon": "Levels 50–76 (multiple targets)",
+  "label": "Level 76 Ranged (multi-target)",
+  "intro": "Multiple targets",
+  "abilities": [
+   "",
+   "Galeshot",
+   "Death's Swiftness",
+   "Ricochet",
+   "Bombardment",
+   "Deadshot",
+   "",
+   "Snap Shot",
+   "Piercing Shot"
+  ],
+  "revolution": 10,
+  "notes": []
+ }
+]
