@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-19T15:26:24.124Z",
+ "checked": "2026-12-19T16:24:09.714Z",
  "results": {
-  "IJzerIriyin": "runepixels",
-  "K UMA": "runepixels",
+  "IJzerIriyin": "runepixels (RuneMetrics: fetch failed)",
+  "K UMA": "runepixels (RuneMetrics: fetch failed)",
   "TheBertimus": "hiscores (Runepixels: https://api.runepixels.com/api/v1/players/thebertimus -> 404)",
-  "Windwastaken": "runepixels"
+  "Windwastaken": "runepixels (RuneMetrics: fetch failed)"
  }
 }
