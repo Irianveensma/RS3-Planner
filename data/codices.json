@@ -215,7 +215,7 @@
    "Greater Ricochet"
   ],
   "tradeable": true,
-  "how": "The Greater Ricochet ability codex is an ability codex drop from Raksha. It can be read to unlock the Greater Ricochet ability, consuming the codex. pt:Códex do Recurso Ricochete Superior",
+  "how": "The Greater Ricochet ability codex is an ability codex drop from Raksha. It can be read to unlock the Greater Ricochet ability, consuming the codex.",
   "style": "Ranged"
  },
  {
@@ -225,7 +225,7 @@
    "Greater Chain"
   ],
   "tradeable": true,
-  "how": "The Greater Chain ability codex is an ability codex drop from Raksha, the Shadow Colossus. It can be read to unlock the Greater Chain ability, consuming the codex. pt:Códex do Recurso Encadeação Superior",
+  "how": "The Greater Chain ability codex is an ability codex drop from Raksha, the Shadow Colossus. It can be read to unlock the Greater Chain ability, consuming the codex.",
   "style": "Magic"
  },
  {
@@ -235,7 +235,7 @@
    "Divert"
   ],
   "tradeable": true,
-  "how": "A Divert ability codex is an ability codex drop from Raksha, the Shadow Colossus. It can be read to unlock the Divert ability, consuming the codex after a confirmation prompt. pt:Códex do Recurso Distração",
+  "how": "A Divert ability codex is an ability codex drop from Raksha, the Shadow Colossus. It can be read to unlock the Divert ability, consuming the codex after a confirmation prompt.",
   "style": "All"
  },
  {
@@ -245,7 +245,7 @@
    "Greater Concentrated Blast"
   ],
   "tradeable": true,
-  "how": "The Greater Concentrated blast ability codex is a rare drop from Kerapac, the bound. It can be read to unlock the Greater Concentrated Blast ability, destroying the codex in the process. pt:Códex de Explosão Concentrada Superior",
+  "how": "The Greater Concentrated blast ability codex is a rare drop from Kerapac, the bound. It can be read to unlock the Greater Concentrated Blast ability, destroying the codex in the process.",
   "style": "Magic"
  },
  {
@@ -256,7 +256,7 @@
    "Magma Tempest (Targeted)"
   ],
   "tradeable": true,
-  "how": "The Magma Tempest ability codex is a rare drop from TzKal-Zuk. It can be read to unlock the Magma Tempest and Magma Tempest (Targeted) abilities, destroying the codex in the process. pt:Códex do recurso Tempestade de Magma",
+  "how": "The Magma Tempest ability codex is a rare drop from TzKal-Zuk. It can be read to unlock the Magma Tempest and Magma Tempest (Targeted) abilities, destroying the codex in the process.",
   "style": "Magic"
  },
  {
@@ -277,7 +277,7 @@
   ],
   "tradeable": true,
   "geCodex": "Greater Death's Swiftness ability codex",
-  "how": "The Greater Death&#39;s Swiftness ability codex (untradeable) is an untradeable variant of the Greater Death's Swiftness ability codex. Consuming it unlocks the Greater Death's Swiftness ability upgrade. This codex (untradeable variant) can only be created if the player does not have Greater Death's Swiftness unlocked.",
+  "how": "The Greater Death's Swiftness ability codex (untradeable) is an untradeable variant of the Greater Death's Swiftness ability codex. Consuming it unlocks the Greater Death's Swiftness ability upgrade. This codex (untradeable variant) can only be created if the player does not have Greater Death's Swiftness unlocked.",
   "style": "Ranged"
  },
  {
