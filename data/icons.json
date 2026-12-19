@@ -538,6 +538,20 @@
   "style": "Ranged",
   "slot": "Ammunition"
  },
+ "Araxyte arrow 5": {
+  "file": "icons/araxyte_arrow_5.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Dinarrow 5": {
+  "file": "icons/dinarrow_5.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
  "Mod body": {
   "file": "icons/mod_body.png",
   "tier": 114,
@@ -11884,19 +11898,5 @@
   "type": "weapon",
   "style": "Ranged",
   "slot": "Two-handed"
- },
- "Araxyte arrow 5": {
-  "file": "icons/araxyte_arrow_5.png",
-  "tier": 0,
-  "type": "ammo",
-  "style": "Ranged",
-  "slot": "Ammunition"
- },
- "Dinarrow 5": {
-  "file": "icons/dinarrow_5.png",
-  "tier": 0,
-  "type": "ammo",
-  "style": "Ranged",
-  "slot": "Ammunition"
  }
 }
