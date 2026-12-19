@@ -56,7 +56,10 @@ async function fromRuneMetrics(name) {
   const missing = [...KNOWN].filter(n => !titles.has(n));
   if (missing.length > KNOWN.size * 0.1) throw new Error(`quest names don't match (${missing.slice(0, 5).join(", ")})`);
   if (missing.length) console.log(name, "planner quests not in RuneMetrics:", missing.join(", "));
-  return { synced: new Date().toISOString(), player: q.name || h.name || name, qp: q.qp ?? qp, levels: sk.map(x => Math.max(1, x.level)), open };
+  // Extras from the hiscores: RuneScore (achievement points) and clue scrolls per tier
+  const act = Object.fromEntries((h.activities || []).map(a => [a.name, Math.max(0, a.score)]));
+  const clues = ["easy", "medium", "hard", "elite", "master"].map(t => act[`Clue Scrolls (${t})`] || 0);
+  return { synced: new Date().toISOString(), player: q.name || h.name || name, qp: q.qp ?? qp, levels: sk.map(x => Math.max(1, x.level)), open, runescore: act.RuneScore || 0, clues };
 }
 
 async function fromHiscores(name) {
