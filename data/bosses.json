@@ -1,0 +1,1187 @@
+[
+ {
+  "name": "Amascut, the Devourer",
+  "slug": "amascut_the_devourer",
+  "level": "9999",
+  "tier": "High tier",
+  "type": "Group-only (2-5)",
+  "quests": [
+   "Eclipse of the Heart"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Eclipse of the Heart"
+  ],
+  "rewards": [
+   "Shard of Genesis Essence",
+   "Devourer's Guard",
+   "The Devourer's nexus",
+   "Tumeken's Light",
+   "Tumeken's resplendence equipment"
+  ],
+  "release": "4 August 2025",
+  "icon": true
+ },
+ {
+  "name": "The Ambassador",
+  "slug": "the_ambassador",
+  "level": "5500",
+  "tier": "High tier",
+  "type": "Solo or group (1-3)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Eldritch crossbow"
+  ],
+  "release": "25 February 2019",
+  "icon": true
+ },
+ {
+  "name": "Araxxi",
+  "slug": "araxxi",
+  "level": "3000",
+  "tier": "High tier",
+  "type": "Solo or group (1-2)",
+  "quests": [],
+  "skills": [],
+  "req": [
+   "Access to Morytania"
+  ],
+  "rewards": [
+   "Noxious scythe",
+   "Noxious longbow",
+   "Noxious staff"
+  ],
+  "release": "28 July 2014",
+  "icon": true
+ },
+ {
+  "name": "Arch-Glacor",
+  "slug": "arch_glacor",
+  "level": "7000",
+  "tier": "Low tier",
+  "type": "Solo or group (Normal mode); Solo-only (Hard mode)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Dark Shard of Leng",
+   "Dark Sliver of Leng",
+   "Dark ice shard",
+   "Dark ice sliver",
+   "Scripture of Wen",
+   "Leng artefact"
+  ],
+  "release": "31 August 2021",
+  "icon": true
+ },
+ {
+  "name": "Astellarn",
+  "slug": "astellarn",
+  "level": "1200",
+  "tier": "High tier",
+  "type": "Solo or group (1-3)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Greater Flurry ability codex"
+  ],
+  "release": "13 August 2018",
+  "icon": true
+ },
+ {
+  "name": "The Barrows Brothers",
+  "slug": "the_barrows_brothers",
+  "level": "150",
+  "tier": "Low tier",
+  "type": "Solo-only",
+  "quests": [
+   "Ritual of the Mahjarrat",
+   "Kindred Spirits"
+  ],
+  "skills": [],
+  "req": [
+   "Access to Morytania",
+   "Completion of Ritual of the Mahjarrat to fight Akrisae",
+   "Completion of Kindred Spirits to fight Linza"
+  ],
+  "rewards": [
+   "Barrows equipment",
+   "Amulet of the forsaken"
+  ],
+  "release": "9 May 2005",
+  "icon": true
+ },
+ {
+  "name": "The Barrows: Rise of the Six",
+  "slug": "the_barrows_rise_of_the_six",
+  "level": "650",
+  "tier": "High tier",
+  "type": "Solo or group (1-4)",
+  "quests": [],
+  "skills": [],
+  "req": [
+   "Access to Morytania",
+   "Needs a Barrows totem per instance"
+  ],
+  "rewards": [
+   "Malevolent kiteshield",
+   "Merciless kiteshield",
+   "Vengeful kiteshield",
+   "Malevolent armour"
+  ],
+  "release": "13 November 2013",
+  "icon": true
+ },
+ {
+  "name": "Beastmaster Durzag",
+  "slug": "beastmaster_durzag",
+  "level": "2000",
+  "tier": "High tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Mazcab ability codex",
+   "Achto Teralith equipment",
+   "Achto Primeval equipment",
+   "Achto Tempest equipment"
+  ],
+  "release": "13 July 2015",
+  "icon": true
+ },
+ {
+  "name": "Black Stone Dragon",
+  "slug": "black_stone_dragon",
+  "level": "2500",
+  "tier": "High tier",
+  "type": "Solo or group (1-3)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Draconic energy",
+   "Greater Barge ability codex"
+  ],
+  "release": "13 August 2018",
+  "icon": true
+ },
+ {
+  "name": "Chaos Elemental",
+  "slug": "chaos_elemental",
+  "level": "305",
+  "tier": "Free tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Corrupt dragon equipment",
+   "Ancient Warriors' equipment"
+  ],
+  "release": "20 February 2006",
+  "icon": true
+ },
+ {
+  "name": "Commander Zilyana",
+  "slug": "commander_zilyana",
+  "level": "596",
+  "tier": "Low tier",
+  "type": "Solo or group",
+  "quests": [
+   "Troll Stronghold"
+  ],
+  "skills": [
+   [
+    "Agility",
+    70
+   ]
+  ],
+  "req": [
+   "70 Agility",
+   "Defeat Dad from the Troll Stronghold quest"
+  ],
+  "rewards": [
+   "Warpriest of Saradomin armour",
+   "Saradomin sword",
+   "Saradomin godsword"
+  ],
+  "release": "28 August 2007",
+  "icon": true
+ },
+ {
+  "name": "Corporeal Beast",
+  "slug": "corporeal_beast",
+  "level": "785",
+  "tier": "Mid tier",
+  "type": "Solo or group",
+  "quests": [
+   "Summer's End"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Summer's End"
+  ],
+  "rewards": [
+   "Holy elixir"
+  ],
+  "release": "15 September 2008",
+  "icon": true
+ },
+ {
+  "name": "Crassian Leviathan",
+  "slug": "crassian_leviathan",
+  "level": "1500",
+  "tier": "High tier",
+  "type": "Solo or group (1-3)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [],
+  "release": "25 February 2019",
+  "icon": true
+ },
+ {
+  "name": "Dagannoth Kings",
+  "slug": "dagannoth_kings",
+  "level": "303",
+  "tier": "Low tier",
+  "type": "Solo or group",
+  "quests": [
+   "The Fremennik Trials"
+  ],
+  "skills": [],
+  "req": [
+   "Partial completion of The Fremennik Trials"
+  ],
+  "rewards": [
+   "Dragon hatchet",
+   "Mud battlestaff",
+   "Seercull"
+  ],
+  "release": "7 November 2005",
+  "icon": true
+ },
+ {
+  "name": "Flesh-hatcher Mhekarnahz",
+  "slug": "flesh_hatcher_mhekarnahz",
+  "level": "368",
+  "tier": "Low tier",
+  "type": "Solo-only",
+  "quests": [],
+  "skills": [
+   [
+    "Dungeoneering",
+    40
+   ]
+  ],
+  "req": [
+   "40 Dungeoneering"
+  ],
+  "rewards": [
+   "Stalker's charm",
+   "Dragon harpoon"
+  ],
+  "release": "8 December 2025",
+  "icon": true
+ },
+ {
+  "name": "General Graardor",
+  "slug": "general_graardor",
+  "level": "624",
+  "tier": "Low tier",
+  "type": "Solo or group",
+  "quests": [
+   "Troll Stronghold"
+  ],
+  "skills": [
+   [
+    "Strength",
+    70
+   ]
+  ],
+  "req": [
+   "70 Strength",
+   "Defeat Dad from the Troll Stronghold quest"
+  ],
+  "rewards": [
+   "Warpriest of Bandos armour",
+   "Bandos equipment",
+   "Bandos godsword"
+  ],
+  "release": "28 August 2007",
+  "icon": true
+ },
+ {
+  "name": "The Ghrazi Blood Knights",
+  "slug": "the_ghrazi_blood_knights",
+  "level": "4914",
+  "tier": "High tier",
+  "type": "Solo or group (1-2)",
+  "quests": [
+   "Heralds of Crimson"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Heralds of Crimson"
+  ],
+  "rewards": [
+   "Invoke Arisen Flesh incantation codex"
+  ],
+  "release": "12 October 2026",
+  "icon": true
+ },
+ {
+  "name": "Giant Mole",
+  "slug": "giant_mole",
+  "level": "230",
+  "tier": "Free tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Dragon 2h sword"
+  ],
+  "release": "7 March 2006",
+  "icon": true
+ },
+ {
+  "name": "Gregorovic",
+  "slug": "gregorovic",
+  "level": "1000",
+  "tier": "Mid tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [
+   [
+    "Prayer",
+    80
+   ]
+  ],
+  "req": [
+   "80 Prayer"
+  ],
+  "rewards": [
+   "Anima core of Sliske armour",
+   "Sliskean essence"
+  ],
+  "release": "7 March 2016",
+  "icon": true
+ },
+ {
+  "name": "Har-Aken",
+  "slug": "har_aken",
+  "level": "800",
+  "tier": "High tier",
+  "type": "Solo-only",
+  "quests": [
+   "The Elder Kiln"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of The Elder Kiln",
+   "You must have sacrificed a Fire cape"
+  ],
+  "rewards": [
+   "Uncut onyx"
+  ],
+  "release": "14 February 2012",
+  "icon": true
+ },
+ {
+  "name": "Helwyr",
+  "slug": "helwyr",
+  "level": "1000",
+  "tier": "Mid tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [
+   [
+    "Magic",
+    80
+   ]
+  ],
+  "req": [
+   "80 Magic"
+  ],
+  "rewards": [
+   "Anima core of Seren armour",
+   "Serenic essence"
+  ],
+  "release": "17 March 2016",
+  "icon": true
+ },
+ {
+  "name": "Hermod, the Spirit of War",
+  "slug": "hermod_the_spirit_of_war",
+  "level": "732",
+  "tier": "Low tier",
+  "type": "Solo or group",
+  "quests": [
+   "The Spirit of War"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of The Spirit of War"
+  ],
+  "rewards": [
+   "Animated drumsticks",
+   "Hermodic plate"
+  ],
+  "release": "7 August 2023",
+  "icon": true
+ },
+ {
+  "name": "Ivar, King of Bones",
+  "slug": "ivar_king_of_bones",
+  "level": "206",
+  "tier": "Free tier",
+  "type": "Solo or group",
+  "quests": [
+   "Visions of Havenhythe"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Visions of Havenhythe"
+  ],
+  "rewards": [
+   "Bonecrusher maul",
+   "Magic skull mask",
+   "Colossal bone"
+  ],
+  "release": "23 March 2026",
+  "icon": true
+ },
+ {
+  "name": "Kalphite King",
+  "slug": "kalphite_king",
+  "level": "2500",
+  "tier": "Mid tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Drygore weaponry"
+  ],
+  "release": "14 January 2013",
+  "icon": true
+ },
+ {
+  "name": "Kalphite Queen",
+  "slug": "kalphite_queen",
+  "level": "333",
+  "tier": "Low tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Dragon chainbody",
+   "Dragon 2h sword"
+  ],
+  "release": "7 September 2004",
+  "icon": true
+ },
+ {
+  "name": "Kerapac, the bound",
+  "slug": "kerapac_the_bound",
+  "level": "3000",
+  "tier": "High tier",
+  "type": "Solo or group (1-3)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Fractured Staff of Armadyl",
+   "Scripture of Jas",
+   "Greater Concentrated blast ability codex",
+   "Kerapac's wrist wraps"
+  ],
+  "release": "26 July 2021",
+  "icon": true
+ },
+ {
+  "name": "Kezalam, the Wanderer",
+  "slug": "kezalam_the_wanderer",
+  "level": "1440",
+  "tier": "High tier",
+  "type": "Solo or group (1-4)",
+  "quests": [
+   "Soul Searching"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Soul Searching"
+  ],
+  "rewards": [
+   "Divine Rage prayer codex",
+   "Scripture of Amascut"
+  ],
+  "release": "22 July 2024",
+  "icon": true
+ },
+ {
+  "name": "King Black Dragon",
+  "slug": "king_black_dragon",
+  "level": "276",
+  "tier": "Free tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Draconic visage",
+   "Dragon Rider gloves",
+   "Dragon Rider boots"
+  ],
+  "release": "24 September 2002",
+  "icon": true
+ },
+ {
+  "name": "Kree'arra",
+  "slug": "kree_arra",
+  "level": "580",
+  "tier": "Low tier",
+  "type": "Solo or group",
+  "quests": [
+   "Troll Stronghold"
+  ],
+  "skills": [
+   [
+    "Agility",
+    60
+   ],
+   [
+    "Strength",
+    60
+   ],
+   [
+    "Ranged",
+    70
+   ]
+  ],
+  "req": [
+   "60 Agility or 60 Strength",
+   "70 Ranged",
+   "Defeat Dad from the Troll Stronghold quest"
+  ],
+  "rewards": [
+   "Warpriest of Armadyl armour",
+   "Armadyl equipment",
+   "Armadyl godsword"
+  ],
+  "release": "28 August 2007",
+  "icon": true
+ },
+ {
+  "name": "K'ril Tsutsaroth",
+  "slug": "k_ril_tsutsaroth",
+  "level": "650",
+  "tier": "Low tier",
+  "type": "Solo or group",
+  "quests": [
+   "Troll Stronghold"
+  ],
+  "skills": [
+   [
+    "Agility",
+    60
+   ],
+   [
+    "Strength",
+    60
+   ],
+   [
+    "Constitution",
+    70
+   ]
+  ],
+  "req": [
+   "60 Agility or 60 Strength",
+   "70 Constitution",
+   "Defeat Dad from the Troll Stronghold quest"
+  ],
+  "rewards": [
+   "Warpriest of Zamorak armour",
+   "Subjugation robe armour",
+   "Zamorakian spear",
+   "Zamorak godsword",
+   "Steam battlestaff"
+  ],
+  "release": "28 August 2007",
+  "icon": true
+ },
+ {
+  "name": "Legiones",
+  "slug": "legiones",
+  "level": "304",
+  "tier": "Mid tier",
+  "type": "Solo or group (1-2)",
+  "quests": [],
+  "skills": [
+   [
+    "Slayer",
+    88
+   ]
+  ],
+  "req": [
+   "88 Slayer",
+   "An ascension keystone"
+  ],
+  "rewards": [
+   "Ascension grips",
+   "Ascension signets"
+  ],
+  "release": "5 August 2013",
+  "icon": true
+ },
+ {
+  "name": "The Magister",
+  "slug": "the_magister",
+  "level": "899",
+  "tier": "High tier",
+  "type": "Solo-only",
+  "quests": [
+   "Icthlarin's Little Helper"
+  ],
+  "skills": [
+   [
+    "Slayer",
+    95
+   ]
+  ],
+  "req": [
+   "95 Slayer",
+   "Partial completion of Icthlarin's Little Helper",
+   "A Key to the Crossing is needed every kill"
+  ],
+  "rewards": [
+   "Phylactery",
+   "Gloves of passage"
+  ],
+  "release": "3 July 2017",
+  "icon": true
+ },
+ {
+  "name": "Masuta the Ascended",
+  "slug": "masuta_the_ascended",
+  "level": "1000",
+  "tier": "High tier",
+  "type": "Solo or group (1-3)",
+  "quests": [
+   "Impressing the Locals"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Impressing the Locals"
+  ],
+  "rewards": [
+   "Masuta's warspear"
+  ],
+  "release": "25 June 2018",
+  "icon": true
+ },
+ {
+  "name": "Nakatra, Devourer Eternal",
+  "slug": "nakatra_devourer_eternal",
+  "level": "2160",
+  "tier": "High tier",
+  "type": "Solo or group (1-4)",
+  "quests": [
+   "Soul Searching"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Soul Searching"
+  ],
+  "rewards": [
+   "Shard of Genesis Essence",
+   "Scripture of Amascut",
+   "Divine Rage prayer codex"
+  ],
+  "release": "22 July 2024",
+  "icon": true
+ },
+ {
+  "name": "Nex",
+  "slug": "nex",
+  "level": "1001",
+  "tier": "Mid tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [
+   [
+    "Agility",
+    70
+   ],
+   [
+    "Strength",
+    70
+   ],
+   [
+    "Ranged",
+    70
+   ],
+   [
+    "Constitution",
+    70
+   ]
+  ],
+  "req": [
+   "Frozen key and ancient ceremonial robes",
+   "70 Agility",
+   "70 Strength",
+   "70 Ranged",
+   "70 Constitution"
+  ],
+  "rewards": [
+   "Torva armour",
+   "Pernix armour",
+   "Virtus equipment",
+   "Zaryte bow"
+  ],
+  "release": "10 January 2011",
+  "icon": true
+ },
+ {
+  "name": "Nex, Angel of Death",
+  "slug": "nex_angel_of_death",
+  "level": "7000",
+  "tier": "High tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [
+   [
+    "Agility",
+    70
+   ],
+   [
+    "Strength",
+    70
+   ],
+   [
+    "Ranged",
+    70
+   ],
+   [
+    "Constitution",
+    70
+   ]
+  ],
+  "req": [
+   "Frozen key and ancient ceremonial robes",
+   "70 Agility",
+   "70 Strength",
+   "70 Ranged",
+   "70 Constitution"
+  ],
+  "rewards": [
+   "Praesul codex"
+  ],
+  "release": "30 January 2017",
+  "icon": true
+ },
+ {
+  "name": "Osseous",
+  "slug": "osseous",
+  "level": "888",
+  "tier": "Mid tier",
+  "type": "Solo or group",
+  "quests": [
+   "Osseous Rex"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Osseous Rex"
+  ],
+  "rewards": [
+   "Occultist's ring",
+   "Heart of the Berserker"
+  ],
+  "release": "28 May 2024",
+  "icon": true
+ },
+ {
+  "name": "Queen Black Dragon",
+  "slug": "queen_black_dragon",
+  "level": "900",
+  "tier": "Mid tier",
+  "type": "Solo-only",
+  "quests": [],
+  "skills": [
+   [
+    "Summoning",
+    60
+   ]
+  ],
+  "req": [
+   "60 Summoning"
+  ],
+  "rewards": [
+   "Royal crossbow",
+   "Dragonbone upgrade kit",
+   "Dragon kiteshield"
+  ],
+  "release": "29 May 2012",
+  "icon": true
+ },
+ {
+  "name": "Raksha, the Shadow Colossus",
+  "slug": "raksha_the_shadow_colossus",
+  "level": "6000",
+  "tier": "High tier",
+  "type": "Solo or group (1-2)",
+  "quests": [
+   "Raksha, the Shadow Colossus"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Raksha, the Shadow Colossus (quest)"
+  ],
+  "rewards": [
+   "Greater Ricochet ability codex",
+   "Greater Chain ability codex",
+   "Divert ability codex",
+   "Shadow spike",
+   "Fleeting boots"
+  ],
+  "release": "7 December 2020",
+  "icon": true
+ },
+ {
+  "name": "Rasial, the First Necromancer",
+  "slug": "rasial_the_first_necromancer",
+  "level": "8462",
+  "tier": "High tier",
+  "type": "Solo-only",
+  "quests": [
+   "Alpha vs Omega"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Alpha vs Omega"
+  ],
+  "rewards": [
+   "First Necromancer's equipment"
+  ],
+  "release": "7 August 2023",
+  "icon": true
+ },
+ {
+  "name": "Rex Matriarchs",
+  "slug": "rex_matriarchs",
+  "level": "888",
+  "tier": "Mid tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [],
+  "req": [
+   "Access to Anachronia"
+  ],
+  "rewards": [
+   "Laniakea's spear",
+   "Heart of the Berserker",
+   "Heart of the Seer",
+   "Heart of the Archer",
+   "Heart of the Warrior"
+  ],
+  "release": "19 April 2021",
+  "icon": true
+ },
+ {
+  "name": "The Sanctum Guardian",
+  "slug": "the_sanctum_guardian",
+  "level": "850",
+  "tier": "High tier",
+  "type": "Solo or group (1-3)",
+  "quests": [
+   "Impressing the Locals"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Impressing the Locals"
+  ],
+  "rewards": [],
+  "release": "25 June 2018",
+  "icon": true
+ },
+ {
+  "name": "Seiryu the Azure Serpent",
+  "slug": "seiryu_the_azure_serpent",
+  "level": "10000",
+  "tier": "High tier",
+  "type": "Solo or group (1-3)",
+  "quests": [
+   "Impressing the Locals"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Impressing the Locals"
+  ],
+  "rewards": [
+   "Ancient scale"
+  ],
+  "release": "25 June 2018",
+  "icon": true
+ },
+ {
+  "name": "Silverquill, the Dreadhog",
+  "slug": "silverquill_the_dreadhog",
+  "level": "222",
+  "tier": "Low tier",
+  "type": "Solo or group",
+  "quests": [
+   "Hearts of Sanguine"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Hearts of Sanguine"
+  ],
+  "rewards": [
+   "Silver spines",
+   "Sanguine spines"
+  ],
+  "release": "23 March 2026",
+  "icon": true
+ },
+ {
+  "name": "Solak, Guardian of the Grove",
+  "slug": "solak_guardian_of_the_grove",
+  "level": "7000",
+  "tier": "High tier",
+  "type": "Solo or group (1-7)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Erethdor's grimoire"
+  ],
+  "release": "29 May 2018",
+  "icon": true
+ },
+ {
+  "name": "Taraket the Necromancer",
+  "slug": "taraket_the_necromancer",
+  "level": "1200",
+  "tier": "High tier",
+  "type": "Solo or group (1-3)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [],
+  "release": "25 February 2019",
+  "icon": true
+ },
+ {
+  "name": "Telos, the Warden",
+  "slug": "telos_the_warden",
+  "level": "2000",
+  "tier": "High tier",
+  "type": "Solo-only",
+  "quests": [],
+  "skills": [],
+  "req": [
+   "Ancient sigil"
+  ],
+  "rewards": [
+   "Seren godbow",
+   "Staff of Sliske",
+   "Zaros godsword"
+  ],
+  "release": "27 June 2016",
+  "icon": true
+ },
+ {
+  "name": "The Twin Furies",
+  "slug": "the_twin_furies",
+  "level": "1000",
+  "tier": "Mid tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [
+   [
+    "Ranged",
+    80
+   ]
+  ],
+  "req": [
+   "80 Ranged"
+  ],
+  "rewards": [
+   "Anima core of Zamorak armour",
+   "Zamorakian essence"
+  ],
+  "release": "29 March 2016",
+  "icon": true
+ },
+ {
+  "name": "TzKal-Zuk",
+  "slug": "tzkal_zuk",
+  "level": "14000",
+  "tier": "High tier",
+  "type": "Solo-only",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Ek-ZekKil",
+   "Scripture of Ful",
+   "Igneous stone",
+   "Magma Tempest ability codex"
+  ],
+  "release": "25 October 2021",
+  "icon": true
+ },
+ {
+  "name": "TzTok-Jad",
+  "slug": "tztok_jad",
+  "level": "702",
+  "tier": "Mid tier",
+  "type": "Solo-only",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Fire cape"
+  ],
+  "release": "4 October 2005",
+  "icon": true
+ },
+ {
+  "name": "Verak Lith",
+  "slug": "verak_lith",
+  "level": "1450",
+  "tier": "High tier",
+  "type": "Solo or group (1-3)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Greater Fury ability codex"
+  ],
+  "release": "13 August 2018",
+  "icon": true
+ },
+ {
+  "name": "Vermyx, Brood Mother",
+  "slug": "vermyx_brood_mother",
+  "level": "720",
+  "tier": "High tier",
+  "type": "Solo or group (1-4)",
+  "quests": [
+   "Soul Searching"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Soul Searching"
+  ],
+  "rewards": [
+   "Divine Rage prayer codex",
+   "Scripture of Amascut"
+  ],
+  "release": "22 July 2024",
+  "icon": true
+ },
+ {
+  "name": "Vindicta & Gorvek",
+  "slug": "vindicta_gorvek",
+  "level": "1000",
+  "tier": "Mid tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [
+   [
+    "Attack",
+    80
+   ]
+  ],
+  "req": [
+   "80 Attack"
+  ],
+  "rewards": [
+   "Anima core of Zaros armour",
+   "Dragon Rider lance",
+   "Zarosian essence"
+  ],
+  "release": "29 March 2016",
+  "icon": true
+ },
+ {
+  "name": "Vorago",
+  "slug": "vorago",
+  "level": "10000",
+  "tier": "High tier",
+  "type": "Solo or group",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Tectonic energy"
+  ],
+  "release": "3 July 2013",
+  "icon": true
+ },
+ {
+  "name": "Yakamaru",
+  "slug": "yakamaru",
+  "level": "10000",
+  "tier": "High tier",
+  "type": "Solo or group (1-10)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Mazcab ability codex",
+   "Achto Teralith equipment",
+   "Achto Primeval equipment",
+   "Achto Tempest equipment"
+  ],
+  "release": "13 June 2015",
+  "icon": true
+ },
+ {
+  "name": "Zamorak, Lord of Chaos",
+  "slug": "zamorak_lord_of_chaos",
+  "level": "14000",
+  "tier": "High tier",
+  "type": "Solo or group (1-5)",
+  "quests": [],
+  "skills": [],
+  "req": [],
+  "rewards": [
+   "Bow of the Last Guardian",
+   "Chaos Roar ability codex",
+   "Vestments of havoc armour",
+   "Codex of lost knowledge"
+  ],
+  "release": "4 July 2022",
+  "icon": true
+ },
+ {
+  "name": "Zemouregal & Vorkath",
+  "slug": "zemouregal_vorkath",
+  "level": "789",
+  "tier": "High tier",
+  "type": "Solo or group (1-10)",
+  "quests": [
+   "Battle of Forinthry"
+  ],
+  "skills": [],
+  "req": [
+   "Completion of Battle of Forinthry"
+  ],
+  "rewards": [
+   "Vorkath's scale",
+   "Vorkath's spike",
+   "Dracolich armour",
+   "Invoke Lord of Bones incantation codex"
+  ],
+  "release": "20 November 2023 |}",
+  "icon": true
+ }
+]
