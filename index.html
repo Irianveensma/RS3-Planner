@@ -64,7 +64,7 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .tabs select{min-height:44px;padding:6px 10px;border-radius:2px;border:1px solid rgba(255,255,255,.3);background:var(--band);color:var(--bandink);font-size:16px}
 </style>
 <div id="toast" role="status" aria-live="polite"></div>
-<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tTeam" aria-pressed="false">Team</button><button id="tGear" aria-pressed="false">Gear</button></div><label>View as <select id="who2" aria-label="Player"></select></label></div></nav>
+<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tTeam" aria-pressed="false">Team</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Rev bars</button></div><label>View as <select id="who2" aria-label="Player"></select></label></div></nav>
 <div id="pQuests">
 <header>
  <div class="wrap">
@@ -215,6 +215,31 @@ footer p{margin:0 0 6px}
 .gbar input[type=search]{flex:1 1 180px}
 .gbar .count{margin-left:auto}
 .gsec[hidden]{display:none}
+.rbar{gap:10px 14px}
+.rb{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 16px;margin-bottom:14px}
+.rb h2{font-size:22px;margin:0 0 2px}
+.rman{margin-top:26px}
+.rman>h2{font-size:26px;margin-bottom:10px}
+.rman ol{margin:0;padding-left:22px}
+.rman li{margin:3px 0}
+.rb .rbm{font-size:14px;color:var(--mute);margin:0 0 6px}
+.rb .rbi{margin:0 0 10px;font-size:15px}
+.abw{overflow-x:auto;padding-bottom:4px;margin:0 0 10px}
+.abar{display:inline-grid;grid-auto-flow:column;grid-auto-columns:52px;grid-template-rows:auto 52px;gap:4px;background:#171b1d;border:1px solid #3b4245;border-radius:2px;padding:6px 8px 8px}
+.abrev{grid-row:1;height:22px;display:flex;align-items:center;justify-content:center;background:#2c4a3b;color:#e6efe8;font:600 12px/1 Barlow,sans-serif;border-radius:2px;white-space:nowrap;overflow:hidden}
+.abkb{grid-row:1;height:22px;display:flex;align-items:center;justify-content:center;border:1px dashed #5b6366;color:#aab2b5;font:600 12px/1 Barlow,sans-serif;border-radius:2px;white-space:nowrap;overflow:hidden}
+.as{grid-row:2;position:relative;width:52px;height:52px;background:#22282b;border:1px solid #444c50;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.as img,.as .gx{width:46px;height:46px;border:0;background:none}
+.as img.gi{object-fit:contain;image-rendering:auto}
+.as i{position:absolute;left:3px;top:1px;font:700 13px/1 "Barlow Semi Condensed",sans-serif;font-style:normal;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 2px #000}
+.as.kb{opacity:.72}
+.as.empty{background:#1c2123}
+.ablg{list-style:none;margin:0 0 8px;padding:0;columns:220px;column-gap:18px;font-size:14.5px}
+.ablg li{break-inside:avoid;padding:1px 0}
+.ablg b{display:inline-block;min-width:1.8em;color:var(--mute);font-weight:600}
+.ablg .kbt{color:var(--mute);font-size:12.5px}
+.rb ul{margin:4px 0 0;padding-left:20px;font-size:14.5px}
+.rsk{height:84px;width:min(760px,100%);background:light-dark(#e2e0d9,#242b2e);border-radius:2px;animation:gpulse 1.2s ease-in-out infinite}
 #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;max-width:min(560px,calc(100vw - 32px));background:var(--band);color:var(--bandink);padding:10px 14px;border-radius:2px;font-size:15px}
 #toast:empty{display:none}
 .gi{width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;background:light-dark(#e2e0d9,#242b2e);border:1px solid var(--line);border-radius:2px}
@@ -254,6 +279,17 @@ img.gi.ld{animation:none}
  <p class="lead2" id="teamNote"></p>
  <div class="pgrid" id="teamGrid"><div class="sk"></div><div class="sk"></div></div>
 </div></section></div>
+<div id="pRev" hidden><section class="pane"><div class="wrap">
+ <h1>Revolution bars</h1>
+ <p class="lead2">Which ability goes in which slot of your action bar, for every combat style and situation. Revolution uses abilities from left to right, so put them in exactly these slots. The green band shows the slots Revolution uses; slots under "Keybind" you press yourself.</p>
+ <div class="gbar rbar">
+  <div class="seg" role="group" aria-label="Situation" id="rSit"><button data-v="Bossing" aria-pressed="true">Bossing</button><button data-v="AoE" aria-pressed="false">AoE</button><button data-v="AFK" aria-pressed="false">AFK</button><button data-v="Levelling" aria-pressed="false">Levelling</button></div>
+  <div class="seg" role="group" aria-label="Combat style" id="rStyle"><button data-v="Necromancy" aria-pressed="true">Necromancy</button><button data-v="Ranged" aria-pressed="false">Ranged</button><button data-v="Magic" aria-pressed="false">Magic</button><button data-v="Melee" aria-pressed="false">Melee</button></div>
+ </div>
+ <p class="sub" id="rSitNote"></p>
+ <div id="revBody"></div>
+ <p class="sub">Bars come from the RuneScape Wiki (Revolution/Bars for bossing, AoE and levelling, and the Abyss combat training guide for AFK) and refresh every week. They assume Revolution may use basic, enhanced and ultimate abilities.</p>
+</div></section></div>
 <div id="pGear" hidden><section class="pane"><div class="wrap">
  <h1>Gear guide: all combat styles</h1>
  <p class="lead2" id="gearLead"></p>
@@ -278,6 +314,7 @@ img.gi.ld{animation:none}
 {
 
 const IP={
+bar:'<rect x="2.5" y="8" width="5" height="8" rx=".5"/><rect x="9.5" y="8" width="5" height="8" rx=".5"/><rect x="16.5" y="8" width="5" height="8" rx=".5"/><path d="M5 5h14"/>',
 scroll:'<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M6 4a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2z"/><path d="M8 8v10a2 2 0 0 1-4 0v-1"/><path d="M11 9h5M11 13h5"/>',
 team:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c.6-3.2 2.6-5 5-5s4.4 1.8 5 5"/><path d="M13.5 15.2c.9-.8 1.9-1.2 3-1.2 2 0 3.6 1.5 4 4"/>',
 shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 11.5l2 2 4-4"/>',
@@ -303,13 +340,14 @@ const wq=n=>`https://runescape.wiki/?search=${encodeURIComponent(n.replace(/ \(.
 const wk=k=>`<a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(k)}" target="_blank" rel="noopener" title="${esc(k)} on the wiki">wiki</a>`;
 const sb=k=>`<span class="sb ${SKC[k]||"s"}" aria-hidden="true">${SKA[k]||esc(k.slice(0,2))}</span>`;
 function staticIcons(){
- [["tQuests","scroll"],["tTeam","team"],["tGear","shield"]].forEach(([id,n])=>$(id).insertAdjacentHTML("afterbegin",ic(n)));
+ [["tQuests","scroll"],["tTeam","team"],["tGear","shield"],["tRev","bar"]].forEach(([id,n])=>$(id).insertAdjacentHTML("afterbegin",ic(n)));
  document.querySelector("#next h2").insertAdjacentHTML("afterbegin",ic("flag"));
  document.querySelector("#lampBox h2").insertAdjacentHTML("afterbegin",ic("lamp"));
  document.querySelector("#trainBox h2").insertAdjacentHTML("afterbegin",ic("dumbbell"));
  [["fNow","scroll"],["fOpen","flag"],["fQp","qp"],["fSync","sync"]].forEach(([id,n])=>$(id).nextElementSibling.insertAdjacentHTML("afterbegin",ic(n)+" "));
  document.querySelector("#pTeam h1").insertAdjacentHTML("afterbegin",ic("team"));
  document.querySelector("#pGear h1").insertAdjacentHTML("afterbegin",ic("shield"));
+ document.querySelector("#pRev h1").insertAdjacentHTML("afterbegin",ic("bar"));
 }
 const SK=["Attack","Defence","Strength","Constitution","Ranged","Prayer","Magic","Cooking","Woodcutting","Fletching","Fishing","Firemaking","Crafting","Smithing","Mining","Herblore","Agility","Thieving","Slayer","Farming","Runecrafting","Hunter","Construction","Summoning","Dungeoneering","Divination","Invention","Archaeology","Necromancy"];
 const LEN=["Short","Short to Medium","Medium","Medium to Long","Long","Long to Very Long","Very Long","Very, Very Long"];
@@ -482,7 +520,7 @@ function options(){const sel=$("who2");const keys=["me",...TEAM.map(t=>t.id)];se
 function setPlayer(k){if(k!=="me"&&!PL[k]){alertBox(`No data for this player yet. It arrives with the next sync.`);options();return}cur=k;ST=PL[k];loadOwn();try{localStorage.setItem("rs3p",k)}catch(e){}build();if(tab==="gear")renderGear();options()}
 let toastT=null;
 function alertBox(t){$("teamNote").textContent=t;const el=$("toast");el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=""},7000)}
-function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
+function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"],["rev","pRev","tRev"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();if(t==="rev")renderRev();try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
 function summary(st){if(!st.open)return null;const keep=ST;ST=st;derive();const live=Q.filter(x=>isOpen(x.n));const top=live.filter(x=>x.ready&&x.m<=60).sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,4).map(x=>({n:x.n,m:x.m,t:x.t}));const tr=trainOrder().slice(0,2).map(o=>({k:o.k,l:o.l,v:o.v,xp:o.xp,q:o.q[0]&&o.q[0].n}));const out={open:live.length,ready:live.filter(x=>x.ready).length,top,tr,total:st.levels.reduce((a,b)=>a+Math.min(b,99),0)};ST=keep;derive();return out}
 function renderTeam(){
  const keys=["me",...TEAM.map(t=>t.id)];
@@ -562,6 +600,36 @@ function renderGear(){
  $("gearBody").innerHTML=table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div);
  $("gCount").textContent=filt?`${shown} of ${total} shown`:`${total} items`;
  $("gearBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
+}
+// Revolution bars (data/revbars.json, made by scripts/revbars.mjs)
+let RB=null,RBI={},rbSit="Bossing",rbStyle="Necromancy",rbLoad=null;
+try{const v=JSON.parse(localStorage.getItem("rs3rb")||"{}");if(v.s)rbSit=v.s;if(v.t)rbStyle=v.t}catch(e){}
+const SITNOTE={Bossing:"Single target: for bosses and Slayer monsters you fight one at a time. Revolution++ is the bar for Revolution; the manual bar is for endgame PvM where you press most abilities yourself.",AoE:"Multiple targets: for Slayer tasks with groups and combat training.",AFK:"Low effort AoE training, as in the Abyss: Revolution does the work.",Levelling:"Bars while you are still unlocking abilities. Pick the one for your level range."};
+function loadRev(){if(rbLoad)return rbLoad;rbLoad=Promise.all([fetch("data/revbars.json").then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/abilities.json").then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([b,a])=>{RB=b;RBI=a}).catch(()=>{rbLoad=null;throw 0});return rbLoad}
+function renderRev(){
+ ["rSit","rStyle"].forEach(id=>$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===(id==="rSit"?rbSit:rbStyle)))));
+ $("rSitNote").textContent=SITNOTE[rbSit]||"";
+ if(!RB){$("revBody").innerHTML=`<div class="rb"><div class="rsk"></div></div>`.repeat(2);loadRev().then(renderRev).catch(()=>{$("revBody").innerHTML='<p class="empty">The revolution bars could not load. Try again later.</p>'});return}
+ const L=RB.filter(b=>b.sit===rbSit&&b.style===rbStyle);
+ const nm=a=>a.replace(/ \(ability\)$/,"");
+ const icon=a=>{const f=RBI[a];return f?`<img class="gi" src="${esc(f)}" width="46" height="46" alt="${esc(nm(a))}" loading="lazy" decoding="async" data-sl="Weapon">`:`<span class="gi gx" role="img" aria-label="${esc(nm(a))}">${ic("bar")}</span>`};
+ const bar=b=>{const n=b.abilities.length,rev=b.revolution&&b.revolution<n?b.revolution:n;
+  const head=`<span class="abrev" style="grid-column:1 / span ${rev}">${b.revolution?`Revolution: slot 1 to ${rev}`:"Revolution"}</span>`+(rev<n?`<span class="abkb" style="grid-column:${rev+1} / span ${n-rev}">Keybind</span>`:"");
+  const slots=b.abilities.map((a,i)=>`<div class="as${a?"":" empty"}${i>=rev?" kb":""}" style="grid-column:${i+1}"${a?` title="${i+1}. ${esc(nm(a))}"`:""}><i>${i+1}</i>${a?icon(a):""}</div>`).join("");
+  const lg=b.abilities.map((a,i)=>a?`<li><b>${i+1}</b>${esc(nm(a))}${i>=rev?` <span class="kbt">(keybind)</span>`:""}</li>`:"").join("");
+  return `<div class="abw"><div class="abar" role="img" aria-label="Action bar with ${b.abilities.filter(Boolean).length} abilities">${head}${slots}</div></div><ol class="ablg">${lg}</ol>`};
+ const card=(b,from)=>{const t=[b.weapon,b.label].filter(Boolean).join(": ");
+  return `<article class="rb"><h2>${esc(t||"Revolution bar")}</h2><p class="rbm">${b.revolution?`Set the Revolution size to ${b.revolution}.`:"Revolution uses the whole bar."}${from?" From the bossing guide.":""}</p>${b.intro?`<p class="rbi">${esc(b.intro)}</p>`:""}${bar(b)}${b.notes.length?`<ul>${b.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</article>`};
+ const isMan=b=>/manual/i.test(b.label);
+ const auto=L.filter(b=>!isMan(b)),own=L.filter(isMan);
+ const man=own.length?own:RB.filter(b=>b.sit==="Bossing"&&b.style===rbStyle&&isMan(b));
+ const learn=man.length?`<section class="rman"><h2>${ic("bar")}Manual bar</h2><div class="pick"><h3>How to move to manual</h3><ol>
+  <li>Start with the Revolution bar above until you know what each ability does.</li>
+  <li>Put the manual bar below on your action bar in exactly this order and set the Revolution size to ${man[0].revolution||"the number shown"}. Revolution keeps doing slot 1 to ${man[0].revolution||"that number"} for you.</li>
+  <li>Bind the keybind slots to keys you can reach easily (Settings, Controls, Keybinds). Press them yourself: your big hitters and ultimates as soon as they are off cooldown, defensives when you need them.</li>
+  <li>Practise on a combat dummy or an easy boss until it feels natural. Then lower the Revolution size step by step until you play fully manual.</li></ol></div>${man.map(b=>card(b,!own.length)).join("")}</section>`:"";
+ $("revBody").innerHTML=(auto.length?auto.map(b=>card(b,false)).join(""):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+learn;
+ $("revBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
 function build(){
  if(!ST.open){$("fOpen").textContent="?";$("fNow").textContent="?";$("fQp").textContent="?";$("who").textContent=ST.player+", RuneScape 3";$("top").innerHTML=`<li>Quest progress for ${esc(ST.player)} is not visible. The RuneMetrics profile is probably private. Set it to public and it arrives with the next sync. Levels and the gear guide still work.</li>`;$("lamps").innerHTML="";$("lampNote").textContent="";$("tgrid").innerHTML="";$("list").innerHTML=`<p class="empty">No quest data for ${esc(ST.player)}.</p>`;return}
@@ -694,6 +762,10 @@ const updSite=async()=>{
  clearTimeout(updTimer);pollLog(Date.now(),was);
 };
 $("updBtn").addEventListener("click",()=>SITE?updSite():updClaude());
+$("tRev").addEventListener("click",()=>setTab("rev"));
+[["rSit",v=>rbSit=v],["rStyle",v=>rbStyle=v]].forEach(([id,f])=>$(id).addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;f(b.dataset.v);try{localStorage.setItem("rs3rb",JSON.stringify({s:rbSit,t:rbStyle}))}catch(e){}renderRev()}));
+$("revBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
+$("revBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
 $("tQuests").addEventListener("click",()=>setTab("quests"));$("tTeam").addEventListener("click",()=>setTab("team"));$("tGear").addEventListener("click",()=>setTab("gear"));
 $("who2").addEventListener("change",e=>setPlayer(e.target.value));
 $("teamGrid").addEventListener("click",async e=>{const g=e.target.closest("[data-gear]");if(g){setPlayer(g.dataset.gear);setTab("gear");return}const o=e.target.closest("[data-open]");if(o){setPlayer(o.dataset.open);setTab("quests");return}const d=e.target.closest("[data-del]");if(d&&dbRef){try{await dbRef.doc("team/"+d.dataset.del).delete();if(cur===d.dataset.del)setPlayer("me")}catch(err){alertBox("Removing failed.")}}});
