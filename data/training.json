@@ -1,0 +1,2289 @@
+{
+ "Attack": {
+  "page": "Pay-to-play melee training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 40,
+    "name": "Quests",
+    "alt": false,
+    "xph": 0,
+    "text": "At levels 1-40, it is strongly recommended to level skills by completing the following quests:"
+   },
+   {
+    "from": 40,
+    "to": 70,
+    "name": "Abyss",
+    "alt": false,
+    "xph": 0,
+    "text": "Because of the extremely high damage output of with halberds, melee skills can be trained in the Abyss with just adamant equipment. This continues to be the best melee experience per hour until sanguine bogolins are available."
+   },
+   {
+    "from": 70,
+    "to": 80,
+    "name": "Sanguine bogolin",
+    "alt": false,
+    "xph": 0,
+    "text": "Sanguine bogolins are the best experience per hour until high level Slayer creatures are unlocked."
+   },
+   {
+    "from": 80,
+    "to": 120,
+    "name": "Sanguine bogolin",
+    "alt": false,
+    "xph": 0,
+    "text": "Sanguine bogolins continue to be the best experience per hour, but the following are completely AFK alternatives:"
+   }
+  ]
+ },
+ "Defence": {
+  "page": "Pay-to-play melee training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 40,
+    "name": "Quests",
+    "alt": false,
+    "xph": 0,
+    "text": "At levels 1-40, it is strongly recommended to level skills by completing the following quests:"
+   },
+   {
+    "from": 40,
+    "to": 70,
+    "name": "Abyss",
+    "alt": false,
+    "xph": 0,
+    "text": "Because of the extremely high damage output of with halberds, melee skills can be trained in the Abyss with just adamant equipment. This continues to be the best melee experience per hour until sanguine bogolins are available."
+   },
+   {
+    "from": 70,
+    "to": 80,
+    "name": "Sanguine bogolin",
+    "alt": false,
+    "xph": 0,
+    "text": "Sanguine bogolins are the best experience per hour until high level Slayer creatures are unlocked."
+   },
+   {
+    "from": 80,
+    "to": 120,
+    "name": "Sanguine bogolin",
+    "alt": false,
+    "xph": 0,
+    "text": "Sanguine bogolins continue to be the best experience per hour, but the following are completely AFK alternatives:"
+   }
+  ]
+ },
+ "Strength": {
+  "page": "Pay-to-play melee training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 40,
+    "name": "Quests",
+    "alt": false,
+    "xph": 0,
+    "text": "At levels 1-40, it is strongly recommended to level skills by completing the following quests:"
+   },
+   {
+    "from": 40,
+    "to": 70,
+    "name": "Abyss",
+    "alt": false,
+    "xph": 0,
+    "text": "Because of the extremely high damage output of with halberds, melee skills can be trained in the Abyss with just adamant equipment. This continues to be the best melee experience per hour until sanguine bogolins are available."
+   },
+   {
+    "from": 70,
+    "to": 80,
+    "name": "Sanguine bogolin",
+    "alt": false,
+    "xph": 0,
+    "text": "Sanguine bogolins are the best experience per hour until high level Slayer creatures are unlocked."
+   },
+   {
+    "from": 80,
+    "to": 120,
+    "name": "Sanguine bogolin",
+    "alt": false,
+    "xph": 0,
+    "text": "Sanguine bogolins continue to be the best experience per hour, but the following are completely AFK alternatives:"
+   }
+  ]
+ },
+ "Constitution": {
+  "page": "Pay-to-play melee training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 40,
+    "name": "Quests",
+    "alt": false,
+    "xph": 0,
+    "text": "At levels 1-40, it is strongly recommended to level skills by completing the following quests:"
+   },
+   {
+    "from": 40,
+    "to": 70,
+    "name": "Abyss",
+    "alt": false,
+    "xph": 0,
+    "text": "Because of the extremely high damage output of with halberds, melee skills can be trained in the Abyss with just adamant equipment. This continues to be the best melee experience per hour until sanguine bogolins are available."
+   },
+   {
+    "from": 70,
+    "to": 80,
+    "name": "Sanguine bogolin",
+    "alt": false,
+    "xph": 0,
+    "text": "Sanguine bogolins are the best experience per hour until high level Slayer creatures are unlocked."
+   },
+   {
+    "from": 80,
+    "to": 120,
+    "name": "Sanguine bogolin",
+    "alt": false,
+    "xph": 0,
+    "text": "Sanguine bogolins continue to be the best experience per hour, but the following are completely AFK alternatives:"
+   }
+  ]
+ },
+ "Ranged": {
+  "page": "Pay-to-play Ranged training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 20,
+    "name": "Chicken",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "name": "Chaos druid",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 40,
+    "to": 50,
+    "name": "Pyrefiend",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 45,
+    "to": 70,
+    "name": "chinchompa",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 45 chinchompas are unlocked. Their area-of-effect damage means they are usually the best training weapon available, but only if a large number of monsters are stacked within a 3x3 square."
+   },
+   {
+    "from": 70,
+    "to": 80,
+    "name": "Sanguine bogolin",
+    "alt": false,
+    "xph": 0,
+    "text": "Sanguine bogolins provide 50% extra experience, are vulnerable to Havensilver weapons, and are permanently aggressive. This makes them the best training monster at least until high level Slayer creatures like abyssal beasts are unlocked."
+   },
+   {
+    "from": 80,
+    "to": 120,
+    "name": "sanguine bogolin",
+    "alt": false,
+    "xph": 0,
+    "text": "While sanguine bogolins continue to provide the best experience at these levels, the following options can be fully AFK"
+   }
+  ]
+ },
+ "Prayer": {
+  "page": "Pay-to-play Prayer training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Powders of burials",
+    "alt": false,
+    "xph": 0,
+    "text": "Training using powders of burials is the fastest way to train Prayer, but it is also the most costly. Scattering a powder of burials activates a 30 minute buff which gives extra 250% Prayer experience for any bones buried.",
+    "any": true
+   },
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Chaos altar",
+    "alt": false,
+    "xph": 0,
+    "text": "Training using the Chaos altar is less costly, but it requires completion of the Wilderness achievements. The Wilderness Chaos altar gives up to 350% Prayer experience for offering bones and ashes on it.",
+    "any": true
+   },
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Gilded altar",
+    "alt": false,
+    "xph": 0,
+    "text": "A more accessible cheap option is to train using a gilded altar built in a player-owned house. Building a gilded altar in your own house requires level 75 Construction.",
+    "any": true
+   },
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Fort Forinthry chapel",
+    "alt": false,
+    "xph": 0,
+    "text": "The chapel in Fort Forinthry grants 200%–300% experience when offering bones/ashes, depending on what tier of chapel the player has built. Herbs can be used on chapel burners next to the altar to give a chance to save bones/ashes while training.",
+    "any": true
+   },
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Prayer experience during combat",
+    "alt": true,
+    "xph": 0,
+    "text": "There are a number of items which can be used to gain small amounts of Prayer experience while killing monsters:",
+    "any": true
+   },
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Killing Ivar, King of Bones",
+    "alt": true,
+    "xph": 0,
+    "text": "Ivar, King of Bones is a low-level boss found in Havenhythe. Each kill is guaranteed to drop a colossal bone which can be buried for 400 Prayer experience.",
+    "any": true
+   }
+  ]
+ },
+ "Magic": {
+  "page": "Pay-to-play Magic training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 30,
+    "name": "Troll brute",
+    "alt": false,
+    "xph": 0,
+    "text": "It is recommended to use the Circus DnD to train to level 20, but if combat is preferred the following can be fought from level 1."
+   },
+   {
+    "from": 30,
+    "to": 40,
+    "name": "Zombie (Wilderness)",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 40,
+    "to": 50,
+    "name": "Crocodile",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 50,
+    "to": 60,
+    "name": "Bloodveld",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 60,
+    "to": 70,
+    "name": "Flesh-hatcher Mhekarnahz",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 70,
+    "to": 80,
+    "name": "Shattered Worlds",
+    "alt": false,
+    "xph": 0,
+    "text": "Sanguine bogolins become the fastest experience per hour from this level at least until high level Slayer monsters like abyssal beasts are unlocked."
+   },
+   {
+    "from": 80,
+    "to": 99,
+    "name": "Muspah",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 99,
+    "to": 120,
+    "name": "The Magister",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 1,
+    "to": 20,
+    "name": "Balthazar Beauregard's Big Top Bonanza",
+    "alt": true,
+    "xph": 0,
+    "text": "The magic performance at Balthazar Beauregard's Big Top Bonanza rewards variable but significant experience, easily reaching level 20 by participating a single time."
+   },
+   {
+    "from": 43,
+    "to": 45,
+    "name": "Superheat Item",
+    "alt": true,
+    "xph": 0,
+    "text": "At level 43, Superheat Item can be used to train Magic and Smithing simultaneously. A minimum of level 30 Smithing is recommended for this method in order to make steel bars."
+   },
+   {
+    "from": 55,
+    "to": 120,
+    "name": "High Level Alchemy",
+    "alt": true,
+    "xph": 65000,
+    "text": "High Level Alchemy provides relatively slow experience but is very profitable for its level. Rates range from 65,000 to 78,000 experience per hour. See the Grand Exchange Market Watch/Alchemy for up-to-date information on which items are best to use."
+   },
+   {
+    "from": 77,
+    "to": 120,
+    "name": "Superglass Make",
+    "alt": true,
+    "xph": 468000,
+    "text": "From level 77 players may train magic and crafting simultaneously by casting Superglass Make. Using a keybind and a bank preset it can be cast once per tick, for a maximum of 468,000 experience per hour."
+   },
+   {
+    "from": 91,
+    "to": 120,
+    "name": "Sift Soil",
+    "alt": true,
+    "xph": 500000,
+    "text": "Sift Soil is a very effective training method due to its low cost (with mud battlestaff or equivalent, it only costs 1 astral rune per cast) and can be highly profitable with a high Archaeology level."
+   }
+  ]
+ },
+ "Cooking": {
+  "page": "Pay-to-play Cooking training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Ranges",
+    "alt": false,
+    "xph": 0,
+    "text": "",
+    "any": true
+   },
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Clan Citadel",
+    "alt": true,
+    "xph": 0,
+    "text": "If you are in a clan with a cooking plot (barbecue) a substantial amount of Cooking experience can be gained weekly.",
+    "any": true
+   },
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Gunnarsgrunn cooking",
+    "alt": true,
+    "xph": 0,
+    "text": "This method does not cost or make money. Players sometimes fish at spots in Barbarian Village and then immediately drop the salmon and trout they catch.",
+    "any": true
+   },
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Wine",
+    "alt": true,
+    "xph": 700000,
+    "text": "While this method makes you lose a lot of money ( per inventory), it is very fast experience at upwards of 700,000 experience per hour.",
+    "any": true
+   },
+   {
+    "from": 1,
+    "to": 120,
+    "name": "Bait and Switch",
+    "alt": true,
+    "xph": 0,
+    "text": "Players with access to Bait and Switch relic power can fish in Menaphos Port district or VIP skilling area for passive Cooking experience.",
+    "any": true
+   }
+  ]
+ },
+ "Woodcutting": {
+  "page": "Pay-to-play Woodcutting training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 10,
+    "name": "Regular trees",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 1 Woodcutting begin training on regular trees. You should claim a dwarven army axe from Major Mary Rancour and use while training on regular trees. The base experience rate is around 11,000 Woodcutting experience per hour at these levels."
+   },
+   {
+    "from": 10,
+    "to": 20,
+    "name": "Oak trees",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 10 Woodcutting players can start training on oak trees. Between level 10 and 20 Woodcutting players can gain around 14,000 Woodcutting experience per hour cutting oak trees."
+   },
+   {
+    "from": 20,
+    "to": 30,
+    "name": "Willow trees",
+    "alt": false,
+    "xph": 19000,
+    "text": "At level 20 Woodcutting begin training on willow trees. Between level 20 and 30 Woodcutting you can gain around 19,000 experience an hour."
+   },
+   {
+    "from": 30,
+    "to": 40,
+    "name": "Teak trees",
+    "alt": false,
+    "xph": 34000,
+    "text": "At level 30 Woodcutting start to train on teak trees, which give around 34,000 experience an hour."
+   },
+   {
+    "from": 40,
+    "to": 50,
+    "name": "Maple trees",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 40 Woodcutting players can begin chopping maple trees. These give around 40,000 base experience per hour. One of the best locations to cut maple trees is in Seers' Village, where several maple trees are found close to a bank."
+   },
+   {
+    "from": 50,
+    "to": 65,
+    "name": "Acadia trees",
+    "alt": false,
+    "xph": 85000,
+    "text": "With at least level 50 Woodcutting you should cut acadia trees. This gives around 60,000 base experience an hour at level 50 and up to 85,000 experience an hour at level 68. The most accessible place to cut acadia trees is west of Het's Oasis."
+   },
+   {
+    "from": 65,
+    "to": 68,
+    "name": "Petrified roots",
+    "alt": false,
+    "xph": 95000,
+    "text": "At level 65 you can cut petrified roots from trees as part of the Fenmoor Totems activity. This gives around 95,000 experience an hour at level 65."
+   },
+   {
+    "from": 68,
+    "to": 81,
+    "name": "Choking ivy",
+    "alt": false,
+    "xph": 160000,
+    "text": "At level 68 you can start training at choking ivy. This is a low intensity training method as no logs are obtained while cutting the ivy."
+   },
+   {
+    "from": 80,
+    "to": 85,
+    "name": "Acadia trees with Crystallise",
+    "alt": false,
+    "xph": 155000,
+    "text": "With at least level 80 Woodcutting you can complete The Light Within quest and unlock Crystallise and Light Form. Crystallise is a Seren spell which can be cast on acadia trees to increase the amount of Woodcutting experience gained while cutting them by 20%."
+   },
+   {
+    "from": 85,
+    "to": 105,
+    "name": "Petrified bark",
+    "alt": false,
+    "xph": 260000,
+    "text": "At level 85 you can cut petrified bark. This gives around 220,000-260,000 experience an hour."
+   },
+   {
+    "from": 105,
+    "to": 110,
+    "name": "Petrified wood",
+    "alt": false,
+    "xph": 430000,
+    "text": "At level 105 return to Fenmoor Totems and cut petrified wood from the active petrified tree. This gives around 375,000-430,000 experience an hour."
+   }
+  ]
+ },
+ "Fletching": {
+  "page": "Pay-to-play Fletching training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 100,
+    "name": "Shortbows to Elder Longbows",
+    "alt": false,
+    "xph": 0,
+    "text": "Fletching and stringing bows is a slower, less intensive method of training fletching that is usually cheap or profitable."
+   },
+   {
+    "from": 100,
+    "to": 110,
+    "name": "Eternal magic bows and primal crossbows",
+    "alt": false,
+    "xph": 0,
+    "text": "Levels 100-103 (Eternal magic shortbows)= Eternal magic shortbow Upgrade eternal magic shortbows to eternal magic shortbows Mk. 5 on a fletching workbench. To maximise efficiency, use an eternal magic wood box and noted eternal magic logs in the backpack."
+   },
+   {
+    "from": 1,
+    "to": 100,
+    "name": "Tipping arrows",
+    "alt": false,
+    "xph": 0,
+    "text": "Tipping arrows is more expensive compared to fletching bows, but yields higher hourly xp rates. A maximum of 300 arrows (20 sets of 15) can be made in 24 seconds via the Make-X Interface at a time."
+   }
+  ]
+ },
+ "Fishing": {
+  "page": "Pay-to-play Fishing training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 20,
+    "name": "raw crayfish",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 1 Fishing players should begin catching raw crayfish. Fishing crayfish gives around 11,500 Fishing experience an hour between levels 1 and 20 Fishing."
+   },
+   {
+    "from": 20,
+    "to": 70,
+    "name": "raw trout",
+    "alt": false,
+    "xph": 70000,
+    "text": "At level 20 Fishing players should start training by fly fishing raw trout. At level 30 Fishing players gain the ability to catch raw salmon and will begin to catch a mix of both trout and salmon while fly fishing."
+   },
+   {
+    "from": 66,
+    "to": 99,
+    "name": "ghostly sole",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 66 Fishing, players gain the ability to catch ghostly sole (Necromancy! quest required). Found in the City of Um, there is one ghostly sole spot located at the Reflection Pool on the southern side of the map."
+   },
+   {
+    "from": 70,
+    "to": 93,
+    "name": "Crystallise",
+    "alt": false,
+    "xph": 118000,
+    "text": "At level 70 Fishing, players should continue to train by fly fishing raw trout and salmon if they are able to use the Crystallise spell and Light Form prayer to increase the experience gained from Fishing spots."
+   },
+   {
+    "from": 70,
+    "to": 72,
+    "name": "leaping sturgeon",
+    "alt": false,
+    "xph": 63000,
+    "text": "At level 70 players gain the ability to catch leaping sturgeon and should begin training by barbarian fishing leaping trout, leaping salmon and leaping sturgeon if they are unable to use Crystallise and Light Form."
+   },
+   {
+    "from": 72,
+    "to": 93,
+    "name": "desert sole",
+    "alt": false,
+    "xph": 85000,
+    "text": "At level 72 Fishing players can fish desert sole, catfish, and beltfish from fishing spots in Menaphos' Port District or VIP skilling area. Partial completion of The Jack of Spades quest is required to be able to access Menaphos."
+   },
+   {
+    "from": 88,
+    "to": 99,
+    "name": "Fishing",
+    "alt": false,
+    "xph": 200000,
+    "text": "With at least 88, but preferably 92 Fishing for all nodes, players can begin training at the Croesus Front in Senntisten, where colonised guards can be found and fished."
+   },
+   {
+    "from": 93,
+    "to": 94,
+    "name": "Prifddinas Waterfall Fishing",
+    "alt": false,
+    "xph": 200000,
+    "text": "With at least level 93 Fishing players can begin training by Prifddinas Waterfall Fishing. As the waterfall is located within Prifddinas, between the Crwys and Meilyr districts, completion of Plague's End is required to access it."
+   },
+   {
+    "from": 94,
+    "to": 99,
+    "name": "Fishing Frenzy",
+    "alt": false,
+    "xph": 285000,
+    "text": "With level 94 Fishing players can fish at Fishing Frenzy spots at the Deep Sea Fishing hub. This gives over 285,000 experience an hour at level 99 Fishing. The hub can be accessed by talking to Goomah at the Fishing Guild. Fishing Frenzy grants no fish."
+   },
+   {
+    "from": 96,
+    "to": 99,
+    "name": "Raw wobbegong",
+    "alt": false,
+    "xph": 0,
+    "text": "For a less intensive training method players could continue fishing at Prifddinas waterfall. At level 96 Fishing players may also choose to fish wobbegongs."
+   }
+  ]
+ },
+ "Firemaking": {
+  "page": "Pay-to-play Firemaking training",
+  "methods": [
+   {
+    "alt": false,
+    "xph": 0,
+    "text": "Add your highest logs to a bonfire: AFK and also raises your life points boost.",
+    "any": true,
+    "from": 1,
+    "to": 120,
+    "name": "Bonfires with your best logs"
+   },
+   {
+    "alt": true,
+    "xph": 0,
+    "text": "After The Firemaker's Curse, the Book of Char Distraction & Diversion gives very fast Firemaking XP.",
+    "any": true,
+    "from": 1,
+    "to": 120,
+    "name": "Book of Char"
+   }
+  ]
+ },
+ "Crafting": {
+  "page": "Pay-to-play Crafting training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 20,
+    "name": "Questing / leather chaps",
+    "alt": false,
+    "xph": 0,
+    "text": "Complete low level quests that provide crafting experience. Alternatively leather chaps are available at level 1, earn - each, and trade at a reasonable volume per day ()."
+   },
+   {
+    "from": 20,
+    "to": 100,
+    "name": "Cutting gems",
+    "alt": false,
+    "xph": 0,
+    "text": "From levels 20 to 99 cutting gems is the fastest crafting experience with no additional requirements. The table below assumes gems are cut per hour. All gems have a buy limit of 10,000 and are traded in very high volume."
+   },
+   {
+    "from": 100,
+    "to": 120,
+    "name": "Adorning",
+    "alt": false,
+    "xph": 2433024,
+    "text": "At level 100 crafting starbloom robes and apex hide armour can be adorned for 304,128 experience, destroying the full +5 set in the process. Approximately eight sets can be adorned per hour, giving a base rate of 2,433,024 experience per hour."
+   },
+   {
+    "from": 1,
+    "to": 22,
+    "name": "Bowstrings",
+    "alt": true,
+    "xph": 0,
+    "text": "Using the spinning wheel in the Ranger's Workroom up to 2,000 bowstrings can be spun per hour, for an hourly profit of ( - ) * 2000. Realistic rates are closer to 1,500 per hour for ( - ) * 1500."
+   },
+   {
+    "from": 22,
+    "to": 40,
+    "name": "Necklaces",
+    "alt": true,
+    "xph": 0,
+    "text": "Sapphire and emerald necklaces are in high demand to produce signs of the porter or for disassembly. They are produced at a furnace from a cut gem and a gold bar (the bar can be in the metal bank)."
+   },
+   {
+    "from": 40,
+    "to": 120,
+    "name": "Dragonhide armour",
+    "alt": true,
+    "xph": 0,
+    "text": "Dragonhide armour is crafted from dragon leather, requiring a needle (tool belt will work), and thread. Dragonhide armour offers high experience rates (typically at least 300,000 per hour), though with a higher upfront cost when buying the materials required."
+   },
+   {
+    "from": 54,
+    "to": 120,
+    "name": "Battlestaves",
+    "alt": true,
+    "xph": 0,
+    "text": "Crafting elemental battlestaves provides fast experience for its level at a moderate to high cost, though the Grand Exchange can make this method somewhat slower by limiting the purchase of staves to only 5,000 every four hours."
+   },
+   {
+    "from": 76,
+    "to": 120,
+    "name": "Decorated urns",
+    "alt": true,
+    "xph": 0,
+    "text": "Urns are very slow to produce, but very profitable. The closest pottery oven and pottery wheel to a bank are both in the Crafting Guild."
+   },
+   {
+    "from": 100,
+    "to": 120,
+    "name": "Starbloom equipment",
+    "alt": true,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 100,
+    "to": 120,
+    "name": "Apex hide equipment",
+    "alt": true,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 102,
+    "to": 120,
+    "name": "Exquisite urns",
+    "alt": true,
+    "xph": 0,
+    "text": "The tables below show experience rates for the different types of urns. All experience per hour is an estimate and assumes urns are made per hour for full urns from scratch, and urns are made per hour for if not adding gems."
+   },
+   {
+    "from": 9,
+    "to": 120,
+    "name": "Crafteneering",
+    "alt": true,
+    "xph": 0,
+    "text": "Start a high complexity dungeoneering floor."
+   },
+   {
+    "from": 75,
+    "to": 120,
+    "name": "Playing harps",
+    "alt": true,
+    "xph": 80000,
+    "text": "Playing the harps located within the Ithell district in Prifddinas offers moderate rates (about 80,000 experience per hour, or 100,000 with Voice of Seren/Artificer's measure as well as a little construction experience) with little attention required."
+   },
+   {
+    "from": 89,
+    "to": 120,
+    "name": "Red and crystal sandstone",
+    "alt": true,
+    "xph": 0,
+    "text": "Players who have level 81 Mining can mine red sandstone from the Oo'glog red sandstone and from the Sophanem red sandstone after completing the elite Desert achievements."
+   },
+   {
+    "from": 90,
+    "to": 120,
+    "name": "Player-owned port",
+    "alt": true,
+    "xph": 0,
+    "text": "While this is not a consistent method of training, players who have acquired Lacquer from voyages can craft both tradeable and untradeable tier-85 ranged armour, yielding 10,000 experience for the hood, 20,000 for the legs, and 30,000 for the body."
+   }
+  ]
+ },
+ "Smithing": {
+  "page": "Pay-to-play Smithing training",
+  "methods": [
+   {
+    "alt": false,
+    "xph": 0,
+    "text": "Smith the best metal you have enough bars for, and only the last upgrade step of an item (for example +4 to +5): much faster for the same bars.",
+    "any": true,
+    "from": 1,
+    "to": 120,
+    "name": "Smith from your own bars"
+   },
+   {
+    "alt": true,
+    "xph": 0,
+    "text": "With a large stock of bars, forging burial armour in the Artisans' Workshop is the fastest way through the levels.",
+    "any": true,
+    "from": 1,
+    "to": 120,
+    "name": "Burial armour (Artisans' Workshop)"
+   },
+   {
+    "alt": true,
+    "xph": 0,
+    "text": "Smelt corrupted ore in the Senntisten forge for fast Smithing XP, without needing bars.",
+    "any": false,
+    "from": 89,
+    "to": 120,
+    "name": "Corrupted ore at Senntisten"
+   }
+  ]
+ },
+ "Mining": {
+  "page": "Pay-to-play Mining training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 10,
+    "name": "Copper/Tin",
+    "alt": false,
+    "xph": 5000,
+    "text": "Players should begin by mining copper rocks and tin rocks. Mines containing these rocks include the Lumbridge south-east mine, Burthorpe mine, and the Varrock south-east mine."
+   },
+   {
+    "from": 10,
+    "to": 20,
+    "name": "Iron",
+    "alt": false,
+    "xph": 15000,
+    "text": "At level 10, players can start mining from iron rocks; these can be found in the Lumbridge south-west mine, Varrock south-west mine, and Piscatoris south mine. Players should gain around 15,000 experience an hour at these levels."
+   },
+   {
+    "from": 20,
+    "to": 30,
+    "name": "Coal",
+    "alt": false,
+    "xph": 25000,
+    "text": "From level 20-30 Mining, players should mine coal rocks. The Lumbridge south-west mine, Falador west mine, and Gunnarsgrunn mine contain coal rocks. At these levels players should be able to gain around 25,000 experience an hour."
+   },
+   {
+    "from": 30,
+    "to": 40,
+    "name": "Mithril",
+    "alt": false,
+    "xph": 40000,
+    "text": "With level 30 Mining, players can begin mining mithril rocks for around 40,000 experience an hour. Mithril rocks can be found at the Varrock south-east mine, Varrock south-west mine, and Karamja Volcano mine."
+   },
+   {
+    "from": 40,
+    "to": 50,
+    "name": "Adamantite/Luminite",
+    "alt": false,
+    "xph": 45000,
+    "text": "At level 40, players may choose to mine adamantite rocks or luminite rocks. Both ores give around 45,000 experience an hour."
+   },
+   {
+    "from": 50,
+    "to": 60,
+    "name": "Runite",
+    "alt": false,
+    "xph": 60000,
+    "text": "Runite rocks can be mined with at least level 50 Mining. The rocks can be mined in the Fight Arena south-east mine and south and north Crandor mining sites. It can also be mined in the Mining Guild but only with level 60 mining."
+   },
+   {
+    "from": 60,
+    "to": 70,
+    "name": "Orichalcite/Drakolith",
+    "alt": false,
+    "xph": 70000,
+    "text": "At level 60, players may mine either orichalcite rocks or drakolith rocks. Orichalcite ore rocks may only be found in the Mining Guild, Wilderness (level 9) south-west mine and Anachronia canyon mine."
+   },
+   {
+    "from": 70,
+    "to": 80,
+    "name": "Phasmatite/Necrite",
+    "alt": false,
+    "xph": 90000,
+    "text": "At level 70, players can mine either phasmatite rocks or necrite rocks for around 90,000 experience an hour."
+   },
+   {
+    "from": 80,
+    "to": 89,
+    "name": "Banite",
+    "alt": false,
+    "xph": 105000,
+    "text": "From level 80, players can mine banite rocks for around 105,000 experience an hour."
+   },
+   {
+    "from": 89,
+    "to": 97,
+    "name": "Corrupted ore",
+    "alt": false,
+    "xph": 270000,
+    "text": "Starting at level 89, players who have completed Plague's End can mine corrupted ore for around 150,000 experience an hour. Corrupted ore is mined from Seren stones in the Trahaearn Clan's district of Prifddinas. 2 experience multiplier. 84, respectively."
+   },
+   {
+    "from": 90,
+    "to": 97,
+    "name": "Light/Dark animica",
+    "alt": false,
+    "xph": 160000,
+    "text": "From level 90-97, players can mine either light or dark animica rocks for around 100,000 experience per hour. This jumps to around 160,000 experience per hour with level 99 Mining."
+   },
+   {
+    "from": 97,
+    "to": 99,
+    "name": "Alaea crablets",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 97 Mining, players can begin mining alaea crablets. Alaea crablets are a rare Mining resource that can be found randomly on Uncharted Isles."
+   },
+   {
+    "from": 100,
+    "to": 120,
+    "name": "Primal rocks",
+    "alt": false,
+    "xph": 250000,
+    "text": "At level 100, players can begin mining for primal ores found all around Daemonheim."
+   }
+  ]
+ },
+ "Herblore": {
+  "page": "Herblore training",
+  "methods": [
+   {
+    "alt": false,
+    "xph": 0,
+    "text": "Make the highest-level potion you have the herbs and secondaries for. Combination potions and overloads later give the most XP per herb.",
+    "any": true,
+    "from": 1,
+    "to": 120,
+    "name": "Highest potion you have herbs for"
+   },
+   {
+    "alt": true,
+    "xph": 0,
+    "text": "A Herblore minigame in Anachronia that needs no ingredients: you gather herbs during the game.",
+    "any": true,
+    "from": 1,
+    "to": 120,
+    "name": "Herby Werby"
+   }
+  ]
+ },
+ "Agility": {
+  "page": "Agility training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 25,
+    "name": "Gnome Stronghold Agility Course",
+    "alt": false,
+    "xph": 0,
+    "text": "Start training at the basic Gnome Stronghold Agility Course. You will not take damage on the basic course as it is not possible to fail any of the obstacles. 6 seconds including the time taken to run back to the first obstacle."
+   },
+   {
+    "from": 25,
+    "to": 30,
+    "name": "Werewolf Skullball",
+    "alt": false,
+    "xph": 28800,
+    "text": "At level 25 move to playing Werewolf Skullball. You will need to have completed Creature of Fenkenstrain so that you can use the ring of charos to bypass the werewolf to enter the course."
+   },
+   {
+    "from": 30,
+    "to": 35,
+    "name": "Penguin Agility Course",
+    "alt": false,
+    "xph": 40500,
+    "text": "With at least level 30 Agility, players can begin training at the Penguin Agility Course. Partial completion of the Cold War quest, up until the point where the player learns how to make a clockwork suit, is required for this method of training."
+   },
+   {
+    "from": 35,
+    "to": 48,
+    "name": "Barbarian Outpost Agility Course",
+    "alt": false,
+    "xph": 42000,
+    "text": "At level 35 Agility switch to the basic Barbarian Outpost Agility Course. You must complete the Bar Crawl miniquest to access the course. Some obstacles on this course can be failed, so you may want to bring some food or another method to restore lifepoints."
+   },
+   {
+    "from": 48,
+    "to": 52,
+    "name": "Ape Atoll Agility Course",
+    "alt": false,
+    "xph": 49200,
+    "text": "At level 48 Agility players can use the Ape Atoll Agility Course if they have partially completed Monkey Madness. A medium or small ninja monkey greegree must be worn while training at the course. Completing the course gives around 49,200 experience an hour."
+   },
+   {
+    "from": 52,
+    "to": 60,
+    "name": "Wilderness Agility Course",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 52 Agility, players should start training at the Wilderness Agility Course. Failure is common at these levels, so it is recommended to bring food, or another method to regain life points."
+   },
+   {
+    "from": 60,
+    "to": 65,
+    "name": "Bandos's Throne Room Agility Course",
+    "alt": false,
+    "xph": 60000,
+    "text": "After completing The Chosen Commander quest, you can complete the Bandos's Throne Room Agility Course. The course requires level 60 in Ranged and Strength, as well as Agility, and an enhanced grappling hook or mithril grapple."
+   },
+   {
+    "from": 65,
+    "to": 70,
+    "name": "Het's Oasis Agility Course",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 65 switch to the Het's Oasis Agility Course. Training on this course gives around 70,114 Agility experience an hour. Players can fail obstacles on the course."
+   },
+   {
+    "from": 70,
+    "to": 77,
+    "name": "Advanced Anachronia Agility Course",
+    "alt": false,
+    "xph": 78000,
+    "text": "At level 70 complete the advanced section of the Anachronia Agility Course. Completing the north-east section (C) is recommended as it the shortest of two advanced sections and has no risk of being stunned by dinosaurs."
+   },
+   {
+    "from": 77,
+    "to": 80,
+    "name": "Hefin Agility Course",
+    "alt": false,
+    "xph": 102857,
+    "text": "At level 77 Agility, players can train at the Hefin Agility Course. Completion of the Plague's End quest is required to access it as it is located within Prifddinas."
+   },
+   {
+    "from": 80,
+    "to": 85,
+    "name": "Spirit moths",
+    "alt": false,
+    "xph": 0,
+    "text": "Spirit moths in Havenhythe can be caught barehanded with level 80 Agility and 85 Hunter. While catching the moths barehanded 355 Agility experience is gained for each moth caught successfully, but their usual charm drops are greatly reduced."
+   },
+   {
+    "from": 85,
+    "to": 99,
+    "name": "Island-wide Anachronia Agility Course",
+    "alt": false,
+    "xph": 210000,
+    "text": "At level 85 the complete Anachronia Agility Course can be trained at for around 210,000 experience an hour. Each obstacle on the Agility course provides 22 experience. Finishing each of the course's seven sections gives additional experience."
+   }
+  ]
+ },
+ "Thieving": {
+  "page": "Thieving training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 62,
+    "name": "Pickpocketing",
+    "alt": false,
+    "xph": 0,
+    "text": "Pickpocketing is a low-intensity training method in which the player automatically repeats the pickpocket action until they are caught, their inventory becomes full, or they stop the action."
+   },
+   {
+    "from": 62,
+    "to": 76,
+    "name": "Safecracking in Misthalin",
+    "alt": false,
+    "xph": 400000,
+    "text": "At level 62 Thieving, and with the Thieves' Guild capers completed, players can begin safecracking. First speak to the safe-cracking trainer in the Thieves' Guild to receive a stethoscope and a small loot bag if you haven't already."
+   },
+   {
+    "from": 76,
+    "to": 83,
+    "name": "Safecracking in Asgarnia",
+    "alt": false,
+    "xph": 500000,
+    "text": "At level 76 Thieving, players should continue to crack safes, moving to Asgarnia."
+   },
+   {
+    "from": 83,
+    "to": 90,
+    "name": "Safecracking in Kandarin",
+    "alt": false,
+    "xph": 600000,
+    "text": "At level 83 Thieving, players should continue to crack safes, moving to Kandarin. At higher levels, Thieving proficiency and success (RNG) may, on your route, take you back to a safe that has not been reset yet."
+   },
+   {
+    "from": 90,
+    "to": 95,
+    "name": "Safecracking hidden safes",
+    "alt": false,
+    "xph": 950000,
+    "text": "At level 90 Thieving, players should incorporate hidden safes into their route, most notably the safes in the Rogues' Castle in the Wilderness. This is up to around 950,000 experience per hour if the player has completed the hard Wilderness achievements."
+   },
+   {
+    "from": 95,
+    "to": 110,
+    "name": "Vault of Hereditas heists",
+    "alt": false,
+    "xph": 1440000,
+    "text": "At level 95 Thieving, players can begin heists. Heists are active, route- and timing-focused content where players build up loot by stealing from chests/safes and other sources while avoiding guards, traps, and hazards."
+   },
+   {
+    "from": 110,
+    "to": 120,
+    "name": "Asuran Arsenal heists",
+    "alt": false,
+    "xph": 1680000,
+    "text": "The Asuran Arsenal is a heist requiring level 108 Thieving to access; the requirement is not boostable. It is located on the far south-east shore of Anachronia in the Swamp Fortress. Players must speak to Liara outside the entrance to unlock it."
+   },
+   {
+    "from": 62,
+    "to": 120,
+    "name": "Pickpocketing",
+    "alt": true,
+    "xph": 0,
+    "text": "For a low-intensity training method you may wish to continue pickpocketing NPCs, progressing to higher level targets as you level up. You will continually pickpocket an NPC until you are caught or until your inventory becomes full."
+   }
+  ]
+ },
+ "Slayer": {
+  "page": "Slayer training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 9,
+    "name": "Natural history quiz",
+    "alt": false,
+    "xph": 0,
+    "text": "Visit Varrock Museum and complete the Natural history quiz for 1,000 Slayer and 1,000 Hunter XP."
+   },
+   {
+    "from": 9,
+    "to": 45,
+    "name": "Slayer tasks",
+    "alt": false,
+    "xph": 0,
+    "text": "Complete assignments with the highest-level Slayer master available. Alternatively, there are numerous low-level quests that grant Slayer experience - if you are planning on completing these quests anyway it is more efficient to do them instead of assignments."
+   },
+   {
+    "from": 45,
+    "to": 75,
+    "name": "Soul Reaper",
+    "alt": false,
+    "xph": 250000,
+    "text": "At level 45 (and 50 combat), Soul Reaper is unlocked. At this level, Reaper assignments are much higher experience per hour than normal assignments, even with mediocre gear."
+   },
+   {
+    "from": 75,
+    "to": 99,
+    "name": "Slayer tasks",
+    "alt": false,
+    "xph": 0,
+    "text": "By the time you unlock Kuradal, normal Slayer tasks will be better XP/hour than Reaper assignments."
+   },
+   {
+    "from": 99,
+    "to": 120,
+    "name": "Slayer Codex and Sunken Pyramid",
+    "alt": false,
+    "xph": 0,
+    "text": "Players with level 99+ Slayer can start on their Slayer Codex. Invest slayer points and time to collect at least 100 different monster souls."
+   }
+  ]
+ },
+ "Farming": {
+  "page": "Farming training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 7,
+    "name": "Manure mound",
+    "alt": false,
+    "xph": 3750,
+    "text": "4 seconds. This is the fastest training method to level 15 (unlocking trees) taking 39 minutes 20 seconds to go from 1-15."
+   },
+   {
+    "from": 7,
+    "to": 30,
+    "name": "Seedicide",
+    "alt": false,
+    "xph": 250000,
+    "text": "Seedicide is an item which automatically destroys selected seeds dropped by monsters, in exchange for double the experience the player would gain from planting the seeds in a Farming patch."
+   },
+   {
+    "from": 30,
+    "to": 86,
+    "name": "Het's Oasis",
+    "alt": false,
+    "xph": 15000,
+    "text": "Het's Oasis is the easiest levelling method requiring no special items or unlocks and is more profitable yielding several Golden roses per hour from:"
+   },
+   {
+    "from": 86,
+    "to": 94,
+    "name": "Foraging rumberry bushes",
+    "alt": false,
+    "xph": 30000,
+    "text": "There are several rumberry bushes on the south-western part of Tuai Leit in The Arc. The Arc can be accessed after completing the Impressing the Locals quest. Rumberry bushes can be harvested at level 86 Farming and give around 30,000 experience an hour."
+   },
+   {
+    "from": 94,
+    "to": 109,
+    "name": "Foraging mushroom clusters",
+    "alt": false,
+    "xph": 50000,
+    "text": "Mushroom clusters are a Farming resource that can be found in The Arc region after completing the Impressing the Locals quest:"
+   },
+   {
+    "from": 109,
+    "to": 113,
+    "name": "Tombshrooms",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 109 Farming players can begin planting tombshrooms. All tombshrooms are harvested in one tick and are stackable, hence not much inventory space is required."
+   },
+   {
+    "from": 113,
+    "to": 120,
+    "name": "Guarana trees (level 107) and carambola trees",
+    "alt": false,
+    "xph": 0,
+    "text": "The candidate fruit trees used for this method is guarana trees and carambola trees, as they are the second highest and highest level fruit tree, grant plenty of experience and their seeds cost and respectively."
+   }
+  ]
+ },
+ "Runecrafting": {
+  "page": "Pay-to-play Runecrafting training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 33,
+    "name": "Low-level Runespan",
+    "alt": false,
+    "xph": 28500,
+    "text": "At level 1 Runecrafting players can enter the lower level of Runespan using the low-level Runespan portal located within the Wizards' Tower."
+   },
+   {
+    "from": 33,
+    "to": 66,
+    "name": "Mid-level Runespan",
+    "alt": false,
+    "xph": 59000,
+    "text": "At level 33 Runecrafting players can enter the middle level of Runespan. At level 50 Runecrafting players can use the mid-level Runespan portal to access the level from the Wizards' Tower."
+   },
+   {
+    "from": 66,
+    "to": 99,
+    "name": "High-level Runespan",
+    "alt": false,
+    "xph": 150000,
+    "text": "Players with level 66 Runecrafting can access the upper level of Runespan. With 1,000 Runespan points it is possible to purchase a one time upgrade to change the mid-level Runespan portal into a portal to high level Runespan by speaking to Wizard Rinsit."
+   }
+  ]
+ },
+ "Hunter": {
+  "page": "Hunter training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 11,
+    "name": "Catching crimson swift",
+    "alt": false,
+    "xph": 0,
+    "text": "Crimson swift can be hunted in Taverley, north of the Druids. If utilising this method from level 1, it will take 138 crimson swift to obtain level 16."
+   },
+   {
+    "from": 11,
+    "to": 19,
+    "name": "Catching cerulean twitches",
+    "alt": false,
+    "xph": 23000,
+    "text": "Cerulean twitches can be found in the Rellekka Hunter area (fairy ring code ) on the south-eastern shoreline of the hunter area."
+   },
+   {
+    "from": 19,
+    "to": 30,
+    "name": "Tropical wagtails",
+    "alt": false,
+    "xph": 90000,
+    "text": "]] With level 19 Hunter players can start hunting tropical wagtails, laying 2 bird snares at the same time. With level 19-24 Hunter players can gain approximately 40,000 experience an hour hunting tropical wagtails."
+   },
+   {
+    "from": 30,
+    "to": 50,
+    "name": "Catching gliding whirligigs",
+    "alt": false,
+    "xph": 70000,
+    "text": "Players can hunt gliding whirligigs at Het's Oasis. It is possible to achieve over 70,000 XP/hr. Gliding whirligigs reward a gliding whirligig shell, worth ."
+   },
+   {
+    "from": 50,
+    "to": 70,
+    "name": "Catching swift whirligigs",
+    "alt": false,
+    "xph": 200000,
+    "text": "Players can hunt swift whirligigs at Het's Oasis. Before the 5% experience increase at 1,500 whirligigs caught, it is possible to achieve over 125,000 XP/hr. With the experience increase unlocked, it is possible to achieve over 130,000 XP/hr."
+   },
+   {
+    "from": 70,
+    "to": 90,
+    "name": "Catching hasty whirligigs",
+    "alt": false,
+    "xph": 200000,
+    "text": "Players can hunt hasty whirligigs at Het's Oasis."
+   },
+   {
+    "from": 90,
+    "to": 110,
+    "name": "Catching speedy whirligigs",
+    "alt": false,
+    "xph": 0,
+    "text": "Speedy whirligigs can be hunted at Het's Oasis from level 90. Hollyhocks will need to be placed in the flower boxes in order to attract them."
+   },
+   {
+    "from": 5,
+    "to": 110,
+    "name": "Birdhouse runs",
+    "alt": true,
+    "xph": 340000,
+    "text": "From level 5 Hunter, players with at least 5 Crafting and 10 Fletching can start doing birdhouse runs on Havenhythe."
+   },
+   {
+    "from": 16,
+    "to": 19,
+    "name": "Catching plain whirligigs",
+    "alt": true,
+    "xph": 12000,
+    "text": "Players can hunt plain whirligigs at Het's Oasis. It is possible to achieve over 12,000 XP/hr. It is recommended to use the south-east pond because it does not have any trees that may be clicked on by mistake."
+   },
+   {
+    "from": 53,
+    "to": 80,
+    "name": "Chinchompas and skillchompas",
+    "alt": true,
+    "xph": 82000,
+    "text": "Players with level 53 Hunter can begin to hunt chinchompas or viridian skillchompas using box traps. This gives around 50,000-72,000 experience an hour while using 3 traps at level 53-60 Hunter."
+   },
+   {
+    "from": 59,
+    "to": 67,
+    "name": "Red salamanders",
+    "alt": true,
+    "xph": 80000,
+    "text": "At level 59 Hunter players can begin to hunt red salamanders using net traps. This gives around 55,000-72,000 experience per hour while using 3 traps."
+   },
+   {
+    "from": 67,
+    "to": 80,
+    "name": "Black salamanders",
+    "alt": true,
+    "xph": 110000,
+    "text": "With at least level 67 Hunter players can hunt black salamanders to gain between 110,000 to 186,000 experience per hour. Black salamanders can be caught using up to 4 net traps in the Boneyard Hunter area found in the Wilderness."
+   },
+   {
+    "from": 75,
+    "to": 110,
+    "name": "Big Game Hunter (BGH)",
+    "alt": true,
+    "xph": 2464500,
+    "text": "Players who have at least Hunter level 75 and Slayer level 55, can begin hunting Arcane apoterrasaur dinosaurs on Anachronia within the Anachronia Big Game Hunter single-player activity."
+   },
+   {
+    "from": 77,
+    "to": 96,
+    "name": "Grenwalls using Crystallise",
+    "alt": true,
+    "xph": 180000,
+    "text": "Players who have at least level 77 Hunter can hunt grenwalls using box traps, after completing the Regicide quest to gain access to Isafdar."
+   },
+   {
+    "from": 80,
+    "to": 96,
+    "name": "Jadinkos on Anachronia",
+    "alt": true,
+    "xph": 0,
+    "text": "At level 80 Hunter, players can start training on jadinkos on Anachronia using marasamaw plants. If the player has the Hunter level for it, jadinkos should always be hunted on Anachronia rather than at Herblore Habitat."
+   },
+   {
+    "from": 80,
+    "to": 88,
+    "name": "Butterflies",
+    "alt": true,
+    "xph": 0,
+    "text": "Catching butterflies barehanded is one of the few ways to train Hunter without much clicking, as the butterfly will be released after every catch and automatically chased again for several minutes."
+   },
+   {
+    "from": 88,
+    "to": 110,
+    "name": "Charming moths",
+    "alt": true,
+    "xph": 0,
+    "text": "With level 88 Hunter (and level 83 Agility), players can start hunting charming moths. Just like butterflies, they are caught and released bare-handed and will continue to be chased automatically."
+   },
+   {
+    "from": 88,
+    "to": 110,
+    "name": "Decaying guards",
+    "alt": true,
+    "xph": 0,
+    "text": "Players with at least level 88 Hunter can gather fungal spores from decaying Lumbridge guards and decaying Varrock guards within the Croesus Front (outside the boss arena)."
+   }
+  ]
+ },
+ "Construction": {
+  "page": "Construction training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 41,
+    "name": "New Foundations",
+    "alt": false,
+    "xph": 0,
+    "text": "Completing New Foundations gives a total of 42,624 Construction xp, enough to get a new player to level 41. It also unlocks training at Fort Forinthry, which is the fastest Construction experience per hour at most levels."
+   },
+   {
+    "from": 41,
+    "to": 120,
+    "name": "Guardhouse",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   }
+  ]
+ },
+ "Summoning": {
+  "page": "Summoning training",
+  "methods": [
+   {
+    "alt": false,
+    "xph": 0,
+    "text": "Infuse the highest-level pouch you have charms and secondaries for. As an ironman your charms come from Slayer and bossing, so save them up.",
+    "any": true,
+    "from": 1,
+    "to": 120,
+    "name": "Best pouch you have charms for"
+   }
+  ]
+ },
+ "Dungeoneering": {
+  "page": "Pay-to-play Dungeoneering training",
+  "methods": [
+   {
+    "alt": false,
+    "xph": 0,
+    "text": "Large dungeons at the highest complexity you can do, ideally in a group.",
+    "any": true,
+    "from": 1,
+    "to": 120,
+    "name": "Complete dungeons"
+   },
+   {
+    "alt": true,
+    "xph": 0,
+    "text": "Twice a day, a group of five, for DG lamps.",
+    "any": true,
+    "from": 1,
+    "to": 120,
+    "name": "Sinkholes"
+   },
+   {
+    "alt": true,
+    "xph": 0,
+    "text": "Elite Dungeons give good Dungeoneering XP along with their drops.",
+    "any": false,
+    "from": 50,
+    "to": 120,
+    "name": "Elite Dungeons"
+   }
+  ]
+ },
+ "Divination": {
+  "page": "Divination training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 10,
+    "name": "pale wisp",
+    "alt": false,
+    "xph": 5000,
+    "text": "At level 1 Divination, players may harvest from pale wisps, which are located south-east of Draynor Village."
+   },
+   {
+    "from": 10,
+    "to": 20,
+    "name": "flickering wisp",
+    "alt": false,
+    "xph": 10000,
+    "text": "At level 10, players can move on to training at the flickering wisp colony, which is found east of the Falador lodestone."
+   },
+   {
+    "from": 20,
+    "to": 30,
+    "name": "bright wisp",
+    "alt": false,
+    "xph": 14000,
+    "text": "With at least level 20 Divination players can move to the bright wisp colony, which is found east of Varrock and the Varrock lodestone, south-west of the Varrock Dig Site, and north-west of the Archaeology Guild."
+   },
+   {
+    "from": 30,
+    "to": 40,
+    "name": "Seers' Village",
+    "alt": false,
+    "xph": 19000,
+    "text": "From level 30 players can train south of Seers' Village, just east of the Sorcerer's Tower, at the glowing wisp colony to gain approximately 19,000 experience an hour, if using additional purchased energy, or 17,500 experience an hour if not using additional energy."
+   },
+   {
+    "from": 40,
+    "to": 50,
+    "name": "sparkling wisp",
+    "alt": false,
+    "xph": 28000,
+    "text": "Players with level 40-50 Divination can train at the sparkling wisp colony to gain around 23,000 experience an hour without purchasing additional energy, or 28,000 experience an hour if using additional energy."
+   },
+   {
+    "from": 50,
+    "to": 60,
+    "name": "gleaming wisp",
+    "alt": false,
+    "xph": 33000,
+    "text": "From levels 50-60 Divination players should train at the gleaming wisp colony in the centre of Karamja jungle, north-east of the nature altar and Shilo Village."
+   },
+   {
+    "from": 60,
+    "to": 65,
+    "name": "vibrant wisp",
+    "alt": false,
+    "xph": 35000,
+    "text": "At level 60 Divination players should start training at the vibrant wisp colony, just north-west of South Feldip Hills (accessible using a spirit tree right next to the colony, a ring of duelling to the Warforge Dig Site, or running west from the Oo'glog lodestone)."
+   },
+   {
+    "from": 65,
+    "to": 70,
+    "name": "The Empty Throne Room",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 65, players should start training at The Empty Throne Room, just southeast of the Varrock Dig Site. The player can generally expect experience rates of 65,000 per hour for transmuting empowered Senntisten crystals."
+   },
+   {
+    "from": 70,
+    "to": 77,
+    "name": "Hall of Memories",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 70 Divination, players can access the Hall of Memories located beneath the Memorial to Guthix."
+   },
+   {
+    "from": 77,
+    "to": 99,
+    "name": "Colossi Divination",
+    "alt": false,
+    "xph": 800000,
+    "text": "At Level 77 Divination and with partial completion of Heralds of Crimson, players gain access to the Colossi Divination activity on Havenhythe."
+   }
+  ]
+ },
+ "Invention": {
+  "page": "Invention training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 27,
+    "name": "Early level training",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 1,
+    "to": 4,
+    "name": "Invention tutorial",
+    "alt": false,
+    "xph": 0,
+    "text": "Completing the Invention tutorial with optimisation on discoveries will put you at level 4."
+   },
+   {
+    "from": 4,
+    "to": 27,
+    "name": "Obtaining materials",
+    "alt": false,
+    "xph": 0,
+    "text": "Once you reach level 4, you should immediately research the maximum equipment level 5 blueprint. After this, 186,000 experience is needed for level 27."
+   },
+   {
+    "from": 27,
+    "to": 120,
+    "name": "Levelling items",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 27, you should immediately use Discovery for two very important blueprints. First, you can discover the ability to train augmented equipment to level 10."
+   },
+   {
+    "from": 86,
+    "to": 120,
+    "name": "Creating gizmos",
+    "alt": true,
+    "xph": 0,
+    "text": "Creating gizmos yields the fastest Invention experience by far, but it is also extremely expensive. As such, it can only be recommended to players who seek the absolute fastest training method and do not care about cost."
+   }
+  ]
+ },
+ "Archaeology": {
+  "page": "Archaeology training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 5,
+    "name": "Archaeology tutorial",
+    "alt": false,
+    "xph": 0,
+    "text": "Start out by completing the Archaeology tutorial by speaking to Acting Guildmaster Reiniger at the Archaeology Campus. Upon completion players will have obtained level 5 Archaeology and should progress to the Kharid-et Dig Site."
+   },
+   {
+    "from": 5,
+    "to": 12,
+    "name": "Dr Nabanik",
+    "alt": false,
+    "xph": 0,
+    "text": "Go to the Kharid-et Dig Site, talk with Dr Nabanik, and view the cutscene. Afterwards, walk down the slope, uncover the venator remains, and excavate these. They will give damaged venator light crossbows and damaged venator dagger."
+   },
+   {
+    "from": 12,
+    "to": 17,
+    "name": "damaged centurion's seal",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 12 speak to Dr Nabanik again to receive a damaged centurion's seal and begin the Breaking the Seal mystery. Excavate the dirt pile blocking the doorway that leads into the rest of Kharid-et dig site."
+   },
+   {
+    "from": 17,
+    "to": 24,
+    "name": "castra debris",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 17, move to the castra debris located right in front of the sealed door. Save two restored Zarosian effigies and Zarosian training dummies for Soran and Velucia."
+   },
+   {
+    "from": 24,
+    "to": 25,
+    "name": "Infernal Source Dig Site",
+    "alt": false,
+    "xph": 0,
+    "text": "You will unlock the Infernal Source Dig Site at level 20, but you should stay at Kharid-et until you reach level 24. At level 24, go to the Infernal Source Dig Site. Upon using the lift, you will find yourself in the Star Lodge cellar."
+   },
+   {
+    "from": 25,
+    "to": 29,
+    "name": "Kharid-et - Barracks excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Head back to the Kharid-et - Barracks excavation site in the main fortress of Kharid-et Dig Site and excavate administratum debris hotspots in the room to the south of the entrance."
+   },
+   {
+    "from": 29,
+    "to": 36,
+    "name": "Infernal Source Dig Site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Infernal Source Dig Site and go to the Dungeon of Disorder area. There are bookshelves here which can be searched to obtain the books 'Amor Dente' and 'Malum Infernale' and a cultist chores rota; each of which can be read to gain ."
+   },
+   {
+    "from": 36,
+    "to": 42,
+    "name": "sacrificial altar",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 36, move to the sacrificial altar pile in the north-west of the Dungeon of Disorder. You will need two Order of Dis robes and three ritual daggers to complete collections. One ritual dagger can be obtained from The Dark Underbelly research mission."
+   },
+   {
+    "from": 42,
+    "to": 45,
+    "name": "Everlight Dig Site",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 42 head to the Everlight Dig Site and go through the cutscene."
+   },
+   {
+    "from": 45,
+    "to": 47,
+    "name": "Dungeon of Disorder",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Dungeon of Disorder section of the Infernal Source Dig Site and excavate the dis dungeon debris hotspot."
+   },
+   {
+    "from": 47,
+    "to": 48,
+    "name": "Kharid-et Dig Site",
+    "alt": false,
+    "xph": 0,
+    "text": "Go to the Kharid-et Dig Site and enter the Kharid-et - Carcerem excavation site (the prison). You will need to complete the Prison Break mystery to enter this area if you have not already done so."
+   },
+   {
+    "from": 48,
+    "to": 51,
+    "name": "Everlight - Mass grave excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Everlight - Mass grave excavation site at Everlight Dig Site. Excavate the monoceros remains."
+   },
+   {
+    "from": 51,
+    "to": 52,
+    "name": "amphitheatre debris",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 51 switch to the amphitheatre debris excavation hotspots at the Everlight - Amphitheatre excavation site. With level 40 Construction and 10 white marble (unnoted) the Statue of Mesomedes can be repaired."
+   },
+   {
+    "from": 52,
+    "to": 56,
+    "name": "Moonrise - Temple periphery excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Visit the Moonrise - Temple periphery excavation site to excavate the Lunar wheel debris excavation site. You must complete the Secrets of Amberfell quest to start excavating at the Moonrise Dig Site."
+   },
+   {
+    "from": 56,
+    "to": 58,
+    "name": "ceramics studio debris",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 56 switch to the ceramics studio debris excavation hotpots at the Everlight - Amphitheatre excavation site. You should now be able to fully complete the Museum - Saradominist I and Saradominist I artefact collections for the first time."
+   },
+   {
+    "from": 58,
+    "to": 59,
+    "name": "Kharid-et - Carcerem excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Kharid-et - Carcerem excavation site and pass through the legatus barrier to excavate the carcerem debris. One more 'Incite Fear' spell scroll is required to complete The Vault of Shadows quest."
+   },
+   {
+    "from": 59,
+    "to": 60,
+    "name": "Moonrise - Temple periphery excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Moonrise - Temple periphery excavation site to excavate the Arbour rubble."
+   },
+   {
+    "from": 60,
+    "to": 61,
+    "name": "Senntisten Dig Site",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 60 you can access the Senntisten Dig Site and excavate the ministry remains at the Senntisten - Cathedral excavation site."
+   },
+   {
+    "from": 61,
+    "to": 62,
+    "name": "Everlight - Dominion Games stadium excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Everlight - Dominion Games stadium excavation site and excavate stadio debris. While excavating here you will be able to find five athlete's journal pages and complete the Fall and Rise mystery."
+   },
+   {
+    "from": 62,
+    "to": 63,
+    "name": "Senntisten - Cathedral excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Go to the Senntisten - Cathedral excavation site and excavate the cathedral debris."
+   },
+   {
+    "from": 63,
+    "to": 64,
+    "name": "Senntisten - Marketplace excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Move to the Senntisten - Marketplace excavation site at level 63 and collect from the marketplace debris. A restored funerary urn of ice is also needed."
+   },
+   {
+    "from": 64,
+    "to": 65,
+    "name": "inquisitor remains",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 64 move to the inquisitor remains in the marketplace excavation site. A critic's review (article 3) and pages three and four of the Inquisitor's Memoirs can only be uncovered at this excavation hotspot."
+   },
+   {
+    "from": 65,
+    "to": 66,
+    "name": "Infernal Source - Vestibule of Futility south excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 65 go to the Infernal Source - Vestibule of Futility south excavation site and excavate at Infernal art."
+   },
+   {
+    "from": 66,
+    "to": 67,
+    "name": "Senntisten - Marketplace excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Senntisten - Marketplace excavation site and begin excavating the gladiator remains. At the colosseum gateway use the \"enter (non combat)\" option."
+   },
+   {
+    "from": 67,
+    "to": 68,
+    "name": "Senntisten - Bridge excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Once you have reached level 67 and have completed the Crossing that Bridge research you can move to the Senntisten - Bridge excavation site. Excavate the citizen remains there. Pages six and seven of the Inquisitor's Memoirs can only be obtained at this site."
+   },
+   {
+    "from": 68,
+    "to": 69,
+    "name": "Infernal Source - Vestibule of Futility north-east excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 68 go to the Infernal Source - Vestibule of Futility north-east excavation site at the Infernal Source Dig Site. Excavate the shakroth remains. Before handing in the spiked collars you may want to complete the Who's a Bad Boy?"
+   },
+   {
+    "from": 69,
+    "to": 70,
+    "name": "Dominion Games stadium excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Dominion Games stadium excavation site and excavate the dominion games podium hotspots. Obtain three bronze dominion medals, three dominion torchs, and three silver dominion medals for collections."
+   },
+   {
+    "from": 70,
+    "to": 72,
+    "name": "Stormguard Citadel Dig Site",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 70 you will be invited to go to the Stormguard Citadel Dig Site. Head to the Temple of Ikov and study the northern or southern archway to uncover the Ikovian Tragedy special research."
+   },
+   {
+    "from": 72,
+    "to": 73,
+    "name": "Everlight - Oikoi excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Everlight - Oikoi excavation site and excavate the oikos studio debris piles. You may find a psiloi buckler while excavating here, this and a restored kantharos cup should be kept to complete The Everlight mystery later on."
+   },
+   {
+    "from": 73,
+    "to": 74,
+    "name": "Daemonheim Dig Site",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 73 you will be able to use the Daemonheim Dig Site for the first time. To use the dig site you will need to have freed Skaldrun while completing frozen floors while dungeoneering."
+   },
+   {
+    "from": 74,
+    "to": 75,
+    "name": "Kharid-et chapel debris",
+    "alt": false,
+    "xph": 0,
+    "text": "Excavate the Kharid-et chapel debris. You may start to find the three pages of the pater's log here. They may also be found at later excavation hotspots. When you have found them all complete The Cult of Orcus mystery."
+   },
+   {
+    "from": 75,
+    "to": 76,
+    "name": "Moonrise - Temple periphery excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Moonrise - Temple periphery excavation site to excavate the Shrine Debris."
+   },
+   {
+    "from": 76,
+    "to": 77,
+    "name": "Stormguard Citadel Dig Site",
+    "alt": false,
+    "xph": 0,
+    "text": "First return to the Stormguard Citadel Dig Site. If you have not already obtained the Boots of Flight from the Ikovian memorial hotspot excavate this now as they become a guaranteed drop at level 76 Archaeology."
+   },
+   {
+    "from": 77,
+    "to": 78,
+    "name": "Daemonheim - Castle excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Daemonheim - Castle excavation site and excavate the tunnelling equipment repository. Find Halak's ring for the A New Home mystery; it can only be found at this hotspot."
+   },
+   {
+    "from": 78,
+    "to": 81,
+    "name": "botanical reserve",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 78 move to the botanical reserves on the of the Daemonheim dig site. Find Yorga's pipe for the A New Home mystery; it can only be found at this site."
+   },
+   {
+    "from": 81,
+    "to": 82,
+    "name": "Infernal Source - Vestibule of Futility south-east excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "There are four different excavation hotspots available at level 81 Archaeology, so you will hop between them until you have the required artefacts from each."
+   },
+   {
+    "from": 82,
+    "to": 83,
+    "name": "Moonrise - Temple depths excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 82, visit the Moonrise - Temple depths excavation site to excavate the Cauldron debris."
+   },
+   {
+    "from": 83,
+    "to": 84,
+    "name": "barricade",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 83 excavate the barricade in the Warforge Dig Site; fully removing it completes the Out of the Crucible mystery and allows access to the Warforge - South goblin tunnels excavation site."
+   },
+   {
+    "from": 84,
+    "to": 85,
+    "name": "Everlight - Oikoi excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Go to the Everlight - Oikoi excavation site and excavate the Oikos fishing hut remnants."
+   },
+   {
+    "from": 85,
+    "to": 86,
+    "name": "Stormguard Citadel - Research & Development north-west excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "At the Stormguard Citadel - Research & Development north-west excavation site excavate the weapons research debris. Restore two hawkeye lens multi-vision scopes and two talon-3 razor wings for collections."
+   },
+   {
+    "from": 86,
+    "to": 87,
+    "name": "Kharid-et - Chapel excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Go to the Kharid-et - Chapel excavation site and excavate the orcus altars. Obtain an additional restored spell scroll if you want to complete The Vault of Shadows, as one is consumed during the quest."
+   },
+   {
+    "from": 87,
+    "to": 88,
+    "name": "Daemonheim - Castle excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Daemonheim - Castle excavation site and excavate the communal space spots on the . Add a restored 'friendship bracelet' to your tool belt to allow access to the Daemonheim - Depths excavation site."
+   },
+   {
+    "from": 88,
+    "to": 89,
+    "name": "Moonrise - Temple depths excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 88, return to the Moonrise - Temple depths excavation site to excavate the Blood Altar (excavation hotspot). You may now complete Guthixian II."
+   },
+   {
+    "from": 89,
+    "to": 90,
+    "name": "dis overspill",
+    "alt": false,
+    "xph": 0,
+    "text": "Excavate dis overspill at the Infernal Source - The Harrowing south-east excavation site."
+   },
+   {
+    "from": 90,
+    "to": 91,
+    "name": "Orthen Dig Site",
+    "alt": false,
+    "xph": 0,
+    "text": "You can now access the Orthen Dig Site on Anachronia for the first time."
+   },
+   {
+    "from": 91,
+    "to": 92,
+    "name": "Stormguard Citadel - Research & Development north-west excavation site",
+    "alt": false,
+    "xph": 117000,
+    "text": "At level 91 move back to the Stormguard Citadel - Research & Development north-west excavation site. Excavate the gravitron research debris. Complete the Wise Am the Music Man collection by handing in artefacts to the Wise Old Man."
+   },
+   {
+    "from": 92,
+    "to": 93,
+    "name": "Everlight - Acropolis excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Everlight - Acropolis excavation site and excavate the acropolis debris. You can now complete the Showy Fings collection with Chief Tess for the first time."
+   },
+   {
+    "from": 93,
+    "to": 94,
+    "name": "Kharid-et - Culinarum excavation site",
+    "alt": false,
+    "xph": 130000,
+    "text": "Go to the Kharid-et - Culinarum excavation site and get two Zarosian ewers and Zarosian steins from the armarium debris."
+   },
+   {
+    "from": 94,
+    "to": 95,
+    "name": "Yu'biusk animal pen",
+    "alt": false,
+    "xph": 125000,
+    "text": "Excavate the Yu'biusk animal pen hotspots at the Warforge - Animal pens excavation site. You can hand in the Red Rum Relics I collection to General Bentnoze for the first time."
+   },
+   {
+    "from": 95,
+    "to": 96,
+    "name": "Stormguard Citadel - Dayguard tower excavation site",
+    "alt": false,
+    "xph": 150000,
+    "text": "Return to the Stormguard Citadel - Dayguard tower excavation site and excavate Keshik tower debris."
+   },
+   {
+    "from": 96,
+    "to": 97,
+    "name": "Orthen - Crypt of Varanus excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Orthen - Crypt of Varanus excavation site and train at the dragonkin reliquary excavation hotspots. You may find more pages for the Crypt o' Zoology mystery here, though these can also be obtained later on."
+   },
+   {
+    "from": 97,
+    "to": 98,
+    "name": "Warforge - North goblin tunnels",
+    "alt": false,
+    "xph": 152000,
+    "text": "Go back to the Warforge - North goblin tunnels and excavate the goblin trainee remains. One of the Ourg megahitters is required to recruit Asgarnia Smith to your research team later on."
+   },
+   {
+    "from": 98,
+    "to": 99,
+    "name": "Infernal Source - The Harrowing north-west excavation site",
+    "alt": false,
+    "xph": 172000,
+    "text": "Go to the Infernal Source - The Harrowing north-west excavation site and excavate Byzroth remains."
+   },
+   {
+    "from": 99,
+    "to": 100,
+    "name": "Orthen - Crypt of Varanus excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Go to the Orthen - Crypt of Varanus excavation site and excavate the dragonkin coffins. You should now have all the artefacts required to complete the Museum - Dragonkin I and Dragonkin I artefact collections. Hand them in to Velucia and Sharrigan."
+   },
+   {
+    "from": 100,
+    "to": 101,
+    "name": "Bandos's throne",
+    "alt": false,
+    "xph": 183000,
+    "text": "At level 100 return to the Warforge and study Bandos's throne to unlock the Power Behind the Throne special research. Complete the research and excavate the kyzaj champion's boudoir hotspots in the Warforge - South goblin tunnels excavation site."
+   },
+   {
+    "from": 101,
+    "to": 102,
+    "name": "Orthen - Observation outpost excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Head to the Orthen - Observation outpost excavation site and excavate the autopsy tables. If you have not already, complete the Incomplete Portal Network I special research and repair the orthen teleportation device at the outpost."
+   },
+   {
+    "from": 102,
+    "to": 103,
+    "name": "experiment workbench",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 102 move to the experiment workbenches. The workbench hotspots may drop fragments of the holy aggroverload recipe. Before moving on complete the Death Watch mystery by finding the four pages from the two types of site in the outpost excavation site."
+   },
+   {
+    "from": 103,
+    "to": 104,
+    "name": "Stormguard Citadel - Nightguard tower excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Stormguard Citadel - Nightguard tower excavation site and excavate the keshik weapon racks."
+   },
+   {
+    "from": 104,
+    "to": 105,
+    "name": "Warforge - North goblin tunnels",
+    "alt": false,
+    "xph": 210000,
+    "text": "At the Warforge - North goblin tunnels site excavate from the Warforge scrap piles."
+   },
+   {
+    "from": 105,
+    "to": 106,
+    "name": "stockpiled art",
+    "alt": false,
+    "xph": 0,
+    "text": "Excavate the stockpiled art hotspots at the Everlight - Underwater cave excavation site. If you have not already done so you will need to progress the Hallowed Be... mystery up until the point where you access the underwater cave to the excavation site."
+   },
+   {
+    "from": 106,
+    "to": 107,
+    "name": "Incomplete Portal Network II",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 106 you should complete the Incomplete Portal Network II special research, if you have not already done so, and complete the Know Thy Measure mystery to unlock access to the Moksha ritual site."
+   },
+   {
+    "from": 107,
+    "to": 108,
+    "name": "Daemonheim - Depths excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "First, return to the Daemonheim - Depths excavation site and excavate the security booths. You should get the chunk of primal alloy before moving on, as it can only be obtained at this excavation hotspot and is required to complete A New Form."
+   },
+   {
+    "from": 108,
+    "to": 109,
+    "name": "Orthen - Moksha ritual site excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Orthen - Moksha ritual site excavation site and excavate moksha devices. Complete the Fragmented Memories mystery using a restored lingam stone and master control to gain access to Xolo City."
+   },
+   {
+    "from": 109,
+    "to": 110,
+    "name": "bibliotheke debris",
+    "alt": false,
+    "xph": 0,
+    "text": "Go to the bibliotheke debris at the Everlight - Acropolis excavation site."
+   },
+   {
+    "from": 110,
+    "to": 111,
+    "name": "Infernal Source - Dagon Overlook north excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "First go to the Infernal Source - Dagon Overlook north excavation site and excavate the chthonian trophies."
+   },
+   {
+    "from": 111,
+    "to": 112,
+    "name": "Stormguard Citadel - Research & Development south-east excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Go to the Stormguard Citadel - Research & Development south-east excavation site. Excavate from the flight research debris."
+   },
+   {
+    "from": 112,
+    "to": 113,
+    "name": "Stormguard Citadel - Howl's workshop excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 112 move to the Stormguard Citadel - Howl's workshop excavation site and excavate from the aetherium forges. A damaged prototype godsword is used in the That's Not How it Works achievement, but is not consumed."
+   },
+   {
+    "from": 113,
+    "to": 114,
+    "name": "Orthen - Xolo city excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 113 you will start training at the Orthen - Xolo city excavation site for the first time. You will need to complete the Fragmented Memories mystery to enter the site if you have not done so previously."
+   },
+   {
+    "from": 114,
+    "to": 115,
+    "name": "Kharid-et - Praetorium excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Return to the Kharid-et - Praetorium excavation site and excavate the praetorian remains. One of the staves is required if creating your own inquisitor staff. Pages for the commander's log and praetorian's log can be obtained here."
+   },
+   {
+    "from": 115,
+    "to": 116,
+    "name": "Bandos's sanctum debris",
+    "alt": false,
+    "xph": 0,
+    "text": "Go to the Bandos's sanctum debris excavation spots at the Warforge - Bandos's sanctum excavation site."
+   },
+   {
+    "from": 116,
+    "to": 117,
+    "name": "Infernal Source - Dagon Overlook south-west excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Go to the Infernal Source - Dagon Overlook south-west excavation site and excavate Tsutsaroth remains. You can now complete the Zamorakian IV, Museum - Zamorakian IV, and Hat Hoarder collections."
+   },
+   {
+    "from": 117,
+    "to": 118,
+    "name": "optimatoi remains",
+    "alt": false,
+    "xph": 0,
+    "text": "Train at the optimatoi remains in the Everlight - Underwater cave excavation site. The Saradominist IV and Museum - Saradominist IV collections can be completed for the first time by handing in artefacts to Sir Atcha and Velucia."
+   },
+   {
+    "from": 118,
+    "to": 119,
+    "name": "Stormguard Citadel - Howl's workshop excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "First return to Stormguard Citadel - Howl's workshop excavation site and train at Howl's workshop debris. The Armadylean III, Museum - Armadylean III, and Magic Man collections can be completed for the first time."
+   },
+   {
+    "from": 119,
+    "to": 120,
+    "name": "Orthen - Xolo city excavation site",
+    "alt": false,
+    "xph": 0,
+    "text": "Start by going to the Orthen - Xolo city excavation site and obtaining the required artefacts from the Xolo remains."
+   }
+  ]
+ },
+ "Necromancy": {
+  "page": "Necromancy training",
+  "methods": [
+   {
+    "from": 1,
+    "to": 60,
+    "name": "Dragon Rider armour",
+    "alt": false,
+    "xph": 0,
+    "text": "At lower levels (1–60 Necromancy), players should train using hybrid tank armour, such as the Dragon Rider armour, which provides a T55 armour rating and costs + + for the head, body, and legs."
+   },
+   {
+    "from": 1,
+    "to": 30,
+    "name": "Tier 20 to 50 gear upgrades",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 30,
+    "to": 40,
+    "name": "Kili's Knowledge I",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 30, you can complete the Kili's Knowledge I task to craft a tier 30 death guard and skull lantern, requiring 2 total lesser ensouled bars."
+   },
+   {
+    "from": 40,
+    "to": 50,
+    "name": "Kili's Knowledge II",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 40, you can complete the Kili's Knowledge II task to craft a tier 40 death guard and skull lantern, requiring 4 total lesser ensouled bars. You can unlock the Threads of Fate incantation from the Well of Souls."
+   },
+   {
+    "from": 50,
+    "to": 60,
+    "name": "Kili's Knowledge III",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 50, you can complete the Kili's Knowledge III task to craft a tier 50 death guard and skull lantern, requiring 6 total lesser ensouled bars. At level 52, you can control two conjures at once."
+   },
+   {
+    "from": 60,
+    "to": 70,
+    "name": "Tier 60 gear upgrades",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 60, you unlock greater rituals. This is a good time to go back to the ritual site to complete greater communion rituals using spirit mementos."
+   },
+   {
+    "from": 70,
+    "to": 80,
+    "name": "Tier 70 gear upgrades",
+    "alt": false,
+    "xph": 0,
+    "text": "To reach 4,500 souls, 58 more greater communion rituals are needed. Upon reaching 4,500 souls, unlock Spectral Scythe II."
+   },
+   {
+    "from": 80,
+    "to": 90,
+    "name": "Tier 80 gear upgrades",
+    "alt": false,
+    "xph": 0,
+    "text": "To reach 8,500 souls, 93 more greater communion rituals are needed. Upon reaching 8,500 souls, unlock Spectral Scythe (Cast 3) and Darkness. The latter adds a 20% chance to dodge incoming attacks, which can be used to increase survival rates while training."
+   },
+   {
+    "from": 90,
+    "to": 120,
+    "name": "Tier 90 gear upgrades",
+    "alt": false,
+    "xph": 0,
+    "text": "Upon reaching level 90, the fastest training method is to exclusively train via rituals (see next section). However, players who wish for a completely AFK training method may still want to train via combat."
+   },
+   {
+    "from": 90,
+    "to": 120,
+    "name": "High-level rituals",
+    "alt": false,
+    "xph": 0,
+    "text": ", a high-tier ritual disturbance. ]] Upon reaching level 90 Necromancy, you are able to remove all dust blocking the ritual site, which allows rituals to reach their maximum potential."
+   },
+   {
+    "from": 90,
+    "to": 99,
+    "name": "Attraction III",
+    "alt": false,
+    "xph": 0,
+    "text": "Starting at level 90, you should use Necromancy boosts to draw tier III glyphs for maximum efficiency. To draw an Attraction III glyph at level 90, a +17 level boost is needed, which can be obtained with either a supreme or elder overload potion."
+   },
+   {
+    "from": 99,
+    "to": 120,
+    "name": "Necromancy cape",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 99, you can claim the Necromancy cape. This cape gives the effect of a single Alteration glyph for free. However, you must be the required level to draw the glyph without boosts."
+   }
+  ]
+ }
+}
