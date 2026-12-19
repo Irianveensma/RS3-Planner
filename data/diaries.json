@@ -1,0 +1,3969 @@
+[
+ {
+  "area": "Ardougne",
+  "tier": "Easy",
+  "page": "Easy Ardougne achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Thieving",
+      16
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Construction",
+      10
+     ]
+    ]
+   },
+   {
+    "q": "Biohazard"
+   },
+   {
+    "q": "Gertrude's Cat"
+   },
+   {
+    "q": "Monk's Friend"
+   },
+   {
+    "q": "Plague City"
+   },
+   {
+    "q": "Tower of Life"
+   }
+  ],
+  "iron": [
+   "27 Crafting",
+   "27 Magic",
+   "33 Magic OR 40 Smithing to produce the gold bar."
+  ],
+  "reward": "Ardougne cloak 1"
+ },
+ {
+  "area": "Ardougne",
+  "tier": "Medium",
+  "page": "Medium Ardougne achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Mining",
+      46
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      38
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      39
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      3
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Ranged",
+      21
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      38
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      51
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      49
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      57
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      49
+     ]
+    ],
+    "note": "49 Crafting (to complete The Hand in the Sand)"
+   },
+   {
+    "q": "Enlightened Journey"
+   },
+   {
+    "q": "A Fairy Tale II - Cure a Queen",
+    "note": "(Partial)"
+   },
+   {
+    "q": "Kennith's Concerns"
+   },
+   {
+    "q": "Meeting History"
+   },
+   {
+    "q": "Plague City"
+   },
+   {
+    "q": "Sea Slug"
+   },
+   {
+    "q": "The Hand in the Sand"
+   },
+   {
+    "q": "Tower of Life"
+   }
+  ],
+  "iron": [
+   "59 Fletching",
+   "30 Smithing"
+  ],
+  "reward": "Ardougne cloak 2"
+ },
+ {
+  "area": "Ardougne",
+  "tier": "Hard",
+  "page": "Hard Ardougne achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Thieving",
+      65
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      71
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      59
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Combat",
+      63
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      59
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      72
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      57
+     ]
+    ]
+   },
+   {
+    "any": [
+     [
+      "Agility",
+      57
+     ],
+     [
+      "Thieving",
+      82
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      45
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Music",
+      500
+     ]
+    ],
+    "note": "500 Music tracks unlocked"
+   },
+   {
+    "q": "Back to my Roots"
+   },
+   {
+    "q": "Catapult Construction"
+   },
+   {
+    "q": "Legends' Quest"
+   },
+   {
+    "q": "Lunar Diplomacy"
+   },
+   {
+    "q": "Monkey Madness"
+   },
+   {
+    "q": "Tower of Life"
+   },
+   {
+    "q": "Watchtower"
+   }
+  ],
+  "iron": [
+   "72 Crafting to craft dragonstone necklace or 74 to craft dragonstone bracelet or 72 Thieving to steal a necklace from Chest (Ardougne Castle)."
+  ],
+  "reward": "Ardougne cloak 3"
+ },
+ {
+  "area": "Ardougne",
+  "tier": "Elite",
+  "page": "Elite Ardougne achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Smithing",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      81
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      82
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      10
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fletching",
+      83
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      75
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Summoning",
+      93
+     ]
+    ]
+   }
+  ],
+  "iron": [
+   "93 Cooking",
+   "90 Fishing (if catching the rocktail yourself; lower if fishing from the swarm)",
+   "73 Mining (if catching the rocktail yourself; not needed if fishing from the swarm)"
+  ],
+  "reward": "Ardougne cloak 4"
+ },
+ {
+  "area": "Daemonheim",
+  "tier": "Easy",
+  "page": "Easy Daemonheim achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Dungeoneering",
+      23
+     ]
+    ]
+   },
+   {
+    "any": [
+     [
+      "Smithing",
+      7
+     ],
+     [
+      "Crafting",
+      8
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Divination",
+      10
+     ]
+    ]
+   }
+  ],
+  "iron": [],
+  "reward": "Daemonheim achievements 1"
+ },
+ {
+  "area": "Daemonheim",
+  "tier": "Medium",
+  "page": "Medium Daemonheim achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Divination",
+      45
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fletching",
+      43
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      36
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Dungeoneering",
+      35
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      32
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Attack",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Ranged",
+      30
+     ]
+    ]
+   }
+  ],
+  "iron": [
+   "Waterfall Quest"
+  ],
+  "reward": "Daemonheim achievements 2"
+ },
+ {
+  "area": "Daemonheim",
+  "tier": "Hard",
+  "page": "Hard Daemonheim achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Construction",
+      75
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      75
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      68
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Dungeoneering",
+      71
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Divination",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      69
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Prayer",
+      65
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Attack",
+      60
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      55
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      54
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Ranged",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      74
+     ]
+    ],
+    "note": "74 Smithing (To complete A Clockwork Syringe)"
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      74
+     ]
+    ],
+    "note": "74 Thieving (To complete A Clockwork Syringe)"
+   },
+   {
+    "all": [
+     [
+      "Defence",
+      76
+     ]
+    ],
+    "note": "76 Defence (To complete A Clockwork Syringe)"
+   },
+   {
+    "all": [
+     [
+      "Summoning",
+      65
+     ]
+    ],
+    "note": "65 Summoning (To complete A Clockwork Syringe)"
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      61
+     ]
+    ],
+    "note": "61 Slayer (To complete A Clockwork Syringe)"
+   },
+   {
+    "q": "A Clockwork Syringe",
+    "note": "(partial completion)"
+   },
+   {
+    "q": "Salt in the Wound"
+   }
+  ],
+  "iron": [],
+  "reward": "Daemonheim achievements 3"
+ },
+ {
+  "area": "Daemonheim",
+  "tier": "Elite",
+  "page": "Elite Daemonheim achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Dungeoneering",
+      95
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      90
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      98
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      95
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Constitution",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Divination",
+      86
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      90
+     ]
+    ]
+   }
+  ],
+  "iron": [],
+  "reward": "Daemonheim achievements 4"
+ },
+ {
+  "area": "Desert",
+  "tier": "Easy",
+  "page": "Easy Desert achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Hunter",
+      5
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      14
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      21
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      7
+     ]
+    ]
+   },
+   {
+    "q": "Diamond in the Rough"
+   },
+   {
+    "q": "Stolen Hearts"
+   },
+   {
+    "q": "One Piercing Note"
+   }
+  ],
+  "iron": [
+   "Icthlarin's Little Helper (started)"
+  ],
+  "reward": "Desert amulet 1"
+ },
+ {
+  "area": "Desert",
+  "tier": "Medium",
+  "page": "Medium Desert achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Prayer",
+      45
+     ]
+    ]
+   },
+   {
+    "note": "3 Defence"
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Summoning",
+      25
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      45
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      33
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      49
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      57
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Ranged",
+      37
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      19
+     ]
+    ]
+   },
+   {
+    "q": "Eagles' Peak"
+   },
+   {
+    "q": "The Feud"
+   },
+   {
+    "q": "Spirits of the Elid"
+   },
+   {
+    "q": "A Fairy Tale II - Cure a Queen",
+    "note": "(Started)"
+   },
+   {
+    "q": "Missing My Mummy"
+   }
+  ],
+  "iron": [
+   "59 Fletching",
+   "30 Smithing"
+  ],
+  "reward": "Desert amulet 2"
+ },
+ {
+  "area": "Desert",
+  "tier": "Hard",
+  "page": "Hard Desert achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Magic",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      67
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fletching",
+      52
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      68
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      65
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      55
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Dungeoneering",
+      75
+     ]
+    ]
+   },
+   {
+    "q": "A Tail of Two Cats"
+   },
+   {
+    "q": "Back to the Freezer",
+    "note": "(started)"
+   },
+   {
+    "q": "Contact!"
+   },
+   {
+    "q": "Deadliest Catch"
+   },
+   {
+    "q": "Dealing with Scabaras"
+   },
+   {
+    "q": "Desert Treasure"
+   },
+   {
+    "q": "Dream Mentor"
+   },
+   {
+    "q": "Do No Evil"
+   },
+   {
+    "q": "Enakhra's Lament"
+   },
+   {
+    "q": "Gower Quest",
+    "note": "(started)"
+   },
+   {
+    "q": "Hermit Permits",
+    "note": "(started)"
+   },
+   {
+    "q": "Smoking Kills"
+   },
+   {
+    "note": "450 kills in the Dominion Tower"
+   }
+  ],
+  "iron": [],
+  "reward": "Desert amulet 3"
+ },
+ {
+  "area": "Desert",
+  "tier": "Elite",
+  "page": "Elite Desert achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Slayer",
+      77
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      89
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      91
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      81
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      85
+     ]
+    ]
+   },
+   {
+    "q": "Smoking Kills"
+   },
+   {
+    "q": "Desert Treasure"
+   },
+   {
+    "q": "One Piercing Note"
+   },
+   {
+    "q": "The Restless Ghost"
+   },
+   {
+    "q": "Diamond in the Rough"
+   },
+   {
+    "q": "Do No Evil"
+   },
+   {
+    "q": "As a First Resort"
+   },
+   {
+    "note": "Have all achievements in Dominion Tower completed, excluding the Rumble Mode achievements, requiring the following quests:"
+   }
+  ],
+  "iron": [],
+  "reward": "Desert amulet 4"
+ },
+ {
+  "area": "Falador",
+  "tier": "Easy",
+  "page": "Easy Falador achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Defence",
+      25
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Construction",
+      16
+     ]
+    ]
+   }
+  ],
+  "iron": [
+   "The following are not required if you have already obtained a mind tiara.",
+   "20 Mining to mine silver ore",
+   "20 Smithing to make the silver bar",
+   "23 Crafting to make the tiara"
+  ],
+  "reward": "Falador shield 1"
+ },
+ {
+  "area": "Falador",
+  "tier": "Medium",
+  "page": "Medium Falador achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Prayer",
+      10
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      10
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      10
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Ranged",
+      19
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Defence",
+      20
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      23
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      26
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      36
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      37
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      49
+     ]
+    ]
+   },
+   {
+    "q": "Recruitment Drive"
+   },
+   {
+    "q": "Wanted!"
+   },
+   {
+    "q": "The Knight's Sword"
+   },
+   {
+    "q": "Garden of Tranquillity",
+    "note": "(started)"
+   },
+   {
+    "q": "Gertrude's Cat"
+   }
+  ],
+  "iron": [
+   "20 Smithing (to make the bullseye lantern)",
+   "49 Crafting (to make the lantern lens)",
+   "47 Farming (to obtain a watermelon for the scarecrow)",
+   "30 Farming",
+   "59 Fletching",
+   "30 Smithing"
+  ],
+  "reward": "Falador shield 2"
+ },
+ {
+  "area": "Falador",
+  "tier": "Hard",
+  "page": "Hard Falador achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Construction",
+      16
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Defence",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      56
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Summoning",
+      56
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      60
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Prayer",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      72
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      60
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      70
+     ]
+    ]
+   },
+   {
+    "q": "A Fairy Tale II - Cure a Queen",
+    "note": "(started)"
+   },
+   {
+    "q": "The Slug Menace"
+   },
+   {
+    "q": "The Hand in the Sand"
+   },
+   {
+    "q": "Mogre (lore activity)"
+   }
+  ],
+  "iron": [],
+  "reward": "Falador shield 3"
+ },
+ {
+  "area": "Falador",
+  "tier": "Elite",
+  "page": "Elite Falador achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Fishing",
+      90
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      93
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      75
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Summoning",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Prayer",
+      95
+     ]
+    ]
+   },
+   {
+    "q": "Lunar Diplomacy"
+   },
+   {
+    "q": "The Temple at Senntisten"
+   }
+  ],
+  "iron": [],
+  "reward": "Falador shield 4"
+ },
+ {
+  "area": "Fremennik",
+  "tier": "Easy",
+  "page": "Easy Fremennik achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Slayer",
+      10
+     ]
+    ]
+   }
+  ],
+  "iron": [],
+  "reward": "Fremennik sea boots 1"
+ },
+ {
+  "area": "Fremennik",
+  "tier": "Medium",
+  "page": "Medium Fremennik achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Hunter",
+      55
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      48
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      42
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      33
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Defence",
+      20
+     ]
+    ]
+   },
+   {
+    "q": "The Fremennik Trials"
+   },
+   {
+    "q": "The Fremennik Isles",
+    "note": "(started)"
+   },
+   {
+    "q": "Garden of Tranquillity",
+    "note": "(started)"
+   },
+   {
+    "q": "A Fairy Tale II - Cure a Queen",
+    "note": "([[fairy ring]] access)"
+   }
+  ],
+  "iron": [],
+  "reward": "Fremennik sea boots 2"
+ },
+ {
+  "area": "Fremennik",
+  "tier": "Hard",
+  "page": "Hard Fremennik achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Magic",
+      65
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      60
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      55
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      54
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      52
+     ]
+    ],
+    "note": "52 Crafting (61 is needed to complete Lunar Diplomacy)"
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      52
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Defence",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      35
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      35
+     ]
+    ]
+   },
+   {
+    "note": "High combat level recommended for How to Maim Your Dragon"
+   },
+   {
+    "q": "Bar Crawl (miniquest)"
+   },
+   {
+    "q": "Lunar Diplomacy"
+   },
+   {
+    "q": "Royal Trouble"
+   },
+   {
+    "q": "The Fremennik Trials"
+   }
+  ],
+  "iron": [],
+  "reward": "Fremennik sea boots 3"
+ },
+ {
+  "area": "Fremennik",
+  "tier": "Elite",
+  "page": "Elite Fremennik achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Fishing",
+      96
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      93
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      90
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      85
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      85
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      82
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      76
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Attack",
+      75
+     ]
+    ]
+   },
+   {
+    "q": "Bar Crawl (miniquest)"
+   },
+   {
+    "q": "Lunar Diplomacy"
+   },
+   {
+    "q": "The Fremennik Trials"
+   },
+   {
+    "q": "Tai Bwo Wannai Trio"
+   },
+   {
+    "q": "Blood Runs Deep"
+   },
+   {
+    "q": "Master Otto"
+   }
+  ],
+  "iron": [],
+  "reward": "Fremennik sea boots 4"
+ },
+ {
+  "area": "Karamja",
+  "tier": "Easy",
+  "page": "Easy Karamja achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Agility",
+      15
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      40
+     ]
+    ]
+   }
+  ],
+  "iron": [],
+  "reward": "Karamja gloves 1"
+ },
+ {
+  "area": "Karamja",
+  "tier": "Medium",
+  "page": "Medium Karamja achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Agility",
+      40
+     ]
+    ],
+    "note": "40 Agility recommended (not required)",
+    "rec": true
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      60
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      16
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      65
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      27
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      41
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      40
+     ]
+    ]
+   },
+   {
+    "q": "Dragon Slayer"
+   },
+   {
+    "q": "Shilo Village"
+   },
+   {
+    "q": "Jungle Potion"
+   },
+   {
+    "q": "Tai Bwo Wannai Trio"
+   },
+   {
+    "q": "The Grand Tree"
+   }
+  ],
+  "iron": [],
+  "reward": "Karamja gloves 2"
+ },
+ {
+  "area": "Karamja",
+  "tier": "Hard",
+  "page": "Hard Karamja achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Combat",
+      100
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      44
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      53
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      34
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Ranged",
+      42
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      52
+     ]
+    ]
+   },
+   {
+    "q": "Legends' Quest",
+    "note": "(started)"
+   },
+   {
+    "q": "Rune Mysteries"
+   },
+   {
+    "q": "Tai Bwo Wannai Trio"
+   },
+   {
+    "q": "Shilo Village"
+   }
+  ],
+  "iron": [
+   "50 Cooking (to make the oomlie wrap)",
+   "65 Fishing"
+  ],
+  "reward": "Karamja gloves 3"
+ },
+ {
+  "area": "Karamja",
+  "tier": "Elite",
+  "page": "Elite Karamja achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Runecrafting",
+      91
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Summoning",
+      95
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      27
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      63
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      32
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Combat",
+      100
+     ]
+    ]
+   },
+   {
+    "q": "While Guthix Sleeps"
+   },
+   {
+    "q": "Shilo Village"
+   },
+   {
+    "q": "Smoking Kills"
+   }
+  ],
+  "iron": [],
+  "reward": "Karamja gloves 4"
+ },
+ {
+  "area": "Lumbridge",
+  "tier": "Beginner",
+  "page": "Beginner Lumbridge achievements",
+  "reqs": [
+   {
+    "q": "The Restless Ghost"
+   }
+  ],
+  "iron": [],
+  "reward": "Explorer's ring 1"
+ },
+ {
+  "area": "Lumbridge",
+  "tier": "Easy",
+  "page": "Easy Lumbridge achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Mining",
+      10
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      25
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      20
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      5
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      4
+     ]
+    ]
+   },
+   {
+    "q": "The Restless Ghost",
+    "note": "(partial)"
+   }
+  ],
+  "iron": [],
+  "reward": "Explorer's ring 2"
+ },
+ {
+  "area": "Lumbridge",
+  "tier": "Medium",
+  "page": "Medium Lumbridge achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Smithing",
+      20
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      31
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      20
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      16
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      20
+     ]
+    ]
+   },
+   {
+    "q": "Cook's Assistant"
+   },
+   {
+    "q": "Dragon Slayer",
+    "note": "(started)"
+   }
+  ],
+  "iron": [
+   "40 Fishing"
+  ],
+  "reward": "Explorer's ring 3"
+ },
+ {
+  "area": "Lumbridge",
+  "tier": "Hard",
+  "page": "Hard Lumbridge achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Smithing",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      59
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Prayer",
+      45
+     ]
+    ]
+   },
+   {
+    "any": [
+     [
+      "Runecrafting",
+      57
+     ],
+     [
+      "Runecrafting",
+      19
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      60
+     ]
+    ]
+   },
+   {
+    "q": "Cook's Assistant"
+   }
+  ],
+  "iron": [
+   "70 Woodcutting"
+  ],
+  "reward": "Explorer's ring 4"
+ },
+ {
+  "area": "Morytania",
+  "tier": "Easy",
+  "page": "Easy Morytania achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Crafting",
+      25
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      12
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      25
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      26
+     ]
+    ]
+   },
+   {
+    "q": "Priest in Peril"
+   },
+   {
+    "q": "Creature of Fenkenstrain"
+   },
+   {
+    "q": "Nature Spirit"
+   },
+   {
+    "q": "In Aid of the Myreque"
+   }
+  ],
+  "iron": [],
+  "reward": "Morytania legs 1"
+ },
+ {
+  "area": "Morytania",
+  "tier": "Medium",
+  "page": "Medium Morytania achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Woodcutting",
+      45
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      22
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      14
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      29
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      33
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      35
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      45
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      53
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      30
+     ]
+    ]
+   },
+   {
+    "q": "Ghosts Ahoy"
+   },
+   {
+    "q": "Shades of Mort'ton"
+   },
+   {
+    "q": "A Fairy Tale II - Cure a Queen",
+    "note": "(partial)"
+   },
+   {
+    "q": "In Aid of the Myreque"
+   },
+   {
+    "q": "In Search of the Myreque"
+   },
+   {
+    "q": "The Darkness of Hallowvale"
+   },
+   {
+    "q": "Haunted Mine"
+   },
+   {
+    "q": "Dwarf Cannon"
+   }
+  ],
+  "iron": [],
+  "reward": "Morytania legs 2"
+ },
+ {
+  "area": "Morytania",
+  "tier": "Hard",
+  "page": "Hard Morytania achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Runecrafting",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      65
+     ]
+    ],
+    "note": "65 Agility (Can be boosted, but 63 Agility is required for The Branches of Darkmeyer.)"
+   },
+   {
+    "all": [
+     [
+      "Construction",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      63
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      67
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      64
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Defence",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fletching",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      76
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      62
+     ]
+    ]
+   },
+   {
+    "note": "The combat stats required for the Barrows gear you choose."
+   },
+   {
+    "q": "Legacy of Seergaze"
+   },
+   {
+    "q": "Haunted Mine"
+   },
+   {
+    "q": "Creature of Fenkenstrain"
+   },
+   {
+    "q": "Desert Treasure"
+   },
+   {
+    "q": "The Branches of Darkmeyer"
+   },
+   {
+    "q": "All Fired Up"
+   }
+  ],
+  "iron": [],
+  "reward": "Morytania legs 3"
+ },
+ {
+  "area": "Morytania",
+  "tier": "Elite",
+  "page": "Elite Morytania achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Slayer",
+      85
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      77
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Summoning",
+      87
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      91
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      94
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      96
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      76
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      80
+     ]
+    ]
+   },
+   {
+    "q": "The Branches of Darkmeyer"
+   },
+   {
+    "q": "Legacy of Seergaze"
+   },
+   {
+    "q": "In Aid of the Myreque"
+   },
+   {
+    "q": "Shades of Mort'ton"
+   },
+   {
+    "q": "Ritual of the Mahjarrat"
+   },
+   {
+    "q": "The Darkness of Hallowvale"
+   }
+  ],
+  "iron": [],
+  "reward": "Morytania legs 4"
+ },
+ {
+  "area": "Seers' Village",
+  "tier": "Easy",
+  "page": "Easy Seers' Village achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Cooking",
+      21
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      16
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      13
+     ]
+    ]
+   },
+   {
+    "q": "Murder Mystery",
+    "note": "(partial)"
+   }
+  ],
+  "iron": [
+   "Royal Trouble (started, if buying the cider)",
+   "14 Cooking (if brewing the cider)"
+  ],
+  "reward": "Seer's headband 1"
+ },
+ {
+  "area": "Seers' Village",
+  "tier": "Medium",
+  "page": "Medium Seers' Village achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Agility",
+      48
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      46
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Summoning",
+      46
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      45
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      45
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      43
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Ranged",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      18
+     ]
+    ],
+    "note": "18 Herblore for One Small Favour"
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      25
+     ]
+    ],
+    "note": "25 Crafting for One Small Favour"
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      30
+     ]
+    ],
+    "note": "30 Smithing for One Small Favour"
+   },
+   {
+    "all": [
+     [
+      "Prayer",
+      31
+     ]
+    ],
+    "note": "31 Prayer for Scorpion Catcher"
+   },
+   {
+    "q": "Scorpion Catcher"
+   },
+   {
+    "q": "One Small Favour"
+   },
+   {
+    "q": "Elemental Workshop I",
+    "note": "(started)"
+   }
+  ],
+  "iron": [
+   "42 Crafting"
+  ],
+  "reward": "Seer's headband 2"
+ },
+ {
+  "area": "Seers' Village",
+  "tier": "Hard",
+  "page": "Hard Seers' Village achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Cooking",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fletching",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      76
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      75
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Defence",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Prayer",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      56
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Ranged",
+      39
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      36
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      22
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      49
+     ]
+    ]
+   },
+   {
+    "q": "King's Ransom"
+   },
+   {
+    "q": "Knight Waves training ground"
+   },
+   {
+    "q": "A Fairy Tale II - Cure a Queen",
+    "note": "(Fairy Ring Access)"
+   },
+   {
+    "q": "Family Crest"
+   }
+  ],
+  "iron": [
+   "68 Magic (to enchant a dragonstone bracelet)",
+   "Legends' Quest or 89 Summoning for a Geyser titan to charge the combat bracelet",
+   "74 Crafting"
+  ],
+  "reward": "Seer's headband 3"
+ },
+ {
+  "area": "Seers' Village",
+  "tier": "Elite",
+  "page": "Elite Seers' Village achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Herblore",
+      92
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fletching",
+      85
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      83
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Ranged",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      35
+     ]
+    ]
+   },
+   {
+    "q": "Lunar Diplomacy"
+   }
+  ],
+  "iron": [
+   "77 Hunter"
+  ],
+  "reward": "Seer's headband 4"
+ },
+ {
+  "area": "Tirannwn",
+  "tier": "Easy",
+  "page": "Easy Tirannwn achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Defence",
+      5
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      52
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      10
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      56
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      50
+     ]
+    ]
+   },
+   {
+    "q": "Desert Treasure"
+   },
+   {
+    "q": "A Fairy Tale II - Cure a Queen"
+   },
+   {
+    "q": "Mourning's End Part I"
+   },
+   {
+    "q": "Mourning's End Part II"
+   },
+   {
+    "q": "The Path of Glouphrie"
+   },
+   {
+    "q": "Regicide"
+   },
+   {
+    "q": "Underground Pass"
+   },
+   {
+    "note": "Within the Light (not required, but recommended for Temple of Light teleport)"
+   }
+  ],
+  "iron": [],
+  "reward": "Tirannwn quiver 1"
+ },
+ {
+  "area": "Tirannwn",
+  "tier": "Medium",
+  "page": "Medium Tirannwn achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Agility",
+      56
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      57
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      76
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fletching",
+      75
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      77
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      65
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Summoning",
+      64
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      48
+     ]
+    ]
+   },
+   {
+    "q": "Deadliest Catch"
+   },
+   {
+    "q": "Mourning's End Part I"
+   },
+   {
+    "q": "Mourning's End Part II"
+   },
+   {
+    "q": "The Prisoner of Glouphrie"
+   },
+   {
+    "q": "Regicide"
+   },
+   {
+    "q": "Underground Pass"
+   },
+   {
+    "q": "Within the Light"
+   },
+   {
+    "note": "Started A Fairy Tale II - Cure a Queen or Plague's End to hop onto Poison Waste island"
+   }
+  ],
+  "iron": [],
+  "reward": "Tirannwn quiver 2"
+ },
+ {
+  "area": "Tirannwn",
+  "tier": "Hard",
+  "page": "Hard Tirannwn achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Farming",
+      75
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Agility",
+      77
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Attack",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Divination",
+      81
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      77
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      74
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Ranged",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      85
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Summoning",
+      88
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      75
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Combat",
+      120
+     ]
+    ]
+   },
+   {
+    "q": "Bringing Home the Bacon"
+   },
+   {
+    "q": "Desert Treasure"
+   },
+   {
+    "q": "Legacy of Seergaze"
+   },
+   {
+    "q": "Regicide"
+   },
+   {
+    "q": "Plague's End"
+   }
+  ],
+  "iron": [
+   "54 Cooking"
+  ],
+  "reward": "Tirannwn quiver 3"
+ },
+ {
+  "area": "Tirannwn",
+  "tier": "Elite",
+  "page": "Elite Tirannwn achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Dungeoneering",
+      95
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      95
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      95
+     ]
+    ]
+   },
+   {
+    "note": "At least level 90 in all other non-elite skills"
+   },
+   {
+    "note": "At least one skill at level 99, or the Quest Cape"
+   },
+   {
+    "q": "Blood Runs Deep"
+   },
+   {
+    "q": "The Branches of Darkmeyer"
+   },
+   {
+    "q": "The Elder Kiln"
+   },
+   {
+    "q": "Fate of the Gods"
+   },
+   {
+    "q": "Plague's End"
+   },
+   {
+    "q": "Regicide"
+   },
+   {
+    "q": "As a First Resort"
+   },
+   {
+    "q": "One of a Kind"
+   },
+   {
+    "q": "Ritual of the Mahjarrat"
+   },
+   {
+    "q": "The World Wakes"
+   },
+   {
+    "q": "The Void Stares Back"
+   },
+   {
+    "q": "The Chosen Commander"
+   },
+   {
+    "q": "The Firemaker's Curse"
+   }
+  ],
+  "iron": [],
+  "reward": "Tirannwn quiver 4"
+ },
+ {
+  "area": "Varrock",
+  "tier": "Easy",
+  "page": "Easy Varrock achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Agility",
+      13
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      8
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      20
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      10
+     ]
+    ]
+   },
+   {
+    "note": "The Dig Site recommended to make it easier to obtain Kudos"
+   }
+  ],
+  "iron": [],
+  "reward": "Varrock armour 1"
+ },
+ {
+  "area": "Varrock",
+  "tier": "Medium",
+  "page": "Medium Varrock achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Agility",
+      21
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Combat",
+      30
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Construction",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      49
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      57
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      25
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      42
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      35
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Quest points",
+      33
+     ]
+    ]
+   },
+   {
+    "q": "Creature of Fenkenstrain"
+   },
+   {
+    "q": "Diamond in the Rough"
+   },
+   {
+    "q": "The Dig Site"
+   },
+   {
+    "q": "Dragon Slayer"
+   },
+   {
+    "q": "Enlightened Journey"
+   },
+   {
+    "q": "A Fairy Tale I - Growing Pains"
+   },
+   {
+    "q": "A Fairy Tale II - Cure a Queen",
+    "note": "(started)"
+   },
+   {
+    "q": "Garden of Tranquillity"
+   },
+   {
+    "q": "Gertrude's Cat"
+   },
+   {
+    "q": "Icthlarin's Little Helper"
+   },
+   {
+    "q": "Priest in Peril"
+   },
+   {
+    "q": "Rat Catchers",
+    "note": "(started)"
+   },
+   {
+    "q": "The Restless Ghost"
+   },
+   {
+    "q": "A Soul's Bane",
+    "note": "(started)"
+   },
+   {
+    "q": "Tree Gnome Village"
+   },
+   {
+    "q": "What Lies Below",
+    "note": "(started)"
+   },
+   {
+    "note": "Found a clean necklace or partial completion of The Temple at Senntisten"
+   },
+   {
+    "any": [
+     [
+      "Magic",
+      49
+     ],
+     [
+      "Magic",
+      50
+     ]
+    ]
+   }
+  ],
+  "iron": [],
+  "reward": "Varrock armour 2"
+ },
+ {
+  "area": "Varrock",
+  "tier": "Hard",
+  "page": "Hard Varrock achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Agility",
+      51
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      32
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Construction",
+      67
+     ]
+    ],
+    "note": "67 Construction (other players' lecterns may be used, in which case only level 40 Construction is required)"
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      66
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      66
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      57
+     ]
+    ]
+   },
+   {
+    "q": "Family Crest"
+   },
+   {
+    "q": "Desert Treasure"
+   },
+   {
+    "note": "You will also need 153 Kudos in the Varrock museum to complete these achievements. You can get these by completing quests as well as doing certain activities in the museum."
+   }
+  ],
+  "iron": [
+   "69 Hunter",
+   "85 Cooking"
+  ],
+  "reward": "Varrock armour 3"
+ },
+ {
+  "area": "Varrock",
+  "tier": "Elite",
+  "page": "Elite Varrock achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Agility",
+      64
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Construction",
+      42
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      95
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      60
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Dungeoneering",
+      65
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      15
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Firemaking",
+      92
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fletching",
+      83
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Strength",
+      60
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Mining",
+      66
+     ]
+    ],
+    "note": "66 Mining for Nomad's Requiem"
+   },
+   {
+    "all": [
+     [
+      "Prayer",
+      92
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      78
+     ]
+    ],
+    "note": "78 Runecrafting (lower if using a ring of imbuing)"
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      66
+     ]
+    ],
+    "note": "66 Thieving for The Curse of Arrav (requirement for The Temple at Senntisten)"
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      80
+     ]
+    ]
+   },
+   {
+    "q": "All Fired Up"
+   },
+   {
+    "q": "The Temple at Senntisten"
+   },
+   {
+    "q": "Nomad's Requiem"
+   },
+   {
+    "q": "What Lies Below"
+   },
+   {
+    "q": "Land of the Goblins"
+   }
+  ],
+  "iron": [],
+  "reward": "Varrock armour 4"
+ },
+ {
+  "area": "Wilderness",
+  "tier": "Easy",
+  "page": "Easy Wilderness achievements",
+  "reqs": [],
+  "iron": [],
+  "reward": "Wilderness sword 1"
+ },
+ {
+  "area": "Wilderness",
+  "tier": "Medium",
+  "page": "Medium Wilderness achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Agility",
+      52
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      55
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      57
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      15
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      57
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      67
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      60
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Thieving",
+      32
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      57
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      55
+     ]
+    ]
+   }
+  ],
+  "iron": [],
+  "reward": "Wilderness sword 2"
+ },
+ {
+  "area": "Wilderness",
+  "tier": "Hard",
+  "page": "Hard Wilderness achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Farming",
+      57
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      65
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      66
+     ]
+    ]
+   },
+   {
+    "q": "Summer's End"
+   }
+  ],
+  "iron": [],
+  "reward": "Wilderness sword 3"
+ },
+ {
+  "area": "Wilderness",
+  "tier": "Elite",
+  "page": "Elite Wilderness achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Agility",
+      83
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      57
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fletching",
+      93
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      82
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      88
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      94
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Woodcutting",
+      85
+     ]
+    ]
+   }
+  ],
+  "iron": [],
+  "reward": "Wilderness sword 4"
+ }
+]
