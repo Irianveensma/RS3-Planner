@@ -46,6 +46,10 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .upd button{min-height:44px;padding:8px 16px;border:1px solid rgba(255,255,255,.55);background:transparent;color:var(--bandink);border-radius:2px;cursor:pointer;font-weight:600}
 .upd button:disabled{opacity:.6;cursor:default}
 .upd span{font-size:14px;opacity:.85}
+.tag.xp{background:#e6efe3;color:#24482a}
+.tag.post{background:#efe6d6;color:#5a3d12}
+.post{background:var(--panel2,#f3efe6);padding:10px 14px;margin:10px 0}
+.post h4{margin-top:0}
 .lsub{margin:0 0 6px;font-size:14px;opacity:.85}
 #lampBox{margin-top:12px}
 .lampadv{background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:8px 10px;margin:0 0 10px;font-size:15px}
@@ -100,8 +104,11 @@ header h1{font-size:clamp(34px,6vw,52px)}
   <option value="best">Best mix first</option>
   <option value="short">Shortest first</option>
   <option value="reward">Most reward first</option>
-  <option value="name">By name</option>
+  <option value="xp">Most XP in chosen skill</option><option value="name">By name</option>
  </select>
+ <select id="xpSkill" aria-label="Gives XP in"><option value="">XP in any skill</option></select>
+ <label><input type="checkbox" id="xpLamps" checked> Count lamps</label>
+ <label><input type="checkbox" id="postOnly"> Extra rewards after the quest</label>
  <input type="search" id="q" placeholder="Search quest or reward" aria-label="Search">
  <span class="count" id="count"></span>
 </div></div>
@@ -220,7 +227,8 @@ footer p{margin:0 0 6px}
 <footer><div class="wrap">
  <p>Your progress and levels, and those of your team, come automatically from Runepixels every 6 hours (which reads the official hiscores and RuneMetrics). A quest you finish drops off the list after the next sync.</p>
  <p>Requirements, items and rewards come from the RuneScape Wiki. The time per quest is an estimate, not an official figure: Jagex only gives a length category (shown on each quest under "How long"). The estimate assumes a high-level account that follows the quick guide and skips dialogue. If you need to gather items or walk a lot first, it takes longer. "Best mix" weighs reward more heavily, penalises long quests and gives a small bonus to quests that unlock a good quest. Seasonal quests (Christmas, Easter, Halloween) are not included.</p>
-</div></footer>
+</div><p class="disc">RuneScape and RuneScape 3 are trademarks of Jagex Ltd. This is an unofficial fan project and is not affiliated with or endorsed by Jagex.</p>
+</footer>
 
 <script>
 {
@@ -490,17 +498,31 @@ function leadPanel(x){const A=x.next,L=A.slice(0,6);return `<section class="lead
 <p class="path"><b>Route:</b> ${esc(x.n)} &rarr; ${p.map(n=>n===y.n?`<b>${esc(n)}</b>`:esc(n)).join(" &rarr; ")} <span style="color:var(--mute)">(${p.length===1?"right after":p.length+" quests"}, ${T(tot)} total)</span></p>
 ${(o=>o.length?`<p><b>Also needed (apart from this quest):</b> ${o.map(esc).join(", ")} <span style="color:var(--mute)">(${T(o.reduce((a,n)=>a+(byName[n]?byName[n].m:0),0))} total)</span></p>`:"")(y.ch.filter(n=>n!==x.n&&!p.includes(n)&&!x.ch.includes(n)))}${g.length?`<p class="need">Still needed for this route: ${g.map(([k,v])=>`${esc(k)} ${v} (you: ${lvl(k)})`).join(", ")}</p>`:""}
 <ul>${y.r.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`}).join("")}${A.length>L.length?`<p style="color:var(--mute)">And ${A.length-L.length} more: ${A.slice(L.length).map(y=>esc(y.n)).join(", ")}.</p>`:""}</section>`}
+const COMB=["Attack","Strength","Defence","Constitution","Ranged","Magic","Prayer","Necromancy"];
+function xpEntries(x){return [...(x.x||[]).map(e=>[...e,0]),...(x.y||[]).map(e=>[...e,1])]}
+function xpFor(x,k,lamps){let direct=0,lamp=0,lampN=0,any=0,min=0,post=0;
+ for(const [s,n,isL,mn,pq] of xpEntries(x)){const ch=s.split("/");const hit=ch.includes(k),star=s==="*";
+  if(!isL&&hit){direct+=n;if(pq)post=1}
+  else if(isL&&lamps&&(hit||star)){if(star)any++;else{lamp+=n;lampN++;if(mn>min)min=mn}if(pq)post=1}}
+ return {direct,lamp,lampN,any,min,post,total:direct+lamp,hit:direct>0||lampN>0||any>0}}
+const kxp=n=>n>=1e6?(Math.round(n/1e5)/10)+"M":n>=1e3?Math.round(n/1e3)+"k":String(n);
+function xpTag(x,k){const f=xpFor(x,k,$("xpLamps").checked);if(!f.hit)return "";const parts=[];if(f.direct)parts.push(kxp(f.direct)+" XP");if(f.lampN)parts.push(kxp(f.lamp)+" in lamp"+(f.lampN>1?"s":""));if(f.any)parts.push(f.any>1?f.any+" lamps, any skill":"lamp, any skill");
+ return `<span class="tag xp" title="${esc(k)} XP from this quest${f.min?`, lamp needs level ${f.min}`:""}${f.post?", partly after the quest":""}">${sb(k)}${esc(parts.join(" + "))}${f.min&&lvl(k)<f.min?` (needs ${f.min})`:""}</span>`}
+function xpList(x){const fmt=([s,n,isL,mn])=>{const who=s==="*"?"any skill":s.split("/").length>=6&&s.split("/").every(k=>COMB.includes(k))?"a combat skill":s.split("/").join(", ");
+ return `<li>${n?kxp(n)+" ":""}${isL?(s.includes("/")||s==="*"?`XP lamp, choice of ${esc(who)}`:`${esc(who)} lamp`):`${esc(who)} XP`}${mn?` (skill level ${mn}+)`:""}</li>`};
+ const a=(x.x||[]).map(fmt).join(""),b=(x.y||[]).map(fmt).join("");return {a,b}}
+function postPanel(x){const l=xpList(x);if(!(x.p&&x.p.length)&&!l.b)return "";return `<section class="post"><h4>${ic("chest")}Extra rewards after the quest</h4><p style="margin:0 0 6px">You only get these when you go back or talk to someone after finishing:</p><ul>${(x.p||[]).map(t=>`<li>${esc(t)}</li>`).join("")}${x.p&&x.p.length?"":l.b}</ul></section>`}
 function row(x){
  const m=missing(x),ch=chain(x),gaps=skillGaps(x),prog=ST.open[x.n]===1;
  const req=x.s.length?x.s.map(([k,v])=>lvl(k)<v?`<li class="need">${esc(k)} ${v} (you: ${lvl(k)})</li>`:`<li class="have">${esc(k)} ${v}</li>`).join(""):"<li>No skill requirements</li>";
  const qreq=x.q.length?x.q.map(n=>isOpen(n)?`<li class="need">${esc(n)} (not done yet)</li>`:`<li class="have">${esc(n)}</li>`).join(""):"<li>No quest requirements</li>";
  const todo=ch.length?`<h4>Do first, in this order</h4><ol class="chain">${ch.map(n=>{const y=byName[n];return `<li><button data-go="${esc(n)}">${esc(n)}</button>${y?` <span style="color:var(--mute)">(${T(y.m)})</span>`:""}</li>`}).join("")}</ol>`:"";
  const gap=gaps.length?`<h4>Levels you still need for this whole route</h4><p class="need">${gaps.map(([k,v])=>`${esc(k)} ${v} (you: ${lvl(k)})`).join(", ")}</p>`:"";
- const tags=`${prog?`<span class="tag prog">${ic("hourglass")}In progress</span>`:""}${!x.ready?`<span class="tag block">${ic("lock")}${m.q.length?m.q.length+" quest"+(m.q.length>1?"s":"")+" first":""}${m.q.length&&m.s.length?", ":""}${m.s.length?m.s.length+" level"+(m.s.length>1?"s":""):""}</span>`:""}<span class="tag" title="Wiki length: ${esc(x.l)}">${ic("clock")}${T(x.m)}</span><span class="tag r${x.t}">${ic("chest")}${TIER[x.t]}</span>${x.lead.length&&x.t<3?`<button type="button" class="tag tagbtn r${x.lead[0].t}" data-lead="1" aria-label="Show where this quest leads">${ic("route")}Step to a ${x.lead[0].t===3?"top":"good"} quest</button>`:""}`;
+ const tags=`${prog?`<span class="tag prog">${ic("hourglass")}In progress</span>`:""}${!x.ready?`<span class="tag block">${ic("lock")}${m.q.length?m.q.length+" quest"+(m.q.length>1?"s":"")+" first":""}${m.q.length&&m.s.length?", ":""}${m.s.length?m.s.length+" level"+(m.s.length>1?"s":""):""}</span>`:""}<span class="tag" title="Wiki length: ${esc(x.l)}">${ic("clock")}${T(x.m)}</span><span class="tag r${x.t}">${ic("chest")}${TIER[x.t]}</span>${$("xpSkill").value?xpTag(x,$("xpSkill").value):""}${x.p&&x.p.length?`<span class="tag post" title="Extra rewards after the quest">${ic("chest")}Extra after quest</span>`:""}${x.lead.length&&x.t<3?`<button type="button" class="tag tagbtn r${x.lead[0].t}" data-lead="1" aria-label="Show where this quest leads">${ic("route")}Step to a ${x.lead[0].t===3?"top":"good"} quest</button>`:""}`;
  return `<details class="row" id="q-${esc(x.n.replace(/[^a-z0-9]/gi,"-"))}"><summary><h3>${esc(x.n)}</h3><div class="tags">${tags}</div><div class="why">${esc(wy(x))}${x.lead.length&&x.t<3?`. <span class="lead">Leads to: ${x.lead.slice(0,3).map(y=>esc(y.n)).join(", ")}${x.lead.length>3?` and ${x.lead.length-3} more`:""}.</span>`:""}</div></summary><div class="body">${x.next.length?leadPanel(x):""}
- <div>${todo}${gap}<h4>Skill-eisen</h4><ul>${req}</ul><h4>Quest-eisen</h4><ul>${qreq}</ul>${x.o?`<h4>Other requirements</h4><p>${esc(x.o)}</p>`:""}</div>
- <div><h4>How long</h4><p>${T(x.m)} (estimate). Wiki length: ${esc(x.l)}.${ch.length?` Whole route including earlier quests: ${T(ch.reduce((a,n)=>a+(byName[n]?byName[n].m:0),x.m))}.`:""}</p><h4>Where to start</h4><p>${esc(x.st)}</p><h4>Bring</h4><p>${esc(x.i)}</p>${lampAdvice(x)}<h4>Rewards</h4><ul>${x.r.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>${x.unl.length?`<h4>Unlocks directly</h4><p>${x.unl.map(esc).join(", ")}</p>`:""}
- <p class="links"><a href="${wiki(x.n)}" target="_blank" rel="noopener">Wiki page</a><a href="${wiki(x.n)}/Quick_guide" target="_blank" rel="noopener">Quick guide (step by step)</a></p></div>
+ <div>${todo}${gap}<h4>Skill requirements</h4><ul>${req}</ul><h4>Quest requirements</h4><ul>${qreq}</ul>${x.o?`<h4>Other requirements</h4><p>${esc(x.o)}</p>`:""}</div>
+ <div><h4>How long</h4><p>${T(x.m)} (estimate). Wiki length: ${esc(x.l)}.${ch.length?` Whole route including earlier quests: ${T(ch.reduce((a,n)=>a+(byName[n]?byName[n].m:0),x.m))}.`:""}</p><h4>Where to start</h4><p>${esc(x.st)}</p><h4>Bring</h4><p>${esc(x.i)}</p>${(l=>l.a?`<h4>XP from this quest</h4><ul>${l.a}</ul>`:"")(xpList(x))}${lampAdvice(x)}<h4>Rewards</h4><ul>${x.r.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>${x.unl.length?`<h4>Unlocks directly</h4><p>${x.unl.map(esc).join(", ")}</p>`:""}
+ ${postPanel(x)}<p class="links"><a href="${wiki(x.n)}" target="_blank" rel="noopener">Wiki page</a><a href="${wiki(x.n)}/Quick_guide" target="_blank" rel="noopener">Quick guide (step by step)</a></p></div>
  </div></details>`;
 }
 
@@ -510,11 +532,14 @@ function render(){
  let L=Q.filter(x=>isOpen(x.n));
  if(view==="now")L=L.filter(x=>x.ready);else if(view==="later")L=L.filter(x=>!x.ready);
  if(hide)L=L.filter(x=>x.m<=60||ST.open[x.n]===1);
- if(term)L=L.filter(x=>(x.n+" "+x.why+" "+x.r.join(" ")+" "+x.se).toLowerCase().includes(term));
- const by={best:(a,b)=>b.sc-a.sc||a.m-b.m,short:(a,b)=>a.m-b.m||b.t-a.t,reward:(a,b)=>b.t-a.t||a.m-b.m,name:(a,b)=>a.n.localeCompare(b.n)}[srt];
+ if(term)L=L.filter(x=>(x.n+" "+x.why+" "+x.r.join(" ")+" "+x.se+" "+(x.p||[]).join(" ")).toLowerCase().includes(term));
+ const xk=$("xpSkill").value,xl=$("xpLamps").checked;if(xk)L=L.filter(x=>xpFor(x,xk,xl).hit);
+ if($("postOnly").checked)L=L.filter(x=>x.p&&x.p.length);
+ $("sort").querySelector('[value="xp"]').disabled=!xk;
+ const by={best:(a,b)=>b.sc-a.sc||a.m-b.m,short:(a,b)=>a.m-b.m||b.t-a.t,reward:(a,b)=>b.t-a.t||a.m-b.m,name:(a,b)=>a.n.localeCompare(b.n),xp:(a,b)=>xpFor(b,xk,xl).total-xpFor(a,xk,xl).total||xpFor(b,xk,xl).any-xpFor(a,xk,xl).any||a.m-b.m}[srt&&(srt!=="xp"||xk)?srt:"best"];
  L.sort(by);
  $("count").textContent=L.length+" quests";
- $("list").innerHTML=L.length?L.map(row).join(""):`<p class="empty">Nothing found with these filters.${hide?" Turn off 'Hide quests longer than ~1 hour' to see the long ones too.":""}</p>`;
+ $("list").innerHTML=L.length?L.map(row).join(""):`<p class="empty">Nothing found with these filters.${xk?` No open quest${view==="now"?" you can do right now":""} gives ${xk} XP${xl?"":" without lamps"}.`:""}${hide?" Turn off 'Hide quests longer than ~1 hour' to see the long ones too.":""}</p>`;
  window.__rows=L;
 }
 
@@ -525,6 +550,11 @@ $("list").addEventListener("click",e=>{const t=e.target.closest("button[data-lea
 $("hideLong").addEventListener("change",()=>{try{localStorage.setItem("rs3h",$("hideLong").checked?"1":"0")}catch(e){}render()});
 $("sort").addEventListener("change",()=>{try{localStorage.setItem("rs3s",$("sort").value)}catch(e){}render()});
 $("q").addEventListener("input",render);
+[...SK].sort().forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k;$("xpSkill").appendChild(o)});
+try{const v=localStorage.getItem("rs3x");if(v)$("xpSkill").value=v;$("xpLamps").checked=localStorage.getItem("rs3xl")!=="0"}catch(e){}
+$("xpSkill").addEventListener("change",()=>{const k=$("xpSkill").value;try{localStorage.setItem("rs3x",k)}catch(e){}if(k){$("hideLong").checked=false;$("sort").value="xp";view="all"}else if($("sort").value==="xp")$("sort").value="best";render()});
+$("xpLamps").addEventListener("change",()=>{try{localStorage.setItem("rs3xl",$("xpLamps").checked?"1":"0")}catch(e){}render()});
+$("postOnly").addEventListener("change",render);
 addEventListener("claude:export",e=>e.detail.setRows("#list",(window.__rows||[]).map(x=>({Quest:x.n,Time:T(x.m),Reward:TIER[x.t],Why:x.why,"Doable now":x.ready?"yes":"no","Do first":chain(x).join(", "),"Leads to":x.lead.map(y=>y.n).join(", "),Start:x.st,Rewards:x.r.join("; ")}))));
 
 staticIcons();
