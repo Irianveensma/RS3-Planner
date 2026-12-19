@@ -1,4 +1,4 @@
-// Downloads inventory icons for all tier 70+ armour pieces (head, body, legs, hands, feet) and weapons
+// Downloads inventory icons for all tier 70+ armour pieces (head, body, legs, hands, feet, shields), weapons and ammo
 // from the RuneScape Wiki. Run by .github/workflows/icons.yml.
 // Output:
 //   icons/<slug>.png          one PNG per item
@@ -11,7 +11,9 @@ const API = "https://runescape.wiki/api.php";
 const UA = { "user-agent": "RS3IconFetcher/1.0 (github.com/Irianveensma/RS3-Planner)" };
 const DELAY = 500; // ms between requests
 const MIN_TIER = 70;
-const ARMOUR_SLOTS = ["Head", "Torso", "Legs", "Hands", "Feet"];
+const ARMOUR_SLOTS = ["Head", "Torso", "Legs", "Hand", "Feet", "Off-hand"];
+// Items the gear guide uses that the categories above miss (pages without category data)
+const EXTRA = ["Araxyte arrows", "Dinarrows"];
 const STYLES = ["Melee", "Ranged", "Magic", "Necromancy", "Hybrid"];
 const INCLUDE_VARIANTS = process.env.INCLUDE_VARIANTS === "1";
 const VARIANT = /\((barrows|aurora|blood|shadow|ice|soul|third age|historical|dominion tower|class \d+|dungeoneering|crucible|deathmatch|passive|red|blue|green|yellow|purple|white|black)\)|^(golden|forsaken) |^mod hat$/i;
@@ -53,7 +55,7 @@ console.log("tier " + MIN_TIER + "+ pages:", Object.keys(tierOf).length);
 
 // 2. Keep armour (5 slots) and weapons, using their categories
 const want = [...STYLES.map(s => s + " armour"), ...STYLES.map(s => s + " weapons"),
-  ...["Head", "Torso", "Legs", "Hands", "Feet", "Main hand", "Off-hand", "Two-handed"].map(s => s + " slot items")].map(c => "Category:" + c);
+  ...["Head", "Torso", "Legs", "Hand", "Feet", "Main hand", "Off-hand", "Two-handed", "Ammunition"].map(s => s + " slot items")].map(c => "Category:" + c);
 const catsOf = {};
 const titles = Object.keys(tierOf);
 for (let i = 0; i < titles.length; i += 50) {
@@ -67,14 +69,15 @@ for (let i = 0; i < titles.length; i += 50) {
 const items = [];
 for (const [name, set] of Object.entries(catsOf)) {
   const c = [...set];
-  const style = c.find(x => / (armour|weapons)$/.test(x));
-  if (!style) continue;
   const slot = (c.find(x => /slot items$/.test(x)) || "").replace(" slot items", "");
-  const type = style.endsWith("weapons") ? "weapon" : "armour";
+  const style = slot === "Ammunition" ? "Ranged weapons" : c.find(x => / (armour|weapons)$/.test(x));
+  if (!style) continue;
+  const type = slot === "Ammunition" ? "ammo" : style.endsWith("weapons") ? "weapon" : "armour";
   if (type === "armour" && !ARMOUR_SLOTS.includes(slot)) continue;
   if (!INCLUDE_VARIANTS && VARIANT.test(name)) continue;
   items.push({ name, tier: tierOf[name], type, style: style.replace(/ (armour|weapons)$/, ""), slot });
 }
+for (const name of EXTRA) if (!items.some(i => i.name === name)) items.push({ name, tier: 0, type: "ammo", style: "Ranged", slot: "Ammunition" });
 items.sort((a, b) => a.type.localeCompare(b.type) || a.style.localeCompare(b.style) || b.tier - a.tier || a.name.localeCompare(b.name));
 console.log("items to fetch:", items.length);
 
