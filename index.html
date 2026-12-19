@@ -174,7 +174,7 @@ main{padding:18px 0 40px}
 .tc li{margin-bottom:3px}
 .tc .unl{font-size:15.5px;color:var(--mute)}
 </style>
-<section class="train"><div class="wrap"><details id="trainBox"><summary><h2>Training skills for your quests</h2><span class="sub" id="trainSub">Where you fall short, and the fastest way to train</span></summary><div class="tgrid" id="tgrid"></div><p class="sub" style="margin-top:8px">Tuned for ironman: no methods that need buying from the GE. Training methods and XP per hour come from the RuneScape Wiki training guides. The time is an estimate based on those rates, without XP boosts. A skill disappears from here once you reach the level.</p></details></div></section>
+<section class="train"><div class="wrap"><details id="trainBox"><summary><h2>Training skills for your quests</h2><span class="sub" id="trainSub">Where you fall short, and the fastest way to train</span></summary><div class="tgrid" id="tgrid"></div><p class="sub" style="margin-top:8px">The method changes with the level of the player you view, and moves on as you level. Methods and XP per hour are read every week from the RuneScape Wiki training guides; some need supplies you gather yourself as an ironman. The time is an estimate from those rates, without XP boosts. A skill disappears from here once you reach the level.</p></details></div></section>
 <main><div class="wrap" id="list">
  <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
 </div></main>
@@ -341,6 +341,11 @@ img.gi.ld{animation:none}
 .dt summary{cursor:pointer;color:var(--mute)}
 .dt ul{margin:4px 0 0;padding-left:18px}
 .dt li.m{color:var(--miss)}.dt li.y{color:var(--ink)}.dt li.n{color:var(--mute)}
+.tq{margin:6px 0 4px}
+.tnow{margin:8px 0 2px}
+.ttx{margin:0 0 6px;color:var(--mute)}
+.tsteps{margin:4px 0 6px;padding-left:18px}
+.txp{color:var(--mute);white-space:nowrap}
 .pick{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 16px;margin-bottom:18px}
 .pick h3{font-size:20px;margin-bottom:6px}
 .pick ul{margin:0;padding-left:20px}
@@ -509,27 +514,42 @@ function renderLamps(){
  $("lampNote").textContent=`Your open quests give ${n} lamps where you choose the skill. Combat lamps: ${c?c.k+" ("+c.l+")"+(c.why?", "+c.why:""):"all 99 already"}. Invention is left out on purpose: it is an elite skill and many lamps only give half there, so it is better trained yourself. Each quest shows under "Lamp advice" where to use its lamps.`;
 }
 
-const TR={
-"Archaeology":{from:76,wiki:"Archaeology_training",rate:0,tips:["Only do the mysteries you need: Out of the Crucible (83, mining the barricade in Warforge) and Time Served (needed for The Vault of Shadows). The rest can wait.","Now: gladiatorial goblin remains in Warforge, and hand in artefacts as collections, not one by one.","From 83: alternate gladiatorial goblin remains and goblin dorm debris and keep handing in Green Gobbo Goodies I: 34.5k XP each time, plus tetracompass tomes of over 22k.","Charge pylons (Protection of Zaros, +10% XP), Archaeologist's outfit (+6%), Balarak's sash brush from 80. Porters or Grace of the Elves for AFK digging."]},
-"Hunter":{from:67,wiki:"Hunter_training",rate:150000,tips:["Black salamanders in the Boneyard (Wilderness): 110k to 186k XP per hour. Bring a small fishing net and a rope per trap. Careful: it is the Wilderness.","Birdhouse runs on Havenhythe: active running around, but you make everything you need yourself.","From 75 Hunter (and 55 Slayer) you can do Big Game Hunter on Anachronia. It also has a chance at a dragon mattock, useful for Archaeology.","Hasty whirligigs are faster, but you have to grow hydrangeas yourself. As an ironman that is often not worth it."]},
-"Dungeoneering":{from:1,wiki:"Pay-to-play_Dungeoneering_training",rate:0,tips:["The gap is small: a few dungeons in Daemonheim is enough. World 77 often has groups.","You can do Sinkholes twice a day for DG lamps, but you need a group of five."]},
-"Strength":{from:70,wiki:"Pay-to-play_Melee_training",rate:0,tips:["Use your combat lamps here. The Brink of Extinction gives a 275k combat lamp, and The Mighty Fall gives 80k Strength plus combat lamps.","Training it yourself: sanguine bogolins give the best XP per hour with melee."]},
-"Thieving":{from:76,wiki:"Thieving_training",rate:400000,tips:["Safecracking in Asgarnia (76 to 83): first the two safes in the Black Knights' Fortress (quick with the Skull of Remembrance), then Burthorpe Castle, then Port Sarim.","From 83: safes in Kandarin, up to about 500k XP per hour. Click the safes when they light up blue to reach up to 600k."]},
-"Firemaking":{from:74,wiki:"Pay-to-play_Firemaking_training",rate:0,tips:["Finish The Firemaker's Curse first: you get 80k Firemaking and unlock the Book of Char.","The Book of Char Distraction & Diversion gives up to 1.6M XP per hour, so the gap closes fast. Chop your own logs and drop them in a row by filling your Beast of Burden and dismissing it."]},
-"Agility":{from:77,wiki:"Agility_training",rate:100000,tips:["Hefin Agility Course in Prifddinas: around 100k XP per hour and you can't fail.","Pharaoh's Folly later gives a 60k Agility lamp, if you're heading that way anyway."]},
-"Crafting":{from:75,wiki:"Pay-to-play_Crafting_training",rate:80000,tips:["Playing harps in Prifddinas (from 75): about 80k to 100k XP per hour, almost AFK, and no materials needed. Ideal as an ironman.","Cut the gems you collect along the way (drops, mining, clues).","After Ode of the Devourer you can collect moonstone fragments at the Gate of Elidinis for AFK Crafting XP."]},
-"Smithing":{from:1,wiki:"Pay-to-play_Smithing_training",rate:0,tips:["As an ironman you mine and smelt everything yourself, so smith from your own stock of bars. Pick the highest metal you have enough of.","Only smith the last step of an item (for example +4 to +5): much faster for the same bars. With a large stock, burial armour in the Artisans' Workshop is fastest.","Quests help too: King of the Dwarves gives 50k Smithing, Birthright of the Dwarves 100k."]},
-"Runecrafting":{from:1,wiki:"Pay-to-play_Runecrafting_training",rate:0,tips:["Long gap. This level is only needed for Sins of the Father, which also needs 85 Invention.","The Runespan is the best choice as an ironman: no essence needed and fairly AFK. From 66 you can use the top floor.","Crafting necrotic runes also works and gives runes you use yourself for Necromancy, but you need to gather your own essence."]},
-"Invention":{from:27,wiki:"Invention_training",rate:0,tips:["Long gap. Only needed for Sins of the Father, but that is the key to Extinction and Twilight of the Gods.","Do it passively: augment your gear and siphon the item XP while you're fighting or doing Slayer anyway. Disassembling items on their own is too slow."]}
-};
+// Training methods per level, read weekly from the wiki training guides (scripts/training.mjs)
+let TRN=null,trnLoad=null;
+function loadTrn(){if(trnLoad)return trnLoad;trnLoad=fetch("data/training.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TRN=j}).catch(()=>{trnLoad=null});return trnLoad}
+// drop sentences about buying or selling (no Grand Exchange for an ironman)
+const ironTxt=t=>(t.match(/[^.!?:]+(?:[.!?]+|:\s*$)/g)||[t]).filter(x=>!/grand exchange|buy limit|\bGE\b|profit|per item cost|traded|table below|the following|below:|:\s*$/i.test(x)).join("").trim();
+const xpS=n=>n>=1e6?(Math.round(n/1e5)/10)+"M":Math.round(n/1000)+"k";
+// the method for one level: main path first, the most specific (latest start) range, then the highest XP per hour
+function methodAt(M,x){const c=M.filter(m=>m.from<=x&&x<m.to);if(!c.length)return null;const main=c.filter(m=>!m.alt);const pool=main.length?main:c;return pool.sort((a,b)=>b.from-a.from||b.xph-a.xph)[0]}
+function trainPlan(k,l,v){const t=TRN&&TRN[k];if(!t||!t.methods.length)return null;const M=t.methods;
+ if(M.every(m=>m.any))return {page:t.page,any:M.filter(m=>!m.alt).concat(M.filter(m=>m.alt)).slice(0,5)};
+ const steps=[];for(let x=l;x<v;x++){const m=methodAt(M,x);const s=steps[steps.length-1];if(s&&s.m===m)s.b=x+1;else steps.push({m,a:x,b:x+1})}
+ if(!steps.length)return null;
+ let mins=0,known=true;steps.forEach(s=>{if(s.m&&s.m.xph)mins+=gapXP(s.a,s.b)/s.m.xph*60;else known=false});
+ const alts=M.filter(m=>m.alt&&m.from<=l&&l<m.to&&m!==steps[0].m).sort((a,b)=>b.xph-a.xph||b.from-a.from).slice(0,2);
+ return {page:t.page,steps,mins:Math.round(mins),known,alts}}
+function questXP(k){const re=new RegExp("^([\\d,]+) "+k+" experience","i");return Q.filter(x=>isOpen(x.n)&&x.ready).map(x=>{const r=x.r.map(r=>r.match(re)).find(Boolean);return r?{x,n:+r[1].replace(/,/g,"")}:null}).filter(Boolean).sort((a,b)=>b.n-a.n).slice(0,3)}
+function trainBody(o,p){const wl=`https://runescape.wiki/w/${encodeURIComponent(((p&&p.page)||o.k+" training").replace(/ /g,"_"))}`;
+ const qx=questXP(o.k);const qline=qx.length?`<p class="tq"><b>Quick XP from quests you can do now:</b> ${qx.map(a=>`<button class="lnk" data-go="${esc(a.x.n)}">${esc(a.x.n)}</button> (${xpS(a.n)})`).join(", ")}</p>`:"";
+ const guide=`<p class="unl"><a href="${wl}" target="_blank" rel="noopener">Full training guide</a></p>`;
+ if(!TRN)return `${qline}<div class="rsk" style="height:44px"></div>`;
+ if(!p)return `${qline}<p>See the <a href="${wl}" target="_blank" rel="noopener">training guide on the wiki</a>.</p>`;
+ if(p.any)return `${qline}<p class="tnow"><b>Methods from the guide:</b> ${p.any.map(m=>esc(m.name)+(m.from>1?` (from ${m.from})`:"")).join(", ")}.</p>${ironTxt(p.any[0].text||"")?`<p class="ttx">${esc(ironTxt(p.any[0].text))}</p>`:""}${guide}`;
+ const [now,...later]=p.steps,nm=s=>s.m?esc(s.m.name):"see the guide",xp=m=>m&&m.xph?` <span class="txp">about ${xpS(m.xph)} XP/h</span>`:"";
+ return `${qline}<p class="tnow"><b>Now, at ${o.l}:</b> ${nm(now)}${xp(now.m)}</p>${now.m&&ironTxt(now.m.text)?`<p class="ttx">${esc(ironTxt(now.m.text))}</p>`:""}`+
+  (later.length?`<ul class="tsteps">${later.slice(0,4).map(s=>`<li><b>From ${s.a}:</b> ${nm(s)}${xp(s.m)}</li>`).join("")}${later.length>4?`<li>and ${later.length-4} more steps in the guide</li>`:""}</ul>`:"")+
+  (p.alts.length?`<p class="unl">Also possible now: ${p.alts.map(m=>esc(m.name)+(m.xph?` (about ${xpS(m.xph)} XP/h)`:"")).join(", ")}.</p>`:"")+guide}
 function renderTrain(){
  const need={};
  Q.filter(x=>isOpen(x.n)).forEach(x=>{for(const [k,v] of x.s){if(lvl(k)<v&&k!=="quest points"){const n=need[k]||(need[k]={v:0,q:[]});n.a=n.a||[];n.a.push([v,x])}}});
  Object.values(need).forEach(n=>{n.v=Math.min(...n.a.map(a=>a[0]));n.q=[...new Set(n.a.filter(a=>a[0]===n.v).map(a=>a[1]))];n.max=Math.max(...n.a.map(a=>a[0]));n.more=n.a.filter(a=>a[0]>n.v).length});
  const order=Object.keys(need).map(k=>{const l=lvl(k),n=need[k],xp=gapXP(l,n.v);const val=n.q.reduce((a,x)=>a+x.t,0)+n.q.reduce((a,x)=>a+x.lead.reduce((b,y)=>b+y.t,0),0)*0.3;return {k,l,v:n.v,xp,q:n.q,sc:val/(xp/1e6+0.3)}}).sort((a,b)=>b.sc-a.sc);
- $("trainSub").textContent=order.length+" skills are blocking quests";
- $("tgrid").innerHTML=order.map(o=>{const t0=TR[o.k];const fits=t0&&o.l>=t0.from;const t=fits?t0:{tips:[],rate:0};const wl=`https://runescape.wiki/w/${(t0&&t0.wiki)||(o.k+"_training")}`;const lead=[...new Set(o.q.flatMap(x=>[x,...x.lead]))].sort((a,b)=>b.t-a.t);const hrs=t.rate?` (about ${T(Math.round(o.xp/t.rate*60))} of training)`:"";
-  return `<div class="tc"><h3><span style="font:inherit;color:inherit">${sb(o.k)}${esc(o.k)} ${wk(o.k)}</span> <span>${o.l} to ${o.v}</span></h3><p class="gap">~${kXP(o.xp)} XP to go${hrs}</p>${need[o.k]&&need[o.k].max>o.v?`<p class="unl">After that needed up to ${need[o.k].max} for ${need[o.k].more} more quest${need[o.k].more>1?"s":""}.</p>`:""}<p class="unl">Unlocks: ${o.q.map(x=>`<button class="lnk" data-go="${esc(x.n)}">${esc(x.n)}</button>`).join(", ")}${lead.length>o.q.length?` and later e.g. ${lead.filter(y=>!o.q.includes(y)&&y.t===3).slice(0,3).map(y=>esc(y.n)).join(", ")||"more"}`:""}</p>${fits?`<ul>${t.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>For this level, the best method is in the <a href="${wl}" target="_blank" rel="noopener">training guide on the wiki</a>.</p>`}${fits?`<p class="unl"><a href="${wl}" target="_blank" rel="noopener">Full training guide</a></p>`:""}</div>`}).join("");
+ $("trainSub").textContent=order.length?order.length+(order.length>1?" skills are":" skill is")+" blocking quests":"No skills are blocking quests";
+ if(!order.length){$("tgrid").innerHTML=`<p class="empty">None of the open quests need a higher level than ${esc(ST.player||"this player")} has. Nice.</p>`;return}
+ if(!TRN)loadTrn().then(()=>{if(TRN)renderTrain()});
+ $("tgrid").innerHTML=order.map(o=>{const p=TRN?trainPlan(o.k,o.l,o.v):null;const lead=[...new Set(o.q.flatMap(x=>[x,...x.lead]))].sort((a,b)=>b.t-a.t);const hrs=p&&p.steps&&p.known&&p.mins?` (${T(p.mins)} of training)`:"";
+  return `<div class="tc"><h3><span style="font:inherit;color:inherit">${sb(o.k)}${esc(o.k)} ${wk(o.k)}</span> <span>${o.l} to ${o.v}</span></h3><p class="gap">~${kXP(o.xp)} XP to go${hrs}</p>${need[o.k]&&need[o.k].max>o.v?`<p class="unl">After that needed up to ${need[o.k].max} for ${need[o.k].more} more quest${need[o.k].more>1?"s":""}.</p>`:""}<p class="unl">Unlocks: ${o.q.map(x=>`<button class="lnk" data-go="${esc(x.n)}">${esc(x.n)}</button>`).join(", ")}${lead.length>o.q.length?` and later e.g. ${lead.filter(y=>!o.q.includes(y)&&y.t===3).slice(0,3).map(y=>esc(y.n)).join(", ")||"more"}`:""}</p>${trainBody(o,p)}</div>`}).join("");
 }
 
 const GEAR={
