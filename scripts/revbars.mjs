@@ -1,4 +1,4 @@
-// Pulls recommended Revolution bars from the RuneScape Wiki into data/revbars.json, plus the ability icons
+// Pulls recommended Revolution bars from the RuneScape Wiki into data/revbars.json, plus the ability icons (60px)
 // into icons/abilities/ (index in data/abilities.json). Run by .github/workflows/revbars.yml.
 // Output: [{sit, style, weapon, label, intro, abilities: ["name" or "" for an empty slot], revolution: N, notes: [...]}]
 import fs from "node:fs";
@@ -75,14 +75,15 @@ bars = bars.filter(b => b.style && b.abilities.some(Boolean));
 for (const b of bars) if (b.sit === "Levelling") b.label = b.label.replace(/, your (.*?)bar should look like this/i, (m, k) => k ? ` (${k.trim()})` : "").replace(/^At level/, "Level");
 console.log("bars:", bars.length, Object.entries(bars.reduce((a, b) => (a[b.sit + "/" + b.style] = (a[b.sit + "/" + b.style] || 0) + 1, a), {})).map(x => x.join(" ")).join(", "));
 
-// Ability icons: the page image of each ability page
+// Ability icons: File:<ability>.png, as a 60px thumbnail so all icons are the same size
 const names = [...new Set(bars.flatMap(b => b.abilities).filter(Boolean))];
 const files = {};
 for (let i = 0; i < names.length; i += 50) {
-  const d = await api({ action: "query", prop: "pageimages", piprop: "original", redirects: "1", titles: names.slice(i, i + 50).join("|") });
-  const back = {}; for (const n of names.slice(i, i + 50)) back[n] = n;
-  for (const x of [...(d.query.normalized || []), ...(d.query.redirects || [])]) back[x.to] = back[x.from] || x.from;
-  for (const p of d.query.pages) if (p.original) files[back[p.title] || p.title] = p.original.source;
+  const batch = names.slice(i, i + 50), titles = batch.map(n => "File:" + n + ".png");
+  const d = await api({ action: "query", prop: "imageinfo", iiprop: "url", iiurlwidth: "60", titles: titles.join("|") });
+  const back = {}; titles.forEach((t, k) => back[t] = batch[k]);
+  for (const x of d.query.normalized || []) back[x.to] = back[x.from];
+  for (const p of d.query.pages) if (!p.missing && p.imageinfo) { const n = back[p.title]; if (n) files[n] = p.imageinfo[0].thumburl || p.imageinfo[0].url; }
 }
 fs.rmSync("icons/abilities", { recursive: true, force: true });
 fs.mkdirSync("icons/abilities", { recursive: true });
