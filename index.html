@@ -58,13 +58,14 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .tabs{background:var(--band);color:var(--bandink);border-bottom:1px solid rgba(255,255,255,.12)}
 .tabs .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
 .tabs .seg{border-color:rgba(255,255,255,.3)}
+@media (max-width:760px){.tabs .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.tabs .seg button{flex:none;white-space:nowrap;padding:9px 11px}}
 .tabs .seg button{color:var(--bandink)}
 .tabs .seg button[aria-pressed=true]{background:var(--bandink);color:var(--band)}
 .tabs label{display:flex;gap:8px;align-items:center;font-size:15px}
 .tabs select{min-height:44px;padding:6px 10px;border-radius:2px;border:1px solid rgba(255,255,255,.3);background:var(--band);color:var(--bandink);font-size:16px}
 </style>
 <div id="toast" role="status" aria-live="polite"></div>
-<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tTeam" aria-pressed="false">Team</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Rev bars</button><button id="tBoss" aria-pressed="false">Bosses</button></div><label>View as <select id="who2" aria-label="Player"></select></label></div></nav>
+<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tTeam" aria-pressed="false">Team</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Rev bars</button><button id="tBoss" aria-pressed="false">Bosses</button><button id="tDia" aria-pressed="false">Diaries</button></div><label>View as <select id="who2" aria-label="Player"></select></label></div></nav>
 <div id="pQuests">
 <header>
  <div class="wrap">
@@ -314,6 +315,23 @@ img.gi.ld{animation:none}
 .gt th{font:600 13px/1.3 Barlow,sans-serif;color:var(--mute)}
 .ok{color:var(--ok);font-weight:600}
 .no{color:var(--miss);font-weight:600}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.dc{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px 14px;font-size:15px}
+.dc h2{font-size:19px;margin:0 0 8px}
+.dt{border-top:1px solid var(--line);padding:7px 0}
+.dc h2+.dt{border-top:0}
+.dth{display:grid;grid-template-columns:auto 5.2em 1fr auto;gap:8px;align-items:center}
+.dth input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+.dth b{font-size:15px}
+.dst{font-size:14px}
+.dst.ok{color:var(--ok);font-weight:600}.dst.no{color:var(--miss)}.dst.done{color:var(--mute)}
+.ddots{display:flex;gap:3px}
+.ddots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--mute);display:block;box-sizing:border-box}
+.ddots i.d{background:var(--ok);border-color:var(--ok)}.ddots i.r{border-color:var(--ok)}
+.dt details{margin:4px 0 0 26px;font-size:14px}
+.dt summary{cursor:pointer;color:var(--mute)}
+.dt ul{margin:4px 0 0;padding-left:18px}
+.dt li.m{color:var(--miss)}.dt li.y{color:var(--ink)}.dt li.n{color:var(--mute)}
 .pick{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 16px;margin-bottom:18px}
 .pick h3{font-size:20px;margin-bottom:6px}
 .pick ul{margin:0;padding-left:20px}
@@ -340,6 +358,18 @@ img.gi.ld{animation:none}
  </div>
  <div id="bossBody"></div>
  <p class="sub">Bosses, requirements and special drops come from the RuneScape Wiki and refresh every week. "Can go" checks the quests and levels the wiki lists; other unlocks (like access to Morytania) are shown as text.</p>
+</div></section></div>
+<div id="pDia" hidden><section class="pane"><div class="wrap">
+ <h1>Diaries</h1>
+ <p class="lead2">Every achievement diary tier (Area Tasks), checked against the quests and levels of the player you view. RuneMetrics does not show which diaries are done, so tick them off yourself.</p>
+ <div id="diaTop"></div>
+ <div class="gbar">
+  <select id="dArea" aria-label="Area"><option value="">All areas</option></select>
+  <select id="dShow" aria-label="Show"><option value="">All tiers</option><option value="open">Not done yet</option><option value="ready">Ready to do now</option></select>
+  <span class="count" id="dCount"></span>
+ </div>
+ <div id="diaBody"></div>
+ <p class="sub">Requirements come from the RuneScape Wiki and refresh every week. Levels, quest points, combat level and quests are checked; other things (music tracks, kudos, items) are shown as text. The dots show the rest of the team: filled is done, ringed is ready, empty still needs something.</p>
 </div></section></div>
 <div id="pRev" hidden><section class="pane"><div class="wrap">
  <h1>Revolution bars</h1>
@@ -393,6 +423,7 @@ armour:'<path d="M8 4l4 2 4-2 4 3-2 4v9H6v-9L4 7z"/><path d="M12 6v14"/>',
 arrow:'<path d="M4 20L18 6"/><path d="M14 5h5v5"/><path d="M4 20l1-4M4 20l4-1"/>',
 ring:'<circle cx="12" cy="14" r="6"/><path d="M9.5 6l2.5-3 2.5 3-2.5 2z"/>',
 sync:'<path d="M20 11a8 8 0 0 0-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4.5L20 15"/><path d="M20 20v-5h-5"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M8 7h7M8 10h5"/>',
 qp:'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.5 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/>'
 };
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IP[n]||""}</svg>`;
@@ -402,7 +433,7 @@ const wq=n=>`https://runescape.wiki/?search=${encodeURIComponent(n.replace(/ \(.
 const wk=k=>`<a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(k)}" target="_blank" rel="noopener" title="${esc(k)} on the wiki">wiki</a>`;
 const sb=k=>`<span class="sb ${SKC[k]||"s"}" aria-hidden="true">${SKA[k]||esc(k.slice(0,2))}</span>`;
 function staticIcons(){
- [["tQuests","scroll"],["tTeam","team"],["tGear","shield"],["tRev","bar"],["tBoss","flag"]].forEach(([id,n])=>$(id).insertAdjacentHTML("afterbegin",ic(n)));
+ [["tQuests","scroll"],["tTeam","team"],["tGear","shield"],["tRev","bar"],["tBoss","flag"],["tDia","book"]].forEach(([id,n])=>$(id).insertAdjacentHTML("afterbegin",ic(n)));
  document.querySelector("#next h2").insertAdjacentHTML("afterbegin",ic("flag"));
  document.querySelector("#lampBox h2").insertAdjacentHTML("afterbegin",ic("lamp"));
  document.querySelector("#trainBox h2").insertAdjacentHTML("afterbegin",ic("dumbbell"));
@@ -411,6 +442,7 @@ function staticIcons(){
  document.querySelector("#pGear h1").insertAdjacentHTML("afterbegin",ic("shield"));
  document.querySelector("#pRev h1").insertAdjacentHTML("afterbegin",ic("bar"));
  document.querySelector("#pBoss h1").insertAdjacentHTML("afterbegin",ic("flag"));
+ document.querySelector("#pDia h1").insertAdjacentHTML("afterbegin",ic("book"));
 }
 const SK=["Attack","Defence","Strength","Constitution","Ranged","Prayer","Magic","Cooking","Woodcutting","Fletching","Fishing","Firemaking","Crafting","Smithing","Mining","Herblore","Agility","Thieving","Slayer","Farming","Runecrafting","Hunter","Construction","Summoning","Dungeoneering","Divination","Invention","Archaeology","Necromancy"];
 const LEN=["Short","Short to Medium","Medium","Medium to Long","Long","Long to Very Long","Very Long","Very, Very Long"];
@@ -591,10 +623,10 @@ function trainOrder(){const need={};
  Object.values(need).forEach(n=>{n.v=Math.min(...n.a.map(a=>a[0]));n.q=[...new Set(n.a.filter(a=>a[0]===n.v).map(a=>a[1]))];n.max=Math.max(...n.a.map(a=>a[0]));n.more=n.a.filter(a=>a[0]>n.v).length});
  return Object.keys(need).map(k=>{const l=lvl(k),n=need[k],xp=gapXP(l,n.v);const val=n.q.reduce((a,x)=>a+x.t,0)+n.q.reduce((a,x)=>a+x.lead.reduce((b,y)=>b+y.t,0),0)*0.3;return {k,l,v:n.v,xp,q:n.q,sc:val/(xp/1e6+0.3)}}).sort((a,b)=>b.sc-a.sc)}
 function options(){const sel=$("who2");const keys=["me",...TEAM.map(t=>t.id)];sel.innerHTML=keys.map(k=>`<option value="${esc(k)}"${k===cur?" selected":""}>${esc(k==="me"?(PL.me?PL.me.player:"Me"):(TEAM.find(t=>t.id===k)||{}).name||k)}${k!=="me"&&!PL[k]?" (no data yet)":""}</option>`).join("")}
-function setPlayer(k){if(k!=="me"&&!PL[k]){alertBox(`No data for this player yet. It arrives with the next sync.`);options();return}cur=k;ST=PL[k];loadOwn();loadUnl();try{localStorage.setItem("rs3p",k)}catch(e){}build();if(tab==="gear")renderGear();options()}
+function setPlayer(k){if(k!=="me"&&!PL[k]){alertBox(`No data for this player yet. It arrives with the next sync.`);options();return}cur=k;ST=PL[k];loadOwn();loadUnl();try{localStorage.setItem("rs3p",k)}catch(e){}build();if(tab==="gear")renderGear();if(tab==="dia"&&DI)renderDia();options()}
 let toastT=null;
 function alertBox(t){$("teamNote").textContent=t;const el=$("toast");el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=""},7000)}
-function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"],["rev","pRev","tRev"],["boss","pBoss","tBoss"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();if(t==="rev")renderRev();if(t==="boss")renderBoss();try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
+function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"],["rev","pRev","tRev"],["boss","pBoss","tBoss"],["dia","pDia","tDia"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();if(t==="rev")renderRev();if(t==="boss")renderBoss();if(t==="dia")renderDia();try{document.querySelector(".tabs .seg [aria-pressed=true]").scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
 function summary(st){if(!st.open)return null;const keep=ST;ST=st;derive();const live=Q.filter(x=>isOpen(x.n));const top=live.filter(x=>x.ready&&x.m<=60).sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,4).map(x=>({n:x.n,m:x.m,t:x.t}));const tr=trainOrder().slice(0,2).map(o=>({k:o.k,l:o.l,v:o.v,xp:o.xp,q:o.q[0]&&o.q[0].n}));const out={open:live.length,ready:live.filter(x=>x.ready).length,top,tr,total:st.levels.reduce((a,b)=>a+Math.min(b,99),0)};ST=keep;derive();return out}
 function renderTeam(){
  const keys=["me",...TEAM.map(t=>t.id)];
@@ -761,6 +793,46 @@ function renderBoss(){
   <p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(b.name.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></article>`).join("")}</div>`;
  $("bossBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else i.remove()}});
 }
+// Diaries (data/diaries.json, made by scripts/diaries.mjs). Done ticks: this browser, plus one db doc per player and tier in Claude (dia/<player>/items/<slug>)
+let DI=null,diLoad=null,DD={},ddUnsub=[];
+const DTO={Beginner:0,Easy:1,Medium:2,Hard:3,Elite:4};
+function loadDia(){if(diLoad)return diLoad;diLoad=fetch("data/diaries.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DI=d.map(x=>({...x,slug:islug(x.tier+" "+x.area)}));const a=[...new Set(DI.map(x=>x.area))];$("dArea").insertAdjacentHTML("beforeend",a.map(x=>`<option>${esc(x)}</option>`).join(""))}).catch(()=>{diLoad=null;throw 0});return diLoad}
+function loadDD(){try{DD=JSON.parse(localStorage.getItem("rs3dia")||"{}")}catch(e){DD={}}
+ ddUnsub.forEach(u=>{try{u()}catch(e){}});ddUnsub=[];if(!dbRef)return;
+ for(const k of teamKeys()){try{ddUnsub.push(dbRef.collection("dia/"+k+"/items").onSnapshot(sn=>{if(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length)return;sn.docs.forEach(d=>{const v=d.data();if(v&&v.d)(DD[k]||(DD[k]={}))[v.d]=!!v.done});try{localStorage.setItem("rs3dia",JSON.stringify(DD))}catch(e){}if(tab==="dia"&&DI)renderDia()}))}catch(e){}}}
+async function setDia(k,d,v){(DD[k]||(DD[k]={}))[d]=v;try{localStorage.setItem("rs3dia",JSON.stringify(DD))}catch(e){}renderDia();if(dbRef){try{await dbRef.doc("dia/"+k+"/items/"+d).set({d,done:v,updated:new Date().toISOString()})}catch(e){alertBox("Saving failed. It is saved in this browser.")}}}
+function cmbLvl(st){const L=n=>st.levels[SK.indexOf(n)]||1;return Math.floor((1.3*Math.max(L("Attack")+L("Strength"),2*L("Magic"),2*L("Ranged"),2*L("Necromancy"))+L("Defence")+L("Constitution")+Math.floor(L("Prayer")/2)+Math.floor(L("Summoning")/2))/4)}
+function skHave(st,sk){if(/^quest/i.test(sk))return st.qp;if(sk==="Combat")return cmbLvl(st);const i=SK.indexOf(sk);return i<0?null:st.levels[i]}
+function diaCheck(st,d){const out=[];let miss=0,unk=false;
+ const lbl=sk=>/^quest/i.test(sk)?"Quest points":sk==="Music"?"Music tracks":sk;
+ for(const r of d.reqs){
+  if(r.all||r.any){const L=(r.all||r.any).map(([sk,v])=>{const h=skHave(st,sk);return {t:`${lbl(sk)} ${v}`,h,ok:h===null?null:h>=v}});
+   const ok=r.any?(L.some(x=>x.ok)?true:L.every(x=>x.ok===false)?false:null):(L.some(x=>x.ok===false)?false:L.every(x=>x.ok)?true:null);
+   const txt=L.map(x=>x.t+(x.h!==null&&x.ok===false?` (has ${x.h})`:"")).join(r.any?" or ":", ");
+   if(r.rec){out.push({t:txt+" (recommended)",s:"n"});continue}
+   if(ok===false){miss++;out.push({t:txt,s:"m"})}else out.push({t:txt,s:ok?"y":"n"});continue}
+  if(r.q){if(!byName[r.q]||!st.open){out.push({t:r.q+(r.note?" "+r.note:""),s:"n"});if(byName[r.q])unk=true;continue}
+   const part=/partial|start/i.test(r.note||""),o=st.open[r.q];const ok=part?o!==2:o===undefined;
+   if(!ok){miss++;out.push({t:(part?"Start ":"")+r.q,s:"m"})}else out.push({t:r.q+(part?" (started is enough)":""),s:"y"});continue}
+  if(r.note)out.push({t:r.note,s:"n"})}
+ return {out,miss,unk}}
+function renderDia(){
+ if(!DI){$("diaBody").innerHTML='<div class="rb"><div class="rsk"></div></div>'.repeat(3);loadDia().then(()=>{loadDD();renderDia()}).catch(()=>{$("diaBody").innerHTML='<p class="empty">The diary list could not load. Try again later.</p>'});return}
+ const me=ownKey(),st=PL[me]||ST,keys=teamKeys().filter(k=>k!==me),nm=k=>(PL[k]&&PL[k].player)||k;
+ const isDone=(k,d)=>!!(DD[k]&&DD[k][d.slug]);
+ const area=$("dArea").value,show=$("dShow").value;
+ const R=DI.map(d=>({d,c:diaCheck(st,d),done:isDone(me,d)}));
+ const ready=R.filter(r=>!r.done&&!r.c.miss).sort((a,b)=>DTO[a.d.tier]-DTO[b.d.tier]);
+ const close=R.filter(r=>!r.done&&r.c.miss===1).sort((a,b)=>DTO[a.d.tier]-DTO[b.d.tier]);
+ const doneN=R.filter(r=>r.done).length;
+ $("diaTop").innerHTML=`<div class="pick"><h3>${esc(st.player||nm(me))}: next steps</h3><p style="margin:0 0 6px">${doneN} of ${DI.length} tiers ticked off. <b>${ready.length}</b> more can be done right now.</p>${ready.length?`<p style="margin:0 0 4px"><b>Ready:</b> ${ready.slice(0,8).map(r=>esc(r.d.tier+" "+r.d.area)).join(", ")}${ready.length>8?", and "+(ready.length-8)+" more":""}</p>`:""}${close.length?`<p style="margin:0"><b>One thing away:</b> ${close.slice(0,6).map(r=>`${esc(r.d.tier+" "+r.d.area)} (${esc(r.c.out.find(x=>x.s==="m").t)})`).join("; ")}</p>`:""}</div>`;
+ const L=R.filter(r=>(!area||r.d.area===area)&&(!show||(show==="open"?!r.done:!r.done&&!r.c.miss)));
+ $("dCount").textContent=`${L.length} of ${DI.length} tiers`;
+ const byA={};L.forEach(r=>(byA[r.d.area]||(byA[r.d.area]=[])).push(r));
+ const dots=d=>keys.length?`<span class="ddots">${keys.map(k=>{const s=isDone(k,d)?"d":!diaCheck(PL[k],d).miss?"r":"";return `<i class="${s}" title="${esc(nm(k))}: ${s==="d"?"done":s==="r"?"ready":"needs something"}"></i>`}).join("")}</span>`:"<span></span>";
+ $("diaBody").innerHTML=Object.keys(byA).length?`<div class="dcards">${Object.entries(byA).map(([a,rs])=>`<article class="dc"><h2>${esc(a)}</h2>${rs.map(({d,c,done})=>`<div class="dt"><div class="dth"><input type="checkbox" data-dd="${d.slug}" ${done?"checked":""} aria-label="${esc(d.tier+" "+a)} done"><b>${esc(d.tier)}</b><span class="dst ${done?"done":c.miss?"no":"ok"}">${done?"Done":c.miss?`Needs ${c.miss} thing${c.miss>1?"s":""}`:"Ready"+(c.unk?" (quests not visible)":"")}</span>${dots(d)}</div>
+  <details><summary>${c.out.length||d.iron.length?"Requirements":"No requirements"}${d.reward&&!/achievements/i.test(d.reward)?", reward "+esc(d.reward):""}</summary><ul>${c.out.map(x=>`<li class="${x.s}">${esc(x.t)}</li>`).join("")}${d.iron.map(x=>`<li class="n">Ironman: ${esc(x)}</li>`).join("")}</ul><p class="gw" style="margin:4px 0 0"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(d.page.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></details></div>`).join("")}</article>`).join("")}</div>`:'<p class="empty">Nothing matches these filters.</p>';
+}
 function build(){
  if(!ST.open){$("fOpen").textContent="?";$("fNow").textContent="?";$("fQp").textContent="?";$("who").textContent=ST.player+", RuneScape 3";$("top").innerHTML=`<li>Quest progress for ${esc(ST.player)} is not visible. The RuneMetrics profile is probably private. Set it to public and it arrives with the next sync. Levels and the gear guide still work.</li>`;$("lamps").innerHTML="";$("lampNote").textContent="";$("tgrid").innerHTML="";$("list").innerHTML=`<p class="empty">No quest data for ${esc(ST.player)}.</p>`;return}
  derive();
@@ -850,7 +922,7 @@ document.documentElement.classList.add(SITE?"site":"in-claude");
 async function initDbClaude(want){
  try{const db=await window.claude?.use?.("db");if(!db){alertBox("Adding teammates only works when you are signed in to claude.ai.");return}dbRef=db;loadOwn();loadUnl();if(BS)loadKC();if(tab==="gear")renderGear();if(tab==="rev"&&RB)renderRev();
   db.collection("team").onSnapshot(sn=>{TEAM=sn.docs.map(d=>({id:d.id,...d.data()}));options();if(tab==="team")renderTeam()});
-  db.collection("players").onSnapshot(sn=>{sn.docs.forEach(d=>{const v=d.data();if(v&&v.levels)PL[d.id]=v});options();if(want&&want!=="me"&&PL[want]&&cur!==want){setPlayer(want)}if(tab==="team")renderTeam();if(BS){loadKC();if(tab==="boss"&&!document.activeElement.matches("[data-kc]"))renderBoss()}});
+  db.collection("players").onSnapshot(sn=>{sn.docs.forEach(d=>{const v=d.data();if(v&&v.levels)PL[d.id]=v});options();if(want&&want!=="me"&&PL[want]&&cur!==want){setPlayer(want)}if(tab==="team")renderTeam();if(BS){loadKC();if(tab==="boss"&&!document.activeElement.matches("[data-kc]"))renderBoss()}if(DI){loadDD();if(tab==="dia")renderDia()}});
  }catch(e){alertBox("The team data could not load.")}
 }
 
@@ -858,7 +930,7 @@ async function initDbSite(want){
  try{const [tm,pl]=await Promise.all([fetch("team.json?"+Date.now()).then(r=>r.json()),fetch("data/players.json?"+Date.now()).then(r=>r.json())]);
   TEAM=tm.team.map(n=>({id:slug(n),name:n}));
   for(const [k,v] of Object.entries(pl))if(v&&v.levels)PL[k]=v;
-  options();if(want&&want!=="me"&&PL[want])setPlayer(want);if(tab==="team")renderTeam();if(BS){loadKC();if(tab==="boss")renderBoss()}
+  options();if(want&&want!=="me"&&PL[want])setPlayer(want);if(tab==="team")renderTeam();if(BS){loadKC();if(tab==="boss")renderBoss()}if(DI){loadDD();if(tab==="dia")renderDia()}
  }catch(e){alertBox("The team data could not load.")}
 }
 
@@ -894,6 +966,9 @@ const updSite=async()=>{
 $("updBtn").addEventListener("click",()=>SITE?updSite():updClaude());
 $("tRev").addEventListener("click",()=>setTab("rev"));
 $("tBoss").addEventListener("click",()=>setTab("boss"));
+$("tDia").addEventListener("click",()=>setTab("dia"));
+$("dArea").addEventListener("change",renderDia);$("dShow").addEventListener("change",renderDia);
+$("diaBody").addEventListener("change",e=>{const c=e.target.closest("[data-dd]");if(c)setDia(ownKey(),c.dataset.dd,c.checked)});
 ["bq","bTier","bSort","bAll"].forEach(id=>$(id).addEventListener(id==="bq"?"input":"change",()=>{if(BS)renderBoss()}));
 $("bossBody").addEventListener("change",e=>{const i=e.target.closest("[data-kc]");if(i)setKC(i.dataset.kc,i.dataset.b,Math.max(0,parseInt(i.value,10)||0))});
 $("bossBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
