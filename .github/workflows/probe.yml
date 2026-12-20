@@ -1,0 +1,25 @@
+name: Probe XP history sources
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try each source
+        run: |
+          UA="rs3-planner (github.com/Irianveensma/RS3-Planner)"
+          for u in \
+            "https://apps.runescape.com/runemetrics/xp-monthly?searchName=IJzerIriyin&skillid=0" \
+            "https://secure.runescape.com/m=runemetrics/xp-monthly?searchName=IJzerIriyin&skillid=0" \
+            "https://secure.runescape.com/m=adventurers-log/rssfeed?searchName=IJzerIriyin" \
+            "https://www.runeclan.com/user/IJzerIriyin" \
+            "https://www.runeclan.com/user/WindWasTaken" \
+            "https://runetracker.org/track-IJzerIriyin" \
+            "https://www.runetracker.org/api/track?player=IJzerIriyin" \
+            "https://crystalmathlabs.com/tracker/api.php?type=datapoints&player=IJzerIriyin&time=1y" \
+            "https://crystalmathlabs.com/tracker-rs3/api.php?type=datapoints&player=IJzerIriyin&time=1y" \
+            "https://api.runepixels.com/api/v1/players/thebertimus" \
+            "https://api.runepixels.com/api/v1/players/the%20bertimus" ; do
+            echo "=================== $u"
+            curl -sS -L -m 25 -A "$UA" -o body.txt -w "HTTP %{http_code} %{content_type} %{size_download}B\n" "$u" || echo "curl failed"
+            head -c 700 body.txt | tr '\n' ' ' ; echo
+          done
