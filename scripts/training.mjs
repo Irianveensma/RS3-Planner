@@ -86,7 +86,7 @@ async function parsePage(api, page, k) {
     name = clean(name).replace(/\s+/g, " ").trim();
     if (/^(fastest )?methods/i.test(name)) name = "";
     if (!name) { const link = (body.match(/\[\[(?!File:|Image:|Category:)([^\]|#]+)(?:\|([^\]]+))?\]\]/i) || []); name = clean(link[2] || link[1] || ""); }
-    if (!name || name.length > 80 || /^alternatives?$/i.test(name)) continue;
+    if (!name || name.length > 80 || /^(alternatives?|weapons?|armou?r|tools?|shields?)$/i.test(name)) continue;
     const alt = /alternative|alternate|other|profitable|recurring|non-combat|money|click-intensive|repeatable/i.test(top);
     const text = firstProse(body);
     if (GE.test(name) || GE.test(text) || /profitable|money/i.test(top)) continue; // nothing that needs the Grand Exchange

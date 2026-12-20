@@ -174,7 +174,7 @@ main{padding:18px 0 40px}
 .tc li{margin-bottom:3px}
 .tc .unl{font-size:15.5px;color:var(--mute)}
 </style>
-<section class="train"><div class="wrap"><details id="trainBox"><summary><h2>Training skills for your quests</h2><span class="sub" id="trainSub">Where you fall short, and the fastest way to train</span></summary><div class="tgrid" id="tgrid"></div><p class="sub" style="margin-top:8px">The method changes with the level of the player you view, and moves on as you level. Methods and XP per hour are read every week from the RuneScape Wiki training guides; some need supplies you gather yourself as an ironman. The time is an estimate from those rates, without XP boosts. A skill disappears from here once you reach the level.</p></details></div></section>
+<section class="train"><div class="wrap"><details id="trainBox"><summary><h2>Training skills for your quests</h2><span class="sub" id="trainSub">Where you fall short, and the fastest way to train</span></summary><div class="tgrid" id="tgrid"></div><p class="sub" style="margin-top:8px">Ironman only: methods come from the RuneScape Wiki ironman guides (Ironman Mode/Guide), read every week. Where a skill has no ironman guide, the normal guide is used and every method that mentions the Grand Exchange or buying is left out. The method changes with the level of the player you view. The time is an estimate from the wiki rates, without XP boosts. A skill disappears from here once you reach the level.</p></details></div></section>
 <main><div class="wrap" id="list">
  <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
 </div></main>
@@ -518,7 +518,7 @@ function renderLamps(){
 let TRN=null,trnLoad=null;
 function loadTrn(){if(trnLoad)return trnLoad;trnLoad=fetch("data/training.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TRN=j}).catch(()=>{trnLoad=null});return trnLoad}
 // drop sentences about buying or selling (no Grand Exchange for an ironman)
-const ironTxt=t=>(t.match(/[^.!?:]+(?:[.!?]+|:\s*$)/g)||[t]).filter(x=>!/grand exchange|buy limit|\bGE\b|profit|per item cost|traded|table below|the following|below:|:\s*$/i.test(x)).join("").trim();
+const ironTxt=t=>(t.match(/[^.!?:]+(?:[.!?]+|:\s*$)/g)||[t]).filter(x=>!/grand exchange|buy limit|\bGE\b|profit|per item cost|traded|sell|bought|table below|the following|below:|:\s*$/i.test(x)).join("").trim();
 const xpS=n=>n>=1e6?(Math.round(n/1e5)/10)+"M":Math.round(n/1000)+"k";
 // the method for one level: main path first, the most specific (latest start) range, then the highest XP per hour
 function methodAt(M,x){const c=M.filter(m=>m.from<=x&&x<m.to);if(!c.length)return null;const main=c.filter(m=>!m.alt);const pool=main.length?main:c;return pool.sort((a,b)=>b.from-a.from||b.xph-a.xph)[0]}
@@ -532,7 +532,7 @@ function trainPlan(k,l,v){const t=TRN&&TRN[k];if(!t||!t.methods.length)return nu
 function questXP(k){const re=new RegExp("^([\\d,]+) "+k+" experience","i");return Q.filter(x=>isOpen(x.n)&&x.ready).map(x=>{const r=x.r.map(r=>r.match(re)).find(Boolean);return r?{x,n:+r[1].replace(/,/g,"")}:null}).filter(Boolean).sort((a,b)=>b.n-a.n).slice(0,3)}
 function trainBody(o,p){const wl=`https://runescape.wiki/w/${encodeURIComponent(((p&&p.page)||o.k+" training").replace(/ /g,"_"))}`;
  const qx=questXP(o.k);const qline=qx.length?`<p class="tq"><b>Quick XP from quests you can do now:</b> ${qx.map(a=>`<button class="lnk" data-go="${esc(a.x.n)}">${esc(a.x.n)}</button> (${xpS(a.n)})`).join(", ")}</p>`:"";
- const guide=`<p class="unl"><a href="${wl}" target="_blank" rel="noopener">Full training guide</a></p>`;
+ const guide=`<p class="unl"><a href="${wl}" target="_blank" rel="noopener">${TRN&&TRN[o.k]&&TRN[o.k].iron?"Ironman guide on the wiki":"Training guide on the wiki (no GE methods used)"}</a></p>`;
  if(!TRN)return `${qline}<div class="rsk" style="height:44px"></div>`;
  if(!p)return `${qline}<p>See the <a href="${wl}" target="_blank" rel="noopener">training guide on the wiki</a>.</p>`;
  if(p.any)return `${qline}<p class="tnow"><b>Methods from the guide:</b> ${p.any.map(m=>esc(m.name)+(m.from>1?` (from ${m.from})`:"")).join(", ")}.</p>${ironTxt(p.any[0].text||"")?`<p class="ttx">${esc(ironTxt(p.any[0].text))}</p>`:""}${guide}`;

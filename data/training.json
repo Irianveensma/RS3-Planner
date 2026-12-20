@@ -821,7 +821,7 @@
     "name": "Quests",
     "alt": false,
     "xph": 0,
-    "text": "The Tourist Trap 9,300xp (2 × 4650) (10 Fletching and 20 Smithing)"
+    "text": "The Tourist Trap 9,300xp (2 \u00d7 4650) (10 Fletching and 20 Smithing)"
    },
    {
     "from": 30,
@@ -829,7 +829,7 @@
     "name": "Intermediate courses",
     "alt": false,
     "xph": 28000,
-    "text": "Anachronia (North Agility section) – 28k xp/h"
+    "text": "Anachronia (North Agility section) \u2013 28k xp/h"
    },
    {
     "from": 52,
@@ -853,7 +853,7 @@
     "name": "Empty Throne Room",
     "alt": false,
     "xph": 67000,
-    "text": "Manual Auto-cycle in The Empty Throne Room – 24.8k xp/h full AFK"
+    "text": "Manual Auto-cycle in The Empty Throne Room \u2013 24.8k xp/h full AFK"
    },
    {
     "from": 77,
@@ -861,7 +861,7 @@
     "name": "Prifddinas activities",
     "alt": false,
     "xph": 109000,
-    "text": "Hefin Agility Course – 58k–109k xp/hr depending on familiarity"
+    "text": "Hefin Agility Course \u2013 58k\u2013109k xp/hr depending on familiarity"
    },
    {
     "from": 80,
@@ -1557,22 +1557,6 @@
     "alt": false,
     "xph": 0,
     "text": "Various tools can be mass-produced for disassembly at :"
-   },
-   {
-    "from": 27,
-    "to": 44,
-    "name": "Weapons",
-    "alt": false,
-    "xph": 0,
-    "text": "Chances are at level 27 and include chance for better perks (for example, the chance for Precise 2 includes the chance for Precise 3 or Precise 2 Eruptive 1)."
-   },
-   {
-    "from": 45,
-    "to": 84,
-    "name": "Weapons",
-    "alt": false,
-    "xph": 0,
-    "text": "Chances are at level 45 and include chance for better perks (for example, the chance for Precise 2 includes the chance for Precise 3 or Precise 2 Eruptive 1)."
    }
   ]
  },
@@ -2184,7 +2168,7 @@
     "name": "Dragon Rider armour",
     "alt": false,
     "xph": 0,
-    "text": "At lower levels (1–60 Necromancy), players should train using hybrid tank armour, such as the Dragon Rider armour, which provides a T55 armour rating and costs + + for the head, body, and legs."
+    "text": "At lower levels (1\u201360 Necromancy), players should train using hybrid tank armour, such as the Dragon Rider armour, which provides a T55 armour rating and costs + + for the head, body, and legs."
    },
    {
     "from": 1,
