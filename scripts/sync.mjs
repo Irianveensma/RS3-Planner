@@ -59,7 +59,7 @@ async function fromRuneMetrics(name) {
   // Extras from the hiscores: RuneScore (achievement points) and clue scrolls per tier
   const act = Object.fromEntries((h.activities || []).map(a => [a.name, Math.max(0, a.score)]));
   const clues = ["easy", "medium", "hard", "elite", "master"].map(t => act[`Clue Scrolls (${t})`] || 0);
-  return { synced: new Date().toISOString(), player: q.name || h.name || name, qp: q.qp ?? qp, levels: sk.map(x => Math.max(1, x.level)), open, runescore: act.RuneScore || 0, clues };
+  return { synced: new Date().toISOString(), player: q.name || h.name || name, qp: q.qp ?? qp, levels: sk.map(x => Math.max(1, x.level)), xp: sk.map(x => Math.max(0, x.xp || 0)), open, runescore: act.RuneScore || 0, clues };
 }
 
 async function fromHiscores(name) {
@@ -67,8 +67,9 @@ async function fromHiscores(name) {
   if (!r.ok) throw new Error("hiscores " + r.status);
   const rows = (await r.text()).trim().split(/\s+/).map(x => x.split(","));
   const levels = rows.slice(1, 30).map(x => Math.max(1, +x[1]));
+  const xp = rows.slice(1, 30).map(x => Math.max(0, +x[2] || 0));
   if (levels.length !== 29 || levels.some(isNaN)) throw new Error("bad hiscore data");
-  return { synced: new Date().toISOString(), player: name, qp: null, levels, open: null };
+  return { synced: new Date().toISOString(), player: name, qp: null, levels, xp, open: null };
 }
 
 const same = (a, b) => a && b && JSON.stringify([a.qp, a.levels, a.open]) === JSON.stringify([b.qp, b.levels, b.open]);
@@ -108,6 +109,32 @@ for (const name of team.team) {
 fs.writeFileSync("data/players.json", JSON.stringify(out));
 console.log("team done:", Object.keys(out).join(", "));
 fs.writeFileSync("data/log.json", JSON.stringify(LOG, null, 1));
+
+// XP history for the graphs: data/history.json { key: [[unix seconds, [29 skill xp]], ...] }
+// A point is added only when XP changed (so the last point is also "last active").
+// Kept: every point of the last 8 days, then one point per day for 400 days.
+{
+  const H = read("data/history.json", {});
+  const now = Math.floor(Date.now() / 1000);
+  const cur = [["me", read("data/status.json", null)], ...Object.entries(read("data/players.json", {}))];
+  for (const [k, v] of cur) {
+    if (!v || !Array.isArray(v.xp) || v.xp.length !== 29) continue;
+    const list = H[k] || (H[k] = []);
+    const last = list[list.length - 1];
+    if (!last || last[1].some((x, i) => x !== v.xp[i])) list.push([now, v.xp]);
+    const keep = [], seenDay = new Set();
+    for (let i = list.length - 1; i >= 0; i--) {
+      const [t] = list[i];
+      if (now - t <= 8 * 86400) { keep.push(list[i]); continue; }
+      if (now - t > 400 * 86400) break;
+      const day = Math.floor(t / 86400);
+      if (!seenDay.has(day)) { seenDay.add(day); keep.push(list[i]); }
+    }
+    H[k] = keep.reverse();
+  }
+  fs.writeFileSync("data/history.json", JSON.stringify(H));
+  console.log("history:", Object.entries(H).map(([k, l]) => k + " " + l.length).join(", "));
+}
 
 // Discord: post what changed since the previous sync to the team channel (only when the DISCORD_WEBHOOK secret is set)
 const HOOK = process.env.DISCORD_WEBHOOK;
