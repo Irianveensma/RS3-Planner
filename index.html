@@ -979,12 +979,12 @@ function renderXP(){const box=$("xpBox");if(!box)return;
  const now=Date.now()/1000,from=now-RANGES[xpRange],si=xpSkill===""?"":+xpSkill;
  const keys=allKeys().filter(k=>HI[k]&&HI[k].length);
  const S=keys.map(k=>({k,pts:series(k,from,si)})).filter(s=>s.pts.length);
- const enough=S.some(s=>s.pts.length>1);
+ const enough=S.some(s=>s.pts.length>1&&s.pts[s.pts.length-1][1]>0);
  $("xpSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.xr===xpRange)));
  const first=Math.min(...keys.map(k=>HI[k][0][0]));
- if(!enough){box.innerHTML=`<p class="empty">Not enough history yet for this period. The planner started saving XP on ${new Date(first*1000).toLocaleDateString("en-GB",{day:"numeric",month:"long"})}; every hourly sync adds a point when someone gained XP.</p>`;$("xpTable").innerHTML="";return}
+ if(!enough){box.innerHTML=`<p class="empty">No XP gained${xpSkill!==""?" in "+esc(SK[+xpSkill]):""} in this period yet. The planner started saving XP on ${new Date(first*1000).toLocaleString("en-GB",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}; the lines appear after the next sync in which someone gained XP.</p>`;$("xpTable").innerHTML="";return}
  const W=Math.max(320,Math.round(box.clientWidth-18)),narrow=W<600,H=narrow?220:260,PL_=44,PR=narrow?12:160,PT=12,PB=26;
- const ymax=Math.max(1,...S.flatMap(s=>s.pts.map(p=>p[1])));
+ const ymax=Math.max(1000,...S.flatMap(s=>s.pts.map(p=>p[1])));
  const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v)));const f=v/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e};
 const step=nice(ymax/4),top=step*4,x=t=>PL_+(t-from)/(now-from)*(W-PL_-PR),y=v=>PT+(1-v/top)*(H-PT-PB);
  const grid=[0,.25,.5,.75,1].map(f=>`<line x1="${PL_}" x2="${W-PR}" y1="${y(top*f)}" y2="${y(top*f)}" class="xg"/><text x="${PL_-6}" y="${y(top*f)+4}" class="xt" text-anchor="end">${f?xpF(top*f):"0"}</text>`).join("");
@@ -992,7 +992,7 @@ const step=nice(ymax/4),top=step*4,x=t=>PL_+(t-from)/(now-from)*(W-PL_-PR),y=v=>
  // step lines: XP only changes at sync points, so hold the value flat until the next one
  const path=pts=>{let d="";pts.forEach((p,i)=>{d+=i?`H${x(p[0]).toFixed(1)}V${y(p[1]).toFixed(1)}`:`M${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`});return d+`H${x(now).toFixed(1)}`};
  // end labels, nudged apart so they never overlap
- const ends=S.map(s=>({k:s.k,v:s.pts[s.pts.length-1][1]})).sort((a,b)=>b.v-a.v);let lastY=-99;ends.forEach(e=>{e.y=Math.max(y(e.v)+4,lastY+15);lastY=e.y});
+ const ends=S.map(s=>({k:s.k,v:s.pts[s.pts.length-1][1]})).sort((a,b)=>b.v-a.v);const GAP=18,lo=PT+10,hi=H-PB;let lastY=lo-GAP;ends.forEach(e=>{e.y=Math.max(y(e.v)+5,lastY+GAP);lastY=e.y});const over=lastY-hi;if(over>0)ends.forEach(e=>{e.y=Math.max(lo,e.y-over)});ends.forEach((e,i)=>{if(i&&e.y<ends[i-1].y+GAP)e.y=ends[i-1].y+GAP});
  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="xsvg" role="img" aria-label="XP gained per player"><g>${grid}${ticks}</g>${S.map(s=>`<path d="${path(s.pts)}" fill="none" stroke="${colOf(s.k)}" stroke-width="2" stroke-linejoin="round"/>`).join("")}${narrow?"":ends.map(e=>`<text x="${W-PR+8}" y="${e.y}" class="xl"><tspan fill="${colOf(e.k)}">&#9632;</tspan> ${esc(pname(e.k))} ${xpF(e.v)}</text>`).join("")}<line id="xpCross" y1="${PT}" y2="${H-PB}" class="xc" style="display:none"/><rect x="${PL_}" y="${PT}" width="${W-PL_-PR}" height="${H-PT-PB}" fill="transparent" id="xpHit"/></svg><div id="xpTip" class="xtip" hidden></div>${narrow?`<div class="xleg">${ends.map(e=>`<span><i style="background:${colOf(e.k)}"></i>${esc(pname(e.k))} <b>${xpF(e.v)}</b></span>`).join("")}</div>`:""}`;
  const svg=box.querySelector("svg"),tip=$("xpTip"),cross=$("xpCross");
  const at=(pts,t)=>{let v=0;for(const p of pts){if(p[0]<=t)v=p[1];else break}return v};
