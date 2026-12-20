@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3ecdd,#1b1712);--card:light-dark(#fbf7ee,#25201a);--ink:light-dark(#21180f,#f1e8d6);--mute:light-dark(#54463a,#cdbfa8);--line:light-dark(#c8b897,#4b4033);--band:var(--bg);--bandink:var(--ink);--acc:light-dark(#8a2a1f,#e8977e);--ok:light-dark(#2e5a1f,#a3d185);--miss:light-dark(#9b2416,#f49a85)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* RS3 style: the modern in-game interface, dark blue panels, gold titles, orange accents. Always dark, like the game. */
+:root{color-scheme:dark;--bg:#0c141b;--card:#14212c;--ink:#e4eaee;--mute:#a3b4c0;--line:#2c4253;--band:var(--bg);--bandink:var(--ink);--acc:#f0a63c;--ok:#8fcf6a;--miss:#f07a62;--gold:#f2c35a;--goldink:#14100a;--edge:#34505f;--hi:rgba(190,220,240,.07);--top:#09101a;--field:#0f1a23}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-size-adjust:.53;overflow-x:clip}
 h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.1;margin:0}
@@ -476,6 +476,31 @@ img.gi.ld{animation:none}
 </div></footer>
 
 <style>
+/* RS3 style details */
+h1,h2,h3,.fig b,.row h3,.pc h2,.bc h2,.dc h2,.next h2,.pick h3{color:var(--gold)}
+.tabs,.tbar{background:var(--top)}
+.tabs{border-bottom:1px solid var(--edge)}
+.tabs .seg button[aria-pressed=true]{color:var(--gold);border-bottom-color:var(--gold)}
+.tb{background:var(--card);border-color:var(--edge)}
+.tb.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.next,.row,.pc,.bc,.dc,.rb,.pick,.xbox,.tc,.evl,.pstyle,.gc,.pn .pb{border-color:var(--edge)!important;box-shadow:inset 0 1px 0 var(--hi)}
+.row summary{background:linear-gradient(#17262f,#14212c)}
+.snav{border-bottom-color:var(--edge)}
+.snav button[aria-pressed=true]{color:var(--gold);border-bottom-color:var(--gold)}
+.seg{border-color:var(--edge)}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--goldink)}
+.upd button{border-color:var(--gold);color:var(--gold)}
+.upd button:hover{background:rgba(242,195,90,.1)}
+.bar{background:var(--bg);border-bottom-color:var(--edge)}
+input,select{background:var(--field);border-color:var(--edge)}
+.tag.r2{color:var(--ink)}
+.tag.post,.tag.xp{background:none}
+.post{background:#101b24}
+.pn.nx .pb{background:rgba(240,166,60,.1)}
+.xtab.rs{--rsbg:#101b24;--rsrow:#14212c;--rsedge:#34505f;--rsgold:#f2c35a;--rstx:#e4eaee;--rsmute:#7d909c}
+.xtab.rs th,.xtab.rs .xtot td{background:#09101a}
+.xtab.rs td{border-bottom-color:#22354a}
+.xtab.rs tbody tr:hover td{background:#1b2d3b}
 /* One layout for every tab: title, one line, sub tabs, then the content */
 header{padding:28px 0 0;border-bottom:0}
 header h1{font-size:clamp(30px,5vw,44px);margin-bottom:6px}
