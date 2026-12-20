@@ -972,9 +972,8 @@ function renderDia(){
 }
 // Activity log (data/events.json, saved by the hourly sync from the Adventurer's Log)
 let EV=null,evLoad=null,evN=40;
-// In Claude, read the newest log and XP history straight from GitHub (the hourly sync writes them there); fall back to the copy in the planner
-const RAW="https://raw.githubusercontent.com/Irianveensma/RS3-Planner/main/";
-const fresh=f=>(SITE?fetch(f+"?"+Date.now()):fetch(RAW+f+"?"+Date.now()).then(r=>{if(!r.ok)throw 0;return r}).catch(()=>fetch(f)));
+// The log and XP history are files next to the page (the Claude page may not fetch from other sites)
+const fresh=f=>fetch(f+"?"+Date.now());
 function loadEv(){if(evLoad)return evLoad;evLoad=fresh("data/events.json").then(r=>r.ok?r.json():{}).then(j=>{EV=j||{}}).catch(()=>{EV={}});return evLoad}
 const evKind=t=>/^quest complete|quest points/i.test(t)?"q":/levelled|level up|xp in|experience/i.test(t)?"l":/^i killed|defeated/i.test(t)?"k":/^i found|received|drop/i.test(t)?"d":"o";
 function renderEv(){const el=$("evList");if(!el)return;if(!EV){el.innerHTML='<div class="rsk" style="height:120px"></div>';loadEv().then(renderEv);return}
