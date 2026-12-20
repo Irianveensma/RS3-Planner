@@ -160,8 +160,13 @@ main{padding:18px 0 40px}
 </style>
 <style>
 .train{padding:18px 0 0}
-#trainBox>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:2px}
-#trainBox>summary::-webkit-details-marker{display:none}
+#trainBox>summary,#routeBox>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:2px}
+#trainBox>summary::-webkit-details-marker,#routeBox>summary::-webkit-details-marker{display:none}
+.rsteps{margin:10px 0;padding:12px 16px 12px 40px;background:var(--card);border:1px solid var(--line);border-radius:2px}
+.rsteps li{padding:5px 0;border-bottom:1px solid var(--line)}.rsteps li:last-child{border-bottom:0}
+.rsteps .lnk b{font-weight:700}
+.rl{color:var(--mute);font-size:15px;margin-top:2px}.rl b{color:var(--ink)}.rl i{font-style:normal}
+.rs>b{color:var(--acc)}
 .train h2{font-size:24px}
 .train .sub{color:var(--mute);font-size:15.5px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin-top:10px}
@@ -175,6 +180,7 @@ main{padding:18px 0 40px}
 .tc li{margin-bottom:3px}
 .tc .unl{font-size:15.5px;color:var(--mute)}
 </style>
+<section class="train"><div class="wrap"><details id="routeBox"><summary><h2>Your route, step by step</h2><span class="sub" id="routeSub">Quests, lamps and training in one order</span></summary><div id="routeList"></div><p class="sub" style="margin-top:8px">Worked out from the levels and quests of the player you view: the best quest you can do now, with the XP and lamps it gives counted in, and training only when no quest is open. Lamp XP is an estimate, because some lamps scale with your level.</p></details></div></section>
 <section class="train"><div class="wrap"><details id="trainBox"><summary><h2>Training skills for your quests</h2><span class="sub" id="trainSub">Where you fall short, and the fastest way to train</span></summary><div class="tgrid" id="tgrid"></div><p class="sub" style="margin-top:8px">Ironman only: methods come from the RuneScape Wiki ironman guides (Ironman Mode/Guide), read every week. Where a skill has no ironman guide, the normal guide is used and every method that mentions the Grand Exchange or buying is left out. The method changes with the level of the player you view. The time is an estimate from the wiki rates, without XP boosts. A skill disappears from here once you reach the level.</p></details></div></section>
 <main><div class="wrap" id="list">
  <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
@@ -228,7 +234,8 @@ footer p{margin:0 0 6px}
 .pstyle h3{font-size:22px;margin:0 0 6px}
 .plane h4{margin:6px 0 6px;font:700 14.5px/1.2 "Alegreya Sans",sans-serif;color:var(--mute)}
 .ptrack{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:0;overflow-x:auto}
-.pn{flex:none;width:112px;position:relative;padding:0 6px}
+.pn{flex:none;width:112px;position:relative;padding:0 6px;display:flex;flex-direction:column}
+.pn .pb{flex:1}
 .pn:not(:last-child)::after{content:"";position:absolute;top:26px;right:-6px;width:12px;height:2px;background:var(--line)}
 .pn.done:not(:last-child)::after{background:var(--ok)}
 .pb{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:1px solid transparent;border-radius:2px;padding:4px 2px 6px;cursor:pointer;color:var(--ink);text-align:center}
@@ -241,6 +248,9 @@ footer p{margin:0 0 6px}
 .pn.nx .pb{border-color:var(--acc);background:light-dark(#f6e6de,#2e2320)}
 .pn.nx .pb em{color:var(--acc)}
 .pn.skip{color:var(--mute)}.pn.skip .gi{opacity:.6}
+.pn.uskip .pb span{text-decoration:line-through}
+.psk{display:block;margin:2px auto 0;background:none;border:0;padding:2px 4px;font:inherit;font-size:13px;color:var(--mute);text-decoration:underline;cursor:pointer}
+.psk[aria-pressed=true]{color:var(--acc)}
 .pn.later .gi{opacity:.75}
 .pnx{margin:2px 0 10px;font-size:14.5px}
 .gbk{font-weight:700;color:var(--acc)}
@@ -477,6 +487,8 @@ function staticIcons(){
  document.querySelector("#next h2").insertAdjacentHTML("afterbegin",ic("flag"));
  document.querySelector("#lampBox h2").insertAdjacentHTML("afterbegin",ic("lamp"));
  document.querySelector("#trainBox h2").insertAdjacentHTML("afterbegin",ic("dumbbell"));
+ document.querySelector("#routeBox h2").insertAdjacentHTML("afterbegin",ic("route"));
+ $("routeBox").addEventListener("toggle",()=>{if($("routeBox").open)renderRoute()});
  [["fNow","scroll"],["fOpen","flag"],["fQp","qp"],["fSync","sync"]].forEach(([id,n])=>$(id).nextElementSibling.insertAdjacentHTML("afterbegin",ic(n)+" "));
  document.querySelector("#pTeam h1").insertAdjacentHTML("afterbegin",ic("team"));
  document.querySelector("#pGear h1").insertAdjacentHTML("afterbegin",ic("shield"));
@@ -566,6 +578,40 @@ function trainBody(o,p){const wl=`https://runescape.wiki/w/${encodeURIComponent(
  return `${qline}<p class="tnow"><b>Now, at ${o.l}:</b> ${nm(now)}${xp(now.m)}</p>${now.m&&ironTxt(now.m.text)?`<p class="ttx">${esc(ironTxt(now.m.text))}</p>`:""}`+
   (later.length?`<ul class="tsteps">${later.slice(0,4).map(s=>`<li><b>From ${s.a}:</b> ${nm(s)}${xp(s.m)}</li>`).join("")}${later.length>4?`<li>and ${later.length-4} more steps in the guide</li>`:""}</ul>`:"")+
   (p.alts.length?`<p class="unl">Also possible now: ${p.alts.map(m=>esc(m.name)+(m.xph?` (about ${xpS(m.xph)} XP/h)`:"")).join(", ")}.</p>`:"")+guide}
+// Step-by-step route: quests you can do, the lamps they give and where to use them, and training when nothing is doable.
+// Simulated on a copy of the player's levels: each step applies the quest's XP rewards before picking the next one.
+const lvlAt=xp=>{let l=1;while(l<120&&XPL[l+1]<=xp)l++;return Math.min(l,120)};
+function lampXP(r){const n=r.replace(/,/g,"").match(/(\d{3,})\s*(?:xp|experience)/i);if(!n)return 0;const c=r.match(/^(\d+)\s*(?:x\s*)?(?:lamps?|antique|small|medium|large|tomes?)/i)||r.match(/(\d+)\s*lamps?\b/i);return +n[1]*(c?Math.min(+c[1],5):1)}
+function routePlan(max){
+ if(!ST.open)return null;
+ const keep=ST,sim={...ST,levels:ST.levels.slice(),open:{...ST.open},xp:(ST.xp&&ST.xp.length===29?ST.xp:ST.levels.map(l=>XPL[l])).slice()};
+ const addXP=(i,n)=>{if(i<0||!n)return;sim.xp[i]+=n;sim.levels[i]=Math.max(sim.levels[i],lvlAt(sim.xp[i]))};
+ const steps=[];let guard=0;
+ try{
+  while(steps.length<max&&guard++<max*3){
+   ST=sim;derive();
+   const ready=Q.filter(x=>isOpen(x.n)&&x.ready).sort((a,b)=>b.sc-a.sc||a.m-b.m);
+   if(ready.length){
+    const q=ready[0];const lamps=[];rankSkills();
+    for(const r of q.r){const m=r.replace(/,/g,"").match(/^(\d+) ([A-Z][a-z]+) experience/);if(m){addXP(SK.indexOf(m[2]),+m[1]);continue}
+     const k=lampKind(r);if(!k)continue;const p=pickFor(k,lampMin(r));if(p){lamps.push([r,p.k]);addXP(SK.indexOf(p.k),lampXP(r))}}
+    delete sim.open[q.n];steps.push({t:"q",q,lamps});continue}
+   const tr=trainOrder()[0];if(!tr)break;
+   steps.push({t:"s",k:tr.k,l:tr.l,v:tr.v,xp:tr.xp,q:tr.q.map(x=>x.n)});
+   const i=SK.indexOf(tr.k);sim.levels[i]=tr.v;sim.xp[i]=Math.max(sim.xp[i],XPL[tr.v]);
+  }
+ }finally{ST=keep;derive()}
+ return steps}
+let routeN=15;
+function renderRoute(){const el=$("routeList");if(!el)return;const steps=routePlan(routeN);
+ if(!steps){el.innerHTML=`<p class="empty">Quest progress for ${esc(ST.player||"this player")} is not visible, so there is no route.</p>`;return}
+ const tq=steps.filter(s=>s.t==="q").length,ts=steps.filter(s=>s.t==="s");
+ $("routeSub").textContent=`${tq} quests${ts.length?` and ${ts.length} training goal${ts.length>1?"s":""}`:""} in the next ${steps.length} steps`;
+ el.innerHTML=`<ol class="rsteps">${steps.map(s=>s.t==="q"?`<li class="rq"><button class="lnk" data-go="${esc(s.q.n)}"><b>${esc(s.q.n)}</b></button> <span class="sub">${T(s.q.m)}, ${TIER[s.q.t].toLowerCase()}</span>${s.lamps.length?`<div class="rl">${s.lamps.map(([r,k])=>`Use <i>${esc(r)}</i> on <b>${esc(k)}</b>`).join("<br>")}</div>`:""}</li>`
+  :`<li class="rs"><b>Train ${sb(s.k)}${esc(s.k)} ${s.l} to ${s.v}</b> <span class="sub">~${kXP(s.xp)} XP</span><div class="rl">Unlocks ${s.q.map(n=>`<button class="lnk" data-go="${esc(n)}">${esc(n)}</button>`).join(", ")}</div></li>`).join("")}</ol>
+  ${routeN<60?`<button class="btn ghost" id="routeMore">Show 15 more steps</button>`:""}`;
+ const mb=$("routeMore");if(mb)mb.onclick=()=>{routeN+=15;renderRoute()};
+}
 function renderTrain(){
  const need={};
  Q.filter(x=>isOpen(x.n)).forEach(x=>{for(const [k,v] of x.s){if(lvl(k)<v&&k!=="quest points"){const n=need[k]||(need[k]={v:0,q:[]});n.a=n.a||[];n.a.push([v,x])}}});
@@ -699,13 +745,19 @@ function renderTeam(){
 // Ownership. LEG: older ticks per gear entry (whole set). PC: ticks per piece, {piece:true|false}; an explicit false overrides LEG.
 // In Claude every piece is its own db doc (own/<player>/items/<slug>), so two teammates ticking at once cannot overwrite each other.
 let LEG={},PC={},ownUnsub=[];
+// Gear steps a player chose to skip (not needed for them): this browser + db gskip/<player>/items/<slug> in Claude
+let GSK={},gskUnsub=null;
+function loadSkip(){const k=ownKey();try{GSK=JSON.parse(localStorage.getItem("rs3gsk_"+k)||"{}")}catch(e){GSK={}}
+ if(gskUnsub){try{gskUnsub()}catch(e){}gskUnsub=null}
+ if(dbRef)try{gskUnsub=dbRef.collection("gskip/"+k+"/items").onSnapshot(sn=>{if(k!==ownKey()||(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length))return;const m={};sn.docs.forEach(d=>{const v=d.data();if(v&&v.n)m[v.n]=!!v.skip});GSK=m;try{localStorage.setItem("rs3gsk_"+k,JSON.stringify(GSK))}catch(e){}if(tab==="gear")refreshOwn()})}catch(e){}}
+async function setSkip(n,v){const k=ownKey();GSK[n]=v;try{localStorage.setItem("rs3gsk_"+k,JSON.stringify(GSK))}catch(e){}refreshOwn();if(dbRef){try{await dbRef.doc("gskip/"+k+"/items/"+islug(n)).set({n,skip:v})}catch(e){alertBox("Saving failed. It is saved in this browser.")}}}
 const ownKey=()=>cur==="me"?"me":cur;
 const piecesOf=n=>PIECES[n]||[n];
 const hasPiece=(p,n)=>p in PC?PC[p]:!!LEG[n];
 const ownN=n=>piecesOf(n).filter(p=>hasPiece(p,n)).length;
 const own=n=>ownN(n)===piecesOf(n).length;
 function saveLocal(){const k=ownKey();try{localStorage.setItem("rs3own2_"+k,JSON.stringify(PC))}catch(e){}}
-function loadOwn(){const k=ownKey();
+function loadOwn(){const k=ownKey();loadSkip();
  try{LEG=JSON.parse(localStorage.getItem("rs3own_"+k)||"{}")}catch(e){LEG={}}
  try{PC=JSON.parse(localStorage.getItem("rs3own2_"+k)||"{}")}catch(e){PC={}}
  ownUnsub.forEach(u=>{try{u()}catch(e){}});ownUnsub=[];
@@ -770,9 +822,9 @@ function renderGear(){
  const filt=fq||fs||fw||fh;
  // Progression: per style an armour lane and a weapon lane, in tier order. "Next" is the first item above your best owned tier that you don't have yet.
  const face=n=>{const P=piecesOf(n);return P.find(p=>/body|top|chest|cuirass|platebody|hauberk|garb|poncho|torso|robe top/i.test(p))||P[0]};
- const lane=(label,L)=>{if(!L.length)return "";const top=Math.max(0,...L.filter(r=>own(r[2])).map(r=>r[1]));const nx=L.find(r=>!own(r[2])&&r[1]>top)||null;
-  const node=r=>{const [sl,t,n,req,how,typ,q]=r;const h=own(n),w=ok(req),st=h?"done":r===nx?"nx":t<=top?"skip":"later";const part=ownN(n),all=piecesOf(n).length;
-   return `<li class="pn ${st}"><button type="button" class="pb" data-goto="${esc(n)}" title="${esc(n)}">${gicon(face(n),sl)}<b>T${t}</b><span>${esc(n)}</span><em>${h?"Have it":st==="nx"?(w?"Next step":"Next: "+esc(miss(req))):st==="skip"?"Skipped":part?`${part} of ${all}`:w?"Can wear":"Locked"}</em></button></li>`};
+ const lane=(label,L)=>{if(!L.length)return "";const top=Math.max(0,...L.filter(r=>own(r[2])).map(r=>r[1]));const nx=L.find(r=>!own(r[2])&&!GSK[r[2]]&&r[1]>top)||null;
+  const node=r=>{const [sl,t,n,req,how,typ,q]=r;const h=own(n),w=ok(req),st=h?"done":GSK[n]?"skip uskip":r===nx?"nx":t<=top?"skip":"later";const part=ownN(n),all=piecesOf(n).length;
+   return `<li class="pn ${st}"><button type="button" class="pb" data-goto="${esc(n)}" title="${esc(n)}">${gicon(face(n),sl)}<b>T${t}</b><span>${esc(n)}</span><em>${h?"Have it":GSK[n]?"You skip this":st==="nx"?(w?"Next step":"Next: "+esc(miss(req))):st==="skip"?"Passed":part?`${part} of ${all}`:w?"Can wear":"Locked"}</em></button>${h?"":`<button type="button" class="psk" data-skip="${esc(n)}" aria-pressed="${!!GSK[n]}">${GSK[n]?"Undo skip":"Skip"}</button>`}</li>`};
   const nxt=nx?`<p class="pnx"><b>${label} next:</b> ${esc(nx[2])}${/tier \d/i.test(nx[2])?"":` (tier ${nx[1]})`}. ${ok(nx[3])?"You can wear it now.":"Missing "+esc(miss(nx[3]))+"."} ${esc(nx[4])}${qlink(nx[6])}${(b=>b?" "+bossLine(b)+".":"")(gearBoss(nx[2],nx[4]))}</p>`:`<p class="pnx"><b>${label}:</b> you have the top of this list.</p>`;
   return `<div class="plane"><h4>${label}</h4><ol class="ptrack">${L.map(node).join("")}</ol>${nxt}</div>`};
  const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>a[1]-b[1]);
@@ -967,6 +1019,7 @@ function build(){
  $("top").innerHTML=top.map(x=>`<li><b>${esc(x.n)}</b> <small>${T(x.m)}. ${esc(wy(x))}${x.lead.length&&x.t<3&&!wy(x).includes(x.lead[0].n)?`. Leads to ${esc(x.lead[0].n)}`:""}</small></li>`).join("");
  renderLamps();
  renderTrain();
+ if($("routeBox").open)renderRoute();
  render();
 }
 
@@ -1024,6 +1077,7 @@ function render(){
 
 function go(n){if(!ST.open){alertBox(`Quest progress for ${ST.player} is not visible, so ${n} cannot be shown.`);return}if(!isOpen(n)){alertBox(`${n} is already done.`);return}view="all";$("hideLong").checked=false;$("q").value="";$("postOnly").checked=false;if($("xpSkill").value){$("xpSkill").value="";try{localStorage.setItem("rs3x","")}catch(e){}if($("sort").value==="xp")$("sort").value="best"}render();const el=$("q-"+n.replace(/[^a-z0-9]/gi,"-"));if(el){el.open=true;el.scrollIntoView({block:"start"})}}
 $("tgrid").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
+$("routeList").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
 $("list").addEventListener("click",e=>{const t=e.target.closest("button[data-lead]");if(t){e.preventDefault();const d=t.closest("details");d.open=true;const p=d.querySelector(".leads");if(p)p.scrollIntoView({block:"nearest"});return}const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
 [["vNow","now"],["vLater","later"],["vAll","all"]].forEach(([id,v])=>$(id).addEventListener("click",()=>{view=v;try{localStorage.setItem("rs3v",v)}catch(e){}render()}));
 $("hideLong").addEventListener("change",()=>{try{localStorage.setItem("rs3h",$("hideLong").checked?"1":"0")}catch(e){}render()});
@@ -1121,7 +1175,7 @@ $("teamGrid").addEventListener("click",async e=>{const g=e.target.closest("[data
 $("gearBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
 $("gearBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
 $("gearBody").addEventListener("change",e=>{const c=e.target.closest("[data-own]");if(c)setAll(c.dataset.own,c.checked)});
-$("gearBody").addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){const c=[...document.querySelectorAll("#gearBody .gc")].find(x=>x.dataset.n===g.dataset.goto);if(c){c.scrollIntoView({block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}return}const b=e.target.closest(".gp");if(!b)return;const n=b.closest(".gc").dataset.n;setPiece(n,b.dataset.p,b.getAttribute("aria-pressed")!=="true")});
+$("gearBody").addEventListener("click",e=>{const sk=e.target.closest("[data-skip]");if(sk){setSkip(sk.dataset.skip,sk.getAttribute("aria-pressed")!=="true");return}const g=e.target.closest("[data-goto]");if(g){const c=[...document.querySelectorAll("#gearBody .gc")].find(x=>x.dataset.n===g.dataset.goto);if(c){c.scrollIntoView({block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}return}const b=e.target.closest(".gp");if(!b)return;const n=b.closest(".gc").dataset.n;setPiece(n,b.dataset.p,b.getAttribute("aria-pressed")!=="true")});
 const GF=["gq","gStyle","gWear","gHide"];
 try{const f=JSON.parse(localStorage.getItem("rs3gf")||"{}");GF.forEach(id=>{if(id in f){if($(id).type==="checkbox")$(id).checked=!!f[id];else $(id).value=f[id]}})}catch(e){}
 GF.forEach(id=>$(id).addEventListener(id==="gq"?"input":"change",()=>{try{localStorage.setItem("rs3gf",JSON.stringify(Object.fromEntries(GF.map(i=>[i,$(i).type==="checkbox"?$(i).checked:$(i).value]))))}catch(e){}renderGear()}));
