@@ -161,6 +161,18 @@ fs.writeFileSync("data/log.json", JSON.stringify(LOG, null, 1));
   console.log("events:", Object.entries(E).map(([k, l]) => k + " " + l.length).join(", "));
 }
 
+// Crystal Math Labs (RS3 tracker): ask it to update each player, so a second free tracker keeps an XP history too.
+// Answers: 1 ok, 2 not on hiscores, 3 negative XP gain, 4 error, 5 updated in the last 30 seconds, 6 invalid name.
+{
+  const res = [];
+  for (const name of [team.owner, ...team.team]) {
+    try { const r = await fetch(`https://crystalmathlabs.com/tracker-rs3/api.php?type=update&player=${encodeURIComponent(name)}`, { headers: UA }); res.push(name + " " + (await r.text()).trim()); }
+    catch (e) { res.push(name + " failed"); }
+    await sleep(2000);
+  }
+  console.log("crystalmathlabs:", res.join(", "));
+}
+
 // Discord: post what changed since the previous sync to the team channel (only when the DISCORD_WEBHOOK secret is set)
 const HOOK = process.env.DISCORD_WEBHOOK;
 if (HOOK) {
