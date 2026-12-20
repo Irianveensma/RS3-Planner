@@ -445,7 +445,7 @@ img.gi.ld{animation:none}
 <div id="pRev" hidden><section class="pane"><div class="wrap">
  <h1>Revolution bars</h1>
  <p class="lead2">Which ability goes in which slot of your action bar, per combat style and situation.</p>
- <div class="snav" role="tablist" aria-label="Revolution views" data-page="rev"><button data-s="bars">Bars</button><button data-s="man">Manual bar</button><button data-s="unl">Ability unlocks</button></div>
+ <div class="snav" role="tablist" aria-label="Revolution views" data-page="rev"><button data-s="bars">Bars</button><button data-s="opt">Best setup</button><button data-s="man">Manual bar</button><button data-s="unl">Ability unlocks</button></div>
  <div class="gbar rbar">
   <div class="seg" role="group" aria-label="Situation" id="rSit"><button data-v="Bossing" aria-pressed="true">Bossing</button><button data-v="AoE" aria-pressed="false">AoE</button><button data-v="AFK" aria-pressed="false">AFK</button><button data-v="Levelling" aria-pressed="false">Levelling</button></div>
   <div class="seg" role="group" aria-label="Combat style" id="rStyle"><button data-v="Necromancy" aria-pressed="true">Necromancy</button><button data-v="Ranged" aria-pressed="false">Ranged</button><button data-v="Magic" aria-pressed="false">Magic</button><button data-v="Melee" aria-pressed="false">Melee</button></div>
@@ -544,6 +544,14 @@ section.train{padding-bottom:30px}
 #pGear:not([data-sub=all]) [data-sv=all]{display:none!important}
 #pRev:not([data-sub=bars]) [data-sv=bars]{display:none!important}
 #pRev:not([data-sub=man]) [data-sv=man]{display:none!important}
+#pRev:not([data-sub=opt]) [data-sv=opt]{display:none!important}
+#pRev[data-sub=opt] #rSit{display:none}
+.rot{width:100%;border-collapse:collapse;font-size:15.5px;margin:4px 0 8px}
+.rot th,.rot td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.rot th{color:var(--mute);font-weight:700}
+.rot td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rot th.n{text-align:right}
+.rbs{font-size:14.5px;color:var(--mute);margin:6px 0 0}
 #pRev:not([data-sub=unl]) [data-sv=unl]{display:none!important}
 #pRev[data-sub=unl] #rSit,#pRev:not([data-sub=bars]) #rSitNote{display:none}
 </style>
@@ -949,10 +957,10 @@ function renderGear(){
  $("gearBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
 // Revolution bars (data/revbars.json, made by scripts/revbars.mjs)
-let CDX=[],CDXA={},UNL={},unlUnsub=null,RB=null,RBI={},rbSit="Bossing",rbStyle="Necromancy",rbLoad=null;
+let RO=null,CDX=[],CDXA={},UNL={},unlUnsub=null,RB=null,RBI={},rbSit="Bossing",rbStyle="Necromancy",rbLoad=null;
 try{const v=JSON.parse(localStorage.getItem("rs3rb")||"{}");if(v.s)rbSit=v.s;if(v.t)rbStyle=v.t}catch(e){}
 const SITNOTE={Bossing:"Single target: for bosses and Slayer monsters you fight one at a time. Revolution++ is the bar for Revolution; the manual bar is for endgame PvM where you press most abilities yourself.",AoE:"Multiple targets: for Slayer tasks with groups and combat training.",AFK:"Low effort AoE training, as in the Abyss: Revolution does the work.",Levelling:"Bars while you are still unlocking abilities. Pick the one for your level range."};
-function loadRev(){if(rbLoad)return rbLoad;rbLoad=Promise.all([fetch("data/revbars.json").then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/abilities.json").then(r=>r.ok?r.json():{}).catch(()=>({})),fetch("data/codices.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([b,a,c])=>{RB=b;RBI=a;CDX=c;CDXA={};c.forEach(x=>x.abilities.forEach(n=>CDXA[n]=x.codex))}).catch(()=>{rbLoad=null;throw 0});return rbLoad}
+function loadRev(){if(rbLoad)return rbLoad;rbLoad=Promise.all([fetch("data/revbars.json").then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/abilities.json").then(r=>r.ok?r.json():{}).catch(()=>({})),fetch("data/codices.json").then(r=>r.ok?r.json():[]).catch(()=>[]),fetch("data/revopt.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([b,a,c,o])=>{RB=b;RBI=a;CDX=c;RO=o;CDXA={};c.forEach(x=>x.abilities.forEach(n=>CDXA[n]=x.codex))}).catch(()=>{rbLoad=null;throw 0});return rbLoad}
 // Keybinds (WoW style): fixed keys for prayers, mobility, food, taunt and defensives; rotation keys fill the keybind slots of a manual bar in order
 const ROTKEYS=["1","2","3","4","5","6","Z","X","C","V","Shift+Z","Shift+X"];
 const CURSE={Necromancy:["Ruination","Sorrow"],Ranged:["Desolation","Anguish"],Magic:["Affliction","Torment"],Melee:["Malevolence","Turmoil"]};
@@ -988,7 +996,25 @@ function renderRev(){
  const cx=CDX.filter(c=>c.style===rbStyle||c.style==="All").sort((a,b)=>(a.style==="All")-(b.style==="All")||a.codex.localeCompare(b.codex));
  const nCx=cx.filter(c=>UNL[c.codex]).length;
  const unl=cx.length?`<section class="rman" id="rUnl"><h2>${ic("lock")}Ability unlocks <span class="ownc">${nCx} of ${cx.length} unlocked</span></h2><p class="sub" style="margin:0 0 10px">Codices for ${esc(rbStyle)} and the ones every style uses. Tick what you have; abilities you still need show a lock on the bars above. As an ironman you need the untradeable version or your own drop.</p><div class="gcards">${cx.map(c=>`<article class="gc${UNL[c.codex]?" owned":""}"><div class="gis">${c.abilities.filter(a=>RBI[a]).map(a=>icon(a).replace('class="gi"','class="gi ld" title="'+esc(nm(a))+'"')).join("")||icon(c.codex)}</div><div class="gch"><b class="gn">${esc(c.abilities.map(nm).join(", "))}</b><span class="gm">${esc(c.codex)} · ${esc(c.skill)}</span></div><label class="hv"><input type="checkbox" data-unl="${esc(c.codex)}"${UNL[c.codex]?" checked":""}><span>${UNL[c.codex]?"Unlocked":"Not yet"}</span></label>${c.how?`<p class="gh">${esc(c.how.replace(/\s+[a-z]{2}:\S.*$/,"").replace(/&#0?39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,"&"))}</p>`:""}<p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(c.codex.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></article>`).join("")}</div></section>`:"";
- $("revBody").innerHTML=`<div data-sv="bars">`+(auto.length?auto.map(b=>card(b,false)).join(""):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+`</div><div data-sv="man">`+(learn||`<p class="empty">The wiki has no manual ${esc(rbStyle)} bar yet.</p>`)+`</div><div data-sv="unl">`+(unl||`<p class="empty">No ability unlocks for ${esc(rbStyle)}.</p>`)+`</div>`;
+
+ const O=RO&&RO.styles&&RO.styles[rbStyle];let optH="";
+ if(O){const pc=(a,b)=>Math.round((a/b-1)*100);const f1=x=>x.toLocaleString("en-GB");
+  const sl=u=>`<a class="wl" href="${esc(u)}" target="_blank" rel="noopener">source</a>`;
+  const bars=O.bars.map(b=>{const B={abilities:b.best,revolution:b.best.length,label:"Revolution++",notes:[]},F={abilities:b.free,revolution:b.free.length,label:"Revolution++",notes:[]};
+   return `<article class="rb"><h2>Best Revolution++ bar${O.bars.length>1?": "+esc(b.weapon):""}</h2><p class="rbm">Set the Revolution size to ${b.best.length}. In the wiki calculator this bar does ${pc(b.best_aadpt,b.wiki_aadpt)}% more damage than the wiki's Revolution++ bar and ${pc(b.best_aadpt,b.pvme_aadpt)}% more than the PvME bar.</p>${bar(B)}<ul>${O.why.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>
+   <table class="rot"><thead><tr><th>Bar</th><th class="n">Score</th></tr></thead><tbody><tr><td>This bar</td><td class="n">${b.best_aadpt}</td></tr><tr><td>Without any codex (below)</td><td class="n">${b.free_aadpt}</td></tr><tr><td>PvME Revolution bar</td><td class="n">${b.pvme_aadpt}</td></tr><tr><td>RuneScape Wiki Revolution++ bar</td><td class="n">${b.wiki_aadpt}</td></tr></tbody></table></article>
+   <article class="rb"><h2>Until you have the codices${O.bars.length>1?": "+esc(b.weapon):""}</h2><p class="rbm">The best bar with only abilities you get from levels and quests. Set the Revolution size to ${b.free.length}.${b.best_aadpt>b.free_aadpt?` The codices add ${pc(b.best_aadpt,b.free_aadpt)}%.`:" Codices add nothing here."}</p>${bar(F)}</article>`}).join("");
+  const val={};O.bars.forEach(b=>b.codex_value.forEach(v=>{val[v.ability]=Math.max(val[v.ability]||0,v.pct)}));
+  const cv=a=>{const k=Object.keys(val).find(x=>a.startsWith(x));return k==null?null:val[k]};
+  const cdx=O.codex.slice().sort((a,b)=>(cv(b[1])??-1)-(cv(a[1])??-1));
+  const cdxH=`<article class="rb"><h2>Which codex first</h2><p class="rbm">Ranked by how much damage each one adds to the bar above. Each row is one swap: the codex ability out (the normal version in, if there is one), the rest of the bar the same.</p><table class="rot"><thead><tr><th>Unlock</th><th>Where an ironman gets it</th><th class="n">Damage</th></tr></thead><tbody>${cdx.map(([c,a,w])=>{const v=cv(a);return `<tr><td>${esc(a)}${UNL[CDXA[a.replace(/ \(.*\)$/,"")]]?' <span class="kbt">unlocked</span>':""}</td><td>${esc(w)}</td><td class="n">${v==null?"not used by Revolution":"+"+v+"%"}</td></tr>`}).join("")}</tbody></table></article>`;
+  const defH=`<article class="rb"><h2>Defensives: keybind these</h2><p class="rbm">Put them on a second action bar, outside the Revolution window, and press them yourself.</p><ul class="kbl">${RO.defensives.map(d=>`<li>${icon(d.name)}<span><b>${esc(d.name)}</b>: ${esc(d.when)}${d.needs?` <span class="kbt">${esc(d.needs)}</span>`:""}</span></li>`).join("")}</ul></article>`;
+  const prayH=`<article class="rb"><h2>Prayer</h2><ul class="kbl"><li>${icon("Soul Split")}<span><b>Soul Split</b> with <b>${esc(O.prayer[0])}</b> (95 Prayer, The Temple at Senntisten)</span></li><li>${icon(O.prayer[1])}<span><b>${esc(O.prayer[1])}</b> later: +12% instead of +10%. Needs the Praesul codex from Nex: Angel of Death${rbStyle==="Necromancy"?", given to Selene at 95 Necromancy":""}.</span></li></ul><p class="rbm">Switch to the protection prayer for the boss's style on big hits.</p></article>`;
+  const manH=`<article class="rb"><h2>Press these yourself</h2><ul>${O.manual.map(n=>`<li>${esc(n)}</li>`).join("")}${RO.settings.slice(4).map(n=>`<li>${esc(n)}</li>`).join("")}</ul></article>`;
+  const setH=`<article class="rb"><h2>Revolution settings</h2><ol>${RO.settings.slice(0,4).map(n=>`<li>${esc(n)}</li>`).join("")}</ol></article>`;
+  const L=RO.loss;const lossH=`<article class="rb"><h2>What Revolution costs you</h2><p class="rbm">Damage per minute on one target, Revolution against full manual (${esc(L.date)}).</p><table class="rot"><thead><tr><th>Style</th><th class="n">Revolution</th><th class="n">Manual</th><th class="n">Lost</th></tr></thead><tbody>${L.rows.map(([n,r,m])=>`<tr${n.startsWith(rbStyle)?' style="color:var(--gold)"':""}><td>${esc(n)}</td><td class="n">${f1(r)}</td><td class="n">${f1(m)}</td><td class="n">${Math.round((1-r/m)*100)}%</td></tr>`).join("")}</tbody></table><p class="rbm">${esc(L.caveat)} ${sl(L.source)}</p><p class="rbm">Where the damage goes:</p><ul>${L.reasons.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></article>`;
+  optH=`<div class="rman" style="margin-top:0">${setH}${bars}${cdxH}${manH}${defH}${prayH}${lossH}<p class="rbs">${esc(RO.calc.note)} ${sl(RO.calc.src)}. The best bars were found by testing thousands of orders in that calculator. PvME bars: ${sl(RO.pvme)}.</p></div>`}
+ $("revBody").innerHTML=`<div data-sv="opt">`+(optH||`<p class="empty">No best setup for ${esc(rbStyle)} yet.</p>`)+`</div><div data-sv="bars">`+(auto.length?auto.map(b=>card(b,false)).join(""):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+`</div><div data-sv="man">`+(learn||`<p class="empty">The wiki has no manual ${esc(rbStyle)} bar yet.</p>`)+`</div><div data-sv="unl">`+(unl||`<p class="empty">No ability unlocks for ${esc(rbStyle)}.</p>`)+`</div>`;
  $("revBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
 // Bosses (data/bosses.json, made by scripts/bosses.mjs). Kill counts: this browser, plus one db doc per player and boss in Claude (kc/<player>/items/<slug>)

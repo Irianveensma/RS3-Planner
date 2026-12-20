@@ -113,8 +113,12 @@ console.log("codices:", keep.length);
 // Extra icons for the keybind block on the page: mobility, defensives, taunt and prayers
 const EXTRA = ["Bladed Dive", "Surge", "Escape", "Provoke", "Freedom", "Resonance", "Devotion", "Soul Split",
   "Sorrow", "Ruination", "Anguish", "Desolation", "Torment", "Affliction", "Turmoil", "Malevolence",
-  "Deflect Melee", "Deflect Magic", "Deflect Ranged", "Deflect Necromancy"];
-const names = [...new Set([...bars.flatMap(b => b.abilities), ...EXTRA, ...keep.flatMap(c => c.abilities), ...keep.map(c => c.codex)].filter(Boolean))];
+  "Deflect Melee", "Deflect Magic", "Deflect Ranged", "Deflect Necromancy",
+  "Anticipation", "Debilitate", "Reflect", "Barricade", "Natural Instinct", "Divert", "Vital Drain"];
+// Abilities on the Best setup sub tab (data/revopt.json)
+let OPT = [];
+try { const o = JSON.parse(fs.readFileSync("data/revopt.json", "utf8")); OPT = Object.values(o.styles).flatMap(s => s.bars.flatMap(b => [...b.best, ...b.free])).concat(o.defensives.map(d => d.name)); } catch (e) {}
+const names = [...new Set([...bars.flatMap(b => b.abilities), ...EXTRA, ...OPT, ...keep.flatMap(c => c.abilities), ...keep.map(c => c.codex)].filter(Boolean))];
 const files = {};
 for (let i = 0; i < names.length; i += 50) {
   const batch = names.slice(i, i + 50), titles = batch.map(n => "File:" + n + ".png");

@@ -1,0 +1,467 @@
+{
+ "updated": "2026-12-20",
+ "calc": {
+  "src": "https://runescape.wiki/w/Calculator:Revolution",
+  "note": "AADPT is average ability damage per tick in the RuneScape Wiki Revolution calculator: one target that does not move, always hit, no gear effects, 60,000 ticks. Scores compare bars; they are not DPM."
+ },
+ "pvme": "https://pvme.io/pvme-guides/miscellaneous-information/revolution-bars/",
+ "styles": {
+  "Melee": {
+   "bars": [
+    {
+     "weapon": "Two-handed",
+     "best": [
+      "Berserk",
+      "Meteor Strike",
+      "Overpower",
+      "Rend",
+      "Adaptive Strike",
+      "Chaos Roar",
+      "Hurricane",
+      "Greater Fury",
+      "Dismember"
+     ],
+     "best_aadpt": 106.39,
+     "wiki_aadpt": 87.29,
+     "pvme_aadpt": 97.44,
+     "free": [
+      "Berserk",
+      "Meteor Strike",
+      "Overpower",
+      "Adaptive Strike",
+      "Hurricane",
+      "Fury",
+      "Dismember",
+      "Rend"
+     ],
+     "free_aadpt": 101.37,
+     "codex_value": [
+      {
+       "ability": "Chaos Roar",
+       "instead": "(removed)",
+       "pct": 12
+      },
+      {
+       "ability": "Greater Fury",
+       "instead": "Fury",
+       "pct": 2.7
+      }
+     ]
+    },
+    {
+     "weapon": "Dual-wield",
+     "best": [
+      "Adaptive Strike",
+      "Rend",
+      "Berserk",
+      "Meteor Strike",
+      "Chaos Roar",
+      "Overpower",
+      "Dismember",
+      "Greater Flurry",
+      "Greater Fury"
+     ],
+     "best_aadpt": 101.97,
+     "wiki_aadpt": 82.24,
+     "pvme_aadpt": 92.37,
+     "free": [
+      "Punish",
+      "Adaptive Strike",
+      "Rend",
+      "Berserk",
+      "Meteor Strike",
+      "Overpower",
+      "Dismember",
+      "Assault",
+      "Flurry",
+      "Fury"
+     ],
+     "free_aadpt": 97.33,
+     "codex_value": [
+      {
+       "ability": "Chaos Roar",
+       "instead": "(removed)",
+       "pct": 15.7
+      },
+      {
+       "ability": "Greater Flurry",
+       "instead": "Flurry",
+       "pct": 6.9
+      },
+      {
+       "ability": "Greater Fury",
+       "instead": "Fury",
+       "pct": 0.3
+      }
+     ]
+    }
+   ],
+   "why": [
+    "Leave Assault off the two-handed bar: it spends the adrenaline Berserk, Overpower and Meteor Strike need, so on the wiki bar those three never fire in the calculator.",
+    "Ultimates go first so Revolution fires them the moment you reach the adrenaline."
+   ],
+   "manual": [
+    "Berserk: press it yourself after Chaos Roar and when Overpower is ready, not whenever Revolution reaches 100%.",
+    "Do not use Dismember (a bleed) inside Berserk: bleeds do not get the Berserk boost."
+   ],
+   "codex": [
+    [
+     "Chaos Roar ability codex",
+     "Chaos Roar",
+     "Zamorak, Lord of Chaos drop"
+    ],
+    [
+     "Greater Flurry ability codex",
+     "Greater Flurry (dual-wield)",
+     "Astellarn drop (Dragonkin Laboratory)"
+    ],
+    [
+     "Greater Fury ability codex",
+     "Greater Fury",
+     "Verak Lith drop (Dragonkin Laboratory)"
+    ],
+    [
+     "Greater Barge ability codex",
+     "Greater Barge (manual only)",
+     "Black stone dragon drop (Dragonkin Laboratory)"
+    ]
+   ],
+   "prayer": [
+    "Turmoil",
+    "Malevolence"
+   ]
+  },
+  "Ranged": {
+   "bars": [
+    {
+     "weapon": "Bow",
+     "best": [
+      "Imbue: Shadows",
+      "Galeshot",
+      "Greater Death's Swiftness",
+      "Rapid Fire",
+      "Deadshot",
+      "Greater Ricochet",
+      "Corruption Shot",
+      "Shadow Tendrils",
+      "Snipe",
+      "Piercing Shot"
+     ],
+     "best_aadpt": 95.61,
+     "wiki_aadpt": 77.89,
+     "pvme_aadpt": 69.14,
+     "free": [
+      "Imbue: Shadows",
+      "Galeshot",
+      "Death's Swiftness",
+      "Rapid Fire",
+      "Deadshot",
+      "Snipe",
+      "Ricochet",
+      "Piercing Shot"
+     ],
+     "free_aadpt": 83.71,
+     "codex_value": [
+      {
+       "ability": "Greater Ricochet",
+       "instead": "Ricochet",
+       "pct": 22.6
+      },
+      {
+       "ability": "Shadow Tendrils",
+       "instead": "(removed)",
+       "pct": 11.1
+      },
+      {
+       "ability": "Corruption Shot",
+       "instead": "(removed)",
+       "pct": 9.1
+      },
+      {
+       "ability": "Greater Death's Swiftness",
+       "instead": "Death's Swiftness",
+       "pct": 2.6
+      }
+     ]
+    }
+   ],
+   "why": [
+    "Sacrifice is left off: on this bar it takes a basic slot from Greater Ricochet and Galeshot.",
+    "Shadow Tendrils hurts you; the calculator ignores that damage, so keep food or Soul Split up."
+   ],
+   "manual": [
+    "Death's Swiftness: hold it for when Deadshot and Rapid Fire are ready."
+   ],
+   "codex": [
+    [
+     "Greater Ricochet ability codex",
+     "Greater Ricochet",
+     "Raksha drop"
+    ],
+    [
+     "Shadow Tendrils (Codex Ultimatus)",
+     "Shadow Tendrils",
+     "Free from Terry Balando after The Dig Site"
+    ],
+    [
+     "Corruption Shot ability codex",
+     "Corruption Shot",
+     "15,000 Teci on Mazcab (Armoursmith)"
+    ],
+    [
+     "Greater Death's Swiftness ability codex",
+     "Greater Death's Swiftness",
+     "Codex of lost knowledge (Zamorak) plus 10 Cywir components"
+    ]
+   ],
+   "prayer": [
+    "Anguish",
+    "Desolation"
+   ]
+  },
+  "Magic": {
+   "bars": [
+    {
+     "weapon": "Staff or wand and orb",
+     "best": [
+      "Greater Sunshine",
+      "Greater Concentrated Blast",
+      "Dragon Breath",
+      "Asphyxiate",
+      "Combust",
+      "Omnipower",
+      "Tsunami",
+      "Greater Sonic Wave",
+      "Wild Magic"
+     ],
+     "best_aadpt": 88.49,
+     "wiki_aadpt": 71.59,
+     "pvme_aadpt": 71.96,
+     "free": [
+      "Concentrated Blast",
+      "Dragon Breath",
+      "Asphyxiate",
+      "Sunshine",
+      "Combust",
+      "Omnipower",
+      "Tsunami",
+      "Sonic Wave",
+      "Wild Magic"
+     ],
+     "free_aadpt": 74.9,
+     "codex_value": [
+      {
+       "ability": "Greater Sonic Wave",
+       "instead": "Sonic Wave",
+       "pct": 7.4
+      },
+      {
+       "ability": "Greater Sunshine",
+       "instead": "Sunshine",
+       "pct": 7
+      },
+      {
+       "ability": "Greater Concentrated Blast",
+       "instead": "Concentrated Blast",
+       "pct": 6.4
+      }
+     ]
+    }
+   ],
+   "why": [
+    "Smoke Tendrils is left off: it spends adrenaline that Sunshine and Omnipower need.",
+    "Greater Concentrated Blast and Dragon Breath sit high so they fire as often as possible."
+   ],
+   "manual": [
+    "Sunshine: Revolution fires it as soon as it can. Manually you would wait until Greater Concentrated Blast is ready."
+   ],
+   "codex": [
+    [
+     "Greater Sonic Wave ability codex",
+     "Greater Sonic Wave",
+     "Armoured phantom or risen ghost drop (Slayer)"
+    ],
+    [
+     "Greater Sunshine ability codex",
+     "Greater Sunshine",
+     "Codex of lost knowledge (Zamorak) plus 10 Cywir components"
+    ],
+    [
+     "Greater Concentrated Blast ability codex",
+     "Greater Concentrated Blast",
+     "Kerapac drop"
+    ],
+    [
+     "Greater Chain ability codex",
+     "Greater Chain (AoE)",
+     "Raksha drop"
+    ],
+    [
+     "Magma Tempest ability codex",
+     "Magma Tempest (AoE)",
+     "TzKal-Zuk drop"
+    ]
+   ],
+   "prayer": [
+    "Torment",
+    "Affliction"
+   ]
+  },
+  "Necromancy": {
+   "bars": [
+    {
+     "weapon": "Necromancy",
+     "best": [
+      "Conjure Skeleton Warrior",
+      "Conjure Undead Army",
+      "Conjure Vengeful Ghost",
+      "Living Death",
+      "Soul Sap",
+      "Touch of Death",
+      "Death Skulls",
+      "Sacrifice",
+      "Volley of Souls",
+      "Finger of Death"
+     ],
+     "best_aadpt": 83.09,
+     "wiki_aadpt": 80.45,
+     "pvme_aadpt": 81.87,
+     "free": [
+      "Conjure Skeleton Warrior",
+      "Conjure Undead Army",
+      "Conjure Vengeful Ghost",
+      "Living Death",
+      "Soul Sap",
+      "Touch of Death",
+      "Death Skulls",
+      "Sacrifice",
+      "Volley of Souls",
+      "Finger of Death"
+     ],
+     "free_aadpt": 83.11,
+     "codex_value": []
+    }
+   ],
+   "why": [
+    "The wiki bar is already close to the best the calculator finds (3% behind). The gain is only in the order: conjures first.",
+    "Bloat could not be tested: the wiki calculator crashes on it."
+   ],
+   "manual": [
+    "Living Death: Revolution rarely gets to 100% adrenaline because Death Skulls and Volley of Souls spend it first. Pressing Living Death yourself gives the biggest gain."
+   ],
+   "codex": [
+    [
+     "Talent tree",
+     "Conjures, commands, Spectral Scythe, Split Soul",
+     "Necromancy quests and souls (Rune Mythos, Tomes of the Warlock, The Temple at Senntisten)"
+    ]
+   ],
+   "prayer": [
+    "Sorrow",
+    "Ruination"
+   ]
+  }
+ },
+ "defensives": [
+  {
+   "name": "Freedom",
+   "when": "You are stunned or bound, or a bleed is on you.",
+   "needs": "",
+   "src": "https://runescape.wiki/w/Freedom"
+  },
+  {
+   "name": "Anticipation",
+   "when": "Just before a stun or a big hit: 10% less damage and stun immunity.",
+   "needs": "",
+   "src": "https://runescape.wiki/w/Anticipation"
+  },
+  {
+   "name": "Resonance",
+   "when": "Before one big hit: block it and heal from it.",
+   "needs": "Shield or defender",
+   "src": "https://runescape.wiki/w/Resonance"
+  },
+  {
+   "name": "Devotion",
+   "when": "Before big hits of the style you pray against: protection prayer blocks them fully.",
+   "needs": "50% adrenaline",
+   "src": "https://runescape.wiki/w/Devotion"
+  },
+  {
+   "name": "Debilitate",
+   "when": "When the boss hits hard for a while: it deals 50% less damage.",
+   "needs": "50% adrenaline",
+   "src": "https://runescape.wiki/w/Debilitate"
+  },
+  {
+   "name": "Reflect",
+   "when": "Takes 50% less damage and sends it back.",
+   "needs": "Shield or defender, 50% adrenaline",
+   "src": "https://runescape.wiki/w/Reflect"
+  },
+  {
+   "name": "Divert",
+   "when": "Block the next hit and turn it into adrenaline.",
+   "needs": "Shield or defender, Divert codex (Raksha)",
+   "src": "https://runescape.wiki/w/Divert"
+  },
+  {
+   "name": "Barricade",
+   "when": "Emergency: blocks almost all damage for a short time.",
+   "needs": "Shield, 100% adrenaline",
+   "src": "https://runescape.wiki/w/Barricade"
+  },
+  {
+   "name": "Natural Instinct",
+   "when": "Adrenaline tool: double adrenaline for 34 ticks before an ultimate.",
+   "needs": "The World Wakes",
+   "src": "https://runescape.wiki/w/Natural_Instinct"
+  },
+  {
+   "name": "Vital Drain",
+   "when": "Heal 8% of the damage you deal for 9 ticks.",
+   "needs": "Vital Drain codex, made at 65 Divination",
+   "src": "https://runescape.wiki/w/Vital_Drain"
+  }
+ ],
+ "settings": [
+  "Use standard Revolution, not Auto Revolution: Auto Revolution builds its own bar and you cannot set the order.",
+  "Combat settings: auto-trigger basic, enhanced and ultimate abilities (Revolution++), and turn Auto-retaliate on.",
+  "Set the Revolution size to the number of slots on the bar below. Only the main action bar is used.",
+  "Put defensives on a second action bar with keybinds, never inside the Revolution window: Devotion, Reflect and Debilitate are still threshold abilities and Revolution would waste adrenaline on them.",
+  "Revolution never uses special attacks, Surge, Escape, Bladed Dive or Runic Charge. Press those yourself."
+ ],
+ "loss": {
+  "source": "https://www.elyxir.gg/guide/runescape-3/rs3-combat-styles-after-the-rework-which-one-hits-the-highest-dpm-revo-vs-manual",
+  "date": "12 March 2026",
+  "rows": [
+   [
+    "Melee",
+    443000,
+    820000
+   ],
+   [
+    "Ranged (bow)",
+    470000,
+    690000
+   ],
+   [
+    "Magic",
+    373000,
+    760000
+   ],
+   [
+    "Necromancy",
+    315000,
+    620000
+   ]
+  ],
+  "caveat": "The manual test also used overloads, familiars, pocket items, EoF special attacks and weapon swaps; the Revolution test did not. So this is the most Revolution can cost, not the cost of Revolution alone. No source compares both with the same gear and consumables, and the article does not name its tester.",
+  "reasons": [
+   "Revolution spends adrenaline on enhanced abilities first, so ultimates come late or never.",
+   "Bleeds land inside damage boosts like Berserk, where they get no boost.",
+   "No special attacks, weapon swaps or adrenaline tools.",
+   "No stalling an ability for the next phase, and no saving abilities for mechanics."
+  ]
+ }
+}

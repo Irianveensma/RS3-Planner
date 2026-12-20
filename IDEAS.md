@@ -62,5 +62,6 @@ How to add an idea: copy the template, fill it in, and put it under "Open". To r
 - Step-by-step route with quests, lamps and training
 - XP graph, team bar and activity log
 - Clean layout with sub tabs, RS3 style and skill icons
+- Rev bars: Best setup per style (bars tested in the wiki Revolution calculator, codex order, defensives, prayer, cost of Revolution)
 
 ## Not doing
