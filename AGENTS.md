@@ -25,7 +25,7 @@ A RuneScape 3 planner for a Group Ironman team: IJzerIriyin (owner), K UMA, TheB
 - Tabs: Quests (Do next, All quests, Route, Training), Diaries, Bosses, Gear (Your path, All gear), Rev bars (Bars, Manual bar, Ability unlocks), Team (Players, XP gained, Activity).
 - `team.json`: owner and teammates.
 - `scripts/*.mjs` run in GitHub Actions (Node 20) and write `data/*.json`:
-  - `sync.mjs` (hourly, `.github/workflows/sync.yml`): levels, XP and quests per player, XP history (`history.json`), Adventurer's Log (`events.json`), Crystal Math Labs updates, optional Discord webhook (secret `DISCORD_WEBHOOK`).
+  - `sync.mjs` (every 5 minutes, `.github/workflows/sync.yml`): levels, XP and quests per player, XP history (`history.json`), Adventurer's Log (`events.json`), Crystal Math Labs updates, optional Discord webhook (secret `DISCORD_WEBHOOK`).
   - `bosses.mjs`, `diaries.mjs`, `training.mjs`, `revbars.mjs`, `skillicons.mjs` (weekly, `revbars.yml`): wiki data.
   - `wiki.mjs`, `icons.mjs`: quest and gear data and icons.
 - In the browser the page refreshes player data live through the RuneScape Wiki relay (`runescape.wiki/cors/...`).
