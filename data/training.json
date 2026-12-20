@@ -1,6 +1,7 @@
 {
  "Attack": {
   "page": "Pay-to-play melee training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -38,6 +39,7 @@
  },
  "Defence": {
   "page": "Pay-to-play melee training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -75,6 +77,7 @@
  },
  "Strength": {
   "page": "Pay-to-play melee training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -112,6 +115,7 @@
  },
  "Constitution": {
   "page": "Pay-to-play melee training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -149,6 +153,7 @@
  },
  "Ranged": {
   "page": "Pay-to-play Ranged training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -201,66 +206,78 @@
   ]
  },
  "Prayer": {
-  "page": "Pay-to-play Prayer training",
+  "page": "Ironman Mode/Guide/Prayer",
+  "iron": true,
   "methods": [
    {
     "from": 1,
-    "to": 120,
-    "name": "Powders of burials",
+    "to": 9,
+    "name": "Quests",
     "alt": false,
     "xph": 0,
-    "text": "Training using powders of burials is the fastest way to train Prayer, but it is also the most costly. Scattering a powder of burials activates a 30 minute buff which gives extra 250% Prayer experience for any bones buried.",
-    "any": true
+    "text": ""
    },
    {
-    "from": 1,
-    "to": 120,
-    "name": "Chaos altar",
+    "from": 9,
+    "to": 18,
+    "name": "Quests",
     "alt": false,
     "xph": 0,
-    "text": "Training using the Chaos altar is less costly, but it requires completion of the Wilderness achievements. The Wilderness Chaos altar gives up to 350% Prayer experience for offering bones and ashes on it.",
-    "any": true
+    "text": ""
    },
    {
-    "from": 1,
-    "to": 120,
-    "name": "Gilded altar",
+    "from": 18,
+    "to": 61,
+    "name": "First Age outfit (Ectofuntus)",
     "alt": false,
     "xph": 0,
-    "text": "A more accessible cheap option is to train using a gilded altar built in a player-owned house. Building a gilded altar in your own house requires level 75 Construction.",
-    "any": true
+    "text": "Acquire and bank 1200 buckets of slime using the ectophial, and 1200 ash remains (tier of ash does not change number of ecto-tokens). The Ectofuntus provides the most experience per bone or ash, and the first age outfit can be bought with 6000 ecto-tokens."
    },
    {
-    "from": 1,
-    "to": 120,
-    "name": "Fort Forinthry chapel",
+    "from": 40,
+    "to": 75,
+    "name": "Sacrifice bones or ashes",
     "alt": false,
     "xph": 0,
-    "text": "The chapel in Fort Forinthry grants 200%–300% experience when offering bones/ashes, depending on what tier of chapel the player has built. Herbs can be used on chapel burners next to the altar to give a chance to save bones/ashes while training.",
-    "any": true
+    "text": "Offering whatever bones or ashes you can stockpile at the Chaos altar, a player owned house altar, or the chapel altar."
    },
    {
-    "from": 1,
-    "to": 120,
-    "name": "Prayer experience during combat",
-    "alt": true,
+    "from": 40,
+    "to": 75,
+    "name": "Cremation",
+    "alt": false,
     "xph": 0,
-    "text": "There are a number of items which can be used to gain small amounts of Prayer experience while killing monsters:",
-    "any": true
+    "text": "Cremation is an alternative to altars that does not require training Construction or purchasing the materials needed, if you are lucky enough to get it as a 1/1000 drop from some ghostly monsters."
    },
    {
-    "from": 1,
+    "from": 75,
     "to": 120,
-    "name": "Killing Ivar, King of Bones",
-    "alt": true,
+    "name": "Vyres (Sunspear)",
+    "alt": false,
     "xph": 0,
-    "text": "Ivar, King of Bones is a low-level boss found in Havenhythe. Each kill is guaranteed to drop a colossal bone which can be buried for 400 Prayer experience.",
-    "any": true
+    "text": "After completing River of Blood, players can train Prayer in combat by killing Vyrelords and Vyreladies in Darkmeyer with an augmented Sunspear."
+   },
+   {
+    "from": 75,
+    "to": 80,
+    "name": "Cleansing crystal",
+    "alt": false,
+    "xph": 294000,
+    "text": "After completing Plague's end, players can go to the Hefin Cathedral and purchase cleansing crystals from one of the Hefin monks inside. 22 coins per experience."
+   },
+   {
+    "from": 80,
+    "to": 120,
+    "name": "The World Wakes",
+    "alt": false,
+    "xph": 0,
+    "text": "Completing the The World Wakes quest awards a 250,000 prayer xp lamp (can be reclaimed if destroyed) along with other very good lamps and abilities."
    }
   ]
  },
  "Magic": {
   "page": "Pay-to-play Magic training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -343,269 +360,157 @@
     "text": "At level 43, Superheat Item can be used to train Magic and Smithing simultaneously. A minimum of level 30 Smithing is recommended for this method in order to make steel bars."
    },
    {
-    "from": 55,
-    "to": 120,
-    "name": "High Level Alchemy",
-    "alt": true,
-    "xph": 65000,
-    "text": "High Level Alchemy provides relatively slow experience but is very profitable for its level. Rates range from 65,000 to 78,000 experience per hour. See the Grand Exchange Market Watch/Alchemy for up-to-date information on which items are best to use."
-   },
-   {
     "from": 77,
     "to": 120,
     "name": "Superglass Make",
     "alt": true,
     "xph": 468000,
     "text": "From level 77 players may train magic and crafting simultaneously by casting Superglass Make. Using a keybind and a bank preset it can be cast once per tick, for a maximum of 468,000 experience per hour."
-   },
-   {
-    "from": 91,
-    "to": 120,
-    "name": "Sift Soil",
-    "alt": true,
-    "xph": 500000,
-    "text": "Sift Soil is a very effective training method due to its low cost (with mud battlestaff or equivalent, it only costs 1 astral rune per cast) and can be highly profitable with a high Archaeology level."
    }
   ]
  },
  "Cooking": {
-  "page": "Pay-to-play Cooking training",
+  "page": "Ironman Mode/Guide/Cooking",
+  "iron": true,
   "methods": [
    {
     "from": 1,
     "to": 120,
-    "name": "Ranges",
+    "name": "Cooking your catch",
     "alt": false,
     "xph": 0,
-    "text": "",
-    "any": true
-   },
-   {
-    "from": 1,
-    "to": 120,
-    "name": "Clan Citadel",
-    "alt": true,
-    "xph": 0,
-    "text": "If you are in a clan with a cooking plot (barbecue) a substantial amount of Cooking experience can be gained weekly.",
-    "any": true
-   },
-   {
-    "from": 1,
-    "to": 120,
-    "name": "Gunnarsgrunn cooking",
-    "alt": true,
-    "xph": 0,
-    "text": "This method does not cost or make money. Players sometimes fish at spots in Barbarian Village and then immediately drop the salmon and trout they catch.",
-    "any": true
-   },
-   {
-    "from": 1,
-    "to": 120,
-    "name": "Wine",
-    "alt": true,
-    "xph": 700000,
-    "text": "While this method makes you lose a lot of money ( per inventory), it is very fast experience at upwards of 700,000 experience per hour.",
-    "any": true
-   },
-   {
-    "from": 1,
-    "to": 120,
-    "name": "Bait and Switch",
-    "alt": true,
-    "xph": 0,
-    "text": "Players with access to Bait and Switch relic power can fish in Menaphos Port district or VIP skilling area for passive Cooking experience.",
+    "text": "The table below follows the ironman Fishing guide, assuming you cook each fish as you catch it. Experience rates assume you cook 1,400 fish an hour on a range, as in the main guide, and a bonfire you light yourself gives 10% more.",
     "any": true
    }
   ]
  },
  "Woodcutting": {
-  "page": "Pay-to-play Woodcutting training",
+  "page": "Ironman Mode/Guide/Woodcutting",
+  "iron": true,
   "methods": [
    {
     "from": 1,
-    "to": 10,
-    "name": "Regular trees",
-    "alt": false,
-    "xph": 0,
-    "text": "At level 1 Woodcutting begin training on regular trees. You should claim a dwarven army axe from Major Mary Rancour and use while training on regular trees. The base experience rate is around 11,000 Woodcutting experience per hour at these levels."
-   },
-   {
-    "from": 10,
-    "to": 20,
-    "name": "Oak trees",
-    "alt": false,
-    "xph": 0,
-    "text": "At level 10 Woodcutting players can start training on oak trees. Between level 10 and 20 Woodcutting players can gain around 14,000 Woodcutting experience per hour cutting oak trees."
-   },
-   {
-    "from": 20,
-    "to": 30,
-    "name": "Willow trees",
-    "alt": false,
-    "xph": 19000,
-    "text": "At level 20 Woodcutting begin training on willow trees. Between level 20 and 30 Woodcutting you can gain around 19,000 experience an hour."
-   },
-   {
-    "from": 30,
-    "to": 40,
-    "name": "Teak trees",
-    "alt": false,
-    "xph": 34000,
-    "text": "At level 30 Woodcutting start to train on teak trees, which give around 34,000 experience an hour."
-   },
-   {
-    "from": 40,
     "to": 50,
-    "name": "Maple trees",
+    "name": "Logs for the Fort and for bows",
     "alt": false,
     "xph": 0,
-    "text": "At level 40 Woodcutting players can begin chopping maple trees. These give around 40,000 base experience per hour. One of the best locations to cut maple trees is in Seers' Village, where several maple trees are found close to a bank."
+    "text": "At these levels the logs you need take longer to cut than the levels do, so let the log budget set the pace."
    },
    {
     "from": 50,
     "to": 65,
     "name": "Acadia trees",
     "alt": false,
-    "xph": 85000,
-    "text": "With at least level 50 Woodcutting you should cut acadia trees. This gives around 60,000 base experience an hour at level 50 and up to 85,000 experience an hour at level 68. The most accessible place to cut acadia trees is west of Het's Oasis."
+    "xph": 60000,
+    "text": "Acadia trees give 80 experience per log, for 60,000 experience an hour at level 50 and up to 85,000 at level 68. Cut them west of Het's Oasis, or in the Menaphos Imperial district after starting The Jack of Spades, where they also give Menaphos reputation."
    },
    {
     "from": 65,
-    "to": 68,
-    "name": "Petrified roots",
-    "alt": false,
-    "xph": 95000,
-    "text": "At level 65 you can cut petrified roots from trees as part of the Fenmoor Totems activity. This gives around 95,000 experience an hour at level 65."
-   },
-   {
-    "from": 68,
-    "to": 81,
-    "name": "Choking ivy",
-    "alt": false,
-    "xph": 160000,
-    "text": "At level 68 you can start training at choking ivy. This is a low intensity training method as no logs are obtained while cutting the ivy."
-   },
-   {
-    "from": 80,
-    "to": 85,
-    "name": "Acadia trees with Crystallise",
-    "alt": false,
-    "xph": 155000,
-    "text": "With at least level 80 Woodcutting you can complete The Light Within quest and unlock Crystallise and Light Form. Crystallise is a Seren spell which can be cast on acadia trees to increase the amount of Woodcutting experience gained while cutting them by 20%."
-   },
-   {
-    "from": 85,
-    "to": 105,
-    "name": "Petrified bark",
-    "alt": false,
-    "xph": 260000,
-    "text": "At level 85 you can cut petrified bark. This gives around 220,000-260,000 experience an hour."
-   },
-   {
-    "from": 105,
-    "to": 110,
-    "name": "Petrified wood",
-    "alt": false,
-    "xph": 430000,
-    "text": "At level 105 return to Fenmoor Totems and cut petrified wood from the active petrified tree. This gives around 375,000-430,000 experience an hour."
-   }
-  ]
- },
- "Fletching": {
-  "page": "Pay-to-play Fletching training",
-  "methods": [
-   {
-    "from": 1,
     "to": 100,
-    "name": "Shortbows to Elder Longbows",
+    "name": "Fenmoor Totems",
     "alt": false,
     "xph": 0,
-    "text": "Fletching and stringing bows is a slower, less intensive method of training fletching that is usually cheap or profitable."
+    "text": "Fenmoor Totems is an activity in Fenmoor on Havenhythe. You cut petrified wood from whichever of three giant trees is active, then either carve it into totems for Fletching experience or add it to a swamp brazier for Firemaking experience."
    },
    {
     "from": 100,
     "to": 110,
-    "name": "Eternal magic bows and primal crossbows",
+    "name": "Eternal magic trees",
     "alt": false,
-    "xph": 0,
-    "text": "Levels 100-103 (Eternal magic shortbows)= Eternal magic shortbow Upgrade eternal magic shortbows to eternal magic shortbows Mk. 5 on a fletching workbench. To maximise efficiency, use an eternal magic wood box and noted eternal magic logs in the backpack."
-   },
+    "xph": 210000,
+    "text": "Eternal magic trees can be found in the Piscatoris Hunter area. 7 from level 103, for about 210,000 experience an hour at level 100 and up to 250,000 at level 110."
+   }
+  ]
+ },
+ "Fletching": {
+  "page": "Ironman Mode/Guide/Fletching",
+  "iron": true,
+  "methods": [
    {
     "from": 1,
-    "to": 100,
-    "name": "Tipping arrows",
+    "to": 52,
+    "name": "Bows",
+    "alt": false,
+    "xph": 33000,
+    "text": "Add a knife to your tool belt, then fletch your logs into the best unstrung bow you can make. The whole stretch needs only 123,660 experience."
+   },
+   {
+    "from": 52,
+    "to": 110,
+    "name": "Broad arrows",
+    "alt": false,
+    "xph": 250000,
+    "text": "Tipping headless shafts with broad arrowheads gives 15 experience per arrow, which is as much as dragon arrows, from a material you can simply buy."
+   },
+   {
+    "from": 65,
+    "to": 110,
+    "name": "Fenmoor Totems",
     "alt": false,
     "xph": 0,
-    "text": "Tipping arrows is more expensive compared to fletching bows, but yields higher hourly xp rates. A maximum of 300 arrows (20 sets of 15) can be made in 24 seconds via the Make-X Interface at a time."
+    "text": "Fenmoor Totems is an activity in Fenmoor on Havenhythe in which you cut petrified wood and carve it into totems, training Woodcutting and Fletching together with no materials to bring."
+   },
+   {
+    "from": 82,
+    "to": 110,
+    "name": "Zygomite Carestyling",
+    "alt": false,
+    "xph": 225000,
+    "text": "After Extinction, you can style the scruffy zygomites next to the Anachronia Dinosaur Farm. Talk to Ben to start, and set the zygomites to \"cut\" to receive only Fletching experience."
    }
   ]
  },
  "Fishing": {
-  "page": "Pay-to-play Fishing training",
+  "page": "Ironman Mode/Guide/Fishing",
+  "iron": true,
   "methods": [
    {
     "from": 1,
     "to": 20,
-    "name": "raw crayfish",
+    "name": "Crayfish",
     "alt": false,
     "xph": 0,
-    "text": "At level 1 Fishing players should begin catching raw crayfish. Fishing crayfish gives around 11,500 Fishing experience an hour between levels 1 and 20 Fishing."
+    "text": "Catch raw crayfish east of Lumbridge Church or on the northern shore of the lake in Taverley. You need a crayfish cage, which Hank in Lumbridge gives out for free, and no bait. Add the cage to your tool belt so that it does not take up a backpack slot."
    },
    {
     "from": 20,
-    "to": 70,
-    "name": "raw trout",
+    "to": 45,
+    "name": "Fly fishing",
     "alt": false,
-    "xph": 70000,
-    "text": "At level 20 Fishing players should start training by fly fishing raw trout. At level 30 Fishing players gain the ability to catch raw salmon and will begin to catch a mix of both trout and salmon while fly fishing."
+    "xph": 0,
+    "text": "Catch raw trout and, from level 30, raw salmon with a fly fishing rod and feathers."
+   },
+   {
+    "from": 45,
+    "to": 99,
+    "name": "Wendlewick fish farm",
+    "alt": false,
+    "xph": 0,
+    "text": "The Wendlewick fish farm is the best method for most ironmen from level 45, as it gives good experience and a lot of food at the same time. You manage up to four pools, keeping them fed and clearing algae with clams, and then catch the fish they produce."
    },
    {
     "from": 66,
     "to": 99,
-    "name": "ghostly sole",
+    "name": "Ghostly sole",
     "alt": false,
-    "xph": 0,
-    "text": "At level 66 Fishing, players gain the ability to catch ghostly sole (Necromancy! quest required). Found in the City of Um, there is one ghostly sole spot located at the Reflection Pool on the southern side of the map."
+    "xph": 100000,
+    "text": "Catching ghostly soles is the most AFK way to train Fishing, because the ghostly sole spot in the City of Um never moves. It requires the Necromancy! quest, a fishing rod and fishing bait, and gives up to 100,000 experience an hour at level 99."
    },
    {
-    "from": 70,
-    "to": 93,
-    "name": "Crystallise",
-    "alt": false,
-    "xph": 118000,
-    "text": "At level 70 Fishing, players should continue to train by fly fishing raw trout and salmon if they are able to use the Crystallise spell and Light Form prayer to increase the experience gained from Fishing spots."
-   },
-   {
-    "from": 70,
-    "to": 72,
-    "name": "leaping sturgeon",
-    "alt": false,
-    "xph": 63000,
-    "text": "At level 70 players gain the ability to catch leaping sturgeon and should begin training by barbarian fishing leaping trout, leaping salmon and leaping sturgeon if they are unable to use Crystallise and Light Form."
-   },
-   {
-    "from": 72,
-    "to": 93,
-    "name": "desert sole",
-    "alt": false,
-    "xph": 85000,
-    "text": "At level 72 Fishing players can fish desert sole, catfish, and beltfish from fishing spots in Menaphos' Port District or VIP skilling area. Partial completion of The Jack of Spades quest is required to be able to access Menaphos."
-   },
-   {
-    "from": 88,
+    "from": 68,
     "to": 99,
-    "name": "Fishing",
+    "name": "Swarm",
     "alt": false,
-    "xph": 200000,
-    "text": "With at least 88, but preferably 92 Fishing for all nodes, players can begin training at the Croesus Front in Senntisten, where colonised guards can be found and fished."
+    "xph": 130000,
+    "text": "The swarm is the most relaxed way to catch high-level food."
    },
    {
     "from": 93,
     "to": 94,
     "name": "Prifddinas Waterfall Fishing",
     "alt": false,
-    "xph": 200000,
-    "text": "With at least level 93 Fishing players can begin training by Prifddinas Waterfall Fishing. As the waterfall is located within Prifddinas, between the Crwys and Meilyr districts, completion of Plague's End is required to access it."
+    "xph": 0,
+    "text": "At level 93, spend some time at Prifddinas Waterfall Fishing to unlock the crystal fishing rod. The grapple shortcut to the fishing spots requires Plague's End and level 90 Agility, Ranged and Strength (all boostable)."
    },
    {
     "from": 94,
@@ -613,314 +518,274 @@
     "name": "Fishing Frenzy",
     "alt": false,
     "xph": 285000,
-    "text": "With level 94 Fishing players can fish at Fishing Frenzy spots at the Deep Sea Fishing hub. This gives over 285,000 experience an hour at level 99 Fishing. The hub can be accessed by talking to Goomah at the Fishing Guild. Fishing Frenzy grants no fish."
-   },
-   {
-    "from": 96,
-    "to": 99,
-    "name": "Raw wobbegong",
-    "alt": false,
-    "xph": 0,
-    "text": "For a less intensive training method players could continue fishing at Prifddinas waterfall. At level 96 Fishing players may also choose to fish wobbegongs."
+    "text": "Fishing Frenzy at the Deep Sea Fishing hub gives over 285,000 experience an hour at level 99, far more than any other method. However, it is very active, as you have to keep clicking the moving spots to keep your streak, and it gives no fish."
    }
   ]
  },
  "Firemaking": {
-  "page": "Pay-to-play Firemaking training",
+  "page": "Ironman Mode/Guide/Firemaking",
+  "iron": true,
   "methods": [
    {
+    "from": 1,
+    "to": 45,
+    "name": "Burning the logs you cut",
     "alt": false,
     "xph": 0,
-    "text": "Add your highest logs to a bonfire: AFK and also raises your life points boost.",
-    "any": true,
-    "from": 1,
-    "to": 120,
-    "name": "Bonfires with your best logs"
+    "text": "If you have not already, add a tinderbox to your tool belt. Burn the best logs you can as you unlock them. Reaching level 45 needs only 61,512 experience."
    },
    {
-    "alt": true,
+    "from": 45,
+    "to": 82,
+    "name": "Maple logs",
+    "alt": false,
     "xph": 0,
-    "text": "After The Firemaker's Curse, the Book of Char Distraction & Diversion gives very fast Firemaking XP.",
-    "any": true,
-    "from": 1,
-    "to": 120,
-    "name": "Book of Char"
+    "text": "Burn maple logs from level 45. On a bonfire they give more experience as your Firemaking level rises: about 140 each at level 45 and 169 at level 82 on a permanent bonfire. Level 82 takes about 14,600 of them, or about 15 hours at a bonfire."
+   },
+   {
+    "from": 82,
+    "to": 110,
+    "name": "'Accidental' Firemaking",
+    "alt": false,
+    "xph": 600000,
+    "text": "After Extinction, three activities next to the Anachronia Dinosaur Farm train Firemaking with no materials, and each produces one of the three components of dinarrows."
+   },
+   {
+    "from": 91,
+    "to": 110,
+    "name": "Char's training cave",
+    "alt": false,
+    "xph": 680000,
+    "text": "After The Firemaker's Curse, you can train in Char's training cave south of Eagles' Peak. It requires level 91 Firemaking."
    }
   ]
  },
  "Crafting": {
-  "page": "Pay-to-play Crafting training",
+  "page": "Ironman Mode/Guide/Crafting",
+  "iron": true,
   "methods": [
    {
     "from": 1,
-    "to": 20,
-    "name": "Questing / leather chaps",
+    "to": 16,
+    "name": "Quests",
     "alt": false,
     "xph": 0,
-    "text": "Complete low level quests that provide crafting experience. Alternatively leather chaps are available at level 1, earn - each, and trade at a reasonable volume per day ()."
-   },
-   {
-    "from": 20,
-    "to": 100,
-    "name": "Cutting gems",
-    "alt": false,
-    "xph": 0,
-    "text": "From levels 20 to 99 cutting gems is the fastest crafting experience with no additional requirements. The table below assumes gems are cut per hour. All gems have a buy limit of 10,000 and are traded in very high volume."
-   },
-   {
-    "from": 100,
-    "to": 120,
-    "name": "Adorning",
-    "alt": false,
-    "xph": 2433024,
-    "text": "At level 100 crafting starbloom robes and apex hide armour can be adorned for 304,128 experience, destroying the full +5 set in the process. Approximately eight sets can be adorned per hour, giving a base rate of 2,433,024 experience per hour."
-   },
-   {
-    "from": 1,
-    "to": 22,
-    "name": "Bowstrings",
-    "alt": true,
-    "xph": 0,
-    "text": "Using the spinning wheel in the Ranger's Workroom up to 2,000 bowstrings can be spun per hour, for an hourly profit of ( - ) * 2000. Realistic rates are closer to 1,500 per hour for ( - ) * 1500."
-   },
-   {
-    "from": 22,
-    "to": 40,
-    "name": "Necklaces",
-    "alt": true,
-    "xph": 0,
-    "text": "Sapphire and emerald necklaces are in high demand to produce signs of the porter or for disassembly. They are produced at a furnace from a cut gem and a gold bar (the bar can be in the metal bank)."
-   },
-   {
-    "from": 40,
-    "to": 120,
-    "name": "Dragonhide armour",
-    "alt": true,
-    "xph": 0,
-    "text": "Dragonhide armour is crafted from dragon leather, requiring a needle (tool belt will work), and thread. Dragonhide armour offers high experience rates (typically at least 300,000 per hour), though with a higher upfront cost when buying the materials required."
-   },
-   {
-    "from": 54,
-    "to": 120,
-    "name": "Battlestaves",
-    "alt": true,
-    "xph": 0,
-    "text": "Crafting elemental battlestaves provides fast experience for its level at a moderate to high cost, though the Grand Exchange can make this method somewhat slower by limiting the purchase of staves to only 5,000 every four hours."
-   },
-   {
-    "from": 76,
-    "to": 120,
-    "name": "Decorated urns",
-    "alt": true,
-    "xph": 0,
-    "text": "Urns are very slow to produce, but very profitable. The closest pottery oven and pottery wheel to a bank are both in the Crafting Guild."
-   },
-   {
-    "from": 100,
-    "to": 120,
-    "name": "Starbloom equipment",
-    "alt": true,
-    "xph": 0,
-    "text": ""
-   },
-   {
-    "from": 100,
-    "to": 120,
-    "name": "Apex hide equipment",
-    "alt": true,
-    "xph": 0,
-    "text": ""
-   },
-   {
-    "from": 102,
-    "to": 120,
-    "name": "Exquisite urns",
-    "alt": true,
-    "xph": 0,
-    "text": "The tables below show experience rates for the different types of urns. All experience per hour is an estimate and assumes urns are made per hour for full urns from scratch, and urns are made per hour for if not adding gems."
+    "text": "Complete Goblin diplomacy, Sheep shearer, Gunnar's ground, and Murder Mystery."
    },
    {
     "from": 9,
-    "to": 120,
+    "to": 16,
     "name": "Crafteneering",
-    "alt": true,
+    "alt": false,
     "xph": 0,
     "text": "Start a high complexity dungeoneering floor."
    },
    {
+    "from": 16,
+    "to": 20,
+    "name": "Cutting common gems",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine uncut gems from common gem rocks and cut them."
+   },
+   {
+    "from": 20,
+    "to": 75,
+    "name": "Cutting uncommon gems",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine uncut gems from uncommon gem rocks and cut them, using mystical sand seed or poor locator you can reach the Al Kharid mine quickly, and you can extend your trips with a gem bag, and gem bag (upgraded). Keep these gems to later make porters."
+   },
+   {
+    "from": 22,
+    "to": 75,
+    "name": "Necklaces",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine gold ore at concentrated gold deposits (80 mining) with porters and any gold stone spirits you may have. Every 5 (or 10) ores only consumes 1 sign of the porter charge."
+   },
+   {
     "from": 75,
-    "to": 120,
-    "name": "Playing harps",
-    "alt": true,
-    "xph": 80000,
-    "text": "Playing the harps located within the Ithell district in Prifddinas offers moderate rates (about 80,000 experience per hour, or 100,000 with Voice of Seren/Artificer's measure as well as a little construction experience) with little attention required."
+    "to": 99,
+    "name": "Harps",
+    "alt": false,
+    "xph": 0,
+    "text": "Play harps in Prifddinas during Ithell Voice of Seren. Requires the completion of Plague's End."
    },
    {
-    "from": 89,
-    "to": 120,
-    "name": "Red and crystal sandstone",
-    "alt": true,
+    "from": 75,
+    "to": 99,
+    "name": "Dream of Iaia tannery",
+    "alt": false,
     "xph": 0,
-    "text": "Players who have level 81 Mining can mine red sandstone from the Oo'glog red sandstone and from the Sophanem red sandstone after completing the elite Desert achievements."
-   },
-   {
-    "from": 90,
-    "to": 120,
-    "name": "Player-owned port",
-    "alt": true,
-    "xph": 0,
-    "text": "While this is not a consistent method of training, players who have acquired Lacquer from voyages can craft both tradeable and untradeable tier-85 ranged armour, yielding 10,000 experience for the hood, 20,000 for the legs, and 30,000 for the body."
+    "text": ""
    }
   ]
  },
  "Smithing": {
-  "page": "Pay-to-play Smithing training",
-  "methods": [
-   {
-    "alt": false,
-    "xph": 0,
-    "text": "Smith the best metal you have enough bars for, and only the last upgrade step of an item (for example +4 to +5): much faster for the same bars.",
-    "any": true,
-    "from": 1,
-    "to": 120,
-    "name": "Smith from your own bars"
-   },
-   {
-    "alt": true,
-    "xph": 0,
-    "text": "With a large stock of bars, forging burial armour in the Artisans' Workshop is the fastest way through the levels.",
-    "any": true,
-    "from": 1,
-    "to": 120,
-    "name": "Burial armour (Artisans' Workshop)"
-   },
-   {
-    "alt": true,
-    "xph": 0,
-    "text": "Smelt corrupted ore in the Senntisten forge for fast Smithing XP, without needing bars.",
-    "any": false,
-    "from": 89,
-    "to": 120,
-    "name": "Corrupted ore at Senntisten"
-   }
-  ]
- },
- "Mining": {
-  "page": "Pay-to-play Mining training",
+  "page": "Ironman Mode/Guide/Smithing",
+  "iron": true,
   "methods": [
    {
     "from": 1,
     "to": 10,
-    "name": "Copper/Tin",
+    "name": "Bronze",
     "alt": false,
-    "xph": 5000,
-    "text": "Players should begin by mining copper rocks and tin rocks. Mines containing these rocks include the Lumbridge south-east mine, Burthorpe mine, and the Varrock south-east mine."
+    "xph": 0,
+    "text": "It does not matter which item is smithed in terms of experience, so smith 73 sets of bronze arrowheads or bronze bolts (unf) to help with Fletching. Arrowheads are worth more total Fletching xp than unfinished bolts, but the latter is faster and simpler."
    },
    {
     "from": 10,
-    "to": 20,
-    "name": "Iron",
-    "alt": false,
-    "xph": 15000,
-    "text": "At level 10, players can start mining from iron rocks; these can be found in the Lumbridge south-west mine, Varrock south-west mine, and Piscatoris south mine. Players should gain around 15,000 experience an hour at these levels."
-   },
-   {
-    "from": 20,
     "to": 30,
-    "name": "Coal",
+    "name": "Iron and steel",
     "alt": false,
-    "xph": 25000,
-    "text": "From level 20-30 Mining, players should mine coal rocks. The Lumbridge south-west mine, Falador west mine, and Gunnarsgrunn mine contain coal rocks. At these levels players should be able to gain around 25,000 experience an hour."
+    "xph": 0,
+    "text": "Smith 79 iron bars and 114 steel bars worth of items. It does not matter for bar efficiency what item is made, but making iron/steel platebody + 1s requires the least activity or make arrowheads/unfinished bolts for fletching."
    },
    {
     "from": 30,
     "to": 40,
     "name": "Mithril",
     "alt": false,
-    "xph": 40000,
-    "text": "With level 30 Mining, players can begin mining mithril rocks for around 40,000 experience an hour. Mithril rocks can be found at the Varrock south-east mine, Varrock south-west mine, and Karamja Volcano mine."
+    "xph": 0,
+    "text": "Smith 191 mithril bars worth of items. Again, mithril platebody + 2 will require the least activity."
    },
    {
     "from": 40,
-    "to": 50,
-    "name": "Adamantite/Luminite",
+    "to": 110,
+    "name": "Burial sets",
     "alt": false,
-    "xph": 45000,
-    "text": "At level 40, players may choose to mine adamantite rocks or luminite rocks. Both ores give around 45,000 experience an hour."
+    "xph": 0,
+    "text": "At this point the eastern half of the Artisans' Workshop opens up, where burial armour can be made. Making burial items improves the experience per bar by 50% at the cost of destroying the item. 33% (depending on the number of solemn smith upgrades bought)."
+   }
+  ]
+ },
+ "Mining": {
+  "page": "Ironman Mode/Guide/Mining",
+  "iron": true,
+  "methods": [
+   {
+    "from": 1,
+    "to": 10,
+    "name": "Copper and tin",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine copper rock and tin rock from Burthorpe mine, dumping ore at the furnace outside."
+   },
+   {
+    "from": 10,
+    "to": 20,
+    "name": "Iron",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine iron rock at the Lumbridge south-west mine."
+   },
+   {
+    "from": 20,
+    "to": 30,
+    "name": "Coal",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine coal rock at the Lumbridge south-west mine. Switch to iron ore occasionally if you haven't achieved 30 Smithing."
+   },
+   {
+    "from": 30,
+    "to": 50,
+    "name": "Mithril",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine mithril rock at the Varrock south-east mine, dumping ore at Varrock east bank. Switch to coal occasionally if you haven't achieved 40 Smithing."
    },
    {
     "from": 50,
-    "to": 60,
+    "to": 70,
     "name": "Runite",
     "alt": false,
-    "xph": 60000,
-    "text": "Runite rocks can be mined with at least level 50 Mining. The rocks can be mined in the Fight Arena south-east mine and south and north Crandor mining sites. It can also be mined in the Mining Guild but only with level 60 mining."
+    "xph": 0,
+    "text": "Mine runite rock at the Fight Arena south-east mine, dumping ore at Yanille bank. Switch back to luminite rock occasionally if you haven't achieved 60 Smithing."
+   },
+   {
+    "from": 70,
+    "to": 75,
+    "name": "Runite",
+    "alt": false,
+    "xph": 0,
+    "text": "Optionally, keep mining and smithing runite until 75 to unlock crits on necrite and phasmatite"
+   },
+   {
+    "from": 70,
+    "to": 81,
+    "name": "Phasmatite and necrite",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine phasmatite rock in the Dwarven Mine resource dungeon (requires 15 dungeoneering and the hard Daemonheim achievements) and use the nearby deposit box or at the Port Phasmatys south mine using War's portal to Araxxor (or Ectophial with 92 Agility)."
+   },
+   {
+    "from": 81,
+    "to": 90,
+    "name": "Banite",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine banite rock at Wilderness (level 54) Pirates' Hideout mine in the Wilderness. It's possible to deposit ore at a forge or anvil right next to the rocks. Alternately, mine at the Arctic (azure) habitat mine, banking with a teleport of choice."
+   },
+   {
+    "from": 90,
+    "to": 100,
+    "name": "Light and dark animica",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine light and dark animica rock at Prifddinas during the Voice of Seren is active in Trahaearn district. Levels 97-100 - Mine alaea crablets found in Uncharted Isles if you have already achieved 100 Smithing."
+   },
+   {
+    "from": 100,
+    "to": 110,
+    "name": "Primal rocks",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 1,
+    "to": 99,
+    "name": "Shooting Star",
+    "alt": true,
+    "xph": 0,
+    "text": "Level 99 can be achieved from the Shooting Star D&D while utilising urns to speed up the process. Rewards are no longer capped by day."
    },
    {
     "from": 60,
     "to": 70,
-    "name": "Orichalcite/Drakolith",
-    "alt": false,
-    "xph": 70000,
-    "text": "At level 60, players may mine either orichalcite rocks or drakolith rocks. Orichalcite ore rocks may only be found in the Mining Guild, Wilderness (level 9) south-west mine and Anachronia canyon mine."
+    "name": "Everything Is Oresome",
+    "alt": true,
+    "xph": 0,
+    "text": "Orichalkum bars yield very poor smithing experience relative to their durability. Mine 16 for a +3 pickaxe, 2 for a hatchet, 2 for the ore box, and another 30 for the Everything Is Oresome achievement."
    },
    {
-    "from": 70,
-    "to": 80,
-    "name": "Phasmatite/Necrite",
-    "alt": false,
-    "xph": 90000,
-    "text": "At level 70, players can mine either phasmatite rocks or necrite rocks for around 90,000 experience an hour."
-   },
-   {
-    "from": 80,
-    "to": 89,
-    "name": "Banite",
-    "alt": false,
-    "xph": 105000,
-    "text": "From level 80, players can mine banite rocks for around 105,000 experience an hour."
-   },
-   {
-    "from": 89,
-    "to": 97,
-    "name": "Corrupted ore",
-    "alt": false,
-    "xph": 270000,
-    "text": "Starting at level 89, players who have completed Plague's End can mine corrupted ore for around 150,000 experience an hour. Corrupted ore is mined from Seren stones in the Trahaearn Clan's district of Prifddinas. 2 experience multiplier. 84, respectively."
-   },
-   {
-    "from": 90,
-    "to": 97,
-    "name": "Light/Dark animica",
-    "alt": false,
-    "xph": 160000,
-    "text": "From level 90-97, players can mine either light or dark animica rocks for around 100,000 experience per hour. This jumps to around 160,000 experience per hour with level 99 Mining."
+    "from": 75,
+    "to": 120,
+    "name": "Seren stones",
+    "alt": true,
+    "xph": 0,
+    "text": "Mine Seren stones in the Trahaearn district of Prifddinas (extremely AFK)."
    },
    {
     "from": 97,
-    "to": 99,
-    "name": "Alaea crablets",
-    "alt": false,
-    "xph": 0,
-    "text": "At level 97 Mining, players can begin mining alaea crablets. Alaea crablets are a rare Mining resource that can be found randomly on Uncharted Isles."
-   },
-   {
-    "from": 100,
     "to": 120,
-    "name": "Primal rocks",
-    "alt": false,
-    "xph": 250000,
-    "text": "At level 100, players can begin mining for primal ores found all around Daemonheim."
+    "name": "Alaea crablets",
+    "alt": true,
+    "xph": 0,
+    "text": ""
    }
   ]
  },
  "Herblore": {
-  "page": "Herblore training",
+  "page": "Ironman Mode/Guide/Herblore",
+  "iron": true,
   "methods": [
    {
     "alt": false,
     "xph": 0,
-    "text": "Make the highest-level potion you have the herbs and secondaries for. Combination potions and overloads later give the most XP per herb.",
+    "text": "Make the highest-level potion you have your own herbs and secondaries for. Grow herbs in every patch you have, and use combination potions and overloads later for the most XP per herb.",
     "any": true,
     "from": 1,
     "to": 120,
@@ -929,117 +794,96 @@
    {
     "alt": true,
     "xph": 0,
-    "text": "A Herblore minigame in Anachronia that needs no ingredients: you gather herbs during the game.",
+    "text": "A Herblore minigame on Anachronia that needs no ingredients: you gather everything during the game.",
     "any": true,
     "from": 1,
     "to": 120,
     "name": "Herby Werby"
+   },
+   {
+    "alt": true,
+    "xph": 0,
+    "text": "Turn the primal fruit from the Anachronia Dinosaur Farm and Big Game Hunter into primal extracts and pulp.",
+    "any": true,
+    "from": 1,
+    "to": 120,
+    "name": "Primal pulp"
    }
   ]
  },
  "Agility": {
-  "page": "Agility training",
+  "page": "Ironman Mode/Guide/Agility",
+  "iron": true,
   "methods": [
    {
     "from": 1,
-    "to": 25,
-    "name": "Gnome Stronghold Agility Course",
+    "to": 35,
+    "name": "Quests",
     "alt": false,
     "xph": 0,
-    "text": "Start training at the basic Gnome Stronghold Agility Course. You will not take damage on the basic course as it is not possible to fail any of the obstacles. 6 seconds including the time taken to run back to the first obstacle."
-   },
-   {
-    "from": 25,
-    "to": 30,
-    "name": "Werewolf Skullball",
-    "alt": false,
-    "xph": 28800,
-    "text": "At level 25 move to playing Werewolf Skullball. You will need to have completed Creature of Fenkenstrain so that you can use the ring of charos to bypass the werewolf to enter the course."
+    "text": "The Tourist Trap 9,300xp (2 × 4650) (10 Fletching and 20 Smithing)"
    },
    {
     "from": 30,
-    "to": 35,
-    "name": "Penguin Agility Course",
-    "alt": false,
-    "xph": 40500,
-    "text": "With at least level 30 Agility, players can begin training at the Penguin Agility Course. Partial completion of the Cold War quest, up until the point where the player learns how to make a clockwork suit, is required for this method of training."
-   },
-   {
-    "from": 35,
-    "to": 48,
-    "name": "Barbarian Outpost Agility Course",
-    "alt": false,
-    "xph": 42000,
-    "text": "At level 35 Agility switch to the basic Barbarian Outpost Agility Course. You must complete the Bar Crawl miniquest to access the course. Some obstacles on this course can be failed, so you may want to bring some food or another method to restore lifepoints."
-   },
-   {
-    "from": 48,
     "to": 52,
-    "name": "Ape Atoll Agility Course",
+    "name": "Intermediate courses",
     "alt": false,
-    "xph": 49200,
-    "text": "At level 48 Agility players can use the Ape Atoll Agility Course if they have partially completed Monkey Madness. A medium or small ninja monkey greegree must be worn while training at the course. Completing the course gives around 49,200 experience an hour."
+    "xph": 28000,
+    "text": "Anachronia (North Agility section) – 28k xp/h"
    },
    {
     "from": 52,
-    "to": 60,
+    "to": 65,
     "name": "Wilderness Agility Course",
     "alt": false,
-    "xph": 0,
-    "text": "At level 52 Agility, players should start training at the Wilderness Agility Course. Failure is common at these levels, so it is recommended to bring food, or another method to regain life points."
-   },
-   {
-    "from": 60,
-    "to": 65,
-    "name": "Bandos's Throne Room Agility Course",
-    "alt": false,
-    "xph": 60000,
-    "text": "After completing The Chosen Commander quest, you can complete the Bandos's Throne Room Agility Course. The course requires level 60 in Ranged and Strength, as well as Agility, and an enhanced grappling hook or mithril grapple."
+    "xph": 40000,
+    "text": ""
    },
    {
     "from": 65,
-    "to": 70,
-    "name": "Het's Oasis Agility Course",
+    "to": 77,
+    "name": "Het's Oasis",
     "alt": false,
-    "xph": 0,
-    "text": "At level 65 switch to the Het's Oasis Agility Course. Training on this course gives around 70,114 Agility experience an hour. Players can fail obstacles on the course."
+    "xph": 70000,
+    "text": ""
    },
    {
-    "from": 70,
-    "to": 77,
-    "name": "Advanced Anachronia Agility Course",
+    "from": 65,
+    "to": 75,
+    "name": "Empty Throne Room",
     "alt": false,
-    "xph": 78000,
-    "text": "At level 70 complete the advanced section of the Anachronia Agility Course. Completing the north-east section (C) is recommended as it the shortest of two advanced sections and has no risk of being stunned by dinosaurs."
+    "xph": 67000,
+    "text": "Manual Auto-cycle in The Empty Throne Room – 24.8k xp/h full AFK"
    },
    {
     "from": 77,
-    "to": 80,
-    "name": "Hefin Agility Course",
+    "to": 99,
+    "name": "Prifddinas activities",
     "alt": false,
-    "xph": 102857,
-    "text": "At level 77 Agility, players can train at the Hefin Agility Course. Completion of the Plague's End quest is required to access it as it is located within Prifddinas."
+    "xph": 109000,
+    "text": "Hefin Agility Course – 58k–109k xp/hr depending on familiarity"
    },
    {
     "from": 80,
-    "to": 85,
-    "name": "Spirit moths",
+    "to": 120,
+    "name": "Anachronia full course",
     "alt": false,
-    "xph": 0,
-    "text": "Spirit moths in Havenhythe can be caught barehanded with level 80 Agility and 85 Hunter. While catching the moths barehanded 355 Agility experience is gained for each moth caught successfully, but their usual charm drops are greatly reduced."
+    "xph": 150000,
+    "text": "Starting at 80, you can use a daily God banner boost or 1-2 bites of Summer pie to cross the level 85 section."
    },
    {
-    "from": 85,
-    "to": 99,
-    "name": "Island-wide Anachronia Agility Course",
-    "alt": false,
-    "xph": 210000,
-    "text": "At level 85 the complete Anachronia Agility Course can be trained at for around 210,000 experience an hour. Each obstacle on the Agility course provides 22 experience. Finishing each of the course's seven sections gives additional experience."
+    "from": 30,
+    "to": 52,
+    "name": "Clockwork suits",
+    "alt": true,
+    "xph": 0,
+    "text": "Requires completion of Cold War and 30 Agility, 34 Construction, 30 Crafting, 10 Hunter, 15 Thieving"
    }
   ]
  },
  "Thieving": {
   "page": "Thieving training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -1109,6 +953,7 @@
  },
  "Slayer": {
   "page": "Slayer training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -1154,6 +999,7 @@
  },
  "Farming": {
   "page": "Farming training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -1165,19 +1011,11 @@
    },
    {
     "from": 7,
-    "to": 30,
+    "to": 86,
     "name": "Seedicide",
     "alt": false,
     "xph": 250000,
     "text": "Seedicide is an item which automatically destroys selected seeds dropped by monsters, in exchange for double the experience the player would gain from planting the seeds in a Farming patch."
-   },
-   {
-    "from": 30,
-    "to": 86,
-    "name": "Het's Oasis",
-    "alt": false,
-    "xph": 15000,
-    "text": "Het's Oasis is the easiest levelling method requiring no special items or unlocks and is more profitable yielding several Golden roses per hour from:"
    },
    {
     "from": 86,
@@ -1214,7 +1052,8 @@
   ]
  },
  "Runecrafting": {
-  "page": "Pay-to-play Runecrafting training",
+  "page": "Ironman Mode/Guide/Runecrafting",
+  "iron": true,
   "methods": [
    {
     "from": 1,
@@ -1234,16 +1073,33 @@
    },
    {
     "from": 66,
-    "to": 99,
+    "to": 90,
     "name": "High-level Runespan",
     "alt": false,
-    "xph": 150000,
+    "xph": 93000,
     "text": "Players with level 66 Runecrafting can access the upper level of Runespan. With 1,000 Runespan points it is possible to purchase a one time upgrade to change the mid-level Runespan portal into a portal to high level Runespan by speaking to Wizard Rinsit."
+   },
+   {
+    "from": 90,
+    "to": 99,
+    "name": "Soul rune",
+    "alt": false,
+    "xph": 0,
+    "text": "Crafting Soul runes ('Phite Club required) provides fast experience, while only requiring around 30,000 pure essence. An easy way to gather pure essence is from the Rune chest after the completion of the quest Rune Memories."
+   },
+   {
+    "from": 77,
+    "to": 90,
+    "name": "blood rune",
+    "alt": true,
+    "xph": 0,
+    "text": "Crafting blood runes through the Abyss requires large amounts of pure essence and is more intense than using the Runespan, but provides quick experience."
    }
   ]
  },
  "Hunter": {
   "page": "Hunter training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -1392,42 +1248,172 @@
   ]
  },
  "Construction": {
-  "page": "Construction training",
+  "page": "Ironman Mode/Guide/Construction",
+  "iron": true,
   "methods": [
    {
     "from": 1,
-    "to": 41,
-    "name": "New Foundations",
+    "to": 70,
+    "name": "Fort Forinthry",
     "alt": false,
     "xph": 0,
-    "text": "Completing New Foundations gives a total of 42,624 Construction xp, enough to get a new player to level 41. It also unlocks training at Fort Forinthry, which is the fastest Construction experience per hour at most levels."
+    "text": "Training at Fort Forinthry means turning your logs into frames at the Fort's Workshop, then using them to build and upgrade the Fort's buildings."
    },
    {
-    "from": 41,
+    "from": 70,
     "to": 120,
-    "name": "Guardhouse",
+    "name": "Construction Contracts",
+    "alt": false,
+    "xph": 438000,
+    "text": "Construction Contracts are the best method from level 70 to 120 for ironmen. They give the most experience per plank, the planks need no further processing, and the activity needs relatively little attention."
+   },
+   {
+    "from": 70,
+    "to": 100,
+    "name": "Mahogany Construction Contracts",
     "alt": false,
     "xph": 0,
-    "text": ""
+    "text": "A mahogany contract gives about 24,000 experience before boosts and uses about 28 planks. Each contract also gives five contract credits, the maximum, to spend in the Estate Agents Shop."
+   },
+   {
+    "from": 100,
+    "to": 120,
+    "name": "Eternal Construction Contracts",
+    "alt": false,
+    "xph": 0,
+    "text": "An eternal magic contract gives about 54,000 experience before boosts and uses about 28 planks."
    }
   ]
  },
  "Summoning": {
-  "page": "Summoning training",
+  "page": "Ironman Mode/Guide/Summoning",
+  "iron": true,
   "methods": [
    {
+    "from": 1,
+    "to": 4,
+    "name": "Wolf Whistle",
     "alt": false,
     "xph": 0,
-    "text": "Infuse the highest-level pouch you have charms and secondaries for. As an ironman your charms come from Slayer and bossing, so save them up.",
-    "any": true,
-    "from": 1,
-    "to": 120,
-    "name": "Best pouch you have charms for"
+    "text": "Completion of Wolf Whistle, while no longer required to unlock the skill, gains experience to level 4 (276 xp), as well as 275 gold charms."
+   },
+   {
+    "from": 4,
+    "to": 16,
+    "name": "Dreadfowl",
+    "alt": false,
+    "xph": 0,
+    "text": "Dreadfowl can be interacted with to obtain a visible +1 boost to their Farming skill."
+   },
+   {
+    "from": 16,
+    "to": 33,
+    "name": "Granite crabs",
+    "alt": false,
+    "xph": 0,
+    "text": "Granite crabs can be summoned for their invisible +1 Fishing boost."
+   },
+   {
+    "from": 33,
+    "to": 41,
+    "name": "Beavers or honey badgers",
+    "alt": false,
+    "xph": 0,
+    "text": "Obtain by chopping willow logs from willow trees, requiring level 20 Woodcutting. Draynor Village has multiple willow trees close to a bank."
+   },
+   {
+    "from": 41,
+    "to": 46,
+    "name": "Macaws, beavers, or honey badgers",
+    "alt": false,
+    "xph": 0,
+    "text": "If you already have a stock of grimy guams or clean guams, with no intention of making them into attack potions () or ranging potions (), then you can get some use out of them through this."
+   },
+   {
+    "from": 46,
+    "to": 49,
+    "name": "Pyrelords",
+    "alt": false,
+    "xph": 0,
+    "text": "Ignatius's Hot Deals, south of Seers' Village, has a stock of 60,000 tinderboxes. The nearest bank is just south-west at the Temple of Ikov archaeological site."
+   },
+   {
+    "from": 49,
+    "to": 52,
+    "name": "Bloated leeches",
+    "alt": false,
+    "xph": 0,
+    "text": "Rufus's Meat Emporium in Canifis has a stock 100 raw beef. There is a stock of 6 raw beef packs (300 raw beef) are available from Chargurr in Oo'glog after completion of As a First Resort. Meat trader also sells packs after Visions of Havenhythe."
+   },
+   {
+    "from": 52,
+    "to": 55,
+    "name": "Spirit terrorbirds",
+    "alt": false,
+    "xph": 0,
+    "text": "There is a stock of 6 raw bird meat packs (300 raw bird meat) available from Chargurr in Oo'glog after completion of As a First Resort."
+   },
+   {
+    "from": 55,
+    "to": 74,
+    "name": "Spirit jellies",
+    "alt": false,
+    "xph": 0,
+    "text": "Blue charms are more valuable in later summoning levels. It's worth using the alternate green charm path instead at 56, then crimson charms at 70."
+   },
+   {
+    "from": 56,
+    "to": 70,
+    "name": "Ibis",
+    "alt": false,
+    "xph": 0,
+    "text": "More expensive, but charms more accessible earlier on. These are also useful to help train fishing as they increase fishing level and catch rate."
+   },
+   {
+    "from": 74,
+    "to": 86,
+    "name": "Granite lobsters",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine granite at the Desert Quarry. Keep large pieces to break down at a bank."
+   },
+   {
+    "from": 86,
+    "to": 88,
+    "name": "Rune minotaurs",
+    "alt": false,
+    "xph": 0,
+    "text": "Mine runite rock and luminite rock to smelt rune bars."
+   },
+   {
+    "from": 88,
+    "to": 89,
+    "name": "Unicorn stallions",
+    "alt": false,
+    "xph": 0,
+    "text": "Defeat Commander Zilyana or kill unicows under the Tower of Life to obtain unicorn horns."
+   },
+   {
+    "from": 89,
+    "to": 96,
+    "name": "Geyser titans",
+    "alt": false,
+    "xph": 0,
+    "text": "The amount of experience required is 4,842,282."
+   },
+   {
+    "from": 96,
+    "to": 99,
+    "name": "Pack yaks",
+    "alt": false,
+    "xph": 0,
+    "text": "The amount of experience required is 3,349,854."
    }
   ]
  },
  "Dungeoneering": {
-  "page": "Pay-to-play Dungeoneering training",
+  "page": null,
+  "iron": true,
   "methods": [
    {
     "alt": false,
@@ -1441,7 +1427,7 @@
    {
     "alt": true,
     "xph": 0,
-    "text": "Twice a day, a group of five, for DG lamps.",
+    "text": "Twice a day, a group of five, for Dungeoneering lamps.",
     "any": true,
     "from": 1,
     "to": 120,
@@ -1459,101 +1445,63 @@
   ]
  },
  "Divination": {
-  "page": "Divination training",
+  "page": "Ironman Mode/Guide/Divination",
+  "iron": true,
   "methods": [
    {
     "from": 1,
-    "to": 10,
-    "name": "pale wisp",
-    "alt": false,
-    "xph": 5000,
-    "text": "At level 1 Divination, players may harvest from pale wisps, which are located south-east of Draynor Village."
-   },
-   {
-    "from": 10,
-    "to": 20,
-    "name": "flickering wisp",
-    "alt": false,
-    "xph": 10000,
-    "text": "At level 10, players can move on to training at the flickering wisp colony, which is found east of the Falador lodestone."
-   },
-   {
-    "from": 20,
-    "to": 30,
-    "name": "bright wisp",
-    "alt": false,
-    "xph": 14000,
-    "text": "With at least level 20 Divination players can move to the bright wisp colony, which is found east of Varrock and the Varrock lodestone, south-west of the Varrock Dig Site, and north-west of the Archaeology Guild."
-   },
-   {
-    "from": 30,
-    "to": 40,
-    "name": "Seers' Village",
-    "alt": false,
-    "xph": 19000,
-    "text": "From level 30 players can train south of Seers' Village, just east of the Sorcerer's Tower, at the glowing wisp colony to gain approximately 19,000 experience an hour, if using additional purchased energy, or 17,500 experience an hour if not using additional energy."
-   },
-   {
-    "from": 40,
-    "to": 50,
-    "name": "sparkling wisp",
-    "alt": false,
-    "xph": 28000,
-    "text": "Players with level 40-50 Divination can train at the sparkling wisp colony to gain around 23,000 experience an hour without purchasing additional energy, or 28,000 experience an hour if using additional energy."
-   },
-   {
-    "from": 50,
-    "to": 60,
-    "name": "gleaming wisp",
-    "alt": false,
-    "xph": 33000,
-    "text": "From levels 50-60 Divination players should train at the gleaming wisp colony in the centre of Karamja jungle, north-east of the nature altar and Shilo Village."
-   },
-   {
-    "from": 60,
-    "to": 65,
-    "name": "vibrant wisp",
-    "alt": false,
-    "xph": 35000,
-    "text": "At level 60 Divination players should start training at the vibrant wisp colony, just north-west of South Feldip Hills (accessible using a spirit tree right next to the colony, a ring of duelling to the Warforge Dig Site, or running west from the Oo'glog lodestone)."
-   },
-   {
-    "from": 65,
-    "to": 70,
-    "name": "The Empty Throne Room",
-    "alt": false,
-    "xph": 0,
-    "text": "At level 65, players should start training at The Empty Throne Room, just southeast of the Varrock Dig Site. The player can generally expect experience rates of 65,000 per hour for transmuting empowered Senntisten crystals."
-   },
-   {
-    "from": 70,
-    "to": 77,
-    "name": "Hall of Memories",
-    "alt": false,
-    "xph": 0,
-    "text": "At level 70 Divination, players can access the Hall of Memories located beneath the Memorial to Guthix."
-   },
-   {
-    "from": 77,
     "to": 99,
-    "name": "Colossi Divination",
-    "alt": false,
-    "xph": 800000,
-    "text": "At Level 77 Divination and with partial completion of Heralds of Crimson, players gain access to the Colossi Divination activity on Havenhythe."
-   }
-  ]
- },
- "Invention": {
-  "page": "Invention training",
-  "methods": [
-   {
-    "from": 1,
-    "to": 27,
-    "name": "Early level training",
+    "name": "Memorial to Guthix",
     "alt": false,
     "xph": 0,
     "text": ""
    },
+   {
+    "from": 35,
+    "to": 99,
+    "name": "Guthixian Cache",
+    "alt": false,
+    "xph": 0,
+    "text": ""
+   },
+   {
+    "from": 60,
+    "to": 99,
+    "name": "vibrant energy",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 60, players are able to acquire vibrant energy from wisps to the west of Og'glog."
+   },
+   {
+    "from": 95,
+    "to": 99,
+    "name": "incandescent energy",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 95+, players can gather incandescent energy very efficiently while using the available boosts/unlocks. It's possible to achieve an yield of over 30,000 incandescent energy per hour with most boosts."
+   },
+   {
+    "from": 10,
+    "to": 85,
+    "name": "Daemonheim Divination",
+    "alt": true,
+    "xph": 0,
+    "text": "At level 10, you unlock the ability to turn in the Elder Sword engram and unlock the Time-Worn Memories boon at the Memorial to Guthix. This quadruples all Divination experience from converting memories in Daemonheim."
+   },
+   {
+    "from": 70,
+    "to": 99,
+    "name": "Hall of Memories",
+    "alt": true,
+    "xph": 0,
+    "text": "Starting at level 70, players may gain experience by training at the Hall of Memories below the Memorial to Guthix. This rewards greater experience than training with usual wisps, but is significantly more click-intensive."
+   }
+  ]
+ },
+ "Invention": {
+  "page": "Ironman Mode/Guide/Invention",
+  "iron": true,
+  "methods": [
    {
     "from": 1,
     "to": 4,
@@ -1565,31 +1513,72 @@
    {
     "from": 4,
     "to": 27,
-    "name": "Obtaining materials",
+    "name": "Tears of Guthix",
     "alt": false,
     "xph": 0,
-    "text": "Once you reach level 4, you should immediately research the maximum equipment level 5 blueprint. After this, 186,000 experience is needed for level 27."
+    "text": "A fast method to power through the early levels is to take part in Tears of Guthix immediately after reaching level 5 the tutorial, allowing you to skip levelling 2 weapons and wasting 2 augmentors."
+   },
+   {
+    "from": 22,
+    "to": 27,
+    "name": "Skillvention",
+    "alt": false,
+    "xph": 0,
+    "text": "You can start levelling fishing rod-o-matic, pyro-matic, or hammer-tron while fishing, firemaking, or smithing. The components required for the rod are generally easier to acquire than the other ones. Skilling tools generally count as t70 equipment."
    },
    {
     "from": 27,
-    "to": 120,
-    "name": "Levelling items",
+    "to": 60,
+    "name": "Item level 10",
     "alt": false,
     "xph": 0,
-    "text": "At level 27, you should immediately use Discovery for two very important blueprints. First, you can discover the ability to train augmented equipment to level 10."
+    "text": "You can now level items further for more xp, which is efficient considering XP/components ratios, as well as higher level items granting more components, returning your perks, allowing them to be recycled in future training."
    },
    {
-    "from": 86,
+    "from": 60,
     "to": 120,
-    "name": "Creating gizmos",
-    "alt": true,
+    "name": "Siphon item level 12",
+    "alt": false,
     "xph": 0,
-    "text": "Creating gizmos yields the fastest Invention experience by far, but it is also extremely expensive. As such, it can only be recommended to players who seek the absolute fastest training method and do not care about cost."
+    "text": "Equipment siphons are generally more efficient to obtain than augmentors (along with not losing the augmented item) in terms of resources, but less efficient in time, as it takes about twice as long to get the same amount of xp siphoning a level 12 item, than disassembling a level 10 item."
+   },
+   {
+    "from": 60,
+    "to": 120,
+    "name": "Siphon item level 9",
+    "alt": false,
+    "xph": 0,
+    "text": "Siphoning at level 9 is most efficient for xp/h, but less efficient for xp/components."
+   },
+   {
+    "from": 22,
+    "to": 27,
+    "name": "Disassembling augmented tools",
+    "alt": false,
+    "xph": 0,
+    "text": "Various tools can be mass-produced for disassembly at :"
+   },
+   {
+    "from": 27,
+    "to": 44,
+    "name": "Weapons",
+    "alt": false,
+    "xph": 0,
+    "text": "Chances are at level 27 and include chance for better perks (for example, the chance for Precise 2 includes the chance for Precise 3 or Precise 2 Eruptive 1)."
+   },
+   {
+    "from": 45,
+    "to": 84,
+    "name": "Weapons",
+    "alt": false,
+    "xph": 0,
+    "text": "Chances are at level 45 and include chance for better perks (for example, the chance for Precise 2 includes the chance for Precise 3 or Precise 2 Eruptive 1)."
    }
   ]
  },
  "Archaeology": {
   "page": "Archaeology training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
@@ -2187,6 +2176,7 @@
  },
  "Necromancy": {
   "page": "Necromancy training",
+  "iron": false,
   "methods": [
    {
     "from": 1,
