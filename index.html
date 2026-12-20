@@ -69,6 +69,7 @@ header h1{font-size:clamp(34px,6vw,52px)}
 </style>
 <div id="toast" role="status" aria-live="polite"></div>
 <nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tTeam" aria-pressed="false">Team</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Rev bars</button><button id="tBoss" aria-pressed="false">Bosses</button><button id="tDia" aria-pressed="false">Diaries</button></div><label>View as <select id="who2" aria-label="Player"></select></label></div></nav>
+<div id="teamBar" class="tbar" aria-label="Team"></div>
 <div id="pQuests">
 <header>
  <div class="wrap">
@@ -346,6 +347,24 @@ img.gi.ld{animation:none}
 .ttx{margin:0 0 6px;color:var(--mute)}
 .tsteps{margin:4px 0 6px;padding-left:18px}
 .txp{color:var(--mute);white-space:nowrap}
+.viz,:root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b)}
+.tbar{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;border-bottom:1px solid var(--line);background:var(--bg);scrollbar-width:none}
+.tb{flex:none;display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:5px 10px;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.tb i{width:10px;height:10px;border-radius:50%;display:block;grid-row:span 3}
+.tb b{font-size:15px}.tb span{color:var(--mute);font-size:13px;grid-column:2}
+.tb.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (min-width:1600px){.tbar{position:fixed;left:14px;top:96px;width:200px;flex-direction:column;border:0;padding:0;background:none;overflow:visible;z-index:4}.tb{width:100%}}
+.xpsec{margin:6px 0 22px}.xpsec h2{font-size:22px;margin:0 0 8px}
+.xbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:10px 8px 4px}
+.xsvg{width:100%;height:auto;display:block;touch-action:pan-y}
+.xleg{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 4px;font-size:14.5px}.xleg i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.xg{stroke:var(--line);stroke-width:1}.xt{fill:var(--mute);font-size:13.5px}.xl{fill:var(--ink);font-size:15px;font-weight:700}.xc{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.xtip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--ink);border-radius:2px;padding:6px 9px;font-size:14px;min-width:150px;z-index:3}
+.xtip div{display:flex;align-items:center;gap:6px}.xtip span{margin-left:auto;font-weight:700}.xtip i,.xtab i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.xdet{margin-top:8px}.xdet summary{cursor:pointer;font-weight:700}
+.xtw{overflow-x:auto}.xtab{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:6px;background:var(--card)}
+.xtab th,.xtab td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;white-space:nowrap}.xtab th:first-child,.xtab td:first-child{text-align:left}
+.xtab .xtot td{font-weight:700}
 .pick{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 16px;margin-bottom:18px}
 .pick h3{font-size:20px;margin-bottom:6px}
 .pick ul{margin:0;padding-left:20px}
@@ -357,6 +376,13 @@ img.gi.ld{animation:none}
  <p class="lead2" id="siteTeamNote">To add or remove a teammate, edit <a href="https://github.com/Irianveensma/RS3-Planner/edit/main/team.json" target="_blank" rel="noopener">team.json on GitHub</a>. Their data arrives with the next hourly sync.</p>
  <form class="addp" id="addForm"><input id="addName" placeholder="Add RS3 name" aria-label="RS3 name" autocomplete="off"><button class="btn" type="submit">Add</button></form>
  <p class="lead2" id="teamNote"></p>
+ <section class="xpsec"><h2>XP gained</h2>
+  <div class="gbar"><div class="seg" id="xpSeg" role="group" aria-label="Period"><button data-xr="24h">24 hours</button><button data-xr="7d">7 days</button><button data-xr="30d">30 days</button><button data-xr="1y">1 year</button></div>
+  <select id="xpSk" aria-label="Skill"><option value="">All skills</option></select></div>
+  <div id="xpBox" class="xbox"></div>
+  <details class="xdet"><summary>Per skill, per player</summary><div id="xpTable" class="xtw"></div></details>
+  <p class="sub">From the hiscores, saved by every hourly sync when someone gained XP. "Active" means XP changed in that sync.</p>
+ </section>
  <div class="pgrid" id="teamGrid"><div class="sk"></div><div class="sk"></div></div>
 </div></section></div>
 <div id="pBoss" hidden><section class="pane"><div class="wrap">
@@ -651,13 +677,14 @@ function trainOrder(){const need={};
  Q.filter(x=>isOpen(x.n)).forEach(x=>{for(const [k,v] of x.s){if(lvl(k)<v&&k!=="quest points"){const n=need[k]||(need[k]={v:0,q:[]});n.a=n.a||[];n.a.push([v,x])}}});
  Object.values(need).forEach(n=>{n.v=Math.min(...n.a.map(a=>a[0]));n.q=[...new Set(n.a.filter(a=>a[0]===n.v).map(a=>a[1]))];n.max=Math.max(...n.a.map(a=>a[0]));n.more=n.a.filter(a=>a[0]>n.v).length});
  return Object.keys(need).map(k=>{const l=lvl(k),n=need[k],xp=gapXP(l,n.v);const val=n.q.reduce((a,x)=>a+x.t,0)+n.q.reduce((a,x)=>a+x.lead.reduce((b,y)=>b+y.t,0),0)*0.3;return {k,l,v:n.v,xp,q:n.q,sc:val/(xp/1e6+0.3)}}).sort((a,b)=>b.sc-a.sc)}
-function options(){const sel=$("who2");const keys=["me",...TEAM.map(t=>t.id)];sel.innerHTML=keys.map(k=>`<option value="${esc(k)}"${k===cur?" selected":""}>${esc(k==="me"?(PL.me?PL.me.player:"Me"):(TEAM.find(t=>t.id===k)||{}).name||k)}${k!=="me"&&!PL[k]?" (no data yet)":""}</option>`).join("")}
+function options(){try{renderTeamBar()}catch(e){}const sel=$("who2");const keys=["me",...TEAM.map(t=>t.id)];sel.innerHTML=keys.map(k=>`<option value="${esc(k)}"${k===cur?" selected":""}>${esc(k==="me"?(PL.me?PL.me.player:"Me"):(TEAM.find(t=>t.id===k)||{}).name||k)}${k!=="me"&&!PL[k]?" (no data yet)":""}</option>`).join("")}
 function setPlayer(k){if(k!=="me"&&!PL[k]){alertBox(`No data for this player yet. It arrives with the next sync.`);options();return}cur=k;ST=PL[k];loadOwn();loadUnl();try{localStorage.setItem("rs3p",k)}catch(e){}build();if(tab==="gear")renderGear();if(tab==="dia"&&DI)renderDia();options()}
 let toastT=null;
 function alertBox(t){$("teamNote").textContent=t;const el=$("toast");el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=""},7000)}
 function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"],["rev","pRev","tRev"],["boss","pBoss","tBoss"],["dia","pDia","tDia"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();if(t==="rev")renderRev();if(t==="boss")renderBoss();if(t==="dia")renderDia();try{document.querySelector(".tabs .seg [aria-pressed=true]").scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
 function summary(st){if(!st.open)return null;const keep=ST;ST=st;derive();const live=Q.filter(x=>isOpen(x.n));const top=live.filter(x=>x.ready&&x.m<=60).sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,4).map(x=>({n:x.n,m:x.m,t:x.t}));const tr=trainOrder().slice(0,2).map(o=>({k:o.k,l:o.l,v:o.v,xp:o.xp,q:o.q[0]&&o.q[0].n}));const out={open:live.length,ready:live.filter(x=>x.ready).length,top,tr,total:st.levels.reduce((a,b)=>a+Math.min(b,99),0)};ST=keep;derive();return out}
 function renderTeam(){
+ renderXP();
  const keys=["me",...TEAM.map(t=>t.id)];
  $("teamGrid").innerHTML=keys.map(k=>{const st=PL[k];const nm=k==="me"?(st?st.player:"Me"):(TEAM.find(t=>t.id===k)||{}).name||k;
   if(!st)return `<div class="pc"><h2>${esc(nm)}</h2><p class="sub">No data yet. The next sync fetches this player from Runepixels. If RuneMetrics is set to private, the planner only sees levels and no quests.</p>${k!=="me"?`<div class="acts"><button class="btn ghost" data-del="${esc(k)}">Remove</button></div>`:""}</div>`;
@@ -877,7 +904,57 @@ function renderDia(){
  $("diaBody").innerHTML=Object.keys(byA).length?`<div class="dcards">${Object.entries(byA).map(([a,rs])=>`<article class="dc"><h2>${esc(a)}</h2>${rs.map(({d,c,done})=>`<div class="dt"><div class="dth"><input type="checkbox" data-dd="${d.slug}" ${done?"checked":""} aria-label="${esc(d.tier+" "+a)} done"><b>${esc(d.tier)}</b><span class="dst ${done?"done":c.miss?"no":"ok"}">${done?"Done":c.miss?`Needs ${c.miss} thing${c.miss>1?"s":""}`:"Can do"+(c.unk?" (quests not visible)":"")}</span>${dots(d)}</div>
   <details><summary>${c.out.length||d.iron.length?"Requirements":"No requirements"}${d.reward&&!/achievements/i.test(d.reward)?", reward "+esc(d.reward):""}</summary><ul>${c.out.map(x=>`<li class="${x.s}">${esc(x.t)}</li>`).join("")}${d.iron.map(x=>`<li class="n">Ironman: ${esc(x)}</li>`).join("")}</ul><p class="gw" style="margin:4px 0 0"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(d.page.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></details></div>`).join("")}</article>`).join("")}</div>`:'<p class="empty">Nothing matches these filters.</p>';
 }
+// XP history (data/history.json, written by the hourly sync): graphs on the Team tab and the team column
+let HI=null,hiLoad=null,xpRange=(()=>{try{return localStorage.getItem("rs3xr")||"7d"}catch(e){return "7d"}})(),xpSkill="";
+const XCOL=["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)"];
+const RANGES={"24h":86400,"7d":7*86400,"30d":30*86400,"1y":365*86400};
+function loadHist(){if(hiLoad)return hiLoad;hiLoad=fetch("data/history.json?"+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{HI=j||{}}).catch(()=>{HI={}});return hiLoad}
+const allKeys=()=>["me",...TEAM.map(t=>t.id)];
+const pname=k=>(PL[k]&&PL[k].player)||(k==="me"?"Me":((TEAM.find(t=>t.id===k)||{}).name||k));
+const colOf=k=>XCOL[Math.max(0,allKeys().indexOf(k))%XCOL.length];
+const xpF=n=>n<1000?String(Math.round(n)):xpS(n);
+const xpVal=(p,si)=>si===""?p[1].reduce((a,b)=>a+b,0):p[1][si];
+// points within the range, starting from the last point before it (the baseline)
+function series(k,from,si){const L=(HI&&HI[k])||[];if(!L.length)return [];let i=L.findIndex(p=>p[0]>=from);if(i<0)i=L.length;const base=L[Math.max(0,i-1)];const pts=[base,...L.slice(i)].filter(Boolean);const b=xpVal(base,si);return pts.map(p=>[Math.max(p[0],from),xpVal(p,si)-b])}
+function lastActive(k){const L=(HI&&HI[k])||[];return L.length>1?L[L.length-1][0]:null}
+function ago(t){if(!t)return "";const s=Date.now()/1000-t;return s<3600?"active this hour":s<86400?`active ${Math.round(s/3600)}h ago`:`active ${Math.round(s/86400)}d ago`}
+function gainedToday(k){const s=series(k,Date.now()/1000-86400,"");return s.length?s[s.length-1][1]:0}
+function renderTeamBar(){const el=$("teamBar");if(!el)return;const keys=allKeys().filter(k=>PL[k]&&PL[k].levels);
+ el.innerHTML=keys.length?keys.map(k=>{const st=PL[k],tl=st.levels.reduce((a,b)=>a+Math.min(b,99),0),g=HI?gainedToday(k):0,la=HI?lastActive(k):null;
+  return `<button class="tb${k===cur?" on":""}" data-tb="${esc(k)}" aria-pressed="${k===cur}"><i style="background:${colOf(k)}"></i><b>${esc(st.player||pname(k))}</b><span>${tl} total${g?`, +${xpF(g)} today`:""}</span>${la?`<span>${ago(la)}</span>`:""}</button>`}).join(""):""}
+function renderXP(){const box=$("xpBox");if(!box)return;
+ if(!HI){box.innerHTML='<div class="rsk" style="height:220px"></div>';loadHist().then(()=>{renderXP();renderTeamBar()});return}
+ const now=Date.now()/1000,from=now-RANGES[xpRange],si=xpSkill===""?"":+xpSkill;
+ const keys=allKeys().filter(k=>HI[k]&&HI[k].length);
+ const S=keys.map(k=>({k,pts:series(k,from,si)})).filter(s=>s.pts.length);
+ const enough=S.some(s=>s.pts.length>1);
+ $("xpSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.xr===xpRange)));
+ const first=Math.min(...keys.map(k=>HI[k][0][0]));
+ if(!enough){box.innerHTML=`<p class="empty">Not enough history yet for this period. The planner started saving XP on ${new Date(first*1000).toLocaleDateString("en-GB",{day:"numeric",month:"long"})}; every hourly sync adds a point when someone gained XP.</p>`;$("xpTable").innerHTML="";return}
+ const W=Math.max(320,Math.round(box.clientWidth-18)),narrow=W<600,H=narrow?220:260,PL_=44,PR=narrow?12:160,PT=12,PB=26;
+ const ymax=Math.max(1,...S.flatMap(s=>s.pts.map(p=>p[1])));
+ const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v)));const f=v/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e};
+const step=nice(ymax/4),top=step*4,x=t=>PL_+(t-from)/(now-from)*(W-PL_-PR),y=v=>PT+(1-v/top)*(H-PT-PB);
+ const grid=[0,.25,.5,.75,1].map(f=>`<line x1="${PL_}" x2="${W-PR}" y1="${y(top*f)}" y2="${y(top*f)}" class="xg"/><text x="${PL_-6}" y="${y(top*f)+4}" class="xt" text-anchor="end">${f?xpF(top*f):"0"}</text>`).join("");
+ const ticks=(xpRange==="24h"?[0,6,12,18,24].map(h=>now-86400+h*3600):[0,.25,.5,.75,1].map(f=>from+f*(now-from))).map((t,i,a)=>`<text x="${x(t)}" y="${H-6}" class="xt" text-anchor="${i===0?"start":i===a.length-1?"end":"middle"}">${new Date(t*1000).toLocaleString("en-GB",xpRange==="24h"?{hour:"2-digit",minute:"2-digit"}:{day:"numeric",month:"short"})}</text>`).join("");
+ // step lines: XP only changes at sync points, so hold the value flat until the next one
+ const path=pts=>{let d="";pts.forEach((p,i)=>{d+=i?`H${x(p[0]).toFixed(1)}V${y(p[1]).toFixed(1)}`:`M${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`});return d+`H${x(now).toFixed(1)}`};
+ // end labels, nudged apart so they never overlap
+ const ends=S.map(s=>({k:s.k,v:s.pts[s.pts.length-1][1]})).sort((a,b)=>b.v-a.v);let lastY=-99;ends.forEach(e=>{e.y=Math.max(y(e.v)+4,lastY+15);lastY=e.y});
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="xsvg" role="img" aria-label="XP gained per player"><g>${grid}${ticks}</g>${S.map(s=>`<path d="${path(s.pts)}" fill="none" stroke="${colOf(s.k)}" stroke-width="2" stroke-linejoin="round"/>`).join("")}${narrow?"":ends.map(e=>`<text x="${W-PR+8}" y="${e.y}" class="xl"><tspan fill="${colOf(e.k)}">&#9632;</tspan> ${esc(pname(e.k))} ${xpF(e.v)}</text>`).join("")}<line id="xpCross" y1="${PT}" y2="${H-PB}" class="xc" style="display:none"/><rect x="${PL_}" y="${PT}" width="${W-PL_-PR}" height="${H-PT-PB}" fill="transparent" id="xpHit"/></svg><div id="xpTip" class="xtip" hidden></div>${narrow?`<div class="xleg">${ends.map(e=>`<span><i style="background:${colOf(e.k)}"></i>${esc(pname(e.k))} <b>${xpF(e.v)}</b></span>`).join("")}</div>`:""}`;
+ const svg=box.querySelector("svg"),tip=$("xpTip"),cross=$("xpCross");
+ const at=(pts,t)=>{let v=0;for(const p of pts){if(p[0]<=t)v=p[1];else break}return v};
+ $("xpHit").addEventListener("pointermove",ev=>{const r=svg.getBoundingClientRect(),sx=(ev.clientX-r.left)/r.width*W,t=from+(sx-PL_)/(W-PL_-PR)*(now-from);cross.setAttribute("x1",sx);cross.setAttribute("x2",sx);cross.style.display="";
+  tip.hidden=false;tip.innerHTML=`<b>${new Date(t*1000).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</b>`+S.map(s=>[s.k,at(s.pts,t)]).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><i style="background:${colOf(k)}"></i>${esc(pname(k))} <span>+${xpF(v)}</span></div>`).join("");
+  const bx=box.getBoundingClientRect();tip.style.left=Math.min(ev.clientX-bx.left+14,bx.width-190)+"px";tip.style.top=(ev.clientY-bx.top+10)+"px"});
+ $("xpHit").addEventListener("pointerleave",()=>{tip.hidden=true;cross.style.display="none"});
+ // table view: XP gained per skill per player in this period
+ const gain=(k,i)=>{const s=series(k,from,i);return s.length?s[s.length-1][1]:0};
+ const rows=SK.map((sk,i)=>({sk,i,g:keys.map(k=>gain(k,i))})).filter(r=>r.g.some(v=>v>0)).sort((a,b)=>b.g.reduce((x,y)=>x+y,0)-a.g.reduce((x,y)=>x+y,0));
+ $("xpTable").innerHTML=`<table class="xtab"><thead><tr><th>Skill</th>${keys.map(k=>`<th><i style="background:${colOf(k)}"></i>${esc(pname(k))}</th>`).join("")}</tr></thead><tbody><tr class="xtot"><td>All skills</td>${keys.map(k=>`<td>${xpF(gain(k,""))}</td>`).join("")}</tr>${rows.map(r=>`<tr><td>${sb(r.sk)}${esc(r.sk)}</td>${r.g.map(v=>`<td>${v?xpF(v):""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
 function build(){
+ try{renderTeamBar()}catch(e){}
  if(!ST.open){$("fOpen").textContent="?";$("fNow").textContent="?";$("fQp").textContent="?";$("who").textContent=ST.player+", RuneScape 3";$("top").innerHTML=`<li>Quest progress for ${esc(ST.player)} is not visible. The RuneMetrics profile is probably private. Set it to public and it arrives with the next sync. Levels and the gear guide still work.</li>`;$("lamps").innerHTML="";$("lampNote").textContent="";$("tgrid").innerHTML="";$("list").innerHTML=`<p class="empty">No quest data for ${esc(ST.player)}.</p>`;return}
  derive();
  const live=Q.filter(x=>isOpen(x.n));
@@ -1004,7 +1081,7 @@ async function liveFetch(name){const enc=encodeURIComponent(name);
  if(h.error||!Array.isArray(h.skills))throw new Error("no hiscore data");
  const sk=h.skills.filter(x=>x.id>=1&&x.id<=29).sort((a,b)=>a.id-b.id);if(sk.length!==29)throw new Error("hiscore data incomplete");
  const act=Object.fromEntries((h.activities||[]).map(a=>[a.name,Math.max(0,a.score)]));
- const v={synced:new Date().toISOString(),player:h.name||name,levels:sk.map(x=>Math.max(1,x.level)),runescore:act.RuneScore||0,clues:["easy","medium","hard","elite","master"].map(t=>act[`Clue Scrolls (${t})`]||0),open:null,qp:null};
+ const v={synced:new Date().toISOString(),player:h.name||name,levels:sk.map(x=>Math.max(1,x.level)),xp:sk.map(x=>Math.max(0,x.xp||0)),runescore:act.RuneScore||0,clues:["easy","medium","hard","elite","master"].map(t=>act[`Clue Scrolls (${t})`]||0),open:null,qp:null};
  try{const q=await fetch(`${RW}adventurers-log/api/v1/playerQuests/${enc}`).then(r=>{if(!r.ok)throw 0;return r.json()});const L=Object.values(q.quests||{});
   if(L.length){const open={};let qp=0;for(const x of L){const n=x.title.replace(/ \(miniquest\)$/,"");if(x.status==="COMPLETED")qp+=x.qp||0;else open[n]=x.status==="STARTED"?1:2}v.open=open;v.qp=q.qp??qp;if(q.name)v.player=q.name}}catch(e){}
  return v}
@@ -1022,6 +1099,12 @@ $("updBtn").addEventListener("click",updLive);
 $("tRev").addEventListener("click",()=>setTab("rev"));
 $("tBoss").addEventListener("click",()=>setTab("boss"));
 $("tDia").addEventListener("click",()=>setTab("dia"));
+$("xpSeg").addEventListener("click",e=>{const b=e.target.closest("[data-xr]");if(!b)return;xpRange=b.dataset.xr;try{localStorage.setItem("rs3xr",xpRange)}catch(e){}renderXP()});
+$("xpSk").insertAdjacentHTML("beforeend",SK.map((k,i)=>`<option value="${i}">${k}</option>`).join(""));
+$("xpSk").addEventListener("change",e=>{xpSkill=e.target.value;renderXP()});
+let xpRT=null;addEventListener("resize",()=>{clearTimeout(xpRT);xpRT=setTimeout(()=>{if(tab==="team")renderXP()},200)});
+$("teamBar").addEventListener("click",e=>{const b=e.target.closest("[data-tb]");if(b)setPlayer(b.dataset.tb)});
+loadHist().then(renderTeamBar);
 $("dArea").addEventListener("change",renderDia);$("dShow").addEventListener("change",renderDia);
 $("diaBody").addEventListener("change",e=>{const c=e.target.closest("[data-dd]");if(c)setDia(ownKey(),c.dataset.dd,c.checked)});
 ["bq","bTier","bSort","bAll"].forEach(id=>$(id).addEventListener(id==="bq"?"input":"change",()=>{if(BS)renderBoss()}));
