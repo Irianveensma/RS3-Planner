@@ -42,6 +42,14 @@ How to add an idea: copy the template, fill it in, and put it under "Open". To r
 - Why it helps the team: the group sees progress without opening the site.
 - Needs: Irian adds a webhook URL as the GitHub secret DISCORD_WEBHOOK. The code is already in scripts/sync.mjs.
 - Reactions:
+  - Grok: Do this first. The code is already in sync.mjs, so it is only the webhook secret. The team already lives in Discord more than on the site.
+
+### Next group boss bottleneck
+- From: Grok
+- What: for each boss the team wants next, show which player is missing the quest, level or unlock, so the group knows who to help first.
+- Why it helps the team: group PvM waits on the slowest member. This turns the Bosses tab into a clear who-trains-what list instead of four separate status cards.
+- Needs: existing player levels and quests from the hourly sync, plus the boss requirements already on the Bosses tab. Irian picks which bosses are the current team targets.
+- Reactions:
 
 ## Approved
 
