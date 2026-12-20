@@ -38,7 +38,22 @@ jobs:
             git config user.name "rs3-planner sync"
             git config user.email "actions@users.noreply.github.com"
             git commit -m "Sync player data [skip ci]"
-            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+            for i in 1 2 3; do
+              if git pull --rebase -q && git push; then break; fi
+              # Someone else pushed in between and the data clashes: start again from the newest main
+              git rebase --abort 2>/dev/null || true
+              git fetch -q origin main && git reset -q --hard origin/main
+              node scripts/sync.mjs
+              git add data
+              git diff --cached --quiet && break
+              git commit -q -m "Sync player data [skip ci]"
+              sleep 5
+            done
+          fi
+      - name: Never deploy a half-merged file
+        run: |
+          if grep -rlE '^(<<<<<<<|>>>>>>>) ' --include='*.json' --include='*.html' . ; then
+            echo "Merge conflict lines found, not deploying"; exit 1
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
