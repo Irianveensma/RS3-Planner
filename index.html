@@ -371,6 +371,14 @@ img.gi.ld{animation:none}
 .xg{stroke:var(--line);stroke-width:1}.xt{fill:var(--mute);font-size:13.5px}.xl{fill:var(--ink);font-size:15px;font-weight:700}.xc{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
 .xtip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--ink);border-radius:2px;padding:6px 9px;font-size:14px;min-width:150px;z-index:3}
 .xtip div{display:flex;align-items:center;gap:6px}.xtip span{margin-left:auto;font-weight:700}.xtip i,.xtab i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.evl{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:6px 14px}
+.evo{list-style:none;margin:0;padding:0}
+.evo li{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.evo li:last-child{border-bottom:0}
+.evo li.evd{font-family:Alegreya,Georgia,serif;font-weight:800;font-size:16px;padding-top:10px;border-bottom:1px solid var(--ink)}
+.evo i{width:9px;height:9px;border-radius:50%;flex:none;align-self:center}
+.evt{color:var(--mute);font-variant-numeric:tabular-nums;flex:none;width:3.2em}
+.evl .btn{margin:8px 0}
 .xdet{margin-top:8px}.xdet summary{cursor:pointer;font-weight:700}
 .xtw{overflow-x:auto}.xtab{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:6px;background:var(--card)}
 .xtab th,.xtab td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;white-space:nowrap}.xtab th:first-child,.xtab td:first-child{text-align:left}
@@ -392,6 +400,11 @@ img.gi.ld{animation:none}
   <div id="xpBox" class="xbox"></div>
   <details class="xdet"><summary>Per skill, per player</summary><div id="xpTable" class="xtw"></div></details>
   <p class="sub">From the hiscores, saved by every hourly sync when someone gained XP. "Active" means XP changed in that sync.</p>
+ </section>
+ <section class="xpsec"><h2>Recent activity</h2>
+  <div class="gbar"><select id="evWho" aria-label="Player"><option value="">Whole team</option></select><select id="evKind" aria-label="Kind"><option value="">Everything</option><option value="q">Quests</option><option value="l">Levels and XP</option><option value="k">Boss kills</option><option value="d">Drops</option></select></div>
+  <div id="evList" class="evl"></div>
+  <p class="sub">From the Adventurer's Log. Jagex only shows the last 20 events per player, so the planner saves them every hour and the log grows from 20 December on.</p>
  </section>
  <div class="pgrid" id="teamGrid"><div class="sk"></div><div class="sk"></div></div>
 </div></section></div>
@@ -730,7 +743,8 @@ function alertBox(t){$("teamNote").textContent=t;const el=$("toast");el.textCont
 function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"],["rev","pRev","tRev"],["boss","pBoss","tBoss"],["dia","pDia","tDia"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();if(t==="rev")renderRev();if(t==="boss")renderBoss();if(t==="dia")renderDia();try{document.querySelector(".tabs .seg [aria-pressed=true]").scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
 function summary(st){if(!st.open)return null;const keep=ST;ST=st;derive();const live=Q.filter(x=>isOpen(x.n));const top=live.filter(x=>x.ready&&x.m<=60).sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,4).map(x=>({n:x.n,m:x.m,t:x.t}));const tr=trainOrder().slice(0,2).map(o=>({k:o.k,l:o.l,v:o.v,xp:o.xp,q:o.q[0]&&o.q[0].n}));const out={open:live.length,ready:live.filter(x=>x.ready).length,top,tr,total:st.levels.reduce((a,b)=>a+Math.min(b,99),0)};ST=keep;derive();return out}
 function renderTeam(){
- renderXP();
+ renderXP();renderEv();
+ if($("evWho").options.length<2)$("evWho").insertAdjacentHTML("beforeend",allKeys().map(k=>`<option value="${esc(k)}">${esc(pname(k))}</option>`).join(""));
  const keys=["me",...TEAM.map(t=>t.id)];
  $("teamGrid").innerHTML=keys.map(k=>{const st=PL[k];const nm=k==="me"?(st?st.player:"Me"):(TEAM.find(t=>t.id===k)||{}).name||k;
   if(!st)return `<div class="pc"><h2>${esc(nm)}</h2><p class="sub">No data yet. The next sync fetches this player from Runepixels. If RuneMetrics is set to private, the planner only sees levels and no quests.</p>${k!=="me"?`<div class="acts"><button class="btn ghost" data-del="${esc(k)}">Remove</button></div>`:""}</div>`;
@@ -956,6 +970,18 @@ function renderDia(){
  $("diaBody").innerHTML=Object.keys(byA).length?`<div class="dcards">${Object.entries(byA).map(([a,rs])=>`<article class="dc"><h2>${esc(a)}</h2>${rs.map(({d,c,done})=>`<div class="dt"><div class="dth"><input type="checkbox" data-dd="${d.slug}" ${done?"checked":""} aria-label="${esc(d.tier+" "+a)} done"><b>${esc(d.tier)}</b><span class="dst ${done?"done":c.miss?"no":"ok"}">${done?"Done":c.miss?`Needs ${c.miss} thing${c.miss>1?"s":""}`:"Can do"+(c.unk?" (quests not visible)":"")}</span>${dots(d)}</div>
   <details><summary>${c.out.length||d.iron.length?"Requirements":"No requirements"}${d.reward&&!/achievements/i.test(d.reward)?", reward "+esc(d.reward):""}</summary><ul>${c.out.map(x=>`<li class="${x.s}">${esc(x.t)}</li>`).join("")}${d.iron.map(x=>`<li class="n">Ironman: ${esc(x)}</li>`).join("")}</ul><p class="gw" style="margin:4px 0 0"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(d.page.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></details></div>`).join("")}</article>`).join("")}</div>`:'<p class="empty">Nothing matches these filters.</p>';
 }
+// Activity log (data/events.json, saved by the hourly sync from the Adventurer's Log)
+let EV=null,evLoad=null,evN=40;
+function loadEv(){if(evLoad)return evLoad;evLoad=fetch("data/events.json?"+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{EV=j||{}}).catch(()=>{EV={}});return evLoad}
+const evKind=t=>/^quest complete|quest points/i.test(t)?"q":/levelled|level up|xp in|experience/i.test(t)?"l":/^i killed|defeated/i.test(t)?"k":/^i found|received|drop/i.test(t)?"d":"o";
+function renderEv(){const el=$("evList");if(!el)return;if(!EV){el.innerHTML='<div class="rsk" style="height:120px"></div>';loadEv().then(renderEv);return}
+ const who=$("evWho").value,kind=$("evKind").value;
+ const all=Object.entries(EV).filter(([k])=>!who||k===who).flatMap(([k,l])=>l.map(([t,x])=>({k,t,x,c:evKind(x)}))).filter(e=>!kind||e.c===kind).sort((a,b)=>b.t-a.t);
+ if(!all.length){el.innerHTML='<p class="empty">Nothing here yet.</p>';return}
+ let day="";
+ el.innerHTML=`<ol class="evo">${all.slice(0,evN).map(e=>{const d=new Date(e.t*1000),ds=d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});const head=ds!==day?`<li class="evd">${ds}</li>`:"";day=ds;
+  return head+`<li><span class="evt">${d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span><i style="background:${colOf(e.k)}"></i><b>${esc(pname(e.k))}</b> ${esc(e.x.replace(/\.$/,""))}</li>`}).join("")}</ol>${all.length>evN?`<button class="btn ghost" id="evMore">Show more</button>`:""}`;
+ const m=$("evMore");if(m)m.onclick=()=>{evN+=40;renderEv()}}
 // XP history (data/history.json, written by the hourly sync): graphs on the Team tab and the team column
 let HI=null,hiLoad=null,xpRange=(()=>{try{return localStorage.getItem("rs3xr")||"7d"}catch(e){return "7d"}})(),xpSkill="";
 const XCOL=["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)"];
@@ -1157,6 +1183,7 @@ $("xpSeg").addEventListener("click",e=>{const b=e.target.closest("[data-xr]");if
 $("xpSk").insertAdjacentHTML("beforeend",SK.map((k,i)=>`<option value="${i}">${k}</option>`).join(""));
 $("xpSk").addEventListener("change",e=>{xpSkill=e.target.value;renderXP()});
 let xpRT=null;addEventListener("resize",()=>{clearTimeout(xpRT);xpRT=setTimeout(()=>{if(tab==="team")renderXP()},200)});
+$("evWho").addEventListener("change",()=>{evN=40;renderEv()});$("evKind").addEventListener("change",()=>{evN=40;renderEv()});
 $("teamBar").addEventListener("click",e=>{const b=e.target.closest("[data-tb]");if(b)setPlayer(b.dataset.tb)});
 loadHist().then(renderTeamBar);
 $("dArea").addEventListener("change",renderDia);$("dShow").addEventListener("change",renderDia);

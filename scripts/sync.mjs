@@ -136,6 +136,31 @@ fs.writeFileSync("data/log.json", JSON.stringify(LOG, null, 1));
   console.log("history:", Object.entries(H).map(([k, l]) => k + " " + l.length).join(", "));
 }
 
+// Activity log: the Adventurer's Log keeps only the last 20 events per player, so every sync adds them to
+// data/events.json { key: [[unix seconds, "text"], ...] } and the log grows over time (newest first, max 500 per player).
+{
+  const E = read("data/events.json", {});
+  const names = [["me", team.owner], ...team.team.map(n => [slug(n), n])];
+  const dec = t => t.replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+  for (const [k, name] of names) {
+    try {
+      const r = await fetch(`https://secure.runescape.com/m=adventurers-log/rssfeed?searchName=${encodeURIComponent(name)}`, { headers: UA });
+      if (!r.ok) throw new Error("rss " + r.status);
+      const xml = await r.text();
+      const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => {
+        const t = (m[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1], d = (m[1].match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1];
+        return t && d ? [Math.floor(Date.parse(d) / 1000), dec(t)] : null;
+      }).filter(x => x && x[0]);
+      const list = E[k] || [], seen = new Set(list.map(x => x[0] + "|" + x[1]));
+      for (const it of items) if (!seen.has(it[0] + "|" + it[1])) list.push(it);
+      E[k] = list.sort((a, b) => b[0] - a[0]).slice(0, 500);
+      await sleep(1000);
+    } catch (e) { console.log(name, "activity log failed:", e.message); }
+  }
+  fs.writeFileSync("data/events.json", JSON.stringify(E));
+  console.log("events:", Object.entries(E).map(([k, l]) => k + " " + l.length).join(", "));
+}
+
 // Discord: post what changed since the previous sync to the team channel (only when the DISCORD_WEBHOOK secret is set)
 const HOOK = process.env.DISCORD_WEBHOOK;
 if (HOOK) {
