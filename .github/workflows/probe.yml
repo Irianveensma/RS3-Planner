@@ -1,16 +1,16 @@
-name: Probe XP history sources
+name: Backfill XP history
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
-  probe:
+  backfill:
     runs-on: ubuntu-latest
     steps:
-      - name: Try each source
-        run: |
-          UA="rs3-planner (github.com/Irianveensma/RS3-Planner)"
-          for n in IJzerIriyin WindWasTaken; do
-            echo "=================== RSS $n"
-            curl -sS -m 25 -A "$UA" "https://secure.runescape.com/m=adventurers-log/rssfeed?searchName=$n" | grep -oE "<(title|pubDate|description)>[^<]*" | tail -n +4 | head -60
-          done
-          echo "=================== CML update"
-          curl -sS -m 25 -A "$UA" "https://crystalmathlabs.com/tracker-rs3/api.php?type=update&player=IJzerIriyin"; echo
-          curl -sS -m 25 -A "$UA" "https://crystalmathlabs.com/tracker-rs3/api.php?type=lastchange&player=IJzerIriyin"; echo
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/backfill.mjs
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json; git commit -m "Backfill XP history from Runepixels [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
