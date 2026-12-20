@@ -68,13 +68,14 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .tabs select{min-height:44px;padding:6px 10px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 </style>
 <div id="toast" role="status" aria-live="polite"></div>
-<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tTeam" aria-pressed="false">Team</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Rev bars</button><button id="tBoss" aria-pressed="false">Bosses</button><button id="tDia" aria-pressed="false">Diaries</button></div><label>View as <select id="who2" aria-label="Player"></select></label></div></nav>
+<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tDia" aria-pressed="false">Diaries</button><button id="tBoss" aria-pressed="false">Bosses</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Rev bars</button><button id="tTeam" aria-pressed="false">Team</button></div><select id="who2" aria-label="Player" hidden></select></div></nav>
 <div id="teamBar" class="tbar" aria-label="Team"></div>
 <div id="pQuests">
 <header>
  <div class="wrap">
   <div class="k" id="who">IJzerIriyin, RuneScape 3</div>
-  <h1>Open quests, short ones with good rewards first</h1>
+  <h1>Quests</h1>
+  <p class="lead2">Your open quests, short ones with good rewards first.</p>
   <div class="figs">
    <div class="fig hot"><b id="fNow">..</b><span>doable right now</span></div>
    <div class="fig"><b id="fOpen">..</b><span>quests still open</span></div>
@@ -82,8 +83,10 @@ header h1{font-size:clamp(34px,6vw,52px)}
    <div class="fig"><b id="fSync">..</b><span>last sync</span></div>
   </div>
   <div class="upd"><button type="button" id="updBtn">Update now</button><span id="updMsg" role="status"></span></div>
-  <div class="next" id="next"><h2>Start with these</h2><ol id="top"></ol></div>
-  <div class="next" id="lampBox"><h2>Where to use your XP lamps</h2><p class="lsub">Lamps where you choose the skill are best used on these skills, in this order:</p><ol id="lamps"></ol><p class="lsub" id="lampNote"></p></div>
+  <div class="snav" role="tablist" aria-label="Quest views" data-page="quests"><button data-s="next">Do next</button><button data-s="all">All quests</button><button data-s="route">Route</button><button data-s="train">Training</button></div>
+  <div class="next" data-sv="next" id="next"><h2>Start with these</h2><ol id="top"></ol></div>
+  <div class="next" data-sv="next" id="lampBox"><h2>Where to use your XP lamps</h2><p class="lsub">Lamps where you choose the skill are best used on these skills, in this order:</p><ol id="lamps"></ol><p class="lsub" id="lampNote"></p></div>
+  <p class="gonext" data-sv="next">Next: <button type="button" data-tosub="quests:all">all open quests</button>, <button type="button" data-tosub="quests:route">your route step by step</button> or <button type="button" data-tosub="quests:train">what to train</button>.</p>
  </div>
 </header>
 
@@ -99,7 +102,7 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .bar input[type=search]{flex:1 1 180px}
 .count{color:var(--mute);font-size:15.5px;margin-left:auto}
 </style>
-<div class="bar"><div class="wrap">
+<div class="bar" data-sv="all"><div class="wrap">
  <div class="seg" role="group" aria-label="View">
   <button id="vNow" aria-pressed="true">Doable now</button>
   <button id="vLater" aria-pressed="false">Needs something first</button>
@@ -180,9 +183,9 @@ main{padding:18px 0 40px}
 .tc li{margin-bottom:3px}
 .tc .unl{font-size:15.5px;color:var(--mute)}
 </style>
-<section class="train"><div class="wrap"><details id="routeBox"><summary><h2>Your route, step by step</h2><span class="sub" id="routeSub">Quests, lamps and training in one order</span></summary><div id="routeList"></div><p class="sub" style="margin-top:8px">Worked out from the levels and quests of the player you view: the best quest you can do now, with the XP and lamps it gives counted in, and training only when no quest is open. Lamp XP is an estimate, because some lamps scale with your level.</p></details></div></section>
-<section class="train"><div class="wrap"><details id="trainBox"><summary><h2>Training skills for your quests</h2><span class="sub" id="trainSub">Where you fall short, and the fastest way to train</span></summary><div class="tgrid" id="tgrid"></div><p class="sub" style="margin-top:8px">Ironman only: methods come from the RuneScape Wiki ironman guides (Ironman Mode/Guide), read every week. Where a skill has no ironman guide, the normal guide is used and every method that mentions the Grand Exchange or buying is left out. The method changes with the level of the player you view. The time is an estimate from the wiki rates, without XP boosts. A skill disappears from here once you reach the level.</p></details></div></section>
-<main><div class="wrap" id="list">
+<section class="train" data-sv="route"><div class="wrap"><details id="routeBox" open><summary><h2>Your route, step by step</h2><span class="sub" id="routeSub">Quests, lamps and training in one order</span></summary><div id="routeList"></div><p class="sub" style="margin-top:8px">Worked out from the levels and quests of the player you view: the best quest you can do now, with the XP and lamps it gives counted in, and training only when no quest is open. Lamp XP is an estimate, because some lamps scale with your level.</p></details></div></section>
+<section class="train" data-sv="train"><div class="wrap"><details id="trainBox" open><summary><h2>Training skills for your quests</h2><span class="sub" id="trainSub">Where you fall short, and the fastest way to train</span></summary><div class="tgrid" id="tgrid"></div><p class="sub" style="margin-top:8px">Ironman only: methods come from the RuneScape Wiki ironman guides (Ironman Mode/Guide), read every week. Where a skill has no ironman guide, the normal guide is used and every method that mentions the Grand Exchange or buying is left out. The method changes with the level of the player you view. The time is an estimate from the wiki rates, without XP boosts. A skill disappears from here once you reach the level.</p></details></div></section>
+<main data-sv="all"><div class="wrap" id="list">
  <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
 </div></main>
 
@@ -298,11 +301,12 @@ footer p{margin:0 0 6px}
 .bc h2{font-size:21px;margin:0}
 .breq{margin:0;padding-left:18px;font-size:15.5px}
 .breq0{margin:0;font-size:15.5px;color:var(--mute)}
-.bteam{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.bteam li{display:grid;grid-template-columns:7.5em 1fr auto;gap:8px;align-items:center;font-size:15.5px;padding:3px 6px;border-radius:2px;background:var(--bg)}
-.bteam li.yes .bs{color:var(--ok);font-weight:600}
-.bteam li.unk .bs{color:var(--ok)}
-.bteam li.no .bs{color:var(--miss)}
+.bteam{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.bteam li{display:grid;grid-template-columns:7em 1fr;gap:8px;font-size:15px;color:var(--miss)}
+.bteam .bn{color:var(--ink)}
+.bgo{margin:0;font-size:15.5px;font-weight:700}
+.bgo.yes{color:var(--ok)}.bgo.part{color:var(--ink)}.bgo.no{color:var(--miss)}
+.bkcl{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--mute)}
 .bn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bkc{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1;color:var(--mute)}
 .bkc input{width:64px;min-height:36px;padding:4px 6px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);font-size:16px}
@@ -390,27 +394,31 @@ img.gi.ld{animation:none}
 </style>
 <div id="pTeam" hidden><section class="pane"><div class="wrap">
  <h1>Team</h1>
- <p class="lead2">Your Group Ironman team at a glance: for each player, what they should pick up next. Click "Open planner" to see the full quest list, lamp advice and training tips for that player.</p>
+ <p class="lead2">Your Group Ironman team: what everyone should do next, the XP you gain and what happened in game.</p>
+ <div class="snav" role="tablist" aria-label="Team views" data-page="team"><button data-s="players">Players</button><button data-s="xp">XP gained</button><button data-s="act">Activity</button></div>
+ <div data-sv="players">
+ <div class="pgrid" id="teamGrid"><div class="sk"></div><div class="sk"></div></div>
+ <h2 class="addh">Teammates</h2>
  <p class="lead2" id="siteTeamNote">To add or remove a teammate, edit <a href="https://github.com/Irianveensma/RS3-Planner/edit/main/team.json" target="_blank" rel="noopener">team.json on GitHub</a>. Their data arrives with the next hourly sync.</p>
  <form class="addp" id="addForm"><input id="addName" placeholder="Add RS3 name" aria-label="RS3 name" autocomplete="off"><button class="btn" type="submit">Add</button></form>
  <p class="lead2" id="teamNote"></p>
- <section class="xpsec"><h2>XP gained</h2>
+ </div>
+ <section class="xpsec" data-sv="xp"><h2 class="vh">XP gained</h2>
   <div class="gbar"><div class="seg" id="xpSeg" role="group" aria-label="Period"><button data-xr="24h">24 hours</button><button data-xr="7d">7 days</button><button data-xr="30d">30 days</button><button data-xr="1y">1 year</button></div>
   <select id="xpSk" aria-label="Skill"><option value="">All skills</option></select></div>
   <div id="xpBox" class="xbox"></div>
-  <details class="xdet"><summary>Per skill, per player</summary><div id="xpTable" class="xtw"></div></details>
+  <h3 class="xh">XP per skill in this period</h3><div id="xpTable" class="xtw"></div>
   <p class="sub">From the hiscores, saved by every hourly sync when someone gained XP. "Active" means XP changed in that sync.</p>
  </section>
- <section class="xpsec"><h2>Recent activity</h2>
+ <section class="xpsec" data-sv="act"><h2 class="vh">Recent activity</h2>
   <div class="gbar"><select id="evWho" aria-label="Player"><option value="">Whole team</option></select><select id="evKind" aria-label="Kind"><option value="">Everything</option><option value="q">Quests</option><option value="l">Levels and XP</option><option value="k">Boss kills</option><option value="d">Drops</option></select></div>
   <div id="evList" class="evl"></div>
   <p class="sub">From the Adventurer's Log. Jagex only shows the last 20 events per player, so the planner saves them every hour and the log grows from 20 December on.</p>
  </section>
- <div class="pgrid" id="teamGrid"><div class="sk"></div><div class="sk"></div></div>
 </div></section></div>
 <div id="pBoss" hidden><section class="pane"><div class="wrap">
  <h1>Bosses</h1>
- <p class="lead2">Every combat and skilling boss, with what you need to fight it and who in the team can already go. Kill counts are not public in RS3, so everyone fills in their own.</p>
+ <p class="lead2">Every combat and skilling boss: what you need and who in the team can go. Fill in your own kill counts, RS3 does not share them.</p>
  <div id="bossTop"></div>
  <div class="gbar">
   <input type="search" id="bq" placeholder="Search boss or drop" aria-label="Search bosses">
@@ -420,11 +428,11 @@ img.gi.ld{animation:none}
   <span class="count" id="bCount"></span>
  </div>
  <div id="bossBody"></div>
- <p class="sub">Bosses, requirements and special drops come from the RuneScape Wiki and refresh every week. "Can go" checks the quests and levels the wiki lists; other unlocks (like access to Morytania) are shown as text.</p>
+ <p class="sub">Bosses, requirements and special drops come from the RuneScape Wiki and refresh every week. "Can go" checks the quests and levels the wiki lists (a * means that player's quests are not visible, so only levels were checked); other unlocks (like access to Morytania) are shown as text.</p>
 </div></section></div>
 <div id="pDia" hidden><section class="pane"><div class="wrap">
  <h1>Diaries</h1>
- <p class="lead2">Every achievement diary tier (Area Tasks), checked against the quests and levels of the player you view. Jagex does not share which tiers are done, so "Done" comes from the ticks here, or from a screenshot of the in-game Achievements, Area Task Sets tab that Claude fills in for the team.</p>
+ <p class="lead2">Every achievement diary tier, checked against your quests and levels. Tick the tiers you have done.</p>
  <div id="diaTop"></div>
  <div class="gbar">
   <select id="dArea" aria-label="Area"><option value="">All areas</option></select>
@@ -432,24 +440,26 @@ img.gi.ld{animation:none}
   <span class="count" id="dCount"></span>
  </div>
  <div id="diaBody"></div>
- <p class="sub">Requirements come from the RuneScape Wiki and refresh every week. Levels, quest points, combat level and quests are checked; other things (music tracks, kudos, items) are shown as text. The dots show the rest of the team: filled is done, ringed can do it, empty still needs something.</p>
+ <p class="sub">Jagex does not share which tiers are done, so "Done" comes from the ticks here, or from a screenshot of the in-game Area Task Sets tab that Claude fills in. Requirements come from the RuneScape Wiki and refresh every week. Levels, quest points, combat level and quests are checked; other things (music tracks, kudos, items) are shown as text. The dots show the rest of the team: filled is done, ringed can do it, empty still needs something.</p>
 </div></section></div>
 <div id="pRev" hidden><section class="pane"><div class="wrap">
  <h1>Revolution bars</h1>
- <p class="lead2">Which ability goes in which slot of your action bar, for every combat style and situation. Revolution uses abilities from left to right, so put them in exactly these slots. The green band shows the slots Revolution uses; slots under "Keybind" you press yourself.</p>
+ <p class="lead2">Which ability goes in which slot of your action bar, per combat style and situation.</p>
+ <div class="snav" role="tablist" aria-label="Revolution views" data-page="rev"><button data-s="bars">Bars</button><button data-s="man">Manual bar</button><button data-s="unl">Ability unlocks</button></div>
  <div class="gbar rbar">
   <div class="seg" role="group" aria-label="Situation" id="rSit"><button data-v="Bossing" aria-pressed="true">Bossing</button><button data-v="AoE" aria-pressed="false">AoE</button><button data-v="AFK" aria-pressed="false">AFK</button><button data-v="Levelling" aria-pressed="false">Levelling</button></div>
   <div class="seg" role="group" aria-label="Combat style" id="rStyle"><button data-v="Necromancy" aria-pressed="true">Necromancy</button><button data-v="Ranged" aria-pressed="false">Ranged</button><button data-v="Magic" aria-pressed="false">Magic</button><button data-v="Melee" aria-pressed="false">Melee</button></div>
  </div>
  <p class="sub" id="rSitNote"></p>
  <div id="revBody"></div>
- <p class="sub">Bars come from the RuneScape Wiki (Revolution/Bars for bossing, AoE and levelling, and the Abyss combat training guide for AFK) and refresh every week. They assume Revolution may use basic, enhanced and ultimate abilities.</p>
+ <p class="sub">Revolution uses abilities from left to right, so put them in exactly these slots. The green band shows the slots Revolution uses; slots under "Keybind" you press yourself. Bars come from the RuneScape Wiki (Revolution/Bars for bossing, AoE and levelling, and the Abyss combat training guide for AFK) and refresh every week. They assume Revolution may use basic, enhanced and ultimate abilities.</p>
 </div></section></div>
 <div id="pGear" hidden><section class="pane"><div class="wrap">
- <h1>Gear guide: all combat styles</h1>
+ <h1>Gear</h1>
  <p class="lead2" id="gearLead"></p>
- <div id="gearPick"></div>
- <div class="gbar" role="search" aria-label="Filter gear">
+ <div class="snav" role="tablist" aria-label="Gear views" data-page="gear"><button data-s="path">Your path</button><button data-s="all">All gear</button></div>
+ <div id="gearPick" data-sv="path"></div>
+ <div class="gbar" data-sv="all" role="search" aria-label="Filter gear">
   <input type="search" id="gq" placeholder="Search gear or item" aria-label="Search gear">
   <select id="gStyle" aria-label="Combat style"><option value="">All styles</option><option>Necromancy</option><option>Ranged</option><option>Magic</option><option>Melee</option></select>
   <label><input type="checkbox" id="gWear"> Only what I can wear</label>
@@ -465,6 +475,68 @@ img.gi.ld{animation:none}
 <p class="disc">RuneScape and RuneScape 3 are trademarks of Jagex Ltd. This is an unofficial fan project and is not affiliated with or endorsed by Jagex.</p>
 </div></footer>
 
+<style>
+/* One layout for every tab: title, one line, sub tabs, then the content */
+header{padding:28px 0 0;border-bottom:0}
+header h1{font-size:clamp(30px,5vw,44px);margin-bottom:6px}
+header .lead2{color:var(--mute);margin:0;max-width:70ch}
+.figs{gap:10px 34px;margin-top:16px}
+.fig b{font-size:30px}
+.upd{margin-top:12px}
+.snav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:22px 0 20px}
+.snav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:inherit;font-weight:700;font-size:17px;padding:10px 14px 8px;min-height:44px;cursor:pointer;margin-bottom:-1px}
+.snav button:hover{color:var(--ink)}
+.snav button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.snav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+header .next{margin-top:0;margin-bottom:16px}
+.gonext{color:var(--mute);margin:4px 0 30px}
+.gonext button{background:none;border:0;padding:0;font:inherit;color:var(--acc);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+section.train{padding-bottom:30px}
+#routeBox>summary,#trainBox>summary{pointer-events:none;background:none;border:0;padding:0 0 10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.addh{font-size:22px;margin:34px 0 6px}
+.xh{font-size:19px;margin:22px 0 8px}
+#who2{display:none}
+/* Quest labels: plain text, colour only where it means something */
+.tags{gap:4px 14px}
+.tag{border:0;padding:2px 0;color:var(--mute);font-weight:600}
+.tag.r3{background:none;color:var(--acc)}
+.tag.r2{color:var(--ink)}
+.tag.prog{background:none;color:var(--ok)}
+.tag.block{color:var(--miss)}
+.tag.post,.tagbtn{color:var(--mute);font-weight:600}
+.tagbtn{text-decoration:underline;text-underline-offset:3px}
+.tag.tagbtn,.tag.tagbtn.r3,.tag.tagbtn.r2{background:none;border:0;color:var(--mute)}
+.tag.tagbtn:hover{color:var(--ink)}
+#pQuests:not([data-sub=next]) [data-sv=next]{display:none!important}
+#pQuests:not([data-sub=all]) [data-sv=all]{display:none!important}
+#pQuests:not([data-sub=route]) [data-sv=route]{display:none!important}
+#pQuests:not([data-sub=train]) [data-sv=train]{display:none!important}
+#pTeam:not([data-sub=players]) [data-sv=players]{display:none!important}
+#pTeam:not([data-sub=xp]) [data-sv=xp]{display:none!important}
+#pTeam:not([data-sub=act]) [data-sv=act]{display:none!important}
+#pGear:not([data-sub=path]) [data-sv=path]{display:none!important}
+#pGear:not([data-sub=all]) [data-sv=all]{display:none!important}
+#pRev:not([data-sub=bars]) [data-sv=bars]{display:none!important}
+#pRev:not([data-sub=man]) [data-sv=man]{display:none!important}
+#pRev:not([data-sub=unl]) [data-sv=unl]{display:none!important}
+#pRev[data-sub=unl] #rSit,#pRev:not([data-sub=bars]) #rSitNote{display:none}
+</style>
+<style>
+.si{width:20px;height:20px;object-fit:contain;vertical-align:-4px;margin-right:6px;image-rendering:auto}
+/* XP per skill, styled after the RS3 skills interface: dark stone panel, bronze edges, gold numbers */
+.xtab.rs{--rsbg:#221c14;--rsrow:#2b241a;--rsedge:#5d4a2c;--rsgold:#f2c75c;--rstx:#e9dfc8;--rsmute:#9b8b6e;background:var(--rsbg);color:var(--rstx);border:2px solid var(--rsedge);border-collapse:separate;border-spacing:0;font-size:15.5px;margin-top:0}
+.xtab.rs th{background:#17130d;color:var(--rsgold);font-weight:700;border-bottom:2px solid var(--rsedge);padding:8px 12px}
+.xtab.rs td{border-bottom:1px solid #3a3022;padding:6px 12px;font-variant-numeric:tabular-nums}
+.xtab.rs tbody tr:nth-child(even) td{background:var(--rsrow)}
+.xtab.rs tbody tr:hover td{background:#3a3022}
+.xtab.rs .xsk{display:inline-flex;align-items:center;font-weight:600}
+.xtab.rs .xsk .sb{margin-right:6px}
+.xtab.rs .x0{color:var(--rsmute)}
+.xtab.rs .xb{color:var(--rsgold);font-weight:700}
+.xtab.rs .xtot td{background:#17130d;font-weight:700;border-bottom:2px solid var(--rsedge)}
+.xtab.rs i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+</style>
 <script>
 {
 
@@ -494,7 +566,10 @@ const SKC={Attack:"c",Strength:"c",Defence:"c",Constitution:"c",Ranged:"c",Praye
 const SKA={Attack:"At",Strength:"St",Defence:"De",Constitution:"Hp",Ranged:"Ra",Prayer:"Pr",Magic:"Ma",Summoning:"Su",Necromancy:"Ne",Mining:"Mi",Fishing:"Fi",Woodcutting:"Wc",Farming:"Fa",Hunter:"Hu",Divination:"Dv",Archaeology:"Ar",Smithing:"Sm",Crafting:"Cr",Fletching:"Fl",Herblore:"He",Runecrafting:"Rc",Cooking:"Co",Construction:"Cn",Firemaking:"Fm",Invention:"In",Agility:"Ag",Thieving:"Th",Slayer:"Sl",Dungeoneering:"Dg"};
 const wq=n=>`https://runescape.wiki/?search=${encodeURIComponent(n.replace(/ \(.*?\)/g,'').split(/ en | \/ /)[0].trim())}`;
 const wk=k=>`<a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(k)}" target="_blank" rel="noopener" title="${esc(k)} on the wiki">wiki</a>`;
-const sb=k=>`<span class="sb ${SKC[k]||"s"}" aria-hidden="true">${SKA[k]||esc(k.slice(0,2))}</span>`;
+// Skill icons from the RuneScape Wiki (data/skill_icons.json, made by scripts/skillicons.mjs); the coloured letters are the fallback
+let SI={};
+const sb=k=>SI[k]?`<img class="si" src="${SI[k]}" width="20" height="20" alt="" aria-hidden="true" decoding="async">`:`<span class="sb ${SKC[k]||"s"}" aria-hidden="true">${SKA[k]||esc(k.slice(0,2))}</span>`;
+fetch("data/skill_icons.json").then(r=>r.ok?r.json():{}).then(j=>{if(!j||!Object.keys(j).length)return;SI=j;try{if(typeof Q!=="undefined"&&Q&&Q.length)build()}catch(e){}try{if(tab==="team")renderTeam();else if(tab==="gear")renderGear();else if(tab==="rev"&&RB)renderRev();else if(tab==="boss"&&BS)renderBoss();else if(tab==="dia"&&DI)renderDia()}catch(e){}}).catch(()=>{});
 function staticIcons(){
  [["tQuests","scroll"],["tTeam","team"],["tGear","shield"],["tRev","bar"],["tBoss","flag"],["tDia","book"]].forEach(([id,n])=>$(id).insertAdjacentHTML("afterbegin",ic(n)));
  document.querySelector("#next h2").insertAdjacentHTML("afterbegin",ic("flag"));
@@ -737,7 +812,7 @@ function trainOrder(){const need={};
  Object.values(need).forEach(n=>{n.v=Math.min(...n.a.map(a=>a[0]));n.q=[...new Set(n.a.filter(a=>a[0]===n.v).map(a=>a[1]))];n.max=Math.max(...n.a.map(a=>a[0]));n.more=n.a.filter(a=>a[0]>n.v).length});
  return Object.keys(need).map(k=>{const l=lvl(k),n=need[k],xp=gapXP(l,n.v);const val=n.q.reduce((a,x)=>a+x.t,0)+n.q.reduce((a,x)=>a+x.lead.reduce((b,y)=>b+y.t,0),0)*0.3;return {k,l,v:n.v,xp,q:n.q,sc:val/(xp/1e6+0.3)}}).sort((a,b)=>b.sc-a.sc)}
 function options(){try{renderTeamBar()}catch(e){}const sel=$("who2");const keys=["me",...TEAM.map(t=>t.id)];sel.innerHTML=keys.map(k=>`<option value="${esc(k)}"${k===cur?" selected":""}>${esc(k==="me"?(PL.me?PL.me.player:"Me"):(TEAM.find(t=>t.id===k)||{}).name||k)}${k!=="me"&&!PL[k]?" (no data yet)":""}</option>`).join("")}
-function setPlayer(k){if(k!=="me"&&!PL[k]){alertBox(`No data for this player yet. It arrives with the next sync.`);options();return}cur=k;ST=PL[k];loadOwn();loadUnl();try{localStorage.setItem("rs3p",k)}catch(e){}build();if(tab==="gear")renderGear();if(tab==="dia"&&DI)renderDia();options()}
+function setPlayer(k){if(k!=="me"&&!PL[k]){alertBox(`No data for this player yet. It arrives with the next sync.`);options();return}cur=k;ST=PL[k];loadOwn();loadUnl();try{localStorage.setItem("rs3p",k)}catch(e){}build();if(tab==="gear")renderGear();if(tab==="dia"&&DI)renderDia();if(tab==="boss"&&BS)renderBoss();options()}
 let toastT=null;
 function alertBox(t){$("teamNote").textContent=t;const el=$("toast");el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=""},7000)}
 function setTab(t){tab=t;[["quests","pQuests","tQuests"],["team","pTeam","tTeam"],["gear","pGear","tGear"],["rev","pRev","tRev"],["boss","pBoss","tBoss"],["dia","pDia","tDia"]].forEach(([k,p,b])=>{$(p).hidden=k!==t;$(b).setAttribute("aria-pressed",String(k===t))});if(t==="team")renderTeam();if(t==="gear")renderGear();if(t==="rev")renderRev();if(t==="boss")renderBoss();if(t==="dia")renderDia();try{document.querySelector(".tabs .seg [aria-pressed=true]").scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}try{localStorage.setItem("rs3t",t)}catch(e){};scrollTo(0,0)}
@@ -806,7 +881,7 @@ function bossLine(b){if(!b)return "";const mine=(KC[ownKey()]||{})[b.slug]|0;con
 function renderGear(){
  if(!BS){loadBoss().then(()=>{loadKC();if(tab==="gear")renderGear()}).catch(()=>{})}
  const nm=ST.player||"this player";
- $("gearLead").textContent=cur==="me"?`For ${nm}. You are the group's ranged player, but mostly boss with Necromancy. This guide goes by your levels: what you can already wear is in green, what you can't yet is in red, with what you are missing. Click an item icon to tick off a single piece, or the checkbox for the whole set.`:`For ${nm}. This guide goes by levels: what ${nm} can already wear is in green, what not yet is in red, with what is missing. Click an item icon to tick off a single piece, or the checkbox for the whole set.`;
+ $("gearLead").textContent=`What ${nm} can wear now, what comes next, and all gear per combat style.`;
  const ok=req=>req.every(([k,v])=>lvl(k)>=v);
  const miss=req=>req.filter(([k,v])=>lvl(k)<v).map(([k,v])=>`${k} ${v} (now ${lvl(k)})`).join(", ");
  const qlink=q=>q?` <button class="lnk" data-goq="${esc(q)}">${esc(q)}</button>${isOpen(q)?" (to do)":" (done)"}`:"";
@@ -843,8 +918,8 @@ function renderGear(){
   return `<div class="plane"><h4>${label}</h4><ol class="ptrack">${L.map(node).join("")}</ol>${nxt}</div>`};
  const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>a[1]-b[1]);
   return `<section class="pstyle"><h3>${ic({Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"}[t])}${t}</h3>${lane("Armour",R.filter(r=>r[0]==="Armour"&&r[5]!=="Tank"))}${lane("Weapon",R.filter(r=>r[0]==="Weapon"))}</section>`}).join("");
- const path=(fq||fw||fh)?"":`<section class="gsec gpath"><h2>${ic("route")}Your path</h2><p class="sub" style="margin:0 0 10px">Tick what you own in the cards below. Each lane then shows what you have, what you skipped and your next step. Click a step to jump to its card.</p>${prog}</section>`;
- $("gearBody").innerHTML=path+table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div);
+ const path=`<section class="gsec gpath" data-sv="path"><p class="sub" style="margin:0 0 10px">Each lane shows what you have, what you skipped and your next step. Tick what you own under All gear; click a step to open its card there.</p>${prog}</section>`;
+ $("gearBody").innerHTML=path+`<div data-sv="all">`+table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div)+`</div>`;
  $("gCount").textContent=filt?`${shown} of ${total} shown`:`${total} items`;
  $("gearBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
@@ -881,14 +956,14 @@ function renderRev(){
  const auto=L.filter(b=>!isMan(b)),own=L.filter(isMan);
  const man=own.length?own:RB.filter(b=>b.sit==="Bossing"&&b.style===rbStyle&&isMan(b));
  const learn=man.length?`<section class="rman"><h2>${ic("bar")}Manual bar</h2><div class="pick"><h3>How to move to manual</h3><ol>
-  <li>Start with the Revolution bar above until you know what each ability does.</li>
+  <li>Start with the Revolution bar (under Bars) until you know what each ability does.</li>
   <li>Put the manual bar below on your action bar in exactly this order and set the Revolution size to ${man[0].revolution||"the number shown"}. Revolution keeps doing slot 1 to ${man[0].revolution||"that number"} for you.</li>
   <li>Bind the keybind slots to the keys shown in their corner (Settings, Controls, Keybinds), and the rest of your kit to the keys below. Press them yourself: your big hitters and ultimates as soon as they are off cooldown, defensives when you need them.</li>
   <li>Practise on a combat dummy or an easy boss until it feels natural. Then lower the Revolution size step by step until you play fully manual.</li></ol></div><div class="rb"><h2>Keybinds</h2><p class="rbm">The same keys in every combat style, so switching styles does not mean learning everything again.</p><ul class="kbl">${kbUtil(rbStyle).map(([key,a,t])=>`<li><kbd>${esc(key)}</kbd>${a?icon(a):`<span class="gi gx">${ic("chest")}</span>`}<span>${esc(t)}</span></li>`).join("")}</ul><p class="rbm">Rotation abilities on your manual bar go on 1 to 6, then Z, X, C and V: the bottom row your hand already rests above, so nothing sits on far keys like G, H or B. Shown in the corner of each slot.</p></div>${man.map(b=>card(b,!own.length)).join("")}</section>`:"";
  const cx=CDX.filter(c=>c.style===rbStyle||c.style==="All").sort((a,b)=>(a.style==="All")-(b.style==="All")||a.codex.localeCompare(b.codex));
  const nCx=cx.filter(c=>UNL[c.codex]).length;
  const unl=cx.length?`<section class="rman" id="rUnl"><h2>${ic("lock")}Ability unlocks <span class="ownc">${nCx} of ${cx.length} unlocked</span></h2><p class="sub" style="margin:0 0 10px">Codices for ${esc(rbStyle)} and the ones every style uses. Tick what you have; abilities you still need show a lock on the bars above. As an ironman you need the untradeable version or your own drop.</p><div class="gcards">${cx.map(c=>`<article class="gc${UNL[c.codex]?" owned":""}"><div class="gis">${c.abilities.filter(a=>RBI[a]).map(a=>icon(a).replace('class="gi"','class="gi ld" title="'+esc(nm(a))+'"')).join("")||icon(c.codex)}</div><div class="gch"><b class="gn">${esc(c.abilities.map(nm).join(", "))}</b><span class="gm">${esc(c.codex)} · ${esc(c.skill)}</span></div><label class="hv"><input type="checkbox" data-unl="${esc(c.codex)}"${UNL[c.codex]?" checked":""}><span>${UNL[c.codex]?"Unlocked":"Not yet"}</span></label>${c.how?`<p class="gh">${esc(c.how.replace(/\s+[a-z]{2}:\S.*$/,"").replace(/&#0?39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,"&"))}</p>`:""}<p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(c.codex.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></article>`).join("")}</div></section>`:"";
- $("revBody").innerHTML=(auto.length?auto.map(b=>card(b,false)).join(""):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+learn+unl;
+ $("revBody").innerHTML=`<div data-sv="bars">`+(auto.length?auto.map(b=>card(b,false)).join(""):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+`</div><div data-sv="man">`+(learn||`<p class="empty">The wiki has no manual ${esc(rbStyle)} bar yet.</p>`)+`</div><div data-sv="unl">`+(unl||`<p class="empty">No ability unlocks for ${esc(rbStyle)}.</p>`)+`</div>`;
  $("revBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
 // Bosses (data/bosses.json, made by scripts/bosses.mjs). Kill counts: this browser, plus one db doc per player and boss in Claude (kc/<player>/items/<slug>)
@@ -909,6 +984,12 @@ function access(st,b){const miss=[];let unknown=false;
  for(const [sk,v] of b.skills){const i=SK.indexOf(sk);if(i>=0&&st.levels[i]<v)miss.push(`${sk} ${v}`)}
  return {ok:!miss.length,miss,unknown}}
 const TORD={"Free tier":0,"Low tier":1,"Mid tier":2,"High tier":3};
+// Compact team status on a boss card: who can go in one line, only the ones who cannot get a row, KC input for the player you view
+function bTeam(b,acc){const nm=k=>(PL[k].player||k),ok=acc.filter(([,a])=>a.ok),no=acc.filter(([,a])=>!a.ok);
+ const who=ok.length===acc.length?"Everyone can go":ok.length?`Can go: ${ok.map(([k,a])=>esc(nm(k))+(a.unknown?"*":"")).join(", ")}`:"Nobody in the team can go yet";
+ const me=acc.some(([k])=>k===cur)?cur:acc[0]&&acc[0][0],kcOf=k=>(KC[k]&&+KC[k][b.slug])||0,team=acc.reduce((x,[k])=>x+kcOf(k),0);
+ return `<p class="bgo ${ok.length===acc.length?"yes":ok.length?"part":"no"}">${who}</p>${no.length?`<ul class="bteam">${no.map(([k,a])=>`<li><span class="bn">${esc(nm(k))}</span><span class="bs">needs ${esc(a.miss.join(", "))}</span></li>`).join("")}</ul>`:""}
+ ${me?`<div class="bkcl"><label class="bkc">${esc(nm(me))} KC <input type="number" min="0" inputmode="numeric" data-kc="${esc(me)}" data-b="${esc(b.slug)}" value="${kcOf(me)||""}" placeholder="0" aria-label="${esc(nm(me))} kill count for ${esc(b.name)}"></label>${team>kcOf(me)?`<span>team ${team.toLocaleString("en-GB")}</span>`:""}</div>`:""}`}
 function renderBoss(){
  if(!BS){$("bossBody").innerHTML='<div class="rb"><div class="rsk"></div></div>'.repeat(3);loadBoss().then(()=>{loadKC();renderBoss()}).catch(()=>{$("bossBody").innerHTML='<p class="empty">The boss list could not load. Try again later.</p>'});return}
  const keys=teamKeys(),nm=k=>(PL[k].player||k);
@@ -923,7 +1004,7 @@ function renderBoss(){
  const dropIcon=d=>`<img class="gi" src="${bIcon("drops",islug(d))}" width="32" height="32" alt="" title="${esc(d)}" loading="lazy" decoding="async" data-sl="Other">`;
  $("bossBody").innerHTML=`<div class="bcards">${L.map(({b,acc})=>`<article class="bc"><div class="bh">${b.icon?`<img class="bimg" src="${bIcon("bosses",b.slug)}" alt="" loading="lazy" decoding="async">`:""}<div><h2>${esc(b.name)}</h2><p class="gm">${esc(b.tier)} · ${esc(b.type)}${b.level?" · level "+esc(b.level):""}</p></div></div>
   ${b.req.length?`<ul class="breq">${b.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="breq0">No quest or level requirements.</p>`}
-  <ul class="bteam">${acc.map(([k,a])=>`<li class="${a.ok?a.unknown?"unk":"yes":"no"}"><span class="bn">${esc(nm(k))}</span><span class="bs">${a.ok?a.unknown?"Can go (quests not visible)":"Can go":"Needs "+esc(a.miss.join(", "))}</span><label class="bkc">KC <input type="number" min="0" inputmode="numeric" data-kc="${esc(k)}" data-b="${esc(b.slug)}" value="${(KC[k]&&KC[k][b.slug])||""}" placeholder="0" aria-label="${esc(nm(k))} kill count for ${esc(b.name)}"></label></li>`).join("")}</ul>
+  ${bTeam(b,acc)}
   ${b.rewards.length?`<div class="bdrops">${b.rewards.map(dropIcon).join("")}<span>${esc(b.rewards.join(", "))}</span></div>`:""}
   <p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(b.name.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></article>`).join("")}</div>`;
  $("bossBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else i.remove()}});
@@ -1011,7 +1092,7 @@ function renderXP(){const box=$("xpBox");if(!box)return;
  $("xpSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.xr===xpRange)));
  const first=Math.min(...keys.map(k=>HI[k][0][0]));
  if(!enough){box.innerHTML=`<p class="empty">No XP gained${xpSkill!==""?" in "+esc(SK[+xpSkill]):""} in this period yet. The planner started saving XP on ${new Date(first*1000).toLocaleString("en-GB",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}; the lines appear after the next sync in which someone gained XP.</p>`;$("xpTable").innerHTML="";return}
- const W=Math.max(320,Math.round(box.clientWidth-18)),narrow=W<600,H=narrow?220:260,PL_=44,PR=narrow?12:160,PT=12,PB=26;
+ const W=Math.max(320,Math.round(box.clientWidth-18)),narrow=W<600,H=narrow?220:260,PL_=44,PR=narrow?12:200,PT=12,PB=26;
  const ymax=Math.max(1000,...S.flatMap(s=>s.pts.map(p=>p[1])));
  const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v)));const f=v/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e};
 const step=nice(ymax/4),top=step*4,x=t=>PL_+(t-from)/(now-from)*(W-PL_-PR),y=v=>PT+(1-v/top)*(H-PT-PB);
@@ -1031,7 +1112,8 @@ const step=nice(ymax/4),top=step*4,x=t=>PL_+(t-from)/(now-from)*(W-PL_-PR),y=v=>
  // table view: XP gained per skill per player in this period
  const gain=(k,i)=>{const s=series(k,from,i);return s.length?s[s.length-1][1]:0};
  const rows=SK.map((sk,i)=>({sk,i,g:keys.map(k=>gain(k,i))})).filter(r=>r.g.some(v=>v>0)).sort((a,b)=>b.g.reduce((x,y)=>x+y,0)-a.g.reduce((x,y)=>x+y,0));
- $("xpTable").innerHTML=`<table class="xtab"><thead><tr><th>Skill</th>${keys.map(k=>`<th><i style="background:${colOf(k)}"></i>${esc(pname(k))}</th>`).join("")}</tr></thead><tbody><tr class="xtot"><td>All skills</td>${keys.map(k=>`<td>${xpF(gain(k,""))}</td>`).join("")}</tr>${rows.map(r=>`<tr><td>${sb(r.sk)}${esc(r.sk)}</td>${r.g.map(v=>`<td>${v?xpF(v):""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ const cell=(v,best)=>`<td class="${v?v===best&&keys.length>1?"xb":"":"x0"}">${v?"+"+xpF(v):"&ndash;"}</td>`;
+ $("xpTable").innerHTML=rows.length?`<table class="xtab rs"><thead><tr><th>Skill</th>${keys.map(k=>`<th><i style="background:${colOf(k)}"></i>${esc(pname(k))}</th>`).join("")}</tr></thead><tbody><tr class="xtot"><td><span class="xsk">Total XP</span></td>${(g=>g.map(v=>cell(v,Math.max(...g))).join(""))(keys.map(k=>gain(k,"")))}</tr>${rows.map(r=>`<tr><td><span class="xsk">${sb(r.sk)}${esc(r.sk)}</span></td>${r.g.map(v=>cell(v,Math.max(...r.g))).join("")}</tr>`).join("")}</tbody></table><p class="sub">The highest gain per skill is in gold.</p>`:`<p class="empty">Nobody gained XP in this period yet.</p>`;
 }
 function build(){
  try{renderTeamBar()}catch(e){}
@@ -1103,7 +1185,7 @@ function render(){
  window.__rows=L;
 }
 
-function go(n){if(!ST.open){alertBox(`Quest progress for ${ST.player} is not visible, so ${n} cannot be shown.`);return}if(!isOpen(n)){alertBox(`${n} is already done.`);return}view="all";$("hideLong").checked=false;$("q").value="";$("postOnly").checked=false;if($("xpSkill").value){$("xpSkill").value="";try{localStorage.setItem("rs3x","")}catch(e){}if($("sort").value==="xp")$("sort").value="best"}render();const el=$("q-"+n.replace(/[^a-z0-9]/gi,"-"));if(el){el.open=true;el.scrollIntoView({block:"start"})}}
+function go(n){setSub("quests","all",true);if(!ST.open){alertBox(`Quest progress for ${ST.player} is not visible, so ${n} cannot be shown.`);return}if(!isOpen(n)){alertBox(`${n} is already done.`);return}view="all";$("hideLong").checked=false;$("q").value="";$("postOnly").checked=false;if($("xpSkill").value){$("xpSkill").value="";try{localStorage.setItem("rs3x","")}catch(e){}if($("sort").value==="xp")$("sort").value="best"}render();const el=$("q-"+n.replace(/[^a-z0-9]/gi,"-"));if(el){el.open=true;el.scrollIntoView({block:"start"})}}
 $("tgrid").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
 $("routeList").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
 $("list").addEventListener("click",e=>{const t=e.target.closest("button[data-lead]");if(t){e.preventDefault();const d=t.closest("details");d.open=true;const p=d.querySelector(".leads");if(p)p.scrollIntoView({block:"nearest"});return}const b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
@@ -1198,13 +1280,19 @@ $("bossBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches
 $("revBody").addEventListener("change",e=>{const c=e.target.closest("[data-unl]");if(c)setUnl(c.dataset.unl,c.checked)});
 $("revBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
 $("revBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
+// Sub tabs inside a tab: the page gets data-sub, parts marked data-sv only show for their sub tab
+const SUBD={quests:"next",team:"players",gear:"path",rev:"bars"},PAGEOF={quests:"pQuests",team:"pTeam",gear:"pGear",rev:"pRev"};
+let SUB={};try{SUB=JSON.parse(localStorage.getItem("rs3sub")||"{}")}catch(e){}
+function setSub(t,v,quiet){const p=$(PAGEOF[t]);if(!p)return;if(tab!==t&&!quiet)setTab(t);SUB[t]=v;p.dataset.sub=v;p.querySelectorAll(".snav button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===v)));try{localStorage.setItem("rs3sub",JSON.stringify(SUB))}catch(e){}if(t==="team"&&v==="xp"){try{renderXP()}catch(e){}}if(!quiet){const n=p.querySelector(".snav");if(n&&n.getBoundingClientRect().top<70)scrollTo(0,n.getBoundingClientRect().top+scrollY-80)}}
+Object.keys(SUBD).forEach(t=>{const v=SUB[t];setSub(t,v&&$(PAGEOF[t]).querySelector(`.snav [data-s="${v}"]`)?v:SUBD[t],true)});
+document.addEventListener("click",e=>{const b=e.target.closest(".snav button[data-s]");if(b){setSub(b.closest(".snav").dataset.page,b.dataset.s);return}const g=e.target.closest("[data-tosub]");if(g){const [t,v]=g.dataset.tosub.split(":");setSub(t,v)}});
 $("tQuests").addEventListener("click",()=>setTab("quests"));$("tTeam").addEventListener("click",()=>setTab("team"));$("tGear").addEventListener("click",()=>setTab("gear"));
 $("who2").addEventListener("change",e=>setPlayer(e.target.value));
 $("teamGrid").addEventListener("click",async e=>{const g=e.target.closest("[data-gear]");if(g){setPlayer(g.dataset.gear);setTab("gear");return}const o=e.target.closest("[data-open]");if(o){setPlayer(o.dataset.open);setTab("quests");return}const d=e.target.closest("[data-del]");if(d&&dbRef){try{await dbRef.doc("team/"+d.dataset.del).delete();if(cur===d.dataset.del)setPlayer("me")}catch(err){alertBox("Removing failed.")}}});
 $("gearBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
 $("gearBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
 $("gearBody").addEventListener("change",e=>{const c=e.target.closest("[data-own]");if(c)setAll(c.dataset.own,c.checked)});
-$("gearBody").addEventListener("click",e=>{const sk=e.target.closest("[data-skip]");if(sk){setSkip(sk.dataset.skip,sk.getAttribute("aria-pressed")!=="true");return}const g=e.target.closest("[data-goto]");if(g){const c=[...document.querySelectorAll("#gearBody .gc")].find(x=>x.dataset.n===g.dataset.goto);if(c){c.scrollIntoView({block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}return}const b=e.target.closest(".gp");if(!b)return;const n=b.closest(".gc").dataset.n;setPiece(n,b.dataset.p,b.getAttribute("aria-pressed")!=="true")});
+$("gearBody").addEventListener("click",e=>{const sk=e.target.closest("[data-skip]");if(sk){setSkip(sk.dataset.skip,sk.getAttribute("aria-pressed")!=="true");return}const g=e.target.closest("[data-goto]");if(g){setSub("gear","all",true);const c=[...document.querySelectorAll("#gearBody .gc")].find(x=>x.dataset.n===g.dataset.goto);if(c){c.scrollIntoView({block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}return}const b=e.target.closest(".gp");if(!b)return;const n=b.closest(".gc").dataset.n;setPiece(n,b.dataset.p,b.getAttribute("aria-pressed")!=="true")});
 const GF=["gq","gStyle","gWear","gHide"];
 try{const f=JSON.parse(localStorage.getItem("rs3gf")||"{}");GF.forEach(id=>{if(id in f){if($(id).type==="checkbox")$(id).checked=!!f[id];else $(id).value=f[id]}})}catch(e){}
 GF.forEach(id=>$(id).addEventListener(id==="gq"?"input":"change",()=>{try{localStorage.setItem("rs3gf",JSON.stringify(Object.fromEntries(GF.map(i=>[i,$(i).type==="checkbox"?$(i).checked:$(i).value]))))}catch(e){}renderGear()}));
