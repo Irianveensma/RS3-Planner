@@ -233,6 +233,8 @@ footer p{margin:0 0 6px}
 .gbar .count{margin-left:auto}
 .gsec[hidden]{display:none}
 .gpath{margin-bottom:30px}
+.pg{display:block;font-size:.72rem;font-style:normal;opacity:.85}
+.gupd{margin-top:4px}
 .pstyle{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px 14px 4px;margin-bottom:12px}
 .pstyle h3{font-size:22px;margin:0 0 6px}
 .plane h4{margin:6px 0 6px;font:700 14.5px/1.2 "Alegreya Sans",sans-serif;color:var(--mute)}
@@ -752,88 +754,261 @@ function renderTrain(){
 const GEAR={
 ranged:[
  ["Armour",70,"Armadyl armour",[["Defence",70]],"Kree'arra (God Wars Dungeon). Does not degrade.","Power"],
+ ["Armour",70,"Karil's equipment",[["Defence", 70]],"Barrows minigame. Degrades. Coif, top and skirt only.","Tank"],
+ ["Armour",75,"Dinosaurhide armour",[["Defence", 75]],"Source: see the RuneScape Wiki.","Tank"],
+ ["Armour",75,"Undead dragonhide armour",[["Defence", 75]],"Source: see the RuneScape Wiki.","Tank"],
  ["Armour",80,"Pernix armour",[["Defence",80],["Constitution",80]],"Nex (rare drops). Degrades.","Power"],
  ["Armour",80,"Anima core of Zamorak",[["Defence",80]],"Heart of Gielinor: dormant anima core + crests of Zamorak. Does not degrade.","Power"],
  ["Armour",80,"Fleeting boots",[["Defence",80]],"Raksha, the Shadow Colossus.","Power"],
+ ["Armour",80,"Morrigan's equipment",[["Defence", 78]],"Wilderness PvP armour, worn at 78 Defence. Coif, body and chaps only. Source: see the RuneScape Wiki.",""],
+ ["Armour",80,"Second-Age ranger armour",[["Defence", 80]],"Source: see the RuneScape Wiki.","Tank"],
+ ["Armour",82,"Elite Robin Hood armour",[["Defence", 82]],"Source: see the RuneScape Wiki.","Power"],
+ ["Armour",83,"Death Lotus equipment",[["Defence", 83]],"Source: see the RuneScape Wiki.","Tank"],
  ["Armour",85,"Death Lotus armour",[["Defence",85]],"Player-owned Ports, made with 90 Crafting.",""],
  ["Armour",85,"Apex hide armour",[["Defence",99]],"Crafted at 100 Crafting from apex leather and sinew. Upgrade it with more apex leather up to +5 (tier 90). Does not degrade.","Tank"],
+ ["Armour",85,"Refined anima core of Zamorak",[["Defence", 85]],"Upgrade anima core of Zamorak with the Heart of Gielinor essences. Does not degrade.","Power"],
+ ["Armour",85,"Superior Death Lotus armour",[["Defence", 85]],"Upgrade of Death Lotus armour. Includes tekoh and tabi for gloves and boots.","Tank"],
+ ["Armour",85,"Nightmare gauntlets",[["Defence", 85]],"The Nightmare: 1/4,096 per kill, 1/1,024 on a Slayer assignment. Tier 85 ranged power gloves with the Steady Hands passive. Degrades over 60,000 charges.","Power"],
+ ["Armour",88,"Superior Morrigan's equipment",[["Defence", 88]],"Upgrade of Morrigan's equipment. Coif, body and chaps only. Source: see the RuneScape Wiki.","Power"],
  ["Armour",90,"Dracolich armour",[["Defence",90]],"Undead dragonhide and Vorkath's spikes from Zemouregal & Vorkath, made with 90 Crafting (or a teammate makes it). Bonus for bows.","Power","Battle of Forinthry"],
  ["Armour",90,"Sirenic armour",[["Defence",90]],"Sirenic scales from various high-level bosses. Degrades.","Power"],
+ ["Armour",90,"Tempest armour",[["Defence", 90]],"Liberation of Mazcab: buy from the Armoursmith with teci. Untradeable.","Tank"],
+ ["Armour",90,"Achto Tempest armour",[["Defence", 90]],"Liberation of Mazcab: rare drops from Beastmaster Durzag (helm, gloves, boots) and Yakamaru (body, legs). Untradeable.","Tank"],
+ ["Armour",90,"Apex hide armour +5",[["Defence", 90]],"Fully upgrade apex hide armour.","Tank"],
  ["Armour",92,"Elite Dracolich armour",[["Defence",92]],"Upgrade Dracolich with ancient scales, algarum thread and ranged praesulic essence.","Power"],
  ["Armour",92,"Elite sirenic armour",[["Defence",92]],"Sirenic + ancient scales + ranged praesulic essence. Degrades.","Power"],
  ["Armour",100,"Masterwork ranged armour",[["Defence",99]],"Crafted at 110 Crafting after It Should Have Been Called Chinskin. Very long term.","Power"],
+ ["Weapon",70,"Yew bows",[["Ranged", 70]],"Yew shortbow, longbow and composite bow. All two-handed.",""],
+ ["Weapon",70,"Winds of Waiko",[["Ranged", 70]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",70,"Crystal bow",[["Ranged", 70]],"Made from crystal shards and crystal triskelion. Two-handed. Degrades.",""],
+ ["Weapon",70,"Dark bow",[["Ranged", 70]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",70,"Necronium crossbows",[["Ranged", 70]],"Main-hand, off-hand and two-handed. Smithed from necronium bars.",""],
+ ["Weapon",70,"Karil's crossbows",[["Ranged", 70]],"Karil's pistol crossbow (plus off-hand) and Karil's crossbow. Barrows minigame.",""],
+ ["Weapon",70,"Blisterwood stake-thrower crossbow",[["Ranged", 70]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",75,"Armadyl crossbows",[["Ranged", 75]],"Main-hand and off-hand. Kree'arra (God Wars Dungeon).",""],
+ ["Weapon",75,"Hand cannon",[["Ranged", 75]],"Two-handed. Fires hand cannon shot.",""],
+ ["Weapon",80,"Attuned crystal bow",[["Ranged", 80]],"Upgrade of the crystal bow. Two-handed.",""],
+ ["Weapon",80,"Magic bows",[["Ranged", 80]],"Magic shortbow, longbow, sighted longbow and composite bow. Two-handed.",""],
+ ["Weapon",80,"Hexhunter bow",[["Ranged", 80]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",80,"Second-Age bow",[["Ranged", 80]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",80,"Zaryte bow",[["Ranged", 80]],"Nex (rare drop). Two-handed.",""],
+ ["Weapon",80,"Bane crossbows",[["Ranged", 80]],"Main-hand, off-hand and two-handed. Smithed from banite bars.",""],
+ ["Weapon",80,"Chaotic crossbows",[["Ranged", 80]],"Main-hand and off-hand. Dungeoneering reward. Degrades.",""],
+ ["Weapon",80,"Royal crossbow",[["Ranged", 80]],"Queen Black Dragon. Two-handed.",""],
  ["Weapon",85,"Shadow glaives",[["Ranged",85]],"Gregorovic (Heart of Gielinor). Dual wield, no ammo needed.",""],
+ ["Weapon",85,"Strykebow",[["Ranged", 85]],"Two-handed shieldbow. Source: see the RuneScape Wiki.",""],
+ ["Weapon",85,"Wyvern crossbow",[["Ranged", 85]],"Two-handed. Fires wyvern spines. Source: see the RuneScape Wiki.",""],
+ ["Weapon",85,"Death Lotus darts",[["Ranged", 85]],"Throwing weapons: Death Lotus dart (85) and Elite Death Lotus dart. Source: see the RuneScape Wiki.",""],
  ["Weapon",87,"Decimation",[["Ranged",87]],"Wilderness Slayer chest. Chargebow, no ammo needed.",""],
  ["Weapon",90,"Noxious longbow",[["Ranged",90]],"Araxxor and Araxxi (spider leg + Araxxi's web, made with 90 Crafting). Fires araxyte arrows.",""],
  ["Weapon",90,"Ascension crossbows",[["Ranged",90]],"Six Ascension signets from the Legiones in the Monastery of Ascension.",""],
  ["Weapon",90,"Gloomfire bow",[["Ranged",90]],"Heists: Vault of Hereditas (95 Thieving and the Breaking the Seal mystery). Fires two arrows per basic attack and does not degrade.",""],
  ["Weapon",90,"Ruinous crossbows",[["Ranged",90]],"Dungeoneering reward: 1,000,000 tokens and a warped stone at Marmaros (main-hand and off-hand together). Tier 100 accuracy, tier 90 damage. Degrades, repaired at Marmaros.",""],
+ ["Weapon",90,"Elder rune bows and crossbows",[["Ranged", 90]],"Elder shortbow, longbow, crossbow (main-hand, off-hand and 2h). Smithed and crafted from elder rune.",""],
+ ["Weapon",90,"Hellfire bow",[["Ranged", 90]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",90,"Dominion crossbow",[["Ranged", 90]],"Only usable inside the Dominion Tower.",""],
  ["Weapon",92,"Seren godbow",[["Ranged",92]],"Telos, the Warden (dormant bow + three orbs, 92 Crafting).",""],
  ["Weapon",92,"Eldritch crossbow",[["Ranged",92]],"The Ambassador (Shadow Reef), assembled at 96 Fletching.",""],
  ["Weapon",92,"Blightbound crossbows",[["Ranged",92]],"Solak (rare drop).",""],
  ["Weapon",95,"Bow of the Last Guardian",[["Ranged",95]],"Zamorak, Lord of Chaos. Assembled with 95 Fletching.","","Twilight of the Gods"],
  ["Weapon",95,"Malachi's tooth and claw",[["Ranged",95]],"The Ghrazi Blood Knights on Havenhythe (solo or duo). About 1/600 on normal, much better at higher enrage. Dual crossbows: the Sanguine Volley special and a set bonus that can refresh your ability cooldowns.","","Heralds of Crimson"],
  ["Weapon",99,"Eternal magic shortbow",[["Ranged",99]],"Made at 100 Fletching, upgrade to Mk. 5 for top stats.",""],
+ ["Weapon",99,"Primal crossbows",[["Ranged", 99]],"Primal crossbow Mk. 5 (main-hand and off-hand) and primal 2h crossbow. Smithed from primal bars.",""],
+ ["Weapon",99,"Masterwork bow",[["Ranged", 99]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",99,"Eternal magic longbow",[["Ranged", 99]],"Made at 100 Fletching, upgrade to Mk. 5 for top stats.",""],
+ ["Ammo",70,"Necronium arrows and bolts",[["Ranged", 70]],"Smithed and fletched from necronium.",""],
+ ["Ammo",70,"Dark arrows",[["Ranged", 70]],"Fired by the dark bow. Source: see the RuneScape Wiki.",""],
+ ["Ammo",70,"Onyx, diamond and dragon bolts (e)",[["Ranged", 70]],"Enchanted bolts. Fletch the bolt, then enchant it.",""],
+ ["Ammo",70,"Blisterwood stakes",[["Ranged", 70]],"Source: see the RuneScape Wiki.",""],
+ ["Ammo",70,"Bolt rack",[["Ranged", 70]],"Source: see the RuneScape Wiki.",""],
+ ["Ammo",75,"Hand cannon shot",[["Ranged", 75]],"Ammo for the hand cannon.",""],
  ["Ammo",80,"Bakriminel bolts",[["Ranged",80]],"Bloodwood tree + bolt tips from Mami Rimba, 93 Fletching.",""],
+ ["Ammo",80,"Bane arrows and bolts",[["Ranged", 80]],"Bane, abyssalbane, basiliskbane, dragonbane and wallasalkibane versions. Slayer-style killer ammo.",""],
+ ["Ammo",80,"Stalker arrows",[["Ranged", 80]],"Source: see the RuneScape Wiki.",""],
+ ["Ammo",80,"Royal bolts",[["Ranged", 80]],"Queen Black Dragon.",""],
+ ["Ammo",85,"Wild arrows",[["Ranged", 85]],"Source: see the RuneScape Wiki.",""],
+ ["Ammo",85,"Wyvern spines",[["Ranged", 85]],"Ammo for the wyvern crossbow.",""],
  ["Ammo",90,"Araxyte arrows",[["Ranged",90]],"Common drop from Araxxi.",""],
  ["Ammo",90,"Ascension bolts",[["Ranged",90]],"Fletched from ascension shards (Legiones), 90 Fletching.",""],
+ ["Ammo",90,"Elder rune arrows and bolts",[["Ranged", 90]],"Fletched from elder rune.",""],
+ ["Ammo",90,"Ascendri bolts",[["Ranged", 90]],"Includes the enchanted version (e). Source: see the RuneScape Wiki.",""],
+ ["Ammo",90,"Bakriminel bolts (tier 90 enchants)",[["Ranged", 90]],"Opal, pearl, jade, red topaz, sapphire, emerald, ruby, diamond, dragonstone, onyx and hydrix bakriminel bolts. Enchant to (e) versions for tier 99.",""],
+ ["Ammo",92,"Black stone arrows",[["Ranged", 92]],"Source: see the RuneScape Wiki.",""],
+ ["Ammo",92,"Blight bolts",[["Ranged", 92]],"Solak related ammunition for the Blightbound crossbows.",""],
  ["Ammo",95,"Deathspore arrows / Dinarrows",[["Ranged",95]],"Deathspore: arrow tips + elder headless shafts. Dinarrows: 'Accidental' Fletching and Firemaking, 95 Fletching.",""],
+ ["Ammo",95,"Splintering, Bik, Ful, Jas arrows",[["Ranged", 95]],"Fletched arrows from the Heart of Gielinor and Slayer-style killer ammo (Jas versions).",""],
+ ["Ammo",99,"Primal bolts",[["Ranged", 99]],"Smithed from primal bars.",""],
  ["Other",90,"Vengeful kiteshield",[["Defence",90]],"Barrows: Rise of the Six. Best ranged shield outside Daemonheim.",""]
 ],
 magic:[
  ["Armour",70,"Subjugation robes",[["Defence",70]],"K'ril Tsutsaroth (God Wars Dungeon). Does not degrade.","Power"],
+ ["Armour",70,"Ahrim's equipment",[["Defence", 70]],"Barrows minigame. Degrades. Hood, robe top and robe skirt only.","Tank"],
  ["Armour",75,"Ganodermic armour",[["Defence",75]],"Ganodermic beasts in the Polypore Dungeon.","Tank"],
  ["Armour",80,"Virtus armour",[["Defence",80],["Constitution",80]],"Nex (rare drops). Degrades.","Power"],
  ["Armour",80,"Anima core of Seren",[["Defence",80]],"Heart of Gielinor: dormant anima core + crests of Seren. Does not degrade.","Power"],
  ["Armour",80,"Blast diffusion boots",[["Defence",80]],"Vile blooms on Anachronia.","Power"],
+ ["Armour",80,"Zuriel's equipment",[["Defence", 78]],"Wilderness PvP armour, worn at 78 Defence. Hood, robe top and robe bottom only. Source: see the RuneScape Wiki.",""],
+ ["Armour",80,"Second-Age mage armour",[["Defence", 80]],"Source: see the RuneScape Wiki.","Tank"],
+ ["Armour",83,"Seasinger's equipment",[["Defence", 83]],"Source: see the RuneScape Wiki.","Tank"],
  ["Armour",85,"Kerapac's wrist wraps",[["Defence",85]],"Kerapac, the bound.","Power"],
  ["Armour",85,"Starbloom armour",[["Defence",99]],"Crafted from starbloom cloth (110 Crafting update). Upgrade up to +5 (tier 90). Does not degrade.","Tank"],
+ ["Armour",85,"Refined anima core of Seren",[["Defence", 85]],"Upgrade anima core of Seren with the Heart of Gielinor essences. Does not degrade.","Power"],
+ ["Armour",85,"Superior seasinger's equipment",[["Defence", 85]],"Upgrade of Seasinger's equipment. Includes aonori and asari for gloves and boots.","Tank"],
+ ["Armour",88,"Superior Zuriel's equipment",[["Defence", 88]],"Upgrade of Zuriel's equipment. Hood, robe top and robe bottom only. Source: see the RuneScape Wiki.","Power"],
  ["Armour",90,"Tectonic robes",[["Defence",90]],"Tectonic energy from Vorago + stones of binding, made with 91-93 Runecrafting. Degrades.","Power"],
  ["Armour",90,"Cryptbloom armour",[["Defence",90]],"Croesus (restore with croesus flakes). Degrades.","Tank"],
+ ["Armour",90,"Primeval armour",[["Defence", 90]],"Liberation of Mazcab. Source: see the RuneScape Wiki.","Tank"],
+ ["Armour",90,"Achto Primeval armour",[["Defence", 90]],"Liberation of Mazcab: rare drops from Beastmaster Durzag (helm, gloves, boots) and Yakamaru (body, legs). Untradeable.","Tank"],
+ ["Armour",90,"Starbloom armour +5",[["Defence", 90]],"Fully upgrade starbloom armour. Does not degrade.","Tank"],
  ["Armour",92,"Elite tectonic robes",[["Defence",92]],"Tectonic + draconic energies + magic praesulic essence. Degrades.","Power"],
  ["Armour",95,"Tumeken's resplendence",[["Defence",95],["Magic",95]],"Amascut, the Devourer (rare drops). Bonus crit chance inside Sunshine.","Power","Eclipse of the Heart"],
  ["Armour",100,"Masterwork magic armour",[["Defence",99]],"Crafted at 110 Crafting after It Should Have Been Called Ancestral. Very long term.","Power"],
+ ["Weapon",70,"Ahrim's staff, wand and book",[["Magic", 70]],"Barrows minigame: staff (2h), wand (main-hand) and book of magic (off-hand).",""],
+ ["Weapon",70,"Wand of treachery",[["Magic", 70]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",70,"Crystal staff, wand and orb",[["Magic", 70]],"Made from crystal shards and crystal triskelion. Degrades.",""],
+ ["Weapon",70,"Blisterwood staff, wand and orb",[["Magic", 70]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",70,"Penance master trident",[["Magic", 70]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",70,"Blighted rebounder",[["Magic", 70]],"Off-hand. Source: see the RuneScape Wiki.",""],
+ ["Weapon",75,"Staff of light",[["Magic", 75]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",75,"Polypore staff",[["Magic", 75]],"Ganodermic creatures in the Polypore Dungeon. Two-handed.",""],
+ ["Weapon",75,"Abyssal wand and orb",[["Magic", 75]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",75,"Enhanced ancient staff",[["Magic", 75]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",77,"Armadyl battlestaff",[["Magic", 77]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",78,"Mudborne staff",[["Magic", 78]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",78,"Zuriel's staff",[["Magic", 78]],"Wilderness PvP weapon. Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",78,"Sunspear (magic)",[["Magic", 78]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",80,"Virtus wand and book",[["Magic", 80]],"Nex (rare drops). Main-hand wand and off-hand book.",""],
+ ["Weapon",80,"Chaotic staff",[["Magic", 80]],"Dungeoneering reward. Two-handed. Degrades.",""],
+ ["Weapon",80,"Second-Age staff",[["Magic", 80]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",80,"Attuned crystal staff, wand and orb",[["Magic", 80]],"Upgrade of the crystal magic weapons.",""],
+ ["Weapon",80,"Inquisitor staff",[["Magic", 80]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",80,"Ancient lantern",[["Magic", 80]],"Off-hand. Source: see the RuneScape Wiki.",""],
+ ["Weapon",82,"Staves of limitless",[["Magic", 82]],"Limitless air, water, earth, fire, mud, lava and steam. Two-handed. Source: see the RuneScape Wiki.",""],
  ["Weapon",85,"Wand of the Cywir elders",[["Magic",85]],"Helwyr (Heart of Gielinor). Tier 90 accuracy.",""],
+ ["Weapon",85,"Seasinger kiba and makigai",[["Magic", 85]],"Main-hand kiba and off-hand makigai. Player-owned Ports crafting.",""],
+ ["Weapon",85,"Staff of darkness",[["Magic", 85]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",85,"Camel staff",[["Magic", 85]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",85,"Meagre eternal magic staff, wand and orb",[["Magic", 85]],"Eternal magic weapons. Upgrade to saturated for tier 90.",""],
  ["Weapon",87,"Obliteration",[["Magic",87]],"Wilderness Slayer chest. Two-handed.",""],
+ ["Weapon",88,"Superior Zuriel's staff",[["Magic", 88]],"Upgrade of Zuriel's staff. Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",88,"Elite seasinger kiba and makigai",[["Magic", 88]],"Upgrade of Seasinger kiba and makigai.",""],
  ["Weapon",90,"Noxious staff",[["Magic",90]],"Araxxor and Araxxi (spider leg + Araxxi's eye, made with 90 Crafting).",""],
  ["Weapon",90,"Seismic wand and singularity",[["Magic",90]],"Vorago. Dual wield.",""],
  ["Weapon",90,"Legatus's emberstaff",[["Magic",90]],"Heists: Vault of Hereditas (95 Thieving and the Breaking the Seal mystery). Does not degrade.",""],
  ["Weapon",90,"Ruinous staff",[["Magic",90]],"Dungeoneering reward: 1,000,000 tokens and a warped stone at Marmaros. Tier 100 accuracy, tier 90 damage. Degrades, repaired at Marmaros.",""],
+ ["Weapon",90,"Kalphite rebounder",[["Magic", 90]],"Off-hand. Kalphite King.",""],
+ ["Weapon",90,"Saturated eternal magic staff, wand and orb",[["Magic", 90]],"Upgrade of the meagre eternal magic weapons.",""],
  ["Weapon",92,"Staff of Sliske",[["Magic",92]],"Telos, the Warden (dormant staff + three orbs).",""],
  ["Weapon",92,"Wand of the praesul and Imperium core",[["Magic",92]],"Nex: Angel of Death. Dual wield.",""],
  ["Weapon",95,"Fractured Staff of Armadyl",[["Magic",95]],"Kerapac hard mode, assembled with 95 Crafting.",""],
  ["Weapon",95,"Roar of Awakening and Ode to Deceit",[["Magic",95]],"Nakatra, Devourer Eternal (Sanctum of Rebirth). Does not degrade.","","Soul Searching"],
+ ["Weapon",100,"Masterwork staff",[["Magic", 99]],"Source: see the RuneScape Wiki.",""],
  ["Other",90,"Merciless kiteshield",[["Defence",90]],"Barrows: Rise of the Six. Best magic shield outside Daemonheim.",""]
 ],
 melee:[
  ["Armour",70,"Bandos armour",[["Defence",70]],"General Graardor (God Wars Dungeon). Does not degrade.","Power"],
+ ["Armour",70,"Dharok's equipment",[["Defence", 70]],"Barrows minigame. Degrades.","Tank"],
+ ["Armour",70,"Guthan's equipment",[["Defence", 70]],"Barrows minigame. Degrades.","Tank"],
+ ["Armour",70,"Torag's equipment",[["Defence", 70]],"Barrows minigame. Degrades.","Tank"],
+ ["Armour",70,"Verac's equipment",[["Defence", 70]],"Barrows minigame. Degrades.","Tank"],
+ ["Armour",70,"Necronium armour",[["Defence", 70]],"Smithed from necronium bars. Upgrade each piece to +4 for tier 74.","Tank"],
+ ["Armour",75,"Bane armour",[["Defence", 75]],"Smithed from banite bars. Upgrade each piece to +4 for tier 79.","Tank"],
  ["Armour",80,"Torva armour",[["Defence",80],["Constitution",80]],"Nex (rare drops). Degrades.","Power"],
  ["Armour",80,"Laceration boots",[["Defence",80]],"Slayer dinosaurs on Anachronia.","Power"],
+ ["Armour",80,"Vesta's equipment",[["Defence", 78]],"Wilderness PvP armour, worn at 78 Defence. Only a chainbody and plateskirt. Source: see the RuneScape Wiki.",""],
+ ["Armour",80,"Statius's equipment",[["Defence", 78]],"Wilderness PvP armour, worn at 78 Defence. Source: see the RuneScape Wiki.",""],
+ ["Armour",80,"Anima core of Zaros",[["Defence", 80]],"Heart of Gielinor: Vindicta & Gorvek drop dormant anima core pieces and the Crest of Zaros, which are combined. Does not degrade.","Power"],
+ ["Armour",80,"Linza the Disgraced's equipment",[["Defence", 80]],"Source: see the RuneScape Wiki.","Tank"],
+ ["Armour",80,"Second-Age melee armour",[["Defence", 80]],"Source: see the RuneScape Wiki.","Tank"],
+ ["Armour",80,"Elder rune armour",[["Defence", 80]],"Smithed from elder rune bars. Upgrade to +5 for tier 85 (384 bars for a full set).","Tank"],
+ ["Armour",83,"Tetsu armour",[["Defence", 83]],"Player-owned Ports: unlock each piece with forgotten scrolls, then craft at the port workshop with 90 Smithing and plate (about 160 plate for the set).","Tank"],
+ ["Armour",85,"Refined anima core of Zaros",[["Defence", 85]],"Upgrade anima core of Zaros after earning 750 Zarosian reputation, using Serenic, Sliskean, Zamorakian and Zarosian essences. Does not degrade.","Power"],
+ ["Armour",85,"Superior tetsu armour",[["Defence", 85]],"Player-owned Ports: same unlock route as Tetsu armour, about 240 plate for the set, 90 Smithing. Untradeable.","Tank"],
+ ["Armour",85,"Elder rune armour +5",[["Defence", 85]],"Fully upgrade elder rune armour with elder rune bars.","Tank"],
+ ["Armour",85,"Primal armour",[["Defence", 85]],"Smithed from primal bars (77 of each primal ore for a full +5 set).","Tank"],
+ ["Armour",88,"Superior Vesta's equipment",[["Defence", 88]],"Upgrade of Vesta's equipment. Chainbody and plateskirt only. Source: see the RuneScape Wiki.","Power"],
+ ["Armour",88,"Superior Statius's equipment",[["Defence", 88]],"Upgrade of Statius's equipment. Source: see the RuneScape Wiki.","Power"],
  ["Armour",90,"Malevolent armour",[["Defence",90]],"Barrows: Rise of the Six (malevolent energy), smithed at an anvil.","Power"],
  ["Armour",90,"Masterwork melee armour",[["Defence",90]],"Smithed at 99 Smithing after It Should Have Been Called Aetherium. A classic ironman goal.","Power"],
+ ["Armour",90,"Teralith armour",[["Defence", 90]],"Liberation of Mazcab: buy from the Armoursmith with teci (about 44,000 for the set). Untradeable. Degrades to dust.","Tank"],
+ ["Armour",90,"Achto Teralith armour",[["Defence", 90]],"Liberation of Mazcab: rare drops from Beastmaster Durzag (helm, gloves, boots) and Yakamaru (body, legs). Untradeable.","Tank"],
+ ["Armour",90,"Primal armour +5",[["Defence", 90]],"Fully upgrade primal armour with primal bars (384 bars for a full set).","Tank"],
  ["Armour",95,"Vestments of havoc",[["Defence",95]],"Zamorak, Lord of Chaos (rare drops).","Power","Twilight of the Gods"],
  ["Armour",100,"Trimmed masterwork armour",[["Defence",99]],"Smithed at 110 Smithing after It Still Should Have Been Called Aetherium. Degrades.","Power"],
+ ["Weapon",70,"Abyssal whip",[["Attack", 70]],"Abyssal demons (Slayer).",""],
+ ["Weapon",70,"Crystal melee weapons",[["Attack", 70]],"Crystal dagger, off-hand dagger, halberd and hatchet. Made from crystal shards and crystal triskelion. Degrades.",""],
+ ["Weapon",70,"Necronium weapons",[["Attack", 70]],"Smithed from necronium bars. Upgrade to +4.",""],
+ ["Weapon",70,"Barrows melee weapons",[["Attack", 70]],"Dharok's greataxe, Guthan's warspear, Verac's flail, Torag's hammer, Akrisae's war mace. Barrows minigame.",""],
+ ["Weapon",70,"Blisterwood melee weapons",[["Attack", 70]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",70,"Superior dragon weapons",[["Attack", 70]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",70,"Corrupted defender",[["Attack", 70]],"Off-hand melee defender. Source: see the RuneScape Wiki.",""],
+ ["Weapon",75,"Zamorakian spear",[["Attack", 75]],"K'ril Tsutsaroth (God Wars Dungeon). Two-handed.",""],
+ ["Weapon",75,"Saradomin sword",[["Attack", 75]],"Commander Zilyana (God Wars Dungeon). Two-handed.",""],
+ ["Weapon",75,"Godswords",[["Attack", 75]],"Armadyl, Bandos, Saradomin and Zamorak godsword: godsword blade and hilt from the God Wars Dungeon bosses. Two-handed.",""],
+ ["Weapon",75,"Abyssal vine whip",[["Attack", 75]],"Upgrade of the abyssal whip.",""],
+ ["Weapon",75,"Enhanced Excalibur",[["Attack", 75]],"Off-hand weapon with a healing special. Source: see the RuneScape Wiki.",""],
+ ["Weapon",75,"Sunspear",[["Attack", 75]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",78,"Korasi's sword and Jessika's sword",[["Attack", 78]],"Main-hand Korasi's sword and off-hand Jessika's sword. Source: see the RuneScape Wiki.",""],
+ ["Weapon",78,"Sunspear (melee)",[["Attack", 78]],"Two-handed. Source: see the RuneScape Wiki.",""],
+ ["Weapon",78,"Ancient Warriors' equipment",[["Attack", 78]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",78,"Vesta's and Statius's weapons",[["Attack", 78]],"Vesta's longsword, Vesta's spear and Statius's warhammer. Wilderness PvP weapons. Source: see the RuneScape Wiki.",""],
  ["Weapon",80,"Terrasaur maul",[["Strength",80]],"Big Game Hunter parts (96 Hunter, 76 Slayer), made with 93 Crafting and Smithing.",""],
+ ["Weapon",80,"Chaotic melee weapons",[["Attack", 80]],"Chaotic rapier, longsword, claw, maul and spear. Dungeoneering reward. Degrades.",""],
+ ["Weapon",80,"Bane weapons",[["Attack", 80]],"Smithed from banite bars.",""],
+ ["Weapon",80,"Attuned crystal melee weapons",[["Attack", 80]],"Upgrade of crystal weapons. Attuned crystal dagger, off-hand dagger and halberd.",""],
+ ["Weapon",80,"Linza's hammer",[["Attack", 80]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",80,"Second-Age sword",[["Attack", 80]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",80,"Swordy McSwordFace",[["Attack", 80]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",80,"Ancient defender",[["Attack", 80]],"Off-hand melee defender. Source: see the RuneScape Wiki.",""],
+ ["Weapon",82,"Khopesh of the Kharidian",[["Attack", 82]],"Main-hand khopesh plus off-hand khopesh of the Kharidian. Source: see the RuneScape Wiki.",""],
+ ["Weapon",82,"Masuta's warspear",[["Attack", 82]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",82,"Laniakea's spear",[["Attack", 82]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",85,"Dragon Rider lance",[["Attack", 85]],"Vindicta & Gorvek (1/255 normal mode, 1/179 hard mode). Two-handed halberd, tier 90 accuracy and tier 80 damage. Hits an area. Degrades.",""],
+ ["Weapon",85,"Lava whip",[["Attack", 85]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",85,"Blade of Nymora and Blade of Avaryss",[["Attack", 85]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",85,"Ripper claw",[["Attack", 85]],"Main-hand ripper claw plus off-hand ripper claw. Source: see the RuneScape Wiki.",""],
+ ["Weapon",85,"Tetsu swords",[["Attack", 85]],"Player-owned Ports crafting (Smithing).",""],
+ ["Weapon",85,"Mizuyari",[["Attack", 85]],"Player-owned Ports crafting (Smithing).",""],
+ ["Weapon",85,"Dark ice shard and Dark ice sliver",[["Attack", 85]],"Arch-Glacor related weapons. Source: see the RuneScape Wiki.",""],
  ["Weapon",87,"Annihilation",[["Attack",87]],"Wilderness Slayer chest. Two-handed.",""],
+ ["Weapon",88,"Superior Statius's warhammer",[["Attack", 88]],"Upgrade of Statius's warhammer. Source: see the RuneScape Wiki.",""],
+ ["Weapon",88,"Superior Vesta's longsword and spear",[["Attack", 88]],"Upgrade of Vesta's weapons. Source: see the RuneScape Wiki.",""],
+ ["Weapon",88,"Elite Tetsu Swords",[["Attack", 88]],"Upgrade of Tetsu swords (Player-owned Ports).",""],
  ["Weapon",90,"Drygore rapier / longsword",[["Attack",90]],"Kalphite King. Dual wield with an off-hand drygore.",""],
  ["Weapon",90,"Noxious scythe",[["Attack",90]],"Araxxor and Araxxi (spider leg + Araxxi's fang, made with 90 Crafting). Hits an area.",""],
  ["Weapon",90,"Varanus's Mercy",[["Attack",90]],"Heists: Asuran Arsenal (108 Thieving). Main-hand dagger that does not degrade.",""],
  ["Weapon",90,"Ruinous rapiers or maul",[["Attack",90]],"Dungeoneering reward: 1,000,000 tokens and a warped stone at Marmaros. Tier 100 accuracy, tier 90 damage. Degrades, repaired at Marmaros.",""],
+ ["Weapon",90,"Elder rune weapons",[["Attack", 90]],"Smithed from elder rune bars.",""],
+ ["Weapon",90,"Spear of Annihilation",[["Attack", 90]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",90,"Dominion sword",[["Attack", 90]],"Only usable inside the Dominion Tower.",""],
+ ["Weapon",90,"Kalphite defender",[["Attack", 90]],"Off-hand melee defender. Kalphite King.",""],
  ["Weapon",92,"Zaros godsword",[["Attack",92]],"Telos, the Warden (orbs of pure, volcanic and corrupted anima).",""],
+ ["Weapon",92,"Khopesh of Tumeken and Khopesh of Elidinis",[["Attack", 92]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",92,"Masterwork Spear of Annihilation",[["Attack", 92]],"Source: see the RuneScape Wiki.",""],
+ ["Weapon",92,"Abyssal scourge",[["Attack", 92]],"Source: see the RuneScape Wiki.",""],
  ["Weapon",95,"Dark Shard of Leng",[["Attack",95]],"Arch-Glacor (dark ice shard) + Frozen Core of Leng. Strongest main-hand.",""],
  ["Weapon",95,"Tumeken's Light",[["Attack",95]],"Amascut, the Devourer. Does not degrade.","","Eclipse of the Heart"],
  ["Weapon",95,"Ek-ZekKil",[["Strength",95]],"TzKal-Zuk. Seen as the strongest two-handed melee weapon.",""],
+ ["Weapon",99,"Primal weapons",[["Attack", 99]],"Smithed from primal bars (448 bars with the shield, 576 with the 2h sword for a full +5 set).",""],
+ ["Weapon",99,"Masterwork 2h sword",[["Attack", 99]],"Source: see the RuneScape Wiki.",""],
  ["Other",90,"Malevolent kiteshield",[["Defence",90]],"Barrows: Rise of the Six. Best melee shield outside Daemonheim.",""]
 ],
 necro:[
- ["Weapon",90,"Death guard and Skull lantern (tier 90)",[["Necromancy",90]],"Upgrade the tier 80 versions after Kili's Knowledge VII.",""],
+ ["Armour",70,"Deathwarden robes (tier 70)",[["Defence", 70]],"First tier of the Necromancy robes. Upgrade to tier 80 and tier 90 at a soul forge.","Tank"],
+ ["Armour",70,"Deathdealer robes (tier 70)",[["Defence", 70]],"Upgrade the tier 70 Deathwarden pieces with Hermodic plate from Hermod, the Spirit of War.","Power"],
+ ["Armour",80,"Deathwarden robes (tier 80)",[["Defence", 80]],"Upgrade the tier 70 pieces at a soul forge.","Tank"],
+ ["Armour",80,"Deathdealer robes (tier 80)",[["Defence", 80]],"Upgrade the tier 70 pieces at a soul forge.","Power"],
  ["Armour",90,"Deathdealer robes (tier 90)",[["Defence",90],["Necromancy",90]],"Upgrade the tier 80 pieces at a soul forge (85 Crafting) after Kili's Knowledge VII, with greater ensouled cloth and thread. You can only wear a piece once you have crafted it yourself. 2% chance per piece for Death Mark.","Power"],
  ["Armour",90,"Deathwarden robes (tier 90)",[["Defence",90]],"Upgrade the tier 80 pieces at a soul forge (85 Crafting) after Kili's Knowledge VII, with greater ensouled cloth and thread. You can only wear a piece once you have crafted it yourself. 2% dodge chance per piece.","Tank"],
+ ["Armour",95,"First Necromancer's robes",[["Defence",95],["Necromancy",95]],"Rasial (rare drops).","Power","Alpha vs Omega"],
+ ["Armour",95,"Misalionar's death mask",[["Defence",95],["Necromancy",95]],"Heists: Vault of Hereditas (95 Thieving and the Breaking the Seal mystery). Same stats and set effect as the Crown of the First Necromancer. Combine both into the Visage, which counts as 2 pieces of the set.","Power"],
+ ["Weapon",70,"Death guard and Skull lantern (tier 70)",[["Necromancy", 70]],"First tier of the death guard and skull lantern. Upgrade to tier 80 and tier 90.",""],
+ ["Weapon",80,"Death guard and Skull lantern (tier 80)",[["Necromancy", 80]],"Upgrade the tier 70 versions.",""],
+ ["Weapon",80,"Chaotic guard and lantern",[["Necromancy", 80]],"Dungeoneering reward. Degrades.",""],
+ ["Weapon",90,"Death guard and Skull lantern (tier 90)",[["Necromancy",90]],"Upgrade the tier 80 versions after Kili's Knowledge VII.",""],
  ["Weapon",90,"Ruinous guard and lantern",[["Necromancy",90]],"Dungeoneering reward: 1,000,000 tokens and a warped stone at Marmaros (guard and lantern together). Tier 100 accuracy, tier 90 damage. Degrades, repaired at Marmaros.",""],
  ["Weapon",95,"Omni guard and Soulbound lantern",[["Necromancy",95]],"Rasial, the First Necromancer. Strongest necro main-hand and off-hand.","","Alpha vs Omega"],
- ["Armour",95,"First Necromancer's robes",[["Defence",95],["Necromancy",95]],"Rasial (rare drops).","Power","Alpha vs Omega"],
- ["Weapon",95,"Devourer's Guard",[["Necromancy",95]],"Amascut, the Devourer. As strong as the Omni guard and does not degrade. It has no off-hand of its own, so pair it with a Soulbound lantern.","","Eclipse of the Heart"],
- ["Armour",95,"Misalionar's death mask",[["Defence",95],["Necromancy",95]],"Heists: Vault of Hereditas (95 Thieving and the Breaking the Seal mystery). Same stats and set effect as the Crown of the First Necromancer. Combine both into the Visage, which counts as 2 pieces of the set.","Power"]
+ ["Weapon",95,"Devourer's Guard",[["Necromancy",95]],"Amascut, the Devourer. As strong as the Omni guard and does not degrade. It has no off-hand of its own, so pair it with a Soulbound lantern.","","Eclipse of the Heart"]
 ]};
 let PL={},cur="me",tab="quests",dbRef=null,TEAM=[];
 const slug=n=>n.trim().toLowerCase().replace(/\s+/g,"_");
@@ -903,7 +1078,7 @@ function refreshOwn(){if(tab!=="gear"||!$("gearBody").firstChild)return;
  {const y=scrollY,a=document.activeElement,k=a&&(a.dataset.p||a.dataset.own),kn=a&&a.closest&&a.closest(".gc")&&a.closest(".gc").dataset.n;const pth=document.querySelector(".gpath");if(pth||$("gHide").checked){renderGear();scrollTo(0,y);if(kn){const c=[...document.querySelectorAll("#gearBody .gc")].find(x=>x.dataset.n===kn);const f=c&&(a.dataset.p?[...c.querySelectorAll(".gp")].find(b=>b.dataset.p===k):c.querySelector("[data-own]"));if(f)f.focus()}}else countOwn()}}
 function countOwn(){document.querySelectorAll("#gearBody .gsec[data-st]").forEach(sec=>{const rows=GEAR[sec.dataset.st]||[];sec.querySelector(".ownc").textContent=`${rows.filter(r=>own(r[2])).length} of ${rows.length} owned`})}
 // Inventory icons per gear guide entry, from icons/ (made by scripts/icons.mjs)
-const PIECES={"Armadyl armour":["Armadyl helmet","Armadyl chestplate","Armadyl chainskirt","Armadyl gloves","Armadyl boots"],"Pernix armour":["Pernix cowl","Pernix body","Pernix chaps","Pernix gloves","Pernix boots"],"Anima core of Zamorak":["Anima core helm of Zamorak","Anima core body of Zamorak","Anima core legs of Zamorak"],"Fleeting boots":["Fleeting boots"],"Death Lotus armour":["Death Lotus hood","Death Lotus chestplate","Death Lotus chaps"],"Dracolich armour":["Dracolich coif","Dracolich hauberk","Dracolich chaps","Dracolich vambraces","Dracolich boots"],"Sirenic armour":["Sirenic mask","Sirenic hauberk","Sirenic chaps"],"Elite Dracolich armour":["Elite Dracolich coif","Elite Dracolich hauberk","Elite Dracolich chaps","Elite Dracolich vambraces","Elite Dracolich boots"],"Elite sirenic armour":["Elite sirenic mask","Elite sirenic hauberk","Elite sirenic chaps"],"Masterwork ranged armour":["Masterwork ranged cowl","Masterwork ranged body","Masterwork ranged chaps","Masterwork ranged vambraces","Masterwork ranged boots"],"Shadow glaives":["Shadow glaive","Off-hand shadow glaive"],"Decimation":["Decimation"],"Noxious longbow":["Noxious longbow"],"Ascension crossbows":["Ascension crossbow","Off-hand ascension crossbow"],"Seren godbow":["Seren godbow"],"Eldritch crossbow":["Eldritch crossbow"],"Blightbound crossbows":["Blightbound crossbow","Off-hand Blightbound crossbow"],"Bow of the Last Guardian":["Bow of the Last Guardian"],"Eternal magic shortbow":["Eternal magic shortbow"],"Bakriminel bolts":["Bakriminel bolts"],"Araxyte arrows":["Araxyte arrow 5"],"Ascension bolts":["Ascension bolts"],"Deathspore arrows / Dinarrows":["Deathspore arrows","Dinarrow 5"],"Vengeful kiteshield":["Vengeful kiteshield"],"Subjugation robes":["Hood of subjugation","Garb of subjugation","Gown of subjugation","Gloves of subjugation","Boots of subjugation"],"Ganodermic armour":["Ganodermic visor","Ganodermic poncho","Ganodermic leggings","Ganodermic gloves","Ganodermic boots"],"Virtus armour":["Virtus mask","Virtus robe top","Virtus robe legs","Virtus gloves","Virtus boots"],"Anima core of Seren":["Anima core helm of Seren","Anima core body of Seren","Anima core legs of Seren"],"Blast diffusion boots":["Blast diffusion boots"],"Kerapac's wrist wraps":["Kerapac's wrist wraps"],"Tectonic robes":["Tectonic mask","Tectonic robe top","Tectonic robe bottom"],"Cryptbloom armour":["Cryptbloom helm","Cryptbloom top","Cryptbloom bottoms","Cryptbloom gloves","Cryptbloom boots"],"Tumeken's resplendence":["Mask of Tumeken's resplendence","Robe top of Tumeken's resplendence","Robe bottom of Tumeken's resplendence","Gloves of Tumeken's resplendence","Boots of Tumeken's resplendence"],"Elite tectonic robes":["Elite tectonic mask","Elite tectonic robe top","Elite tectonic robe bottom"],"Masterwork magic armour":["Masterwork magic hat","Masterwork magic robe top","Masterwork magic robe bottom","Masterwork magic gloves","Masterwork magic boots"],"Wand of the Cywir elders":["Wand of the Cywir elders","Orb of the Cywir elders"],"Obliteration":["Obliteration"],"Noxious staff":["Noxious staff"],"Seismic wand and singularity":["Seismic wand","Seismic singularity"],"Staff of Sliske":["Staff of Sliske"],"Wand of the praesul and Imperium core":["Wand of the praesul","Imperium core"],"Fractured Staff of Armadyl":["Fractured Staff of Armadyl"],"Roar of Awakening and Ode to Deceit":["Roar of Awakening","Ode to Deceit"],"Merciless kiteshield":["Merciless kiteshield"],"Bandos armour":["Bandos helmet","Bandos chestplate","Bandos tassets","Bandos gloves","Bandos boots"],"Torva armour":["Torva full helm","Torva platebody","Torva platelegs","Torva gloves","Torva boots"],"Laceration boots":["Laceration boots"],"Malevolent armour":["Malevolent helm","Malevolent cuirass","Malevolent greaves"],"Masterwork melee armour":["Masterwork melee helm","Masterwork melee platebody","Masterwork melee platelegs","Masterwork melee boots"],"Vestments of havoc":["Vestments of havoc hood","Vestments of havoc robe top","Vestments of havoc robe bottom","Vestments of havoc boots"],"Trimmed masterwork armour":["Trimmed masterwork melee helm","Trimmed masterwork melee platebody","Trimmed masterwork melee platelegs","Trimmed masterwork melee boots"],"Terrasaur maul":["Terrasaur maul"],"Annihilation":["Annihilation"],"Drygore rapier / longsword":["Drygore rapier","Off-hand drygore rapier","Drygore longsword","Off-hand drygore longsword"],"Noxious scythe":["Noxious scythe"],"Zaros godsword":["Zaros godsword"],"Dark Shard of Leng":["Dark Shard of Leng","Dark Sliver of Leng"],"Tumeken's Light":["Tumeken's Light"],"Ek-ZekKil":["Ek-ZekKil"],"Malevolent kiteshield":["Malevolent kiteshield"],"Death guard and Skull lantern (tier 90)":["Death guard (tier 90)","Skull lantern (tier 90)"],"Deathdealer robes (tier 90)":["Deathdealer hood (tier 90)","Deathdealer robe top (tier 90)","Deathdealer robe bottom (tier 90)","Deathdealer gloves (tier 90)","Deathdealer boots (tier 90)"],"Deathwarden robes (tier 90)":["Deathwarden hood (tier 90)","Deathwarden robe top (tier 90)","Deathwarden robe bottom (tier 90)","Deathwarden gloves (tier 90)","Deathwarden boots (tier 90)"],"Omni guard and Soulbound lantern":["Omni guard","Soulbound lantern"],"First Necromancer's robes":["Crown of the First Necromancer","Robe top of the First Necromancer","Robe bottom of the First Necromancer","Hand wrap of the First Necromancer","Foot wraps of the First Necromancer"],"Devourer's Guard":["Devourer's Guard"],"Apex hide armour":["Apex hide cowl","Apex hide body","Apex hide chaps","Apex hide vambraces","Apex hide boots"],"Gloomfire bow":["Gloomfire bow"],"Ruinous crossbows":["Ruinous crossbow","Off-hand ruinous crossbow"],"Malachi's tooth and claw":["Malachi's tooth","Malachi's claw"],"Starbloom armour":["Starbloom hat","Starbloom robe top","Starbloom robe bottom","Starbloom gloves","Starbloom boots"],"Legatus's emberstaff":["Legatus's emberstaff"],"Ruinous staff":["Ruinous staff"],"Varanus's Mercy":["Varanus's Mercy"],"Ruinous rapiers or maul":["Ruinous rapier","Off-hand ruinous rapier","Ruinous maul"],"Ruinous guard and lantern":["Ruinous guard","Ruinous lantern"],"Misalionar's death mask":["Misalionar's death mask"]};
+const PIECES={"Armadyl armour":["Armadyl helmet","Armadyl chestplate","Armadyl chainskirt","Armadyl gloves","Armadyl boots"],"Pernix armour":["Pernix cowl","Pernix body","Pernix chaps","Pernix gloves","Pernix boots"],"Anima core of Zamorak":["Anima core helm of Zamorak","Anima core body of Zamorak","Anima core legs of Zamorak"],"Fleeting boots":["Fleeting boots"],"Death Lotus armour":["Death Lotus hood","Death Lotus chestplate","Death Lotus chaps"],"Dracolich armour":["Dracolich coif","Dracolich hauberk","Dracolich chaps","Dracolich vambraces","Dracolich boots"],"Sirenic armour":["Sirenic mask","Sirenic hauberk","Sirenic chaps"],"Elite Dracolich armour":["Elite Dracolich coif","Elite Dracolich hauberk","Elite Dracolich chaps","Elite Dracolich vambraces","Elite Dracolich boots"],"Elite sirenic armour":["Elite sirenic mask","Elite sirenic hauberk","Elite sirenic chaps"],"Masterwork ranged armour":["Masterwork ranged cowl","Masterwork ranged body","Masterwork ranged chaps","Masterwork ranged vambraces","Masterwork ranged boots"],"Shadow glaives":["Shadow glaive","Off-hand shadow glaive"],"Decimation":["Decimation"],"Noxious longbow":["Noxious longbow"],"Ascension crossbows":["Ascension crossbow","Off-hand ascension crossbow"],"Seren godbow":["Seren godbow"],"Eldritch crossbow":["Eldritch crossbow"],"Blightbound crossbows":["Blightbound crossbow","Off-hand Blightbound crossbow"],"Bow of the Last Guardian":["Bow of the Last Guardian"],"Eternal magic shortbow":["Eternal magic shortbow"],"Bakriminel bolts":["Bakriminel bolts"],"Araxyte arrows":["Araxyte arrow 5"],"Ascension bolts":["Ascension bolts"],"Deathspore arrows / Dinarrows":["Deathspore arrows","Dinarrow 5"],"Vengeful kiteshield":["Vengeful kiteshield"],"Subjugation robes":["Hood of subjugation","Garb of subjugation","Gown of subjugation","Gloves of subjugation","Boots of subjugation"],"Ganodermic armour":["Ganodermic visor","Ganodermic poncho","Ganodermic leggings","Ganodermic gloves","Ganodermic boots"],"Virtus armour":["Virtus mask","Virtus robe top","Virtus robe legs","Virtus gloves","Virtus boots"],"Anima core of Seren":["Anima core helm of Seren","Anima core body of Seren","Anima core legs of Seren"],"Blast diffusion boots":["Blast diffusion boots"],"Kerapac's wrist wraps":["Kerapac's wrist wraps"],"Tectonic robes":["Tectonic mask","Tectonic robe top","Tectonic robe bottom"],"Cryptbloom armour":["Cryptbloom helm","Cryptbloom top","Cryptbloom bottoms","Cryptbloom gloves","Cryptbloom boots"],"Tumeken's resplendence":["Mask of Tumeken's resplendence","Robe top of Tumeken's resplendence","Robe bottom of Tumeken's resplendence","Gloves of Tumeken's resplendence","Boots of Tumeken's resplendence"],"Elite tectonic robes":["Elite tectonic mask","Elite tectonic robe top","Elite tectonic robe bottom"],"Masterwork magic armour":["Masterwork magic hat","Masterwork magic robe top","Masterwork magic robe bottom","Masterwork magic gloves","Masterwork magic boots"],"Wand of the Cywir elders":["Wand of the Cywir elders","Orb of the Cywir elders"],"Obliteration":["Obliteration"],"Noxious staff":["Noxious staff"],"Seismic wand and singularity":["Seismic wand","Seismic singularity"],"Staff of Sliske":["Staff of Sliske"],"Wand of the praesul and Imperium core":["Wand of the praesul","Imperium core"],"Fractured Staff of Armadyl":["Fractured Staff of Armadyl"],"Roar of Awakening and Ode to Deceit":["Roar of Awakening","Ode to Deceit"],"Merciless kiteshield":["Merciless kiteshield"],"Bandos armour":["Bandos helmet","Bandos chestplate","Bandos tassets","Bandos gloves","Bandos boots"],"Torva armour":["Torva full helm","Torva platebody","Torva platelegs","Torva gloves","Torva boots"],"Laceration boots":["Laceration boots"],"Malevolent armour":["Malevolent helm","Malevolent cuirass","Malevolent greaves"],"Masterwork melee armour":["Masterwork melee helm","Masterwork melee platebody","Masterwork melee platelegs","Masterwork melee boots"],"Vestments of havoc":["Vestments of havoc hood","Vestments of havoc robe top","Vestments of havoc robe bottom","Vestments of havoc boots"],"Trimmed masterwork armour":["Trimmed masterwork melee helm","Trimmed masterwork melee platebody","Trimmed masterwork melee platelegs","Trimmed masterwork melee boots"],"Terrasaur maul":["Terrasaur maul"],"Annihilation":["Annihilation"],"Drygore rapier / longsword":["Drygore rapier","Off-hand drygore rapier","Drygore longsword","Off-hand drygore longsword"],"Noxious scythe":["Noxious scythe"],"Zaros godsword":["Zaros godsword"],"Dark Shard of Leng":["Dark Shard of Leng","Dark Sliver of Leng"],"Tumeken's Light":["Tumeken's Light"],"Ek-ZekKil":["Ek-ZekKil"],"Malevolent kiteshield":["Malevolent kiteshield"],"Death guard and Skull lantern (tier 90)":["Death guard (tier 90)","Skull lantern (tier 90)"],"Deathdealer robes (tier 90)":["Deathdealer hood (tier 90)","Deathdealer robe top (tier 90)","Deathdealer robe bottom (tier 90)","Deathdealer gloves (tier 90)","Deathdealer boots (tier 90)"],"Deathwarden robes (tier 90)":["Deathwarden hood (tier 90)","Deathwarden robe top (tier 90)","Deathwarden robe bottom (tier 90)","Deathwarden gloves (tier 90)","Deathwarden boots (tier 90)"],"Omni guard and Soulbound lantern":["Omni guard","Soulbound lantern"],"First Necromancer's robes":["Crown of the First Necromancer","Robe top of the First Necromancer","Robe bottom of the First Necromancer","Hand wrap of the First Necromancer","Foot wraps of the First Necromancer"],"Devourer's Guard":["Devourer's Guard"],"Apex hide armour":["Apex hide cowl","Apex hide body","Apex hide chaps","Apex hide vambraces","Apex hide boots"],"Gloomfire bow":["Gloomfire bow"],"Ruinous crossbows":["Ruinous crossbow","Off-hand ruinous crossbow"],"Malachi's tooth and claw":["Malachi's tooth","Malachi's claw"],"Starbloom armour":["Starbloom hat","Starbloom robe top","Starbloom robe bottom","Starbloom gloves","Starbloom boots"],"Legatus's emberstaff":["Legatus's emberstaff"],"Ruinous staff":["Ruinous staff"],"Varanus's Mercy":["Varanus's Mercy"],"Ruinous rapiers or maul":["Ruinous rapier","Off-hand ruinous rapier","Ruinous maul"],"Ruinous guard and lantern":["Ruinous guard","Ruinous lantern"],"Misalionar's death mask":["Misalionar's death mask"],"Dharok's equipment":["Dharok's helm","Dharok's platebody","Dharok's platelegs"],"Guthan's equipment":["Guthan's helm","Guthan's platebody","Guthan's chainskirt"],"Torag's equipment":["Torag's helm","Torag's platebody","Torag's platelegs"],"Verac's equipment":["Verac's helm","Verac's brassard","Verac's plateskirt"],"Necronium armour":["Necronium full helm","Necronium platebody","Necronium platelegs","Necronium gauntlets","Necronium armoured boots"],"Bane armour":["Bane full helm","Bane platebody","Bane platelegs","Bane gauntlets","Bane armoured boots"],"Vesta's equipment":["Vesta's chainbody","Vesta's plateskirt"],"Statius's equipment":["Statius's full helm","Statius's platebody","Statius's platelegs"],"Anima core of Zaros":["Anima core helm of Zaros","Anima core body of Zaros","Anima core legs of Zaros"],"Linza the Disgraced's equipment":["Linza's helm","Linza's cuirass","Linza's greaves"],"Second-Age melee armour":["Second-Age full helm","Second-Age platebody","Second-Age platelegs"],"Elder rune armour":["Elder rune full helm","Elder rune platebody","Elder rune platelegs","Elder rune gauntlets","Elder rune armoured boots"],"Tetsu armour":["Tetsu helm","Tetsu body","Tetsu platelegs"],"Refined anima core of Zaros":["Refined anima core helm of Zaros","Refined anima core body of Zaros","Refined anima core legs of Zaros"],"Superior tetsu armour":["Superior tetsu helm","Superior tetsu body","Superior tetsu platelegs","Superior tetsu kote","Superior tetsu kogake"],"Elder rune armour +5":["Elder rune full helm + 5","Elder rune platebody + 5","Elder rune platelegs + 5","Elder rune gauntlets + 5","Elder rune armoured boots + 5"],"Primal armour":["Primal full helm","Primal platebody","Primal platelegs","Primal gauntlets","Primal armoured boots"],"Superior Vesta's equipment":["Superior Vesta's chainbody","Superior Vesta's plateskirt"],"Superior Statius's equipment":["Superior Statius's full helm","Superior Statius's platebody","Superior Statius's platelegs"],"Teralith armour":["Teralith helmet","Teralith cuirass","Teralith leggings","Teralith gauntlets","Teralith boots"],"Achto Teralith armour":["Achto Teralith helmet","Achto Teralith cuirass","Achto Teralith leggings","Achto Teralith gauntlets","Achto Teralith boots"],"Primal armour +5":["Primal full helm + 5","Primal platebody + 5","Primal platelegs + 5","Primal gauntlets + 5","Primal armoured boots + 5"],"Karil's equipment":["Karil's coif","Karil's top","Karil's skirt"],"Dinosaurhide armour":["Dinosaurhide cowl","Dinosaurhide body","Dinosaurhide chaps","Dinosaurhide gloves","Dinosaurhide boots"],"Undead dragonhide armour":["Undead dragonhide coif","Undead dragonhide body","Undead dragonhide chaps","Undead dragonhide vambraces","Undead dragonhide boots"],"Morrigan's equipment":["Morrigan's coif","Morrigan's leather body","Morrigan's leather chaps"],"Second-Age ranger armour":["Second-Age range coif","Second-Age range top","Second-Age range legs"],"Elite Robin Hood armour":["Elite Robin Hood hat","Elite Robin Hood tunic","Elite Robin Hood tights","Elite ranger boots"],"Death Lotus equipment":["Death Lotus hood","Death Lotus chestplate","Death Lotus chaps"],"Refined anima core of Zamorak":["Refined anima core helm of Zamorak","Refined anima core body of Zamorak","Refined anima core legs of Zamorak"],"Superior Death Lotus armour":["Superior Death Lotus hood","Superior Death Lotus chestplate","Superior Death Lotus chaps","Superior Death Lotus tekoh","Superior Death Lotus tabi"],"Nightmare gauntlets":["Nightmare gauntlets"],"Superior Morrigan's equipment":["Superior Morrigan's coif","Superior Morrigan's leather body","Superior Morrigan's leather chaps"],"Tempest armour":["Tempest cowl","Tempest body","Tempest chaps","Tempest gloves","Tempest boots"],"Achto Tempest armour":["Achto Tempest cowl","Achto Tempest body","Achto Tempest chaps","Achto Tempest gloves","Achto Tempest boots"],"Apex hide armour +5":["Apex hide cowl + 5","Apex hide body + 5","Apex hide chaps + 5","Apex hide vambraces + 5","Apex hide boots + 5"],"Ahrim's equipment":["Ahrim's hood","Ahrim's robe top","Ahrim's robe skirt"],"Zuriel's equipment":["Zuriel's hood","Zuriel's robe top","Zuriel's robe bottom"],"Second-Age mage armour":["Second-Age mage mask","Second-Age mage robe top","Second-Age mage robe bottom"],"Seasinger's equipment":["Seasinger's hood","Seasinger's robe top","Seasinger's robe bottom"],"Refined anima core of Seren":["Refined anima core helm of Seren","Refined anima core body of Seren","Refined anima core legs of Seren"],"Superior seasinger's equipment":["Superior seasinger's hood","Superior seasinger's robe top","Superior seasinger's robe bottom","Superior seasinger aonori","Superior seasinger asari"],"Superior Zuriel's equipment":["Superior Zuriel's hood","Superior Zuriel's robe top","Superior Zuriel's robe bottom"],"Primeval armour":["Primeval mask","Primeval robe top","Primeval robe legs","Primeval gloves","Primeval boots"],"Achto Primeval armour":["Achto Primeval mask","Achto Primeval robe top","Achto Primeval robe legs","Achto Primeval gloves","Achto Primeval boots"],"Starbloom armour +5":["Starbloom hat + 5","Starbloom robe top + 5","Starbloom robe bottom + 5","Starbloom gloves + 5","Starbloom boots + 5"],"Deathwarden robes (tier 70)":["Deathwarden hood (tier 70)","Deathwarden robe top (tier 70)","Deathwarden robe bottom (tier 70)","Deathwarden gloves (tier 70)","Deathwarden boots (tier 70)"],"Deathdealer robes (tier 70)":["Deathdealer hood (tier 70)","Deathdealer robe top (tier 70)","Deathdealer robe bottom (tier 70)","Deathdealer gloves (tier 70)","Deathdealer boots (tier 70)"],"Deathwarden robes (tier 80)":["Deathwarden hood (tier 80)","Deathwarden robe top (tier 80)","Deathwarden robe bottom (tier 80)","Deathwarden gloves (tier 80)","Deathwarden boots (tier 80)"],"Deathdealer robes (tier 80)":["Deathdealer hood (tier 80)","Deathdealer robe top (tier 80)","Deathdealer robe bottom (tier 80)","Deathdealer gloves (tier 80)","Deathdealer boots (tier 80)"]};
 const islug=n=>n.toLowerCase().replace(/\+/g,"plus").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
 const gicon=(p,sl)=>`<img class="gi" src="icons/${islug(p)}.png" width="40" height="40" alt="${esc(p)}" title="${esc(p)}" loading="lazy" decoding="async" data-sl="${esc(sl)}">`;
 function giconFail(img){const s=document.createElement("span");s.className="gi gx";s.title=img.title;s.setAttribute("role","img");s.setAttribute("aria-label",img.alt+" (no icon)");s.innerHTML=ic({Armour:"armour",Weapon:"sword",Ammo:"arrow",Other:"ring"}[img.dataset.sl]||"shield");img.replaceWith(s)}
@@ -915,6 +1090,37 @@ function gearBoss(n,how){if(!BS)return null;const low=n.toLowerCase(),h=(how||""
  return b||null}
 function bossLine(b){if(!b)return "";const mine=(KC[ownKey()]||{})[b.slug]|0;const team=teamKeys().reduce((a,k)=>a+((KC[k]||{})[b.slug]|0),0);
  return `<span class="gbk">${esc(b.name)}: ${mine?`you ${mine.toLocaleString("en-GB")} kills`:"no kills logged yet"}${team>mine?`, team ${team.toLocaleString("en-GB")}`:""}</span>`}
+// Damage model from the wiki's Calculator:Combat stats (weapon damage per tier, power armour damage bonus per piece).
+// It compares gear stats only. It leaves out ability perks, special effects and hit chance, so treat the percentages as a guide.
+const WDMG=[[70,1043],[75,1117.5],[80,1192],[85,1266.5],[90,1341],[92,1370.8],[95,1415.5],[100,1490]];
+const ABON=[[70,[17.5,26.2,21.8,10.9]],[75,[18.7,28.1,23.4,11.7]],[80,[20,30,25,12.5]],[85,[21.2,31.8,26.5,13.2]],[90,[22.5,33.7,28.1,14]],[92,[23,34.5,28.7,14.3]],[95,[23.7,35.6,29.6,14.8]],[100,[25,37.5,31.2,15.6]]];
+const DTIER={"Dragon Rider lance":80,"Wand of the Cywir elders":85};
+const ONEH=new Set(["Varanus's Mercy","Abyssal whip","Abyssal vine whip","Lava whip","Linza's hammer","Second-Age sword","Swordy McSwordFace","Wand of treachery"]);
+const NODMG=/defender|rebounder|lantern|Excalibur|Jessika/i;
+function interp(T,t,f){if(t<=T[0][0])return f(T[0][1]);for(let i=1;i<T.length;i++){if(t<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i],k=(t-a)/(b-a);return f(x)+(f(y)-f(x))*k}}return f(T[T.length-1][1])}
+function dmgOf(r){const[sl,t,n,,,typ]=r;
+ if(sl==="Weapon"){if(NODMG.test(n))return null;const v=interp(WDMG,DTIER[n]||t,x=>x)*(ONEH.has(n)?2/3:1);return{k:"w",v}}
+ if(sl==="Armour"&&typ==="Power"){const c=piecesOf(n).length;const p=interp(ABON,t,x=>x[0]),b=interp(ABON,t,x=>x[1]),l=interp(ABON,t,x=>x[2]),g=interp(ABON,t,x=>x[3]);
+  if(c>=3)return{k:"a",v:p+b+l};
+  if(c===1){if(/glove|gauntlet|wrap|grip|boot/i.test(n))return{k:"s",v:g,s:/boot/i.test(n)?"boots":"gloves"};if(/mask|helm|hood|coif|hat/i.test(n))return{k:"s",v:p,s:"head"}}}
+ return null}
+const dpct=(a,b)=>Math.round((a/b-1)*1000)/10;
+const GSTK={Necromancy:"necro",Ranged:"ranged",Magic:"magic",Melee:"melee"};
+function updLine(r,title){const d=dmgOf(r);
+ if(!d)return r[0]==="Armour"&&r[5]==="Tank"?`<p class="gh gupd">Tank armour: no damage bonus, more armour instead.</p>`:"";
+ if(d.k==="s")return `<p class="gh gupd">Damage bonus ${d.v.toLocaleString("en-GB",{maximumFractionDigits:1})} for the ${d.s} slot only. It is one piece, so the gain is small next to a full set or a new weapon.</p>`;
+ const peers=GEAR[GSTK[title]].filter(x=>x!==r&&x[0]===r[0]).map(x=>({r:x,d:dmgOf(x)})).filter(o=>o.d&&o.d.k===d.k);
+ const up=peers.filter(o=>o.d.v>d.v+.05).sort((a,b)=>a.d.v-b.d.v||a.r[1]-b.r[1]);
+ const lab=d.k==="w"?"Weapon damage":"Armour damage bonus (helm, body and legs)",s=`${lab} ${d.v.toLocaleString("en-GB",{maximumFractionDigits:1})}`;
+ if(!up.length)return `<p class="gh gupd">${s}. Top of the ${title} list.</p>`;
+ const nx=up[0],bs=up[up.length-1],g=dpct(nx.d.v,d.v),gb=dpct(bs.d.v,d.v);
+ return `<p class="gh gupd">${s}. Next step: <b>${esc(nx.r[2])}</b> (tier ${nx.r[1]}), +${g}%${g<5?", a small step you can skip":""}.${bs!==nx?` Best in the list: <b>${esc(bs.r[2])}</b>, +${gb}%.`:""}</p>`}
+function laneBest(L){return Math.max(0,...L.filter(r=>own(r[2])).map(r=>{const d=dmgOf(r);return d?d.v:0}))}
+function pgTxt(r,L){const d=dmgOf(r);if(!d)return "";const b=laneBest(L),v=Math.round(d.v*10)/10;
+ if(own(r[2])||!b)return `<i class="pg">${v.toLocaleString("en-GB")}</i>`;
+ const g=dpct(d.v,b);return `<i class="pg">${g>0?"+"+g+"%":"no gain"}</i>`}
+function tgtTxt(nx,L){const b=laneBest(L);const c=L.filter(r=>!own(r[2])&&!GSK[r[2]]&&r[3].every(([k,v])=>lvl(k)>=v)).map(r=>({r,d:dmgOf(r)})).filter(o=>o.d&&o.d.v>b+.05).sort((x,y)=>y.d.v-x.d.v)[0];
+ if(!c||!b)return "";return ` Biggest gain you can wear now: <b>${esc(c.r[2])}</b>, +${dpct(c.d.v,b)}% over your best (${laneBest(L).toLocaleString("en-GB",{maximumFractionDigits:1})}).`}
 function renderGear(){
  if(!BS){loadBoss().then(()=>{loadKC();if(tab==="gear")renderGear()}).catch(()=>{})}
  const nm=ST.player||"this player";
@@ -936,7 +1142,7 @@ function renderGear(){
  const fq=$("gq").value.trim().toLowerCase(),fs=$("gStyle").value,fw=$("gWear").checked,fh=$("gHide").checked;
  const keep=([sl,t,n,req,how,typ,q],title)=>(!fs||fs===title)&&(!fw||ok(req))&&(!fh||!own(n))&&(!fq||(n+" "+how+" "+piecesOf(n).join(" ")+" "+sl+" "+(typ||"")).toLowerCase().includes(fq));
  let shown=0,total=0;
- const card=([sl,t,n,req,how,typ,q],title)=>{const P=piecesOf(n),h=ownN(n);return `<article class="gc${h===P.length?" owned":""}" data-n="${esc(n)}"><div class="gis">${P.map(p=>`<button type="button" class="gp" data-p="${esc(p)}" aria-pressed="${hasPiece(p,n)}" aria-label="I have ${esc(p)}" title="${esc(p)}">${gicon(p,sl)}</button>`).join("")}</div><div class="gch"><b class="gn">${esc(n)}</b><span class="gm">${esc(title)} · ${esc(sl)}${typ?" ("+esc(typ)+")":""} · Tier ${t}</span></div><label class="hv"><input type="checkbox" data-own="${esc(n)}"${h===P.length?" checked":""} aria-label="I have all of ${esc(n)}"><span>${h===P.length?"Have it":h?`${h} of ${P.length} pieces`:"Not yet"}</span></label><p class="gh">${esc(how)}${qlink(q)}</p>${(b=>b?`<p class="gh gbl">${bossLine(b)}</p>`:"")(gearBoss(n,how))}<p class="gw">${ok(req)?'<span class="ok">You can wear it</span>':`<span class="no">Missing ${esc(miss(req))}</span>`} <a class="wl" href="${wq(n)}" target="_blank" rel="noopener">wiki</a></p></article>`};
+ const card=([sl,t,n,req,how,typ,q],title)=>{const P=piecesOf(n),h=ownN(n);return `<article class="gc${h===P.length?" owned":""}" data-n="${esc(n)}"><div class="gis">${P.map(p=>`<button type="button" class="gp" data-p="${esc(p)}" aria-pressed="${hasPiece(p,n)}" aria-label="I have ${esc(p)}" title="${esc(p)}">${gicon(p,sl)}</button>`).join("")}</div><div class="gch"><b class="gn">${esc(n)}</b><span class="gm">${esc(title)} · ${esc(sl)}${typ?" ("+esc(typ)+")":""} · Tier ${t}</span></div><label class="hv"><input type="checkbox" data-own="${esc(n)}"${h===P.length?" checked":""} aria-label="I have all of ${esc(n)}"><span>${h===P.length?"Have it":h?`${h} of ${P.length} pieces`:"Not yet"}</span></label><p class="gh">${esc(how)}${qlink(q)}</p>${(b=>b?`<p class="gh gbl">${bossLine(b)}</p>`:"")(gearBoss(n,how))}${updLine([sl,t,n,req,how,typ,q],title)}<p class="gw">${ok(req)?'<span class="ok">You can wear it</span>':`<span class="no">Missing ${esc(miss(req))}</span>`} <a class="wl" href="${wq(n)}" target="_blank" rel="noopener">wiki</a></p></article>`};
  const table=(title,st)=>{const rows=GEAR[st],vis=rows.filter(r=>keep(r,title));total+=rows.length;shown+=vis.length;return `<section class="gsec" data-st="${st}"${vis.length?"":" hidden"}><h2>${ic({Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"}[title])}${title} <span class="ownc">${rows.filter(r=>own(r[2])).length} of ${rows.length} owned</span></h2><div class="gcards">${vis.map(r=>card(r,title)).join("")}</div></section>`};
  const dl=lvl("Divination");const tiers=[[95,"Incandescent",225],[90,"Luminous",350],[85,"Radiant",400],[80,"Brilliant",450],[75,"Elder",500],[70,"Lustrous",550]];const best=tiers.find(t=>dl>=t[0])||[0,"lower energy",650];const nxt=tiers.slice().reverse().find(t=>t[0]>dl);
  const div=`<section class="gsec"><h2>${ic("lamp")}Divine charges</h2><div class="pick"><p style="margin:0 0 8px">You make a divine charge anywhere by weaving divine energy with 20 simple parts (Invention 4). Each one adds 3,000 charges to your charge pack. The higher the energy, the less you need per charge.</p><ul>
@@ -950,8 +1156,8 @@ function renderGear(){
  const face=n=>{const P=piecesOf(n);return P.find(p=>/body|top|chest|cuirass|platebody|hauberk|garb|poncho|torso|robe top/i.test(p))||P[0]};
  const lane=(label,L)=>{if(!L.length)return "";const top=Math.max(0,...L.filter(r=>own(r[2])).map(r=>r[1]));const nx=L.find(r=>!own(r[2])&&!GSK[r[2]]&&r[1]>top)||null;
   const node=r=>{const [sl,t,n,req,how,typ,q]=r;const h=own(n),w=ok(req),st=h?"done":GSK[n]?"skip uskip":r===nx?"nx":t<=top?"skip":"later";const part=ownN(n),all=piecesOf(n).length;
-   return `<li class="pn ${st}"><button type="button" class="pb" data-goto="${esc(n)}" title="${esc(n)}">${gicon(face(n),sl)}<b>T${t}</b><span>${esc(n)}</span><em>${h?"Have it":GSK[n]?"You skip this":st==="nx"?(w?"Next step":"Next: "+esc(miss(req))):st==="skip"?"Passed":part?`${part} of ${all}`:w?"Can wear":"Locked"}</em></button>${h?"":`<button type="button" class="psk" data-skip="${esc(n)}" aria-pressed="${!!GSK[n]}">${GSK[n]?"Undo skip":"Skip"}</button>`}</li>`};
-  const nxt=nx?`<p class="pnx"><b>${label} next:</b> ${esc(nx[2])}${/tier \d/i.test(nx[2])?"":` (tier ${nx[1]})`}. ${ok(nx[3])?"You can wear it now.":"Missing "+esc(miss(nx[3]))+"."} ${esc(nx[4])}${qlink(nx[6])}${(b=>b?" "+bossLine(b)+".":"")(gearBoss(nx[2],nx[4]))}</p>`:`<p class="pnx"><b>${label}:</b> you have the top of this list.</p>`;
+   return `<li class="pn ${st}"><button type="button" class="pb" data-goto="${esc(n)}" title="${esc(n)}">${gicon(face(n),sl)}<b>T${t}</b><span>${esc(n)}</span>${pgTxt(r,L)}<em>${h?"Have it":GSK[n]?"You skip this":st==="nx"?(w?"Next step":"Next: "+esc(miss(req))):st==="skip"?"Passed":part?`${part} of ${all}`:w?"Can wear":"Locked"}</em></button>${h?"":`<button type="button" class="psk" data-skip="${esc(n)}" aria-pressed="${!!GSK[n]}">${GSK[n]?"Undo skip":"Skip"}</button>`}</li>`};
+  const nxt=nx?`<p class="pnx"><b>${label} next:</b> ${esc(nx[2])}${/tier \d/i.test(nx[2])?"":` (tier ${nx[1]})`}. ${ok(nx[3])?"You can wear it now.":"Missing "+esc(miss(nx[3]))+"."} ${esc(nx[4])}${qlink(nx[6])}${(b=>b?" "+bossLine(b)+".":"")(gearBoss(nx[2],nx[4]))}${tgtTxt(nx,L)}</p>`:`<p class="pnx"><b>${label}:</b> you have the top of this list.</p>`;
   return `<div class="plane"><h4>${label}</h4><ol class="ptrack">${L.map(node).join("")}</ol>${nxt}</div>`};
  const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>a[1]-b[1]);
   return `<section class="pstyle"><h3>${ic({Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"}[t])}${t}</h3>${lane("Armour",R.filter(r=>r[0]==="Armour"&&r[5]!=="Tank"))}${lane("Weapon",R.filter(r=>r[0]==="Weapon"))}</section>`}).join("");
