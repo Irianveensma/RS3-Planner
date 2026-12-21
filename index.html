@@ -1099,7 +1099,7 @@ const ONEH=new Set(["Varanus's Mercy","Abyssal whip","Abyssal vine whip","Lava w
 const NODMG=/defender|rebounder|lantern|Excalibur|Jessika/i;
 function interp(T,t,f){if(t<=T[0][0])return f(T[0][1]);for(let i=1;i<T.length;i++){if(t<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i],k=(t-a)/(b-a);return f(x)+(f(y)-f(x))*k}}return f(T[T.length-1][1])}
 function dmgOf(r){const[sl,t,n,,,typ]=r;
- if(sl==="Weapon"){if(NODMG.test(n))return null;const v=interp(WDMG,DTIER[n]||t,x=>x)*(ONEH.has(n)?2/3:1);return{k:"w",v}}
+ if(sl==="Weapon"){if(NODMG.test(n)&&!/guard/i.test(n))return null;const v=interp(WDMG,DTIER[n]||t,x=>x)*(ONEH.has(n)?2/3:1);return{k:"w",v}}
  if(sl==="Armour"&&typ==="Power"){const c=piecesOf(n).length;const p=interp(ABON,t,x=>x[0]),b=interp(ABON,t,x=>x[1]),l=interp(ABON,t,x=>x[2]),g=interp(ABON,t,x=>x[3]);
   if(c>=3)return{k:"a",v:p+b+l};
   if(c===1){if(/glove|gauntlet|wrap|grip|boot/i.test(n))return{k:"s",v:g,s:/boot/i.test(n)?"boots":"gloves"};if(/mask|helm|hood|coif|hat/i.test(n))return{k:"s",v:p,s:"head"}}}
