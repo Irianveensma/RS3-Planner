@@ -1524,7 +1524,7 @@ function updLine(r,title){const d=dmgOf(r);
  if(d.k==="s")return `<p class="gh gupd">Damage bonus ${d.v.toLocaleString("en-GB",{maximumFractionDigits:1})} for the ${d.s} slot only. It is one piece, so the gain is small next to a full set or a new weapon.</p>`;
  const peers=GEAR[GSTK[title]].filter(x=>x!==r&&x[0]===r[0]).map(x=>({r:x,d:dmgOf(x)})).filter(o=>o.d&&o.d.k===d.k);
  const up=peers.filter(o=>o.d.v>d.v+.05).sort((a,b)=>a.d.v-b.d.v||a.r[1]-b.r[1]);
- const cur=wornOf(GSTK[title],r[0]),sum=r[0]==="Armour"?armourSum(wornSet(GSTK[title]),["head","body","legs"]):0,cd=sum?{k:"a",v:sum}:cur&&dmgOf(cur);
+ const cur=wornOf(GSTK[title],r[0]),sum=r[0]==="Armour"?armourSum(wornSet(GSTK[title]),["head","body","legs"]):0,ws=r[0]==="Weapon"?wornSet(GSTK[title]):null,cd=sum?{k:"a",v:sum}:ws?handDmg(ws.weapon,ws.off)&&{k:"w",v:handDmg(ws.weapon,ws.off)}:cur&&dmgOf(cur);
  if(cur&&cd&&cd.k===d.k){if(cur===r&&(r[0]!=="Armour"||!sum||Math.abs(sum-d.v)<.1))return `<p class="gh gupd">You wear this now.</p>`;const g=dpct(d.v,cd.v);return `<p class="gh gupd">Compared with your <b>${esc(cur[2])}</b>: <b>${g>0?"+"+g+"%":g<0?g+"%":"same"}</b> ${d.k==="w"?"weapon damage":"armour damage bonus"}.</p>`}
  const lab=d.k==="w"?"Weapon damage":"Armour damage bonus (helm, body and legs)",s=`${lab} ${d.v.toLocaleString("en-GB",{maximumFractionDigits:1})}`;
  if(!up.length)return `<p class="gh gupd">${s}. Top of the ${title} list.</p>`;
@@ -1595,11 +1595,20 @@ const EQROW={pocket:"Pocket",cape:"Cape",neck:"Amulet",ammo:"Ammo",ring:"Ring"},
 const EQSVG={head:"M6 20v-7a6 6 0 0 1 12 0v7h-4v-6h-4v6zM12 7v7",pocket:"M7 9h10l2 11H5zM9 9V6h6v3",cape:"M9 4h6l4 16H5z",neck:"M6 4c0 7 3 10 6 10s6-3 6-10M12 14a3 3 0 1 0 .1 0",ammo:"M5 19 17 7M9 21 21 9M17 7h-4M17 7v4M21 9h-4M21 9v4",weapon:"M20 4 9 15M20 4h-4M20 4v4M7 12l5 5M8 16l-4 4",off:"M5 4h14v8c0 5-4 7-7 8-3-1-7-3-7-8z",body:"M8 4 4 7l2 5 2-1v9h8v-9l2 1 2-5-4-3-2 3h-4z",legs:"M7 4h10l1 16h-4l-2-10-2 10H6z",gloves:"M8 21v-6l-3-4 2-1 2 3V5h2v6h1V4h2v7h1V6h2v9l-2 6z",boots:"M7 4h5v11l6 2v3H7z",ring:"M12 8a6 6 0 1 0 .1 0zM10 5h4l-2 3z"};
 const eqKey=()=>(ST.player||"me")+":"+GSTK[CST];
 const offhand=n=>NODMG.test(n)&&!/guard/i.test(n);
+// Weapons you dual wield, with the name of the off-hand half
+const DUAL={"Shadow glaives":"Off-hand shadow glaive","Ascension crossbows":"Off-hand ascension crossbow","Ruinous crossbows":"Off-hand ruinous crossbow","Blightbound crossbows":"Off-hand Blightbound crossbow","Malachi's tooth and claw":"Malachi's claw","Karil's crossbows":"Off-hand Karil's crossbow","Necronium crossbows":"Off-hand necronium crossbow","Armadyl crossbows":"Off-hand Armadyl crossbow","Bane crossbows":"Off-hand bane crossbow","Chaotic crossbows":"Off-hand chaotic crossbow","Elder rune bows and crossbows":"Off-hand elder rune crossbow","Primal crossbows":"Off-hand primal crossbow","Death Lotus darts":"Off-hand Death Lotus dart",
+ "Ahrim's staff, wand and book":"Ahrim's book of magic","Crystal staff, wand and orb":"Crystal orb","Blisterwood staff, wand and orb":"Blisterwood orb","Abyssal wand and orb":"Abyssal orb","Virtus wand and book":"Virtus book","Attuned crystal staff, wand and orb":"Attuned crystal orb","Wand of the Cywir elders":"Orb of the Cywir elders","Seasinger kiba and makigai":"Seasinger's makigai","Elite seasinger kiba and makigai":"Elite seasinger's makigai","Meagre eternal magic staff, wand and orb":"Meagre eternal magic orb","Saturated eternal magic staff, wand and orb":"Saturated eternal magic orb","Seismic wand and singularity":"Seismic singularity","Wand of the praesul and Imperium core":"Imperium core","Roar of Awakening and Ode to Deceit":"Ode to Deceit",
+ "Abyssal whip":"Off-hand abyssal whip","Abyssal vine whip":"Off-hand abyssal vine whip","Crystal melee weapons":"Off-hand crystal weapon","Necronium weapons":"Off-hand necronium weapon","Blisterwood melee weapons":"Off-hand blisterwood weapon","Superior dragon weapons":"Off-hand superior dragon weapon","Chaotic melee weapons":"Off-hand chaotic weapon","Bane weapons":"Off-hand bane weapon","Attuned crystal melee weapons":"Off-hand attuned crystal weapon","Blade of Nymora and Blade of Avaryss":"Blade of Avaryss","Ripper claw":"Off-hand ripper claw","Dark ice shard and Dark ice sliver":"Dark ice sliver","Drygore rapier / longsword":"Off-hand drygore rapier","Elder rune weapons":"Off-hand elder rune weapon","Ruinous rapiers or maul":"Off-hand ruinous rapier","Khopesh of Tumeken and Khopesh of Elidinis":"Khopesh of Elidinis","Dark Shard of Leng":"Dark Sliver of Leng","Primal weapons":"Off-hand primal weapon",
+ "Death guard and Skull lantern (tier 70)":"Skull lantern (tier 70)","Death guard and Skull lantern (tier 80)":"Skull lantern (tier 80)","Death guard and Skull lantern (tier 90)":"Skull lantern (tier 90)","Chaotic guard and lantern":"Chaotic lantern","Ruinous guard and lantern":"Ruinous lantern","Omni guard and Soulbound lantern":"Soulbound lantern"};
+const fullDmg=r=>interp(WDMG,DTIER[r[2]]||r[1],x=>x);
+// Weapon damage of main hand plus off-hand: an off-hand weapon adds half of what a main hand does (one third of a full pair)
+function handDmg(main,off){if(!main)return 0;const r=main.r,one=ONEH.has(r[2]);if(!DUAL[r[2]]&&!one){const d=dmgOf(r);return d?d.v:0}
+ return fullDmg(r)*2/3+(off&&off.ow?fullDmg(off.r)/3:0)}
 function pieceSlot(p){return /boot|greaves|footwear|sabaton|treads/i.test(p)?"boots":/glove|gauntlet|wrap|grip|vambrace|bracer|hand/i.test(p)?"gloves":/mask|helm|hood|coif|hat|cowl|circlet|crown|visor/i.test(p)?"head":/leg|chaps|skirt|bottom|greave|tasset|trouser|tights|cuisse|chainskirt/i.test(p)?"legs":/body|chest|top|garb|cuirass|hauberk|shirt|brassard|jacket/i.test(p)?"body":""}
 // Every item of a style that fits an equipment slot: {p: item name, r: gear row}
 function eqItems(st,sl){const rows=GEAR[st];
  if(sl==="weapon")return rows.filter(r=>r[0]==="Weapon"&&!offhand(r[2])).map(r=>({p:r[2],r}));
- if(sl==="off")return rows.filter(r=>r[0]==="Shield"||r[0]==="Weapon"&&offhand(r[2])).map(r=>({p:r[2],r}));
+ if(sl==="off")return [...rows.filter(r=>r[0]==="Weapon"&&DUAL[r[2]]).map(r=>({p:DUAL[r[2]],r,ow:true,ic:piecesOf(r[2]).includes(DUAL[r[2]])?DUAL[r[2]]:piecesOf(r[2])[0]})),...rows.filter(r=>r[0]==="Shield"||r[0]==="Weapon"&&offhand(r[2])).map(r=>({p:r[2],r}))];
  if(ARM.includes(sl))return rows.filter(r=>["Armour","Helmet","Gloves","Boots"].includes(r[0])).flatMap(r=>piecesOf(r[2]).filter(p=>({Helmet:"head",Gloves:"gloves",Boots:"boots"}[r[0]]||pieceSlot(p))===sl).map(p=>({p,r})));
  return rows.filter(r=>r[0]===EQROW[sl]).map(r=>({p:r[2],r}))}
 const eqFind=(st,p)=>{for(const [sl] of EQ){const x=eqItems(st,sl).find(o=>o.p===p);if(x)return {...x,sl}}return null};
@@ -1609,6 +1618,7 @@ function pieceBonus(x){if(!x||x.r[5]!=="Power")return 0;const i={head:0,body:1,l
 function wornSet(st){const L=LO[(ST.player||"me")+":"+st]||{},eq=L.eq||{},out={};
  for(const [sl] of EQ){const items=eqItems(st,sl),pick=eq[sl]!==undefined?eq[sl]:sl==="weapon"?L.Weapon:undefined;
   let x=pick!==undefined?items.find(o=>o.p===pick):items.filter(o=>ARM.includes(sl)?hasPiece(o.p,o.r[2]):own(o.r[2])).sort((a,b)=>b.r[1]-a.r[1])[0];
+  if(sl==="off"&&out.weapon){const r=out.weapon.r;if(pick===undefined&&DUAL[r[2]])x=items.find(o=>o.ow&&o.r===r);else if(pick===undefined&&!ONEH.has(r[2]))x=undefined}
   if(x)out[sl]={...x,sl}}
  return out}
 const armourSum=(W,slots)=>slots.reduce((a,s)=>a+pieceBonus(W[s]),0);
@@ -1617,19 +1627,23 @@ function wornOf(st,sl){const W=wornSet(st);
  if(sl==="Weapon")return W.weapon&&W.weapon.r;
  if(sl==="Armour")return (W.body||W.legs||W.head||{}).r;
  const k=Object.keys(EQROW).find(k=>EQROW[k]===sl);return k&&W[k]?W[k].r:undefined}
-function eqSlot(sl,label,x,style){return `<button type="button" class="eqs${x?" full":""}" data-eq="${sl}" style="${style}" aria-label="${label}: ${x?esc(x.p):"empty"}" title="${label}: ${x?esc(x.p):"empty"}">${x?gicon(x.p,x.r[0]):`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${EQSVG[sl]}"/></svg>`}</button>`}
+function eqSlot(sl,label,x,style){return `<button type="button" class="eqs${x?" full":""}" data-eq="${sl}" style="${style}" aria-label="${label}: ${x?esc(x.p):"empty"}" title="${label}: ${x?esc(x.p):"empty"}">${x?gicon(x.ic||x.p,x.r[0]):`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${EQSVG[sl]}"/></svg>`}</button>`}
 function bagOf(){return ((LO[eqKey()]||{}).bag)||[]}
 function eqHTML(st){const W=wornSet(st),bag=bagOf();
  return `<div class="eqwrap"><div><h3>Worn equipment</h3><div class="doll"><svg class="wires" viewBox="0 0 240 298" aria-hidden="true"><path d="M120 30V268M30 150H210M30 150V268M210 150V268"/></svg>${EQ.map(([sl,label,x,y])=>eqSlot(sl,label,W[sl],`left:${x-24}px;top:${y-24}px`)).join("")}</div></div>
- <div><h3>Backpack</h3><div class="bag">${Array.from({length:28},(_,i)=>{const x=bag[i]&&eqFind(st,bag[i]);return `<button type="button" class="eqs${x?" full":""}" data-bag="${i}" aria-label="Backpack slot ${i+1}: ${x?esc(x.p):"empty"}" title="${x?esc(x.p):"Empty"}">${x?gicon(x.p,x.r[0]):""}</button>`}).join("")}</div></div></div>`}
+ <div><h3>Backpack</h3><div class="bag">${Array.from({length:28},(_,i)=>{const x=bag[i]&&eqFind(st,bag[i]);return `<button type="button" class="eqs${x?" full":""}" data-bag="${i}" aria-label="Backpack slot ${i+1}: ${x?esc(x.p):"empty"}" title="${x?esc(x.p):"Empty"}">${x?gicon(x.ic||x.p,x.r[0]):""}</button>`}).join("")}</div></div></div>`}
 // Percentage change if this item replaced what is worn in its slot
-function changeOf(W,x){if(x.sl==="weapon"){const a=dmgOf(x.r),b=W.weapon&&dmgOf(W.weapon.r);return a&&b?`${pct(a.v,b.v)} weapon damage`:""}
+function changeOf(W,x){if(x.sl==="weapon"||x.sl==="off"&&x.ow){const cur=handDmg(W.weapon,W.off);if(!cur)return "";
+  if(x.sl==="off"&&!(DUAL[W.weapon.r[2]]||ONEH.has(W.weapon.r[2])))return "needs a one-handed main hand";
+  const m=x.sl==="weapon"?x:W.weapon,o=x.sl==="off"?x:DUAL[x.r[2]]?{r:x.r,ow:true}:W.off,nw=handDmg(m,o);return nw?`${pct(nw,cur)} weapon damage`:""}
  if(ARM.includes(x.sl)){const cur=armourSum(W,ARM),nw=cur-pieceBonus(W[x.sl])+pieceBonus(x);return cur?`${pct(nw,cur)} armour damage bonus`:""}
  return ""}
 function eqSave(fn){const k=eqKey(),L=LO[k]||(LO[k]={}),W=wornSet(GSTK[CST]);if(!L.eq){L.eq={};for(const [sl] of EQ)L.eq[sl]=W[sl]?W[sl].p:""}L.bag=L.bag||[];fn(L);try{localStorage.setItem("rs3load",JSON.stringify(LO))}catch(e){}renderGear()}
 function eqOwn(x){if(!x)return;if(ARM.includes(x.sl))setPiece(x.r[2],x.p,true);else setAll(x.r[2],true)}
 // Wearing a piece also fills the empty armour slots with the rest of its set
-function wear(L,x){L.eq[x.sl]=x.p;if(ARM.includes(x.sl))for(const s of ARM)if(!L.eq[s]){const o=eqItems(GSTK[CST],s).find(o=>o.r===x.r);if(o)L.eq[s]=o.p}}
+function wear(L,x){const st=GSTK[CST],main=wornSet(st).weapon;L.eq[x.sl]=x.p;
+ if(x.sl==="weapon"){if(DUAL[x.r[2]]){const o=eqItems(st,"off").find(o=>o.ow&&o.r===x.r);L.eq.off=o?o.p:""}else if(!ONEH.has(x.r[2]))L.eq.off=""}
+ if(x.sl==="off"&&main&&!DUAL[main.r[2]]&&!ONEH.has(main.r[2]))L.eq.weapon="";if(ARM.includes(x.sl))for(const s of ARM)if(!L.eq[s]){const o=eqItems(GSTK[CST],s).find(o=>o.r===x.r);if(o)L.eq[s]=o.p}}
 function eqOpen(sl,bi){const st=GSTK[CST],W=wornSet(st),dlg=$("eqDlg"),bag=bagOf();
  const inBag=bi!==undefined?bag[bi]&&eqFind(st,bag[bi]):null;
  const label=bi!==undefined?"Backpack slot "+(bi+1):EQ.find(e=>e[0]===sl)[1];
@@ -1640,7 +1654,7 @@ function eqOpen(sl,bi){const st=GSTK[CST],W=wornSet(st),dlg=$("eqDlg"),bag=bagOf
  $("eqBody").innerHTML=`<div class="eqhead"><h3>${label}</h3><button type="button" class="btn ghost" data-x="close">Close</button></div>
  ${cur?`<p><b>${esc(cur.p)}</b>, tier ${cur.r[1]}${bi!==undefined?`. ${changeOf(W,cur)||"No damage figure for this slot"}`:""}</p><div class="eqacts">${bi!==undefined?`<button type="button" class="btn" data-x="wear">Wear it</button>`:""}<button type="button" class="btn ghost" data-x="clear">Remove</button></div>`:""}
  <input type="search" id="eqQ" placeholder="Search items" aria-label="Search items">
- <ul class="eqlist">${list.map(o=>`<li><button type="button" data-pick="${esc(o.p)}">${gicon(o.p,o.r[0])}<span>${esc(o.p)} <em>tier ${o.r[1]}</em>${info(o)}</span><span>${changeOf(W,o)}</span></button></li>`).join("")}</ul>`;
+ <ul class="eqlist">${list.map(o=>`<li><button type="button" data-pick="${esc(o.p)}">${gicon(o.ic||o.p,o.r[0])}<span>${esc(o.p)} <em>tier ${o.r[1]}</em>${info(o)}</span><span>${changeOf(W,o)}</span></button></li>`).join("")}</ul>`;
  $("eqBody").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.x==="close"){dlg.close();return}
   if(b.dataset.x==="clear"){dlg.close();eqSave(L=>{if(bi!==undefined)L.bag[bi]="";else L.eq[sl]=""});return}
@@ -1662,7 +1676,7 @@ function upgrades(st){const W=wornSet(st),out=[];
   const rows=names.map(n=>GEAR[st].find(r=>r[0]===sl&&r[2]===n)).filter(Boolean),worn=W[eq];
   let at=-1;rows.forEach((r,i)=>{if(own(r[2])||worn&&worn.r===r)at=i});
   const items=rows.slice(at+1).map(r=>{const P=piecesOf(r[2]),p=P.find(x=>pieceSlot(x)==="body")||P[0];let g=null;
-   if(sl==="Weapon"){const a=dmgOf(r),b=worn&&dmgOf(worn.r);if(a&&b)g=dpct(a.v,b.v)}
+   if(sl==="Weapon"){const b=handDmg(worn,W.off),a=handDmg({r},DUAL[r[2]]?{r,ow:true}:W.off);if(a&&b)g=dpct(a,b)}
    else if(sl==="Armour"){const a=dmgOf(r),b=armourSum(W,["head","body","legs"]);if(a&&a.k==="a"&&b)g=dpct(a.v,b)}
    else if(["Helmet","Gloves","Boots"].includes(sl)){const n=pieceBonus({r,sl:eq}),cur=armourSum(W,ARM);if(cur&&n)g=dpct(cur-pieceBonus(worn)+n,cur)}
    return {r,p,g,sl}}).filter(o=>o.g===null||o.g>=0||o.sl!=="Weapon"&&o.sl!=="Armour");
