@@ -488,8 +488,8 @@ img.gi.ld{animation:none}
  <div id="bossTop"></div>
  <div class="gbar">
   <input type="search" id="bq" placeholder="Search boss or drop" aria-label="Search bosses">
-  <select id="bTier" aria-label="Difficulty"><option value="">All difficulties</option><option>Free tier</option><option>Low tier</option><option>Mid tier</option><option>High tier</option></select>
-  <select id="bSort" aria-label="Sort"><option value="close">Closest for the group first</option><option value="name">By name</option><option value="tier">By difficulty</option></select>
+  <select id="bTier" aria-label="Level"><option value="">All levels</option><option value="0">Beginner</option><option value="1">Mid level</option><option value="2">High level</option><option value="3">End game</option></select>
+  <select id="bSort" aria-label="Sort"><option value="tier">Easiest first</option><option value="close">Closest for the group first</option><option value="name">By name</option></select>
   <label><input type="checkbox" id="bAll"> Only where everyone can go</label>
   <span class="count" id="bCount"></span>
  </div>
@@ -750,6 +750,15 @@ div.rt{cursor:default}
 .upri{color:var(--gold);font-weight:700}
 /* Boss cards: picture and title share one top line, buttons sit on one line across a row */
 .bh{align-items:flex-start}.bh h2{line-height:1.15;margin-bottom:2px}.bh .gm{margin:0}
+.bprog{background:var(--card);border:1px solid var(--edge);padding:18px;margin:0 0 24px}.bprog h3{margin:0 0 16px}
+.ptrack{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.ptrack button{width:100%;height:100%;text-align:left;background:none;border:0;border-top:6px solid var(--edge);border-radius:0;padding:8px 6px;color:inherit;font:inherit;cursor:pointer}
+.ptrack small{display:block;opacity:.75}.ptrack .past button{border-top-color:var(--ok)}.ptrack .now button{border-top-color:var(--gold)}.ptrack .now b,.ptrack .now small{color:var(--gold);opacity:1}
+.pfocus{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.pfocus button{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--edge);border-radius:0;padding:10px 6px;color:inherit;font:inherit;cursor:pointer}
+.pfocus img{width:56px;height:56px;object-fit:contain}.pfocus em{font-style:normal;font-size:14px}
+.blv{margin:0 0 14px;scroll-margin-top:80px}.blv>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;cursor:pointer;background:var(--card);border:1px solid var(--edge);padding:14px 18px}
+.blv>summary .ln{font-size:21px;font-weight:700;color:var(--gold)}.blv>summary .ld{flex:1}.blv>.bcards{margin-top:12px}
 .bc .gw{margin:0}.bc .bsetup{margin-top:auto;width:100%;flex:none}
 /* Wide screens: the player cards get their own column, so they never cover the header or filters */
 @media (min-width:1600px){#pQuests,#pTeam,#pGear,#pRev,#pBoss,#pDia,.sitefoot{margin-left:228px}}
@@ -1975,24 +1984,46 @@ function bossDrops(b){const out=[],used=new Set(),seen=new Set();
  return {out,rest:b.rewards.filter(x=>!used.has(x))}}
 function dropsHTML(b){const {out,rest}=bossDrops(b);
  const hm=HARD[b.name];return `<div class="bdrops">${hm?`<p class="gm hmline">Has a hard mode. ${hm.length?"Only there: "+esc(hm.filter(n=>!/Dark S/.test(n)).join(", "))+".":"No extra items in it."}</p>`:""}${out.length?`<ul>${out.map(o=>`<li class="${o.cls}">${o.info?`<button type="button" data-info="${esc(o.info)}">`:"<div>"}${o.pic}<span>${esc(o.n)}<em>${esc(o.state)}</em>${o.mode?`<i class="${o.mode==="Hard mode only"?"hm":""}">${o.mode}</i>`:""}</span>${o.info?"</button>":"</div>"}</li>`).join("")}</ul>`:`<p class="gm">Nothing here is on your upgrade path.</p>`}${rest.length?`<details class="uhow"><summary>Other drops</summary><p class="gm">${esc(rest.map(x=>hardOnly(b,x)?x+" (hard mode only)":x).join(", "))}. Not needed for your upgrades.</p></details>`:""}</div>`}
+// Boss levels, easiest first inside each level. A judgement for ironman solo play, not a wiki rating.
+const BLV=[
+ ["Beginner","Easy kills to learn on",["Giant Mole","Ivar, King of Bones","King Black Dragon","Chaos Elemental","Silverquill, the Dreadhog","Flesh-hatcher Mhekarnahz","The Barrows Brothers","Dagannoth Kings","Kalphite Queen","General Graardor","K'ril Tsutsaroth","Kree'arra","Commander Zilyana","Hermod, the Spirit of War"]],
+ ["Mid level","Needs decent gear and watching for attacks",["Arch-Glacor","TzTok-Jad","Legiones","Queen Black Dragon","Corporeal Beast","The Twin Furies","Vindicta & Gorvek","Helwyr","Gregorovic","Nex","Rex Matriarchs","Osseous","Kalphite King","The Gate of Elidinis"]],
+ ["High level","Tier 90 gear and a good action bar",["The Barrows: Rise of the Six","Har-Aken","The Sanctum Guardian","Masuta the Ascended","Seiryu the Azure Serpent","Astellarn","Verak Lith","Black Stone Dragon","Crassian Leviathan","Taraket the Necromancer","The Magister","Vermyx, Brood Mother","Kezalam, the Wanderer","Araxxi","Rasial, the First Necromancer","Raksha, the Shadow Colossus","Croesus","Kerapac, the bound","Zemouregal & Vorkath","Nakatra, Devourer Eternal"]],
+ ["End game","The hardest fights in the game",["The Ambassador","The Ghrazi Blood Knights","Beastmaster Durzag","Yakamaru","Vorago","Nex, Angel of Death","Telos, the Warden","Solak, Guardian of the Grove","TzKal-Zuk","Zamorak, Lord of Chaos","Amascut, the Devourer"]]];
+const lvOf=b=>{const i=BLV.findIndex(l=>l[2].includes(b.name));return i<0?({"Free tier":0,"Low tier":0,"Mid tier":1}[b.tier]??2):i};
+const lvRank=b=>{const i=BLV[lvOf(b)][2].indexOf(b.name);return i<0?99:i};
+// Where this player stands: the best weapon they have ticked
+const bestTier=()=>Math.max(0,...Object.values(GEAR).flat().filter(r=>r[0]==="Weapon"&&own(r[2])).map(r=>r[1]));
+// and the hardest level with a boss they have killed at least 10 times. Whichever is further wins.
+const kcLv=()=>Math.max(0,...(BS||[]).filter(b=>KC[cur]&&+KC[cur][b.slug]>=10).map(lvOf));
+const focusLv=()=>{const t=bestTier();return Math.max(kcLv(),t>=95?3:t>=90?2:t>=80?1:0)};
+let bsOpen=null,bsOpenFor="";
+function progHTML(){const f=focusLv(),t=bestTier(),who=PL[cur].player||cur;
+ const pick=BS.filter(b=>lvOf(b)===f&&access(PL[cur],b).ok).map(b=>[b,bossDrops(b).out.filter(o=>o.cls==="want").length]).sort((a,b)=>b[1]-a[1]||lvRank(a[0])-lvRank(b[0])).slice(0,6);
+ return `<section class="bprog" aria-label="Boss progression"><h3>${esc(who)}: focus on ${BLV[f][0].toLowerCase()} bosses</h3>
+ <ol class="ptrack">${BLV.map((l,i)=>`<li class="${i<f?"past":i===f?"now":""}"><button type="button" data-lvgo="${i}"${i===f?' aria-current="step"':""}><b>${l[0]}</b><small>${i===f?"You are here":i<f?"Behind you":"Later"}</small></button></li>`).join("")}</ol>
+ <p class="gm">Based on your kill counts${t?` and your best ticked weapon (tier ${t})`:". Tick your weapons on the Gear tab for a better fit"}.</p>
+ ${pick.length?`<ul class="pfocus">${pick.map(([b,n])=>`<li><button type="button" data-setup="${esc(b.slug)}">${b.icon?`<img src="${bIcon("bosses",b.slug)}" alt="">`:""}<span>${esc(b.name)}</span>${n?`<em class="up">${n} upgrade${n>1?"s":""} here</em>`:""}</button></li>`).join("")}</ul>`:""}</section>`}
 function renderBoss(){
  if(!RB)loadRev().then(()=>{if(tab==="boss"&&BS)renderBoss()}).catch(()=>{});
  if(!BS){$("bossBody").innerHTML='<div class="rb"><div class="rsk"></div></div>'.repeat(3);loadBoss().then(()=>{loadKC();renderBoss()}).catch(()=>{$("bossBody").innerHTML='<p class="empty">The boss list could not load. Try again later.</p>'});return}
  const keys=teamKeys(),nm=k=>(PL[k].player||k);
  const rows=BS.map(b=>{const acc=keys.map(k=>[k,access(PL[k],b)]);return {b,acc,n:acc.filter(([,a])=>a.ok).length,missN:acc.reduce((x,[,a])=>x+a.miss.length,0)}});
  const q=$("bq").value.trim().toLowerCase(),tr=$("bTier").value,all=$("bAll").checked,srt=$("bSort").value;
- let L=rows.filter(r=>(!tr||r.b.tier===tr)&&(!all||r.n===keys.length)&&(!q||(r.b.name+" "+r.b.rewards.join(" ")).toLowerCase().includes(q)));
- L.sort(srt==="name"?(a,b)=>a.b.name.localeCompare(b.b.name):srt==="tier"?(a,b)=>(TORD[a.b.tier]??9)-(TORD[b.b.tier]??9)||a.b.name.localeCompare(b.b.name):(a,b)=>b.n-a.n||a.missN-b.missN||(TORD[a.b.tier]??9)-(TORD[b.b.tier]??9));
+ let L=rows.filter(r=>(!tr||lvOf(r.b)===+tr)&&(!all||r.n===keys.length)&&(!q||(r.b.name+" "+r.b.rewards.join(" ")).toLowerCase().includes(q)));
+ L.sort(srt==="name"?(a,b)=>a.b.name.localeCompare(b.b.name):srt==="close"?(a,b)=>b.n-a.n||a.missN-b.missN||lvRank(a.b)-lvRank(b.b):(a,b)=>lvRank(a.b)-lvRank(b.b));
  $("bCount").textContent=`${L.length} of ${BS.length} bosses`;
  const everyone=rows.filter(r=>r.n===keys.length&&r.b.tier!=="Free tier").length;
  const almost=rows.filter(r=>r.n<keys.length&&r.n>0).sort((a,b)=>a.missN-b.missN).slice(0,3);
  $("bossTop").innerHTML=`<div class="pick"><h3>For the group</h3><p style="margin:0 0 6px">The whole team can already fight <b>${everyone}</b> bosses (not counting free-to-play ones).</p>${(t=>t?`<p style="margin:0 0 6px">Kills logged: ${t}.</p>`:"")(keys.map(k=>[nm(k),Object.values(KC[k]||{}).reduce((x,y)=>x+(+y||0),0)]).filter(x=>x[1]).map(([n,v])=>`${esc(n)} <b>${v.toLocaleString("en-GB")}</b>`).join(", "))}${almost.length?`<ul>${almost.map(r=>`<li><b>${esc(r.b.name)}</b>: ${r.acc.filter(([,a])=>!a.ok).map(([k,a])=>`${esc(nm(k))} needs ${esc(a.miss.join(", "))}`).join("; ")}</li>`).join("")}</ul>`:""}</div>`;
- $("bossBody").innerHTML=`<div class="bcards">${L.map(({b,acc})=>`<article class="bc"><div class="bh">${b.icon?`<img class="bimg" src="${bIcon("bosses",b.slug)}" alt="" loading="lazy" decoding="async">`:""}<div><h2>${esc(b.name)}</h2><p class="gm">${esc(b.tier)} · ${esc(b.type)}${b.level?" · level "+esc(b.level):""}</p></div></div>
+ if(bsOpenFor!==cur){bsOpen=new Set([focusLv()]);bsOpenFor=cur}
+ const card=({b,acc})=>`<article class="bc"><div class="bh">${b.icon?`<img class="bimg" src="${bIcon("bosses",b.slug)}" alt="" loading="lazy" decoding="async">`:""}<div><h2>${esc(b.name)}</h2><p class="gm">${esc(b.tier)} · ${esc(b.type)}${b.level?" · level "+esc(b.level):""}</p></div></div>
   ${b.req.length?`<ul class="breq">${b.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="breq0">No quest or level requirements.</p>`}
   ${bTeam(b,acc)}
   ${b.rewards.length?dropsHTML(b):""}
   <p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(b.name.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p>
-  <button type="button" class="bsetup" data-setup="${esc(b.slug)}">Gear setup</button></article>`).join("")}</div>`;
+  <button type="button" class="bsetup" data-setup="${esc(b.slug)}">Gear setup</button></article>`;
+ $("bossBody").innerHTML=progHTML()+(BLV.map((l,i)=>{const g=L.filter(r=>lvOf(r.b)===i);return g.length?`<details class="blv" data-lv="${i}"${q||tr||bsOpen.has(i)?" open":""}><summary><span class="ln">${l[0]}</span><span class="ld">${l[1]}</span><span class="ownc">${g.length} boss${g.length>1?"es":""}</span></summary><div class="bcards">${g.map(card).join("")}</div></details>`:""}).join("")||'<p class="empty">No bosses match.</p>');
  $("bossBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else i.remove()}});
 }
 // Boss gear setups: picks come from GEAR and what this player ticked. Boss notes only where the wiki confirms them.
@@ -2044,7 +2075,8 @@ function renderSetup(){const b=BS.find(x=>x.slug===bsSlug);if(!b)return;const st
  $("bsBody").querySelectorAll("img.gi").forEach(i=>{i.onload=()=>i.classList.add("ld");i.onerror=()=>giconFail(i);if(i.complete&&i.naturalWidth)i.classList.add("ld")})}
 $("bsDlg").addEventListener("click",e=>{const k=e.target.closest("[data-kit]");if(k){bsKit=k.dataset.kit;try{localStorage.setItem("rs3kit",bsKit)}catch(x){}renderSetup();return}const i=e.target.closest("[data-info]");if(i){openInfo(...i.dataset.info.split("|"));return}const s=e.target.closest("[data-bsstyle]");if(s){bsStyle=s.dataset.bsstyle;try{localStorage.setItem("rs3bs",bsStyle)}catch(x){}renderSetup();return}if(e.target.closest("[data-bsclose]")||e.target===$("bsDlg"))$("bsDlg").close()});
 $("bossBody").addEventListener("load",e=>{if(e.target.matches("img.gi"))e.target.classList.add("ld")},true);
-$("bossBody").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i){openInfo(...i.dataset.info.split("|"));return}const b=e.target.closest("[data-setup]");if(b)openSetup(b.dataset.setup)});
+$("bossBody").addEventListener("toggle",e=>{const d=e.target;if(!d.matches("details.blv")||$("bq").value.trim()||$("bTier").value)return;d.open?bsOpen.add(+d.dataset.lv):bsOpen.delete(+d.dataset.lv)},true);
+$("bossBody").addEventListener("click",e=>{const g=e.target.closest("[data-lvgo]");if(g){const d=$("bossBody").querySelector(`details.blv[data-lv="${g.dataset.lvgo}"]`);if(d){d.open=true;d.scrollIntoView({block:"start"})}return}const i=e.target.closest("[data-info]");if(i){openInfo(...i.dataset.info.split("|"));return}const b=e.target.closest("[data-setup]");if(b)openSetup(b.dataset.setup)});
 // Diaries (data/diaries.json, made by scripts/diaries.mjs). Done ticks: this browser, plus one db doc per player and tier in Claude (dia/<player>/items/<slug>)
 let DI=null,diLoad=null,DD={},ddUnsub=[];
 const DTO={Beginner:0,Easy:1,Medium:2,Hard:3,Elite:4};
