@@ -1,4 +1,39 @@
 {
+ "Diamond bakriminel bolts (e)": {
+  "file": "icons/diamond_bakriminel_bolts_e.png",
+  "tier": 100,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Emerald bakriminel bolts (e)": {
+  "file": "icons/emerald_bakriminel_bolts_e.png",
+  "tier": 100,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Jade bakriminel bolts (e)": {
+  "file": "icons/jade_bakriminel_bolts_e.png",
+  "tier": 100,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Opal bakriminel bolts (e)": {
+  "file": "icons/opal_bakriminel_bolts_e.png",
+  "tier": 100,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Pearl bakriminel bolts (e)": {
+  "file": "icons/pearl_bakriminel_bolts_e.png",
+  "tier": 100,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
  "Primal arrow": {
   "file": "icons/primal_arrow.png",
   "tier": 100,
@@ -8,6 +43,27 @@
  },
  "Primal bolts": {
   "file": "icons/primal_bolts.png",
+  "tier": 100,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Red topaz bakriminel bolts (e)": {
+  "file": "icons/red_topaz_bakriminel_bolts_e.png",
+  "tier": 100,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Ruby bakriminel bolts (e)": {
+  "file": "icons/ruby_bakriminel_bolts_e.png",
+  "tier": 100,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Sapphire bakriminel bolts (e)": {
+  "file": "icons/sapphire_bakriminel_bolts_e.png",
   "tier": 100,
   "type": "ammo",
   "style": "Ranged",
@@ -34,13 +90,6 @@
   "style": "Ranged",
   "slot": "Ammunition"
  },
- "Diamond bakriminel bolts (e)": {
-  "file": "icons/diamond_bakriminel_bolts_e.png",
-  "tier": 95,
-  "type": "ammo",
-  "style": "Ranged",
-  "slot": "Ammunition"
- },
  "Dinarrow": {
   "file": "icons/dinarrow.png",
   "tier": 95,
@@ -55,13 +104,6 @@
   "style": "Ranged",
   "slot": "Ammunition"
  },
- "Emerald bakriminel bolts (e)": {
-  "file": "icons/emerald_bakriminel_bolts_e.png",
-  "tier": 95,
-  "type": "ammo",
-  "style": "Ranged",
-  "slot": "Ammunition"
- },
  "Ful arrow": {
   "file": "icons/ful_arrow.png",
   "tier": 95,
@@ -71,13 +113,6 @@
  },
  "Hydrix bakriminel bolts (e)": {
   "file": "icons/hydrix_bakriminel_bolts_e.png",
-  "tier": 95,
-  "type": "ammo",
-  "style": "Ranged",
-  "slot": "Ammunition"
- },
- "Jade bakriminel bolts (e)": {
-  "file": "icons/jade_bakriminel_bolts_e.png",
   "tier": 95,
   "type": "ammo",
   "style": "Ranged",
@@ -99,41 +134,6 @@
  },
  "Onyx bakriminel bolts (e)": {
   "file": "icons/onyx_bakriminel_bolts_e.png",
-  "tier": 95,
-  "type": "ammo",
-  "style": "Ranged",
-  "slot": "Ammunition"
- },
- "Opal bakriminel bolts (e)": {
-  "file": "icons/opal_bakriminel_bolts_e.png",
-  "tier": 95,
-  "type": "ammo",
-  "style": "Ranged",
-  "slot": "Ammunition"
- },
- "Pearl bakriminel bolts (e)": {
-  "file": "icons/pearl_bakriminel_bolts_e.png",
-  "tier": 95,
-  "type": "ammo",
-  "style": "Ranged",
-  "slot": "Ammunition"
- },
- "Red topaz bakriminel bolts (e)": {
-  "file": "icons/red_topaz_bakriminel_bolts_e.png",
-  "tier": 95,
-  "type": "ammo",
-  "style": "Ranged",
-  "slot": "Ammunition"
- },
- "Ruby bakriminel bolts (e)": {
-  "file": "icons/ruby_bakriminel_bolts_e.png",
-  "tier": 95,
-  "type": "ammo",
-  "style": "Ranged",
-  "slot": "Ammunition"
- },
- "Sapphire bakriminel bolts (e)": {
-  "file": "icons/sapphire_bakriminel_bolts_e.png",
   "tier": 95,
   "type": "ammo",
   "style": "Ranged",
@@ -538,6 +538,20 @@
   "style": "Ranged",
   "slot": "Ammunition"
  },
+ "Amulet of defence": {
+  "file": "icons/amulet_of_defence.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Amulet of glory": {
+  "file": "icons/amulet_of_glory.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
  "Araxyte arrow 5": {
   "file": "icons/araxyte_arrow_5.png",
   "tier": 0,
@@ -545,8 +559,29 @@
   "style": "Ranged",
   "slot": "Ammunition"
  },
+ "Berserk blood essence": {
+  "file": "icons/berserk_blood_essence.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
  "Dinarrow 5": {
   "file": "icons/dinarrow_5.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Pernix's quiver": {
+  "file": "icons/pernix_s_quiver.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Tireless blood essence": {
+  "file": "icons/tireless_blood_essence.png",
   "tier": 0,
   "type": "ammo",
   "style": "Ranged",
