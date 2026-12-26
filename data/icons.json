@@ -12150,5 +12150,89 @@
   "type": "ammo",
   "style": "Ranged",
   "slot": "Ammunition"
+ },
+ "Ancient scale": {
+  "file": "icons/ancient_scale.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Black stone heart": {
+  "file": "icons/black_stone_heart.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Draconic energy": {
+  "file": "icons/draconic_energy.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Hermodic plate": {
+  "file": "icons/hermodic_plate.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Malevolent energy": {
+  "file": "icons/malevolent_energy.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Serenic essence": {
+  "file": "icons/serenic_essence.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Sirenic scale": {
+  "file": "icons/sirenic_scale.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Sliskean essence": {
+  "file": "icons/sliskean_essence.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Tectonic energy": {
+  "file": "icons/tectonic_energy.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Vorkath's spike": {
+  "file": "icons/vorkath_s_spike.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Zamorakian essence": {
+  "file": "icons/zamorakian_essence.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Zarosian essence": {
+  "file": "icons/zarosian_essence.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
  }
 }
