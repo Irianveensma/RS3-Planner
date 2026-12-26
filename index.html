@@ -750,7 +750,7 @@ div.rt{cursor:default}
 .upri{color:var(--gold);font-weight:700}
 /* Boss cards: picture and title share one top line, buttons sit on one line across a row */
 .bh{align-items:flex-start}.bh h2{line-height:1.15;margin-bottom:2px}.bh .gm{margin:0}
-.bsetup{margin-top:auto}
+.bc .gw{margin:0}.bc .bsetup{margin-top:auto;width:100%;flex:none}
 /* Wide screens: the player cards get their own column, so they never cover the header or filters */
 @media (min-width:1600px){#pQuests,#pTeam,#pGear,#pRev,#pBoss,#pDia,.sitefoot{margin-left:228px}}
 </style>
@@ -1991,8 +1991,8 @@ function renderBoss(){
   ${b.req.length?`<ul class="breq">${b.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="breq0">No quest or level requirements.</p>`}
   ${bTeam(b,acc)}
   ${b.rewards.length?dropsHTML(b):""}
-  <button type="button" class="bsetup" data-setup="${esc(b.slug)}">Gear setup</button>
-  <p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(b.name.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></article>`).join("")}</div>`;
+  <p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(b.name.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p>
+  <button type="button" class="bsetup" data-setup="${esc(b.slug)}">Gear setup</button></article>`).join("")}</div>`;
  $("bossBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else i.remove()}});
 }
 // Boss gear setups: picks come from GEAR and what this player ticked. Boss notes only where the wiki confirms them.
