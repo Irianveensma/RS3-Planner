@@ -104,8 +104,9 @@ for (const i of retry) { const u = base[i.name.slice("Augmented ".length)]; if (
 
 // 4. Download
 fs.mkdirSync("icons", { recursive: true });
-for (const f of fs.readdirSync("icons")) if (f.endsWith(".png")) fs.rmSync("icons/" + f);
-const index = {}, b64 = {}, missing = [], used = new Set();
+// Never delete pictures: some were added by hand. Keep what is already indexed and only add or refresh.
+const read = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return {}; } };
+const index = read("data/icons.json"), b64 = read("data/icons_base64.json"), missing = [], used = new Set();
 for (const it of items) {
   const url = urls[it.name];
   if (!url) { missing.push(it.name); continue; }
@@ -124,5 +125,5 @@ for (const it of items) {
 }
 fs.writeFileSync("data/icons.json", JSON.stringify(index, null, 1));
 fs.writeFileSync("data/icons_base64.json", JSON.stringify(b64));
-console.log(`downloaded ${Object.keys(index).length} of ${items.length}`);
+console.log(`${Object.keys(index).length} icons indexed, ${missing.length} of ${items.length} not found`);
 if (missing.length) console.log("no icon found for:\n" + missing.join("\n"));
