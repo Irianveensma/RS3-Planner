@@ -22,7 +22,7 @@ A RuneScape 3 planner for a Group Ironman team: IJzerIriyin (owner), K UMA, TheB
 ## How it is built
 
 - `index.html`: the whole app (HTML, CSS and JS in one file, no build step).
-- Tabs: Quests (Do next, All quests, Route, Training), Diaries, Bosses, Gear (Your path, All gear), Rev bars (Bars, Manual bar, Ability unlocks), Team (Players, XP gained, Activity).
+- Tabs: Quests (Do next, All quests, Route, Training), Diaries, Bosses (with a gear setup per boss), Gear (Your path, All gear, Compare, Unlocks), Rev bars (Bars, Manual bar, Ability unlocks), Team (Players, XP gained, Activity).
 - `team.json`: owner and teammates.
 - `scripts/*.mjs` run in GitHub Actions (Node 20) and write `data/*.json`:
   - `sync.mjs` (every 5 minutes, `.github/workflows/sync.yml`): levels, XP and quests per player, XP history (`history.json`), Adventurer's Log (`events.json`), Crystal Math Labs updates, optional Discord webhook (secret `DISCORD_WEBHOOK`).

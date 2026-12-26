@@ -335,6 +335,15 @@ img.gi.ld{animation:none}
 .ownc{font-size:15.5px;font-weight:500;color:var(--mute);margin-left:8px}
 .pc .acts{display:flex;gap:8px;flex-wrap:wrap}
 .gsec{margin-bottom:26px}
+[data-sv=compare] .seg{margin-bottom:14px}
+.load{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:0 0 14px}
+.load label{display:flex;flex-direction:column;gap:4px}
+.load select{min-height:44px;padding:8px 10px;border:1px solid var(--edge);border-radius:2px;background:var(--card);color:var(--ink)}
+.grec ul.cmp{list-style:none;padding:0}
+.cmp li{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;margin:0;border-bottom:1px solid var(--edge)}
+.cmp em{font-style:normal;color:var(--mute);font-size:14px;margin-left:6px}
+.cmp em.fx{display:block;margin:0}
+.cmp .up{color:#7fc98a}.cmp .down,.pick .down{color:#e58a7a}.pick .up{color:#7fc98a}
 .grec ul{margin:0;padding:10px 14px 10px 30px;border-top:1px solid var(--edge)}
 .grec li{margin-bottom:8px}
 .grec .then,.grec .how{display:block;color:var(--mute);font-size:15px}
@@ -481,7 +490,7 @@ img.gi.ld{animation:none}
 <div id="pGear" hidden><section class="pane"><div class="wrap">
  <h1>Gear</h1>
  <p class="lead2" id="gearLead"></p>
- <div class="snav" role="tablist" aria-label="Gear views" data-page="gear"><button data-s="path">Your path</button><button data-s="all">All gear</button><button data-s="unlocks">Unlocks</button></div>
+ <div class="snav" role="tablist" aria-label="Gear views" data-page="gear"><button data-s="path">Your path</button><button data-s="all">All gear</button><button data-s="compare">Compare</button><button data-s="unlocks">Unlocks</button></div>
  <div id="gearPick" data-sv="path"></div>
  <div class="gbar" id="gFilter" role="search" aria-label="Filter gear">
   <input type="search" id="gq" placeholder="Search gear or item" aria-label="Search gear">
@@ -567,7 +576,8 @@ section.train{padding-bottom:30px}
 #pGear:not([data-sub=path]) [data-sv=path]{display:none!important}
 #pGear:not([data-sub=all]) [data-sv=all]{display:none!important}
 #pGear:not([data-sub=unlocks]) [data-sv=unlocks]{display:none!important}
-#pGear[data-sub=unlocks] #gFilter{display:none}
+#pGear[data-sub=unlocks] #gFilter,#pGear[data-sub=compare] #gFilter{display:none}
+#pGear:not([data-sub=compare]) [data-sv=compare]{display:none!important}
 #pRev:not([data-sub=bars]) [data-sv=bars]{display:none!important}
 #pRev:not([data-sub=man]) [data-sv=man]{display:none!important}
 #pRev:not([data-sub=opt]) [data-sv=opt]{display:none!important}
@@ -1423,6 +1433,8 @@ function updLine(r,title){const d=dmgOf(r);
  if(d.k==="s")return `<p class="gh gupd">Damage bonus ${d.v.toLocaleString("en-GB",{maximumFractionDigits:1})} for the ${d.s} slot only. It is one piece, so the gain is small next to a full set or a new weapon.</p>`;
  const peers=GEAR[GSTK[title]].filter(x=>x!==r&&x[0]===r[0]).map(x=>({r:x,d:dmgOf(x)})).filter(o=>o.d&&o.d.k===d.k);
  const up=peers.filter(o=>o.d.v>d.v+.05).sort((a,b)=>a.d.v-b.d.v||a.r[1]-b.r[1]);
+ const cur=wornOf(GSTK[title],r[0]),cd=cur&&dmgOf(cur);
+ if(cur&&cd&&cd.k===d.k){if(cur===r)return `<p class="gh gupd">You wear this now.</p>`;const g=dpct(d.v,cd.v);return `<p class="gh gupd">Compared with your <b>${esc(cur[2])}</b>: <b>${g>0?"+"+g+"%":g<0?g+"%":"same"}</b> ${d.k==="w"?"weapon damage":"armour damage bonus"}.</p>`}
  const lab=d.k==="w"?"Weapon damage":"Armour damage bonus (helm, body and legs)",s=`${lab} ${d.v.toLocaleString("en-GB",{maximumFractionDigits:1})}`;
  if(!up.length)return `<p class="gh gupd">${s}. Top of the ${title} list.</p>`;
  const nx=up[0],bs=up[up.length-1],g=dpct(nx.d.v,d.v),gb=dpct(bs.d.v,d.v);
@@ -1480,6 +1492,31 @@ function recHTML(ok,miss,qlink){const fs=$("gStyle").value;
    return `<li><b>${sl}: ${esc(n1[2])}</b>${more.length?`<span class="then">then ${more.slice(0,3).map(r=>esc(r[2])).join(", then ")}</span>`:""}<span class="how">${esc(n1[4])}${qlink(n1[6])}${ok(n1[3])?"":` Missing ${esc(miss(n1[3]))}.`}</span></li>`}).join("");
   const k="rec:"+st,open=fs||(k in GOPEN?GOPEN[k]:st==="ranged");
   return `<details class="gslot grec" data-k="${k}"${open?" open":""}><summary><span>${title}</span></summary><ul>${lines}</ul></details>`}).join("")}<p class="sub">Tick what you own under All gear and the next step moves up.</p></div>`}
+// Compare: what you wear now against every other option. Percentages use the same damage model as the upgrade lines.
+let CST="Ranged",LO={};try{CST=localStorage.getItem("rs3cst")||"Ranged";LO=JSON.parse(localStorage.getItem("rs3load")||"{}")}catch(e){}
+const SETFX={"Sirenic armour":{f:"crossbow",t:"6% chance for the dragonstone bolt effect"},"Elite sirenic armour":{f:"crossbow",t:"12% chance for the dragonstone bolt effect"},"Dracolich armour":{f:"bow",t:"+20% critical strike chance for a few seconds after a full Rapid Fire"},"Elite Dracolich armour":{f:"bow",t:"+40% critical strike chance for a few seconds after a full Rapid Fire"},"Deathdealer robes (tier 90)":{f:"",t:"2% Death Mark chance per piece, up to 10%"},"Deathdealer robes (tier 80)":{f:"",t:"1.5% Death Mark chance per piece, up to 7.5%"}};
+const family=n=>/crossbow|Malachi/i.test(n)?(/bows and/i.test(n)?"":"crossbow"):/bow|Decimation/i.test(n)?"bow":"";
+function setNote(armour,weapon){const fx=SETFX[armour];if(!fx)return "";if(!fx.f)return `Set bonus: ${fx.t}.`;const w=family(weapon||"");if(!w)return `Set bonus only with a ${fx.f}: ${fx.t}.`;return w===fx.f?`Set bonus works with your ${w}: ${fx.t}.`:`You lose the set bonus with a ${w}: ${fx.t}.`}
+const pct=(a,b)=>{const g=dpct(a,b);return g>0?`<b class="up">+${g}%</b>`:g<0?`<b class="down">${g}%</b>`:`<b>same</b>`};
+// What the player wears in a slot: the pick under Compare, else the best ticked item
+function wornOf(st,sl){const rows=GEAR[st],L=LO[(ST.player||"me")+":"+st]||{};
+ if(L[sl]!==undefined)return rows.find(r=>r[0]===sl&&r[2]===L[sl]);
+ return rows.filter(r=>r[0]===sl&&own(r[2])).sort((a,b)=>{const x=dmgOf(a),y=dmgOf(b);return (y?y.v:0)-(x?x.v:0)||b[1]-a[1]})[0]}
+function compareHTML(){const st=GSTK[CST],rows=GEAR[st],key=(ST.player||"me")+":"+st,L=LO[key]||{};
+ const worn=sl=>wornOf(st,sl);
+ const sel=sl=>{const w=worn(sl);return `<label><span>${sl}</span><select data-load="${sl}"><option value="">Nothing picked</option>${rows.filter(r=>r[0]===sl).map(r=>`<option${w&&w[2]===r[2]?" selected":""}>${esc(r[2])}</option>`).join("")}</select></label>`};
+ const W=worn("Weapon"),A=worn("Armour"),wd=W&&dmgOf(W),ad=A&&dmgOf(A);
+ const list=(sl,cur,cd,kind)=>{if(!cur)return `<p class="sub">Pick your ${sl.toLowerCase()} above to see the percentages.</p>`;if(!cd)return `<p class="sub">No damage figure for ${esc(cur[2])}, so there is nothing to compare against.</p>`;
+  const o=rows.filter(r=>r[0]===sl&&r!==cur).map(r=>({r,d:dmgOf(r)})).filter(x=>x.d&&x.d.k===kind).sort((a,b)=>b.d.v-a.d.v);
+  return `<ul class="cmp">${o.map(({r,d})=>{const note=sl==="Armour"?setNote(r[2],W&&W[2]):A?setNote(A[2],r[2]):"";return `<li><span>${esc(r[2])} <em>tier ${r[1]}</em>${note?`<em class="fx">${esc(note)}</em>`:""}</span>${pct(d.v,cd.v)}</li>`}).join("")}</ul>`};
+ let swap="";if(st==="ranged"&&W&&wd&&family(W[2])){const other=family(W[2])==="bow"?"crossbow":"bow";
+  const best=rows.filter(r=>r[0]==="Weapon"&&family(r[2])===other&&!/^Dominion/.test(r[2])&&r[1]<=Math.max(W[1],90)).sort((a,b)=>b[1]-a[1])[0];
+  if(best){const bd=dmgOf(best);swap=`<div class="pick"><h3>${family(W[2])==="bow"?"Bow to crossbow":"Crossbow to bow"}</h3><p>${esc(W[2])} to ${esc(best[2])}: weapon damage ${pct(bd.v,wd.v)}.</p>${A&&SETFX[A[2]]?`<p>${esc(A[2])} set bonus: ${esc(SETFX[A[2]].t)}. ${SETFX[A[2]].f===family(W[2])?`You have it now and lose it with a ${other}.`:`You do not get it with a ${family(W[2])}; you would with a ${other}.`}</p>`:""}</div>`}}
+ return `<div data-sv="compare"><div class="seg" role="group" aria-label="Combat style">${Object.keys(GSTK).map(s=>`<button type="button" data-cst="${s}" aria-pressed="${s===CST}">${s}</button>`).join("")}</div>
+ <h3>What you wear now</h3><div class="load">${["Weapon","Armour","Amulet","Ring","Cape","Pocket"].map(sel).join("")}</div>${swap}
+ <details class="gslot grec" open><summary><span>Other weapons</span></summary>${list("Weapon",W,wd,"w")}</details>
+ <details class="gslot grec" open><summary><span>Other armour</span></summary>${list("Armour",A,ad,"a")}</details>
+ <p class="sub">Weapon percentages compare weapon damage only. Armour percentages compare the damage bonus of helm, body and legs, not your total damage. Set bonuses, special effects and abilities are not in the percentage, so they are written out instead. Amulets, rings, capes and pocket items have no percentage here.</p></div>`}
 function renderGear(){
  if(!BS){loadBoss().then(()=>{loadKC();if(tab==="gear")renderGear()}).catch(()=>{})}
  const nm=ST.player||"this player";
@@ -1515,7 +1552,7 @@ function renderGear(){
  const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>a[1]-b[1]);
   return `<section class="pstyle"><h3>${ic({Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"}[t])}${t}</h3>${lane("Armour",R.filter(r=>r[0]==="Armour"&&r[5]!=="Tank"),t)}${lane("Weapon",R.filter(r=>r[0]==="Weapon"),t)}${lane("Ring",R.filter(r=>r[0]==="Ring"),t)}${lane("Amulet",R.filter(r=>r[0]==="Amulet"),t)}${lane("Cape",R.filter(r=>r[0]==="Cape"),t)}</section>`}).join("");
  const path=`<section class="gsec gpath" data-sv="path"><p class="sub" style="margin:0 0 10px">Each lane shows what you have, what you skipped and your next step. Tick what you own under All gear; click a step to open its card there.</p>${prog}</section>`;
- $("gearBody").innerHTML=path+`<div data-sv="all">`+table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div)+`</div>`+unlocksHTML(ok,miss,qlink);
+ $("gearBody").innerHTML=path+`<div data-sv="all">`+table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div)+`</div>`+unlocksHTML(ok,miss,qlink)+compareHTML();
  $("gCount").textContent=filt?`${shown} of ${total} shown`:`${total} items`;
  $("gearBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
@@ -1939,6 +1976,8 @@ $("who2").addEventListener("change",e=>setPlayer(e.target.value));
 $("teamGrid").addEventListener("click",async e=>{const g=e.target.closest("[data-gear]");if(g){setPlayer(g.dataset.gear);setTab("gear");return}const o=e.target.closest("[data-open]");if(o){setPlayer(o.dataset.open);setTab("quests");return}const d=e.target.closest("[data-del]");if(d&&dbRef){try{await dbRef.doc("team/"+d.dataset.del).delete();if(cur===d.dataset.del)setPlayer("me")}catch(err){alertBox("Removing failed.")}}});
 $("gearBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
 $("gearBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
+$("gearBody").addEventListener("change",e=>{const s=e.target.closest("[data-load]");if(!s)return;const k=(ST.player||"me")+":"+GSTK[CST];(LO[k]||(LO[k]={}))[s.dataset.load]=s.value;try{localStorage.setItem("rs3load",JSON.stringify(LO))}catch(x){}if(s.value)setAll(s.value,true);renderGear()});
+$("gearBody").addEventListener("click",e=>{const b=e.target.closest("[data-cst]");if(!b)return;CST=b.dataset.cst;try{localStorage.setItem("rs3cst",CST)}catch(x){}renderGear()});
 $("gearBody").addEventListener("change",e=>{const c=e.target.closest("[data-own]");if(c)setAll(c.dataset.own,c.checked)});
 $("gearBody").addEventListener("click",e=>{const sk=e.target.closest("[data-skip]");if(sk){setSkip(sk.dataset.skip,sk.getAttribute("aria-pressed")!=="true");return}const g=e.target.closest("[data-goto]");if(g){setSub("gear","all",true);const c=[...document.querySelectorAll("#gearBody .gc")].find(x=>x.dataset.n===g.dataset.goto);if(c){const acc=c.closest("details");if(acc)acc.open=true;c.scrollIntoView({block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}return}const b=e.target.closest(".gp");if(!b)return;const n=b.closest(".gc").dataset.n;setPiece(n,b.dataset.p,b.getAttribute("aria-pressed")!=="true")});
 const GF=["gq","gStyle","gWear","gHide"];
