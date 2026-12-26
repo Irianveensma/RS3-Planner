@@ -710,6 +710,15 @@ ul.xl .verd{display:inline}ul.xl .gm{display:block}
 .lgd{margin-top:4px}
 .bdrops li i{display:block;font-style:normal;font-size:12px;color:var(--mute)}.bdrops li i.hm{color:var(--acc);font-weight:700}
 .bdrops .hmline{margin-bottom:6px;font-size:14px}
+.eqacts{align-items:center;flex-wrap:wrap}
+.eqacts .btn:not(.ghost),.eqhead~.eqacts .btn:not(.ghost){background:var(--acc);border-color:var(--acc);color:var(--goldink);font-weight:800;padding:10px 20px}
+#bsBody h3{margin:20px 0 10px}.pick h3{margin-bottom:10px}.kitseg{margin-bottom:8px;width:max-content}
+.bsinv li.free{opacity:.35}
+.diff{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mute);font-weight:700}
+.diff>span{display:flex;gap:2px}.diff i{width:10px;height:5px;background:var(--edge)}
+.diff.d1 i:nth-child(-n+1){background:var(--ok)}.diff.d2 i:nth-child(-n+2){background:var(--gold)}.diff.d3 i:nth-child(-n+3){background:var(--acc)}.diff.d4 i{background:var(--miss)}
+.pn .diff{margin:2px 0}
+.worth{border:1px solid var(--edge);background:var(--card);padding:10px 12px;margin:0 0 12px}.worth p{margin:6px 0 0}.worth .gold{color:var(--gold)}
 /* Meaning colours: green is better, red is worse or missing. Nothing else uses them. */
 .up,.cmp .up,.pick .up,.upt .up{color:var(--ok)}.down,.cmp .down,.pick .down,.upt .down,.rot td.down{color:var(--miss)}
 /* One item tile everywhere: slot, picture, name, state */
@@ -1573,7 +1582,7 @@ function bossLine(b){if(!b)return "";const mine=(KC[ownKey()]||{})[b.slug]|0;con
 const WDMG=[[70,1043],[75,1117.5],[80,1192],[85,1266.5],[90,1341],[92,1370.8],[95,1415.5],[100,1490]];
 const ABON=[[70,[17.5,26.2,21.8,10.9]],[75,[18.7,28.1,23.4,11.7]],[80,[20,30,25,12.5]],[85,[21.2,31.8,26.5,13.2]],[90,[22.5,33.7,28.1,14]],[92,[23,34.5,28.7,14.3]],[95,[23.7,35.6,29.6,14.8]],[100,[25,37.5,31.2,15.6]]];
 const DTIER={"Dragon Rider lance":80,"Wand of the Cywir elders":85};
-const ONEH=new Set(["Varanus's Mercy","Abyssal whip","Abyssal vine whip","Lava whip","Linza's hammer","Second-Age sword","Swordy McSwordFace","Wand of treachery"]);
+const ONEH=new Set(["Varanus's Mercy","Abyssal whip","Abyssal vine whip","Lava whip","Linza's hammer","Second-Age sword","Swordy McSwordFace","Wand of treachery","Abyssal scourge","Vesta's and Statius's weapons","Superior Statius's warhammer","Superior Vesta's longsword and spear"]);
 const NODMG=/defender|rebounder|lantern|Excalibur|Jessika/i;
 function interp(T,t,f){if(t<=T[0][0])return f(T[0][1]);for(let i=1;i<T.length;i++){if(t<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i],k=(t-a)/(b-a);return f(x)+(f(y)-f(x))*k}}return f(T[T.length-1][1])}
 function dmgOf(r){const[sl,t,n,,,typ]=r;
@@ -1646,14 +1655,30 @@ function recHTML(ok,miss,qlink){const fs=$("gStyle").value;
    const next=L.slice(pos+1).filter(r=>r[1]>=top||sl!=="Weapon"&&sl!=="Armour");
    if(!next.length){done.push(sl);return ""}
    const [n1,...more]=next,open=ok(n1[3]);
-   return `<li class="rtile"><button type="button" class="rt" data-info="${st}|${esc(n1[2])}" aria-label="${sl}: ${esc(n1[2])}"><small>${sl==="Pocket"?"Book":sl}</small>${gicon(faceOf(n1[2]),sl)}<span>${esc(n1[2])}</span>${open?"":`<em class="down">Locked</em>`}</button>${more.length?`<div class="rthen"><small>then</small>${more.slice(0,3).map(r=>`<button type="button" data-info="${st}|${esc(r[2])}" title="${esc(r[2])}" aria-label="Later: ${esc(r[2])}">${gicon(faceOf(r[2]),sl)}</button>`).join("")}</div>`:""}</li>`}).join("");
+   return `<li class="rtile"><button type="button" class="rt" data-info="${st}|${esc(n1[2])}" aria-label="${sl}: ${esc(n1[2])}"><small>${sl==="Pocket"?"Book":sl}</small>${gicon(faceOf(n1[2]),sl)}<span>${esc(n1[2])}</span>${meter(n1)}${hardness(n1)===4?`<em class="down">Skip for now</em>`:open?"":`<em class="down">Locked</em>`}</button><div class="rthen">${more.length?`<small>then</small>${more.slice(0,3).map(r=>`<button type="button" data-info="${st}|${esc(r[2])}" title="${esc(r[2])}" aria-label="Later: ${esc(r[2])}">${gicon(faceOf(r[2]),sl)}</button>`).join("")}`:`<small>last step</small>`}</div></li>`}).join("");
   const k="rec:"+st,open=fs||(k in GOPEN?GOPEN[k]:st==="ranged");
   return `<details class="gslot grec" data-k="${k}"${open?" open":""}><summary><span>${title}</span></summary><ul class="rgrid">${tiles}</ul>${done.length?`<p class="sub rdone">Best already: ${done.join(", ")}.</p>`:""}</details>`}).join("")}<p class="sub">Tap a picture to see how to get it.</p></div>`}
+// How hard an item is for an ironman: 1 easy to 4 very hard. Very hard steps are never offered as the next one.
+const VHARD=/^(Max cape|Master max cape|Completionist cape|Igneous Kal-Zuk|Trimmed masterwork armour|Masterwork (ranged|magic) armour|Masterwork (bow|staff|2h sword|Spear of Annihilation))$/;
+const DIFF=["","Easy","Medium","Hard","Very hard"];
+function hardness(r){const n=r[2];if(VHARD.test(n))return 4;if(/^Chaotic /.test(n))return 2;if(/^Igneous|^Underworld Grimoire 4$/.test(n))return 3;if(/^Underworld Grimoire [12]$/.test(n))return 1;
+ const b=gearBoss(n,r[4]),t=b?({"High tier":3,"Mid tier":2}[b.tier]||1):0;return t||(r[1]>=92?3:r[1]>=85?2:1)}
+const meter=r=>{const d=hardness(r);return `<span class="diff d${d}" title="Difficulty for an ironman"><span><i></i><i></i><i></i><i></i></span>${DIFF[d]}</span>`};
 const faceOf=n=>{const P=piecesOf(n);return P.find(p=>pieceSlot(p)==="body")||P[0]};
 // One popup for any item: picture first, then how to get it
+// Upkeep items: compared with the best pocket item you own, from the bonuses in the gear list
+const PBON={"Underworld Grimoire 1":2.3,"Underworld Grimoire 2":5.4,"Underworld Grimoire 3":10.1,"Underworld Grimoire 4":14.8};
+const UPKEEP={"Chaotic grimoire":{bon:10.9,extra:"+7% critical strike chance when switched on",cost:"150,000 Dungeoneering tokens once, then 5,000 tokens per 45 minutes of use"},
+ "Scripture of Ful":{bon:10.9,extra:"+20% damage in bursts, but you also take 10% more",cost:"A TzKal-Zuk drop, then manuscripts to charge it"},
+ "Scripture of Jas":{bon:10.9,extra:"a burst that replays 20% of your damage",cost:"A Kerapac drop, then manuscripts to charge it"},
+ "Scripture of Wen":{bon:10.9,extra:"an area attack now and then",cost:"An Arch-Glacor drop, then manuscripts to charge it"},
+ "Scripture of Amascut":{bon:10.9,extra:"a chance for extra damage over time",cost:"A Sanctum of Rebirth drop, then manuscripts to charge it"}};
+function worth(n){const u=UPKEEP[n];if(!u||own(n))return "";const mine=Object.keys(PBON).filter(x=>own(x)).sort((a,b)=>PBON[b]-PBON[a])[0];
+ const have=mine?PBON[mine]:0,d=Math.round((u.bon-have)*10)/10,need=n==="Chaotic grimoire"&&lvl("Dungeoneering")<60;
+ return `<div class="worth"><b class="${d>0?"up":"gold"}">${need?"Not yet: needs 60 Dungeoneering":d>0?"Worth it":"Only worth it for the effect"}</b><p>Damage bonus ${u.bon} against ${have} from ${mine?esc(mine):"an empty slot"}: <span class="${d>0?"up":d<0?"down":""}">${d>0?"+":""}${d}</span>. Plus ${esc(u.extra)}.</p><p class="gm">Cost: ${esc(u.cost)}. Charge it for bosses, not for training.</p></div>`}
 function openInfo(st,name){const r=GEAR[st].find(x=>x[2]===name);if(!r)return;const [sl,t,n,req,how,typ,q]=r,dlg=$("eqDlg");
  const need=req.filter(([k,v])=>lvl(k)<v).map(([k,v])=>`${k} ${v} (now ${lvl(k)})`).join(", ");
- $("eqBody").innerHTML=`<div class="eqhead"><h3>${esc(n)}</h3><button type="button" class="btn ghost" data-x="close">Close</button></div><div class="upbig">${piecesOf(n).map(p=>gicon(p,sl)).join("")}</div><p class="gm">${esc(sl)} · tier ${t}</p><p>${esc(how)}</p>${q?`<p>Quest: ${esc(q)}${isOpen(q)?` <span class="down">(to do)</span>`:` <span class="up">(done)</span>`}</p>`:""}${need?`<p class="down">Missing ${esc(need)}.</p>`:""}<div class="eqacts">${own(n)?`<p class="up">You have this.</p>`:`<button type="button" class="btn" data-x="have">I have this now</button>`}<a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(n.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></div>`;
+ $("eqBody").innerHTML=`<div class="eqhead"><h3>${esc(n)}</h3><button type="button" class="btn ghost" data-x="close">Close</button></div><div class="upbig">${piecesOf(n).map(p=>gicon(p,sl)).join("")}</div><p class="gm">${esc(sl)} · tier ${t}</p>${own(n)?"":meter(r)}<p>${esc(how)}</p>${worth(n)}${q?`<p>Quest: ${esc(q)}${isOpen(q)?` <span class="down">(to do)</span>`:` <span class="up">(done)</span>`}</p>`:""}${need?`<p class="down">Missing ${esc(need)}.</p>`:""}<div class="eqacts">${own(n)?`<p class="up">You have this.</p>`:`<button type="button" class="btn" data-x="have">I have this now</button>`}<a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(n.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></div>`;
  $("eqBody").onclick=e=>{const b=e.target.closest("button");if(!b)return;dlg.close();if(b.dataset.x==="have"){setAll(n,true);if($("bsDlg").open)renderSetup()}};
  if(!dlg.open)dlg.showModal()}
 // Compare: what you wear now against every other option. Percentages use the same damage model as the upgrade lines.
@@ -1672,7 +1697,8 @@ const offhand=n=>NODMG.test(n)&&!/guard/i.test(n);
 const DUAL={"Shadow glaives":"Off-hand shadow glaive","Ascension crossbows":"Off-hand ascension crossbow","Ruinous crossbows":"Off-hand ruinous crossbow","Blightbound crossbows":"Off-hand Blightbound crossbow","Malachi's tooth and claw":"Malachi's claw","Karil's crossbows":"Off-hand Karil's crossbow","Necronium crossbows":"Off-hand necronium crossbow","Armadyl crossbows":"Off-hand Armadyl crossbow","Bane crossbows":"Off-hand bane crossbow","Chaotic crossbows":"Off-hand chaotic crossbow","Elder rune bows and crossbows":"Off-hand elder rune crossbow","Primal crossbows":"Off-hand primal crossbow","Death Lotus darts":"Off-hand Death Lotus dart",
  "Ahrim's staff, wand and book":"Ahrim's book of magic","Crystal staff, wand and orb":"Crystal orb","Blisterwood staff, wand and orb":"Blisterwood orb","Abyssal wand and orb":"Abyssal orb","Virtus wand and book":"Virtus book","Attuned crystal staff, wand and orb":"Attuned crystal orb","Wand of the Cywir elders":"Orb of the Cywir elders","Seasinger kiba and makigai":"Seasinger's makigai","Elite seasinger kiba and makigai":"Elite seasinger's makigai","Meagre eternal magic staff, wand and orb":"Meagre eternal magic orb","Saturated eternal magic staff, wand and orb":"Saturated eternal magic orb","Seismic wand and singularity":"Seismic singularity","Wand of the praesul and Imperium core":"Imperium core","Roar of Awakening and Ode to Deceit":"Ode to Deceit",
  "Abyssal whip":"Off-hand abyssal whip","Abyssal vine whip":"Off-hand abyssal vine whip","Crystal melee weapons":"Off-hand crystal weapon","Necronium weapons":"Off-hand necronium weapon","Blisterwood melee weapons":"Off-hand blisterwood weapon","Superior dragon weapons":"Off-hand superior dragon weapon","Chaotic melee weapons":"Off-hand chaotic weapon","Bane weapons":"Off-hand bane weapon","Attuned crystal melee weapons":"Off-hand attuned crystal weapon","Blade of Nymora and Blade of Avaryss":"Blade of Avaryss","Ripper claw":"Off-hand ripper claw","Dark ice shard and Dark ice sliver":"Dark ice sliver","Drygore rapier / longsword":"Off-hand drygore rapier","Elder rune weapons":"Off-hand elder rune weapon","Ruinous rapiers or maul":"Off-hand ruinous rapier","Khopesh of Tumeken and Khopesh of Elidinis":"Khopesh of Elidinis","Dark Shard of Leng":"Dark Sliver of Leng","Primal weapons":"Off-hand primal weapon",
- "Death guard and Skull lantern (tier 70)":"Skull lantern (tier 70)","Death guard and Skull lantern (tier 80)":"Skull lantern (tier 80)","Death guard and Skull lantern (tier 90)":"Skull lantern (tier 90)","Chaotic guard and lantern":"Chaotic lantern","Ruinous guard and lantern":"Ruinous lantern","Omni guard and Soulbound lantern":"Soulbound lantern"};
+ "Death guard and Skull lantern (tier 70)":"Skull lantern (tier 70)","Death guard and Skull lantern (tier 80)":"Skull lantern (tier 80)","Death guard and Skull lantern (tier 90)":"Skull lantern (tier 90)","Chaotic guard and lantern":"Chaotic lantern","Ruinous guard and lantern":"Ruinous lantern","Omni guard and Soulbound lantern":"Soulbound lantern",
+ "Khopesh of the Kharidian":"Off-hand khopesh of the Kharidian","Korasi's sword and Jessika's sword":"Jessika's sword","Tetsu swords":"Off-hand Tetsu sword","Elite Tetsu Swords":"Off-hand elite Tetsu sword"};
 const fullDmg=r=>interp(WDMG,DTIER[r[2]]||r[1],x=>x);
 // Weapon damage of main hand plus off-hand: an off-hand weapon adds half of what a main hand does (one third of a full pair)
 function handDmg(main,off){if(!main)return 0;const r=main.r,one=ONEH.has(r[2]);if(!DUAL[r[2]]&&!one){const d=dmgOf(r);return d?d.v:0}
@@ -1756,7 +1782,7 @@ function upgrades(st){const W=wornSet(st),out=[];
   out.push({sl,eq,worn,items:items.slice(0,6)})}
  return out}
 function upTile(o,cur){const g=o.g===null||o.g===undefined?"":o.g==="adds"?`<b class="up">adds damage</b>`:o.g>0?`<b class="up">+${o.g}%</b>`:o.g<0?`<b class="down">${o.g}%</b>`:`<b>same</b>`;
- return `<button type="button" class="upt${cur?" cur":""}" ${cur?`data-eq="${o.eq}"`:`data-up="${o.sl}|${esc(o.r[2])}"`} title="${esc(o.r[2])}">${gicon(o.p,o.sl)}<span>${esc(cur?o.p:o.r[2])}</span>${cur?"<small>You wear</small>":g}</button>`}
+ return `<button type="button" class="upt${cur?" cur":""}" ${cur?`data-eq="${o.eq}"`:`data-up="${o.sl}|${esc(o.r[2])}"`} title="${esc(o.r[2])}">${gicon(o.p,o.sl)}<span>${esc(cur?o.p:o.r[2])}</span>${cur?"<small>You wear</small>":g+meter(o.r)}</button>`}
 function upsHTML(st){return `<div class="ups">${upgrades(st).map(u=>`<div class="uprow"><h4>${u.sl==="Pocket"?"Book":u.sl==="Armour"?"Armour set":u.sl}</h4><div class="upline">${u.worn?upTile({r:u.worn.r,p:u.worn.p,sl:u.sl,eq:u.eq},true):`<button type="button" class="upt cur" data-eq="${u.eq}"><i></i><span>Empty</span><small>Tap to set</small></button>`}${u.items.length?u.items.map(o=>upTile(o)).join(""):`<p class="sub">Best on this route.</p>`}</div></div>`).join("")}</div>`}
 function upOpen(key){const st=GSTK[CST],[sl,n]=key.split("|"),u=upgrades(st).find(u=>u.sl===sl),o=u.items.find(o=>o.r[2]===n),r=o.r,dlg=$("eqDlg");
  const need=r[3].filter(([k,v])=>lvl(k)<v).map(([k,v])=>`${k} ${v} (now ${lvl(k)})`).join(", "),fx=SETFX[r[2]];
@@ -1794,12 +1820,12 @@ function renderGear(){
  const filt=fq||fs||fw||fh;
  // Progression: per style an armour lane and a weapon lane, in tier order. "Next" is the first item above your best owned tier that you don't have yet.
  const face=n=>{const P=piecesOf(n);return P.find(p=>/body|top|chest|cuirass|platebody|hauberk|garb|poncho|torso|robe top/i.test(p))||P[0]};
- const lane=(label,L,style,route)=>{if(!L.some(r=>keep(r,style)))return "";const top=Math.max(0,...L.filter(r=>own(r[2])).map(r=>r[1]));let nx=L.find(r=>!own(r[2])&&!GSK[r[2]]&&r[1]>top)||null;if(route){let at=-1;route.forEach((n,i)=>{if(own(n))at=i});const n=route.slice(at+1).find(n=>!GSK[n]);nx=L.find(r=>r[2]===n)||(at>=0?null:nx)}
+ const lane=(label,L,style,route)=>{if(!L.some(r=>keep(r,style)))return "";const top=Math.max(0,...L.filter(r=>own(r[2])).map(r=>r[1]));let nx=L.find(r=>!own(r[2])&&!GSK[r[2]]&&r[1]>top&&hardness(r)<4)||null;if(route){let at=-1;route.forEach((n,i)=>{if(own(n))at=i});const n=route.slice(at+1).find(n=>!GSK[n]);nx=L.find(r=>r[2]===n)||(at>=0?null:nx)}
   const node=r=>{const [sl,t,n,req,how,typ,q]=r;const h=own(n),w=ok(req),st=h?"done":GSK[n]?"skip uskip":r===nx?"nx":t<=top?"skip":"later";const part=ownN(n),all=piecesOf(n).length;
-   return `<li class="pn ${st}"><button type="button" class="pb" data-goto="${esc(n)}" title="${esc(n)}">${gicon(face(n),sl)}<b>T${t}</b><span>${esc(n)}</span>${pgTxt(r,L)}<em>${h?"Have it":GSK[n]?"You skip this":st==="nx"?(w?"Next step":"Next: "+esc(miss(req))):st==="skip"?"Passed":part?`${part} of ${all}`:w?"Can wear":"Locked"}</em></button>${h?"":`<button type="button" class="psk" data-skip="${esc(n)}" aria-pressed="${!!GSK[n]}">${GSK[n]?"Undo skip":"Skip"}</button>`}</li>`};
+   return `<li class="pn ${st}"><button type="button" class="pb" data-goto="${esc(n)}" title="${esc(n)}">${gicon(face(n),sl)}<b>T${t}</b><span>${esc(n)}</span>${meter(r)}${pgTxt(r,L)}<em>${h?"Have it":GSK[n]?"You skip this":st==="nx"?(w?"Next step":"Next: "+esc(miss(req))):st==="skip"?"Passed":part?`${part} of ${all}`:w?"Can wear":"Locked"}</em></button>${h?"":`<button type="button" class="psk" data-skip="${esc(n)}" aria-pressed="${!!GSK[n]}">${GSK[n]?"Undo skip":"Skip"}</button>`}</li>`};
   const nxt=nx?`<p class="pnx"><b>${label} next:</b> ${esc(nx[2])}${/tier \d/i.test(nx[2])?"":` (tier ${nx[1]})`}. ${ok(nx[3])?"You can wear it now.":"Missing "+esc(miss(nx[3]))+"."} ${esc(nx[4])}${qlink(nx[6])}${(b=>b?" "+bossLine(b)+".":"")(gearBoss(nx[2],nx[4]))}${tgtTxt(nx,L)}</p>`:`<p class="pnx"><b>${label}:</b> you have the top of this list.</p>`;
   return `<div class="plane"><h4>${label}</h4><ol class="ptrack">${L.filter(r=>keep(r,style)).map(node).join("")}</ol>${nxt}</div>`};
- const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>a[1]-b[1]);
+ const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>(hardness(a)===4)-(hardness(b)===4)||a[1]-b[1]);
   return `<section class="pstyle"><h3>${ic({Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"}[t])}${t}</h3>${lane("Weapon",R.filter(r=>r[0]==="Weapon"),t)}${lane("Armour",R.filter(r=>r[0]==="Armour"&&r[5]!=="Tank"),t)}${["Helmet","Gloves","Boots"].map(sl=>lane(sl,R.filter(r=>r[0]===sl&&r[5]!=="Tank"),t,(ROUTE[st]||{})[sl])).join("")}${["Shield","Amulet","Ring","Cape","Pocket"].map(sl=>lane(sl,R.filter(r=>r[0]===sl&&r[5]!=="Tank"),t)).join("")}</section>`}).join("");
  const path=`<section class="gsec gpath" data-sv="path"><p class="sub" style="margin:0 0 10px">Each lane shows what you have, what you skipped and your next step. Tick what you own under All gear; click a step to open its card there.</p>${prog}</section>`;
  $("gearBody").innerHTML=path+`<div data-sv="all">`+table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div)+`</div>`+unlocksHTML(ok,miss,qlink)+compareHTML();
@@ -1984,7 +2010,21 @@ function bsPick(rows,slot){const L=rows.filter(r=>r[0]===slot&&r[5]!=="Tank");co
  const next=route.slice(pos+1).find(r=>!have||slot!=="Weapon"&&slot!=="Armour"||r[1]>=have[1]);
  return {use:have||next,have:!!have,goal:have?next:null}}
 function openSetup(slug){bsSlug=slug;renderSetup();const d=$("bsDlg");if(!d.open)d.showModal()}
-const INVPIC={"Overload":"overload_4","Elder overload salve":"elder_overload_salve_6","Adrenaline potion":"adrenaline_potion_4","Super restore":"super_restore_4","Vulnerability bomb":"vulnerability_bomb","Powder of protection":"powder_of_protection","Necklace for Zemouregal":"amulet_of_souls","Spare necklace":"amulet_of_souls","Teleport out":"war_s_retreat_teleport","Food":"rocktail"};
+// Backpack for an ironman: only things you can make yourself at your level. Sized to the boss. Empty slots are for loot.
+const INVPIC={"Overload":"overload_4","Super ranging potion":"super_ranging_potion_4","Super strength":"super_strength_4","Super magic potion":"super_magic_potion_4","Super necromancy":"super_necromancy_4","Prayer potion":"prayer_potion_4","Super restore":"super_restore_4","Saradomin brew":"saradomin_brew_4","Antifire":"antifire_4","Super antifire":"super_antifire_4","Necklace for Zemouregal":"amulet_of_souls","Rocktail":"rocktail","Shark":"shark","Monkfish":"monkfish","Lobster":"lobster"};
+const DRAGONS=["Zemouregal & Vorkath","King Black Dragon","Queen Black Dragon"];
+let bsKit="budget";try{bsKit=localStorage.getItem("rs3kit")||"budget"}catch(e){}
+function kit(b){const L=k=>lvl(k),best=bsKit==="best";const size={"High tier":2,"Mid tier":1}[b.tier]||0;
+ const H=L("Herblore"),boost={Ranged:[72,"Super ranging potion"],Melee:[55,"Super strength"],Magic:[76,"Super magic potion"],Necromancy:[79,"Super necromancy"]}[bsStyle];
+ const food=[[90,93,"Rocktail"],[76,80,"Shark"],[62,62,"Monkfish"],[40,40,"Lobster"]].find(([f,c])=>L("Fishing")>=f&&L("Cooking")>=c);
+ const inv=[],add=(n,c=1)=>{for(let i=0;i<c;i++)inv.push(n)};
+ if(H>=96&&(best||size===2))add("Overload",size?2:1);else if(H>=boost[0]&&(best||size))add(boost[1],size===2?2:1);
+ const restore=H>=63?"Super restore":H>=38?"Prayer potion":"";if(restore)add(restore,[0,2,4][size]+(best?1:0));
+ if(best&&size===2&&H>=81)add("Saradomin brew",2);
+ if(DRAGONS.includes(b.name)){if(H>=69)add(H>=85?"Super antifire":"Antifire")}
+ if(b.name==="Zemouregal & Vorkath")add("Necklace for Zemouregal");
+ if(food)add(food[2],(best?[6,12,20]:[3,8,16])[size]);
+ return inv}
 function renderSetup(){const b=BS.find(x=>x.slug===bsSlug);if(!b)return;const st=ASTY[bsStyle],rows=GEAR[st],undead=UNDEAD.includes(b.name),vork=b.name==="Zemouregal & Vorkath";
  const tile=(label,r,sub,cls)=>`<li class="rtile"><button type="button" class="rt ${cls||""}" data-info="${st}|${esc(r[2])}" aria-label="${label}: ${esc(r[2])}"><small>${label}</small>${gicon(faceOf(r[2]),r[0])}<span>${esc(r[2])}</span>${sub}</button></li>`;
  const goals=[];
@@ -1992,20 +2032,17 @@ function renderSetup(){const b=BS.find(x=>x.slug===bsSlug);if(!b)return;const st
   const p=bsPick(rows,sl);if(!p.use&&!p.goal)return "";if(p.goal&&p.use)goals.push([sl,p.goal]);
   return p.use?tile(sl,p.use,p.have?`<em class="up">You have it</em>`:`<em class="down">Get this first</em>`):tile(sl,p.goal,`<em class="down">Get this first</em>`)};
  const wear=["Weapon","Armour","Amulet","Ring","Cape","Pocket"].map(slot).join("");
- const inv=[];const add=(n,c=1)=>{for(let i=0;i<c;i++)inv.push(n)};
- add(vork?"Elder overload salve":"Overload",2);add("Adrenaline potion",2);add("Super restore",3);
- if(vork){add("Powder of protection");add("Necklace for Zemouregal")}else if(undead)add("Spare necklace");
- add("Vulnerability bomb");add("Teleport out");add("Food",28-inv.length);
+ const inv=kit(b).slice(0,28),free=28-inv.length;
  const notes=[...(undead?["This boss is undead, so the salve amulet (e) and the Undead Slayer perk work."]:[]),...(BNOTE[b.name]||[]).filter(t=>bsStyle==="Ranged"||!/^(Ranged|The wiki notes ranged)/.test(t))];
  $("bsBody").innerHTML=`<div class="bsh">${b.icon?`<img class="bimg" src="${bIcon("bosses",b.slug)}" alt="">`:""}<h2 id="bsTitle">${esc(b.name)}</h2><button type="button" data-bsclose>Close</button></div>
  <div class="seg" role="group" aria-label="Combat style">${Object.keys(ASTY).map(s=>`<button type="button" data-bsstyle="${s}" aria-pressed="${s===bsStyle}">${s}</button>`).join("")}</div>
  <h3>Wear</h3><ul class="rgrid">${wear}</ul>
  ${goals.length?`<h3>Upgrade next</h3><ul class="rgrid">${goals.map(([sl,r])=>tile(sl,r,"","goal")).join("")}</ul>`:""}
- <h3>Backpack</h3><ol class="bsinv">${inv.map(n=>`<li title="${esc(n)}"><img src="icons/${INVPIC[n]}.png" alt="${esc(n)}"></li>`).join("")}</ol>
+ <h3>Backpack</h3><div class="seg kitseg" role="group" aria-label="Backpack"><button type="button" data-kit="budget" aria-pressed="${bsKit!=="best"}">Budget</button><button type="button" data-kit="best" aria-pressed="${bsKit==="best"}">Optimal</button></div><ol class="bsinv">${inv.map(n=>`<li title="${esc(n)}"><img src="icons/${INVPIC[n]}.png" alt="${esc(n)}"></li>`).join("")}${'<li class="free"></li>'.repeat(free)}</ol><p class="gm">${free} slots free for loot. Leave with your War\'s Retreat teleport.</p>
  ${notes.length?`<details class="bsnotes"><summary>Boss tips</summary><ul class="bsn">${notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}`;
  $("bsBody").querySelectorAll(".bsinv img").forEach(i=>i.onerror=()=>i.replaceWith(Object.assign(document.createElement("span"),{textContent:i.alt})));
  $("bsBody").querySelectorAll("img.gi").forEach(i=>{i.onload=()=>i.classList.add("ld");i.onerror=()=>giconFail(i);if(i.complete&&i.naturalWidth)i.classList.add("ld")})}
-$("bsDlg").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i){openInfo(...i.dataset.info.split("|"));return}const s=e.target.closest("[data-bsstyle]");if(s){bsStyle=s.dataset.bsstyle;try{localStorage.setItem("rs3bs",bsStyle)}catch(x){}renderSetup();return}if(e.target.closest("[data-bsclose]")||e.target===$("bsDlg"))$("bsDlg").close()});
+$("bsDlg").addEventListener("click",e=>{const k=e.target.closest("[data-kit]");if(k){bsKit=k.dataset.kit;try{localStorage.setItem("rs3kit",bsKit)}catch(x){}renderSetup();return}const i=e.target.closest("[data-info]");if(i){openInfo(...i.dataset.info.split("|"));return}const s=e.target.closest("[data-bsstyle]");if(s){bsStyle=s.dataset.bsstyle;try{localStorage.setItem("rs3bs",bsStyle)}catch(x){}renderSetup();return}if(e.target.closest("[data-bsclose]")||e.target===$("bsDlg"))$("bsDlg").close()});
 $("bossBody").addEventListener("load",e=>{if(e.target.matches("img.gi"))e.target.classList.add("ld")},true);
 $("bossBody").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i){openInfo(...i.dataset.info.split("|"));return}const b=e.target.closest("[data-setup]");if(b)openSetup(b.dataset.setup)});
 // Diaries (data/diaries.json, made by scripts/diaries.mjs). Done ticks: this browser, plus one db doc per player and tier in Claude (dia/<player>/items/<slug>)

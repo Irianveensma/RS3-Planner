@@ -15,8 +15,9 @@ const ARMOUR_SLOTS = ["Head", "Torso", "Legs", "Hand", "Feet", "Off-hand"];
 // Items the gear guide uses that the categories above miss (these arrows only have stack images on the wiki)
 const EXTRA = ["Araxyte arrow 5", "Dinarrow 5", "Amulet of defence", "Amulet of glory", "Pernix's quiver", "Cape of Accomplishment", "Expert cape of Accomplishment", "Berserk blood essence", "Tireless blood essence",
   // permanent unlocks and boss backpack
-  "Ring of vigour", "Totem of vitality", "Spirit cape", "Slayer helmet", "Ring of visibility", "Stalker's ring", "Enhanced nightmare gauntlets", "Hexhunter bow", "Enhanced gloves of passage", "Champion's ring", "Terrasaur maul", "Inquisitor staff", "Enhanced Kerapac's wrist wraps", "Channeller's ring", "Grace of the elves", "Luck of the Dwarves", "Passage of the abyss", "Salve amulet (e)",
-  "Overload (4)", "Elder overload salve (6)", "Adrenaline potion (4)", "Super restore (4)", "Vulnerability bomb", "Powder of protection", "War's Retreat Teleport", "Rocktail", "Amulet of souls"];
+  "Ring of vigour", "Totem of Vitality", "Spirit cape", "Slayer helmet", "Ring of visibility", "Stalker's ring", "Enhanced nightmare gauntlets", "Hexhunter bow", "Enhanced gloves of passage", "Champion's ring", "Terrasaur maul", "Inquisitor staff", "Enhanced Kerapac's wrist wraps", "Channeller's ring", "Grace of the elves", "Luck of the Dwarves", "Passage of the abyss", "Salve amulet (e)",
+  "Overload (4)", "Elder overload salve (6)", "Adrenaline potion (4)", "Super restore (4)", "Vulnerability bomb", "Powder of protection", "Rocktail", "Amulet of souls",
+  "Super ranging potion (4)", "Super strength (4)", "Super magic potion (4)", "Super necromancy (4)", "Prayer potion (4)", "Saradomin brew (4)", "Antifire (4)", "Super antifire (4)", "Shark", "Monkfish", "Lobster"];
 const STYLES = ["Melee", "Ranged", "Magic", "Necromancy", "Hybrid"];
 const INCLUDE_VARIANTS = process.env.INCLUDE_VARIANTS === "1";
 const VARIANT = /\((barrows|aurora|blood|shadow|ice|soul|third age|historical|dominion tower|class \d+|dungeoneering|crucible|deathmatch|passive|red|blue|green|yellow|purple|white|black)\)|^(golden|forsaken) |^mod hat$/i;
