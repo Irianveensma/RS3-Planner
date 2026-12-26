@@ -758,7 +758,7 @@ div.rt{cursor:default}
 .pfocus button{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--edge);border-radius:0;padding:10px 6px;color:inherit;font:inherit;cursor:pointer}
 .pfocus img{width:56px;height:56px;object-fit:contain}.pfocus em{font-style:normal;font-size:14px}
 .blv{margin:0 0 14px;scroll-margin-top:80px}.blv>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;cursor:pointer;background:var(--card);border:1px solid var(--edge);padding:14px 18px}
-.blv>summary .ln{font-size:21px;font-weight:700;color:var(--gold)}.blv>summary .ld{flex:1}.blv>.bcards{margin-top:12px}
+.blv>summary .ln{font-size:21px;font-weight:700;color:var(--gold)}.blv>summary .lvd{flex:1}.blv>.bcards{margin-top:12px}
 .bc .gw{margin:0}.bc .bsetup{margin-top:auto;width:100%;flex:none}
 /* Wide screens: the player cards get their own column, so they never cover the header or filters */
 @media (min-width:1600px){#pQuests,#pTeam,#pGear,#pRev,#pBoss,#pDia,.sitefoot{margin-left:228px}}
@@ -2023,7 +2023,7 @@ function renderBoss(){
   ${b.rewards.length?dropsHTML(b):""}
   <p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(b.name.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p>
   <button type="button" class="bsetup" data-setup="${esc(b.slug)}">Gear setup</button></article>`;
- $("bossBody").innerHTML=progHTML()+(BLV.map((l,i)=>{const g=L.filter(r=>lvOf(r.b)===i);return g.length?`<details class="blv" data-lv="${i}"${q||tr||bsOpen.has(i)?" open":""}><summary><span class="ln">${l[0]}</span><span class="ld">${l[1]}</span><span class="ownc">${g.length} boss${g.length>1?"es":""}</span></summary><div class="bcards">${g.map(card).join("")}</div></details>`:""}).join("")||'<p class="empty">No bosses match.</p>');
+ $("bossBody").innerHTML=progHTML()+(BLV.map((l,i)=>{const g=L.filter(r=>lvOf(r.b)===i);return g.length?`<details class="blv" data-lv="${i}"${q||tr||bsOpen.has(i)?" open":""}><summary><span class="ln">${l[0]}</span><span class="lvd">${l[1]}</span><span class="ownc">${g.length} boss${g.length>1?"es":""}</span></summary><div class="bcards">${g.map(card).join("")}</div></details>`:""}).join("")||'<p class="empty">No bosses match.</p>');
  $("bossBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else i.remove()}});
 }
 // Boss gear setups: picks come from GEAR and what this player ticked. Boss notes only where the wiki confirms them.
