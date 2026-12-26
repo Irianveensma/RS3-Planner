@@ -692,6 +692,58 @@ table.rot{width:100%}
  [data-sv=compare] .seg{width:100%}
  [data-sv=compare] .seg button{flex:1 0 auto;padding:9px 4px;font-size:15px}
 }
+
+.verd{display:block;font-size:14px;font-weight:700}.verd.up{color:var(--ok)}.verd.down{color:var(--miss)}.verd.gold{color:var(--gold)}.verd.mute{color:var(--mute)}
+.ucard .uhead .gi{background:#22282b}
+.cgain p{margin:0 0 6px}.cgain p b{font-size:20px}
+.rb.yours{border-color:var(--gold)!important}
+ul.xl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+ul.xl li{display:flex;gap:10px;align-items:flex-start;margin:0}ul.xl .gi{width:44px;height:44px;object-fit:contain}
+ul.xl .verd{display:inline}ul.xl .gm{display:block}
+.bdrops{display:block}.bdrops p{margin:0}
+.bdrops ul{list-style:none;padding:0;margin:0 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.bdrops li>button,.bdrops li>div{width:100%;height:100%;display:flex;gap:8px;align-items:center;text-align:left;padding:6px;background:var(--bg);border:1px solid var(--edge);border-radius:2px;color:var(--ink);font:inherit;font-size:13.5px;line-height:1.2}
+.bdrops li>button{cursor:pointer}
+.bdrops li.got>*{border-color:var(--ok)}.bdrops li.got em{color:var(--ok)}.bdrops li.want em{color:var(--gold)}
+.bdrops li em{display:block;font-style:normal;color:var(--mute);font-size:12.5px}
+.bdrops li span{flex:1 1 auto}
+.lgd{margin-top:4px}
+.bdrops li i{display:block;font-style:normal;font-size:12px;color:var(--mute)}.bdrops li i.hm{color:var(--acc);font-weight:700}
+.bdrops .hmline{margin-bottom:6px;font-size:14px}
+/* Meaning colours: green is better, red is worse or missing. Nothing else uses them. */
+.up,.cmp .up,.pick .up,.upt .up{color:var(--ok)}.down,.cmp .down,.pick .down,.upt .down,.rot td.down{color:var(--miss)}
+/* One item tile everywhere: slot, picture, name, state */
+.grec ul.rgrid,.rgrid{list-style:none;margin:0;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.grec ul.rgrid{border-top:1px solid var(--edge)}
+.grec ul:not(.cmp).rgrid li.rtile{padding:0;border:0;display:flex;flex-direction:column}
+.rtile{display:flex;flex-direction:column}
+.rt{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;background:var(--bg);border:1px solid var(--edge);border-radius:2px;color:var(--ink);font:inherit;font-size:14px;line-height:1.25;text-align:center;cursor:pointer}
+div.rt{cursor:default}
+.rt small{color:var(--mute);font-weight:700}
+.rt .gi{width:48px;height:48px;object-fit:contain}
+.rt em{font-style:normal;font-size:13px;margin-top:auto}
+.rt.goal{border-style:dashed}
+.rthen{display:flex;justify-content:center;align-items:center;gap:4px;padding-top:4px;min-height:38px}
+.rthen small{color:var(--mute);font-size:12.5px}
+.rthen button{padding:0;border:0;background:none;cursor:pointer;line-height:0}
+.rthen .gi{width:30px;height:30px;object-fit:contain}
+.rdone{padding:0 14px 10px;margin:0}
+.bsh .bimg{margin-right:10px}.bsh h2{margin-right:auto}
+#bsBody .rgrid{padding:0;margin-bottom:14px}
+.bsinv{max-width:272px}
+.bsinv li{min-height:0;aspect-ratio:1;padding:2px;font-size:11px;overflow:hidden}
+.bsinv img{width:40px;height:40px;object-fit:contain}
+.bsnotes summary,.uhow summary,.lgd summary{cursor:pointer;color:var(--acc);font-weight:700;min-height:32px;display:flex;align-items:center}
+.uhead{display:flex;gap:10px;align-items:flex-start}
+.uhead .gi{width:44px;height:44px;object-fit:contain}
+.uhead div{display:flex;flex-direction:column;gap:2px}
+.ucard .hv{margin-top:auto}
+.upri{color:var(--gold);font-weight:700}
+/* Boss cards: picture and title share one top line, buttons sit on one line across a row */
+.bh{align-items:flex-start}.bh h2{line-height:1.15;margin-bottom:2px}.bh .gm{margin:0}
+.bsetup{margin-top:auto}
+/* Wide screens: the player cards get their own column, so they never cover the header or filters */
+@media (min-width:1600px){#pQuests,#pTeam,#pGear,#pRev,#pBoss,#pDia,.sitefoot{margin-left:228px}}
 </style>
 <div class="sitefoot"><div class="wrap">
 <details><summary>Terms</summary><p>A free, unofficial fan tool for one RuneScape 3 group. Figures, percentages and time estimates are guides and can be wrong or out of date. Use them at your own risk. RuneScape is a trademark of Jagex Ltd; this site is not affiliated with or endorsed by Jagex.</p></details>
@@ -1533,22 +1585,22 @@ function dmgOf(r){const[sl,t,n,,,typ]=r;
 const dpct=(a,b)=>Math.round((a/b-1)*1000)/10;
 const GSTK={Necromancy:"necro",Ranged:"ranged",Magic:"magic",Melee:"melee"};
 function updLine(r,title){const d=dmgOf(r);
- if(!d)return r[0]==="Armour"&&r[5]==="Tank"?`<p class="gh gupd">Tank armour: no damage bonus, more armour instead.</p>`:"";
+ if(!d)return r[0]==="Armour"&&r[5]==="Tank"?`<p class="gh gupd"><span class="down">Tank armour: no damage bonus</span>, more armour instead.</p>`:"";
  if(d.k==="s")return `<p class="gh gupd">Damage bonus ${d.v.toLocaleString("en-GB",{maximumFractionDigits:1})} for the ${d.s} slot only. It is one piece, so the gain is small next to a full set or a new weapon.</p>`;
  const peers=GEAR[GSTK[title]].filter(x=>x!==r&&x[0]===r[0]).map(x=>({r:x,d:dmgOf(x)})).filter(o=>o.d&&o.d.k===d.k);
  const up=peers.filter(o=>o.d.v>d.v+.05).sort((a,b)=>a.d.v-b.d.v||a.r[1]-b.r[1]);
  const cur=wornOf(GSTK[title],r[0]),sum=r[0]==="Armour"?armourSum(wornSet(GSTK[title]),["head","body","legs"]):0,ws=r[0]==="Weapon"?wornSet(GSTK[title]):null,cd=sum?{k:"a",v:sum}:ws?handDmg(ws.weapon,ws.off)&&{k:"w",v:handDmg(ws.weapon,ws.off)}:cur&&dmgOf(cur);
- if(cur&&cd&&cd.k===d.k){if(cur===r&&(r[0]!=="Armour"||!sum||Math.abs(sum-d.v)<.1))return `<p class="gh gupd">You wear this now.</p>`;const g=dpct(d.v,cd.v);return `<p class="gh gupd">Compared with your <b>${esc(cur[2])}</b>: <b>${g>0?"+"+g+"%":g<0?g+"%":"same"}</b> ${d.k==="w"?"weapon damage":"armour damage bonus"}.</p>`}
+ if(cur&&cd&&cd.k===d.k){if(cur===r&&(r[0]!=="Armour"||!sum||Math.abs(sum-d.v)<.1))return `<p class="gh gupd">You wear this now.</p>`;const g=dpct(d.v,cd.v);return `<p class="gh gupd">Compared with your <b>${esc(cur[2])}</b>: ${pct(d.v,cd.v)} ${d.k==="w"?"weapon damage":"armour damage bonus"}.</p>`}
  const lab=d.k==="w"?"Weapon damage":"Armour damage bonus (helm, body and legs)",s=`${lab} ${d.v.toLocaleString("en-GB",{maximumFractionDigits:1})}`;
  if(!up.length)return `<p class="gh gupd">${s}. Top of the ${title} list.</p>`;
  const nx=up[0],bs=up[up.length-1],g=dpct(nx.d.v,d.v),gb=dpct(bs.d.v,d.v);
- return `<p class="gh gupd">${s}. Next step: <b>${esc(nx.r[2])}</b> (tier ${nx.r[1]}), +${g}%${g<5?", a small step you can skip":""}.${bs!==nx?` Best in the list: <b>${esc(bs.r[2])}</b>, +${gb}%.`:""}</p>`}
+ return `<p class="gh gupd">${s}. Next step: <b>${esc(nx.r[2])}</b> (tier ${nx.r[1]}), <b class="up">+${g}%</b>${g<5?", a small step you can skip":""}.${bs!==nx?` Best in the list: <b>${esc(bs.r[2])}</b>, <b class="up">+${gb}%</b>.`:""}</p>`}
 function laneBest(L){return Math.max(0,...L.filter(r=>own(r[2])).map(r=>{const d=dmgOf(r);return d?d.v:0}))}
 function pgTxt(r,L){const d=dmgOf(r);if(!d)return "";const b=laneBest(L),v=Math.round(d.v*10)/10;
  if(own(r[2])||!b)return `<i class="pg">${v.toLocaleString("en-GB")}</i>`;
- const g=dpct(d.v,b);return `<i class="pg">${g>0?"+"+g+"%":"no gain"}</i>`}
+ const g=dpct(d.v,b);return `<i class="pg ${g>0?"up":"down"}">${g>0?"+"+g+"%":"no gain"}</i>`}
 function tgtTxt(nx,L){const b=laneBest(L);const c=L.filter(r=>!own(r[2])&&!GSK[r[2]]&&r[3].every(([k,v])=>lvl(k)>=v)).map(r=>({r,d:dmgOf(r)})).filter(o=>o.d&&o.d.v>b+.05).sort((x,y)=>y.d.v-x.d.v)[0];
- if(!c||!b)return "";return ` Biggest gain you can wear now: <b>${esc(c.r[2])}</b>, +${dpct(c.d.v,b)}% over your best (${laneBest(L).toLocaleString("en-GB",{maximumFractionDigits:1})}).`}
+ if(!c||!b)return "";return ` Biggest gain you can wear now: <b>${esc(c.r[2])}</b>, <span class="up">+${dpct(c.d.v,b)}%</span> over your best (${laneBest(L).toLocaleString("en-GB",{maximumFractionDigits:1})}).`}
 const SLOTS=["Weapon","Armour","Helmet","Gloves","Boots","Shield","Amulet","Ring","Cape","Pocket","Ammo"];
 let GOPEN={};try{GOPEN=JSON.parse(localStorage.getItem("rs3gopen")||"{}")}catch(e){}
 // Permanent unlocks, from the RuneScape Wiki (Enchantments, Passive effect, Unlockable content, Totem of Vitality)
@@ -1573,9 +1625,10 @@ const ENCH=[
  ["Dark Facet of Passage","Passage of the abyss","Infinite teleport charges","dark onyx core, 7 ascended components, 10 onyx, abyssal wand, abyssal orb"]];
 function unlocksHTML(ok,miss,qlink){
  const tick=n=>`<label class="hv"><input type="checkbox" data-own="${esc(n)}"${own(n)?" checked":""} aria-label="Unlocked ${esc(n)}"><span>${own(n)?"Unlocked":"Not yet"}</span></label>`;
- const box=(n,inner)=>`<article class="gc${own(n)?" owned":""}" data-n="${esc(n)}"><div class="gch"><b class="gn">${esc(n)}</b></div>${tick(n)}${inner}</article>`;
- return `<div data-sv="unlocks"><section class="gsec"><h2>No need to wear it</h2><div class="gcards">${PASSIVE.map(u=>box("Unlock: "+u.n,`${u.pri&&!own("Unlock: "+u.n)?`<p class="gh"><b>${u.pri}</b></p>`:""}<p class="gh">${esc(u.t)}</p><p class="gh">${esc(u.how)}${qlink(u.q)}</p>${ok(u.req)?"":`<p class="gh">Missing ${esc(miss(u.req))}.</p>`}`).replace(`>Unlock: `,">")).join("")}</div></section>
- <section class="gsec"><h2>Permanent upgrades</h2><p class="sub">Use once and the item stays better. You still wear the item. Slivers of power (ranged), strength (melee) and pain (magic) drop in the Zamorakian Undercity.</p><div class="gcards">${ENCH.map(([n,item,eff,mats])=>box(n,`<p class="gh"><b>${esc(item)}:</b> ${esc(eff)}.</p><p class="gh">Make it with ${esc(mats)}.</p>`)).join("")}</div></section></div>`}
+ const box=(n,pic,title,eff,how)=>`<article class="gc ucard${own(n)?" owned":""}" data-n="${esc(n)}"><div class="uhead">${gicon(pic,"Other")}<div><b class="gn">${esc(title)}</b><span class="gm">${esc(eff)}</span></div></div>${how}${tick(n)}</article>`;
+ const PIC={"Slayer helmet stand":"Slayer helmet","Totem of Vitality":"Totem of vitality"};
+ return `<div data-sv="unlocks"><section class="gsec"><h2>No need to wear it</h2><div class="gcards">${PASSIVE.map(u=>box("Unlock: "+u.n,PIC[u.n]||u.n,u.n,u.t,`${u.pri&&!own("Unlock: "+u.n)?`<p class="gh upri">${u.pri}</p>`:""}${ok(u.req)?"":`<p class="gh down">Missing ${esc(miss(u.req))}.</p>`}<details class="uhow"><summary>How to get it</summary><p class="gh">${esc(u.how)}${qlink(u.q)}</p></details>`)).join("")}</div></section>
+ <section class="gsec"><h2>Permanent upgrades</h2><p class="sub">Use once and the item stays better. You still wear the item.</p><div class="gcards">${ENCH.map(([n,item,eff,mats])=>box(n,item.split(" or ")[0],item,eff,`<details class="uhow"><summary>What you need</summary><p class="gh">${esc(n)}: ${esc(mats)}.</p></details>`)).join("")}</div><p class="sub">Slivers of power (ranged), strength (melee) and pain (magic) drop in the Zamorakian Undercity.</p></section></div>`}
 // Upgrade route per style and slot, weakest first. A slot keeps showing next steps until the last item is ticked.
 const ROUTE={
  ranged:{Weapon:["Chaotic crossbows","Noxious longbow","Seren godbow","Bow of the Last Guardian"],Armour:["Sirenic armour","Dracolich armour","Elite Dracolich armour","Masterwork ranged armour"],Ammo:["Tirannwn quiver 4","Pernix's quiver"],Gloves:["Nightmare gauntlets","Enhanced nightmare gauntlets"],Boots:["Fleeting boots","Enhanced fleeting boots"],Amulet:["Amulet of glory","Amulet of fury","Farsight sniper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Archers' ring","Archers' ring (i)","Stalker's ring"],Cape:["Ava's accumulator","Ava's alerter","TokHaar-Kal-Xil","Igneous Kal-Xil","Igneous Kal-Zuk"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Erethdor's grimoire","Scripture of Ful"]},
@@ -1586,16 +1639,23 @@ const XBOW=["Ascension crossbows","Eldritch crossbow","Blightbound crossbows","M
 function recHTML(ok,miss,qlink){const fs=$("gStyle").value;
  const styles=[["Ranged","ranged"],["Necromancy","necro"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t);
  return `<div class="pick"><h3>Recommended next</h3>${styles.map(([title,st])=>{const rows=GEAR[st],row=(sl,n)=>rows.find(r=>r[0]===sl&&r[2]===n);
-  const lines=Object.entries(ROUTE[st]).map(([sl,names])=>{
+  const done=[],tiles=Object.entries(ROUTE[st]).map(([sl,names])=>{
    if(st==="ranged"&&sl==="Weapon"&&XBOW.some(n=>own(n))&&!names.some(n=>own(n)))names=XBOW;
    const L=names.map(n=>row(sl,n)).filter(Boolean);let pos=-1;L.forEach((r,i)=>{if(own(r[2]))pos=i});
    const top=sl==="Weapon"||sl==="Armour"?Math.max(0,...rows.filter(r=>r[0]===sl&&r[5]!=="Tank"&&own(r[2])).map(r=>r[1])):0;
    const next=L.slice(pos+1).filter(r=>r[1]>=top||sl!=="Weapon"&&sl!=="Armour");
-   if(!next.length)return `<li><b>${sl}:</b> you have the best on this route.</li>`;
-   const [n1,...more]=next;
-   return `<li><b>${sl}: ${esc(n1[2])}</b>${more.length?`<span class="then">then ${more.slice(0,3).map(r=>esc(r[2])).join(", then ")}</span>`:""}<span class="how">${esc(n1[4])}${qlink(n1[6])}${ok(n1[3])?"":` Missing ${esc(miss(n1[3]))}.`}</span></li>`}).join("");
+   if(!next.length){done.push(sl);return ""}
+   const [n1,...more]=next,open=ok(n1[3]);
+   return `<li class="rtile"><button type="button" class="rt" data-info="${st}|${esc(n1[2])}" aria-label="${sl}: ${esc(n1[2])}"><small>${sl==="Pocket"?"Book":sl}</small>${gicon(faceOf(n1[2]),sl)}<span>${esc(n1[2])}</span>${open?"":`<em class="down">Locked</em>`}</button>${more.length?`<div class="rthen"><small>then</small>${more.slice(0,3).map(r=>`<button type="button" data-info="${st}|${esc(r[2])}" title="${esc(r[2])}" aria-label="Later: ${esc(r[2])}">${gicon(faceOf(r[2]),sl)}</button>`).join("")}</div>`:""}</li>`}).join("");
   const k="rec:"+st,open=fs||(k in GOPEN?GOPEN[k]:st==="ranged");
-  return `<details class="gslot grec" data-k="${k}"${open?" open":""}><summary><span>${title}</span></summary><ul>${lines}</ul></details>`}).join("")}<p class="sub">Tick what you own under All gear and the next step moves up.</p></div>`}
+  return `<details class="gslot grec" data-k="${k}"${open?" open":""}><summary><span>${title}</span></summary><ul class="rgrid">${tiles}</ul>${done.length?`<p class="sub rdone">Best already: ${done.join(", ")}.</p>`:""}</details>`}).join("")}<p class="sub">Tap a picture to see how to get it.</p></div>`}
+const faceOf=n=>{const P=piecesOf(n);return P.find(p=>pieceSlot(p)==="body")||P[0]};
+// One popup for any item: picture first, then how to get it
+function openInfo(st,name){const r=GEAR[st].find(x=>x[2]===name);if(!r)return;const [sl,t,n,req,how,typ,q]=r,dlg=$("eqDlg");
+ const need=req.filter(([k,v])=>lvl(k)<v).map(([k,v])=>`${k} ${v} (now ${lvl(k)})`).join(", ");
+ $("eqBody").innerHTML=`<div class="eqhead"><h3>${esc(n)}</h3><button type="button" class="btn ghost" data-x="close">Close</button></div><div class="upbig">${piecesOf(n).map(p=>gicon(p,sl)).join("")}</div><p class="gm">${esc(sl)} · tier ${t}</p><p>${esc(how)}</p>${q?`<p>Quest: ${esc(q)}${isOpen(q)?` <span class="down">(to do)</span>`:` <span class="up">(done)</span>`}</p>`:""}${need?`<p class="down">Missing ${esc(need)}.</p>`:""}<div class="eqacts">${own(n)?`<p class="up">You have this.</p>`:`<button type="button" class="btn" data-x="have">I have this now</button>`}<a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(n.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></div>`;
+ $("eqBody").onclick=e=>{const b=e.target.closest("button");if(!b)return;dlg.close();if(b.dataset.x==="have"){setAll(n,true);if($("bsDlg").open)renderSetup()}};
+ if(!dlg.open)dlg.showModal()}
 // Compare: what you wear now against every other option. Percentages use the same damage model as the upgrade lines.
 let CST="Ranged",LO={};try{CST=localStorage.getItem("rs3cst")||"Ranged";LO=JSON.parse(localStorage.getItem("rs3load")||"{}")}catch(e){}
 const SETFX={"Sirenic armour":{f:"crossbow",t:"6% chance for the dragonstone bolt effect"},"Elite sirenic armour":{f:"crossbow",t:"12% chance for the dragonstone bolt effect"},"Dracolich armour":{f:"bow",t:"+20% critical strike chance for a few seconds after a full Rapid Fire"},"Elite Dracolich armour":{f:"bow",t:"+40% critical strike chance for a few seconds after a full Rapid Fire"},"Deathdealer robes (tier 90)":{f:"",t:"2% Death Mark chance per piece, up to 10%"},"Deathdealer robes (tier 80)":{f:"",t:"1.5% Death Mark chance per piece, up to 7.5%"}};
@@ -1647,9 +1707,9 @@ function eqHTML(st){const W=wornSet(st),bag=bagOf();
  <div><h3>Backpack</h3><div class="bag">${Array.from({length:28},(_,i)=>{const x=bag[i]&&eqFind(st,bag[i]);return `<button type="button" class="eqs${x?" full":""}" data-bag="${i}" aria-label="Backpack slot ${i+1}: ${x?esc(x.p):"empty"}" title="${x?esc(x.p):"Empty"}">${x?gicon(x.ic||x.p,x.r[0]):""}</button>`}).join("")}</div></div></div>`}
 // Percentage change if this item replaced what is worn in its slot
 function changeOf(W,x){if(x.sl==="weapon"||x.sl==="off"&&x.ow){const cur=handDmg(W.weapon,W.off);if(!cur)return "";
-  if(x.sl==="off"&&!(DUAL[W.weapon.r[2]]||ONEH.has(W.weapon.r[2])))return "needs a one-handed main hand";
+  if(x.sl==="off"&&!(DUAL[W.weapon.r[2]]||ONEH.has(W.weapon.r[2])))return `<span class="down">needs a one-handed main hand</span>`;
   const m=x.sl==="weapon"?x:W.weapon,o=x.sl==="off"?x:DUAL[x.r[2]]?{r:x.r,ow:true}:W.off,nw=handDmg(m,o);return nw?`${pct(nw,cur)} weapon damage`:""}
- if(ARM.includes(x.sl)){const cur=armourSum(W,ARM),nw=cur-pieceBonus(W[x.sl])+pieceBonus(x);return cur?`${pct(nw,cur)} armour damage bonus`:pieceBonus(x)?"adds damage bonus":x.r[5]==="Tank"?"tank, no damage bonus":""}
+ if(ARM.includes(x.sl)){const cur=armourSum(W,ARM),nw=cur-pieceBonus(W[x.sl])+pieceBonus(x);return cur?`${pct(nw,cur)} armour damage bonus`:pieceBonus(x)?`<span class="up">adds damage bonus</span>`:x.r[5]==="Tank"?`<span class="down">tank, no damage bonus</span>`:""}
  return ""}
 function eqSave(fn){const k=eqKey(),L=LO[k]||(LO[k]={}),W=wornSet(GSTK[CST]);if(!L.eq){L.eq={};for(const [sl] of EQ)L.eq[sl]=W[sl]?W[sl].p:""}L.bag=L.bag||[];fn(L);try{localStorage.setItem("rs3load",JSON.stringify(LO))}catch(e){}renderGear()}
 function eqOwn(x){if(!x)return;if(ARM.includes(x.sl))setPiece(x.r[2],x.p,true);else setAll(x.r[2],true)}
@@ -1701,7 +1761,7 @@ function upsHTML(st){return `<div class="ups">${upgrades(st).map(u=>`<div class=
 function upOpen(key){const st=GSTK[CST],[sl,n]=key.split("|"),u=upgrades(st).find(u=>u.sl===sl),o=u.items.find(o=>o.r[2]===n),r=o.r,dlg=$("eqDlg");
  const need=r[3].filter(([k,v])=>lvl(k)<v).map(([k,v])=>`${k} ${v} (now ${lvl(k)})`).join(", "),fx=SETFX[r[2]];
  $("eqBody").innerHTML=`<div class="eqhead"><h3>${esc(r[2])}</h3><button type="button" class="btn ghost" data-x="close">Close</button></div><div class="upbig">${piecesOf(r[2]).map(p=>gicon(p,sl)).join("")}</div>
- <p>Tier ${r[1]}${o.g===null||o.g==="adds"?"":`, ${o.g>0?"+":""}${o.g}% ${sl==="Weapon"?"weapon damage":"armour damage bonus"}`}</p><p>${esc(r[4])}</p>${fx?`<p>Set bonus: ${esc(fx.t)}${fx.f?` (${fx.f} only)`:""}.</p>`:""}${need?`<p class="down">Missing ${esc(need)}.</p>`:""}<div class="eqacts"><button type="button" class="btn" data-x="have">I have this now</button></div>`;
+ <p>Tier ${r[1]}${o.g===null||o.g==="adds"?"":`, <b class="${o.g>0?"up":o.g<0?"down":""}">${o.g>0?"+":""}${o.g}%</b> ${sl==="Weapon"?"weapon damage":"armour damage bonus"}`}</p><p>${esc(r[4])}</p>${fx?`<p>Set bonus: ${esc(fx.t)}${fx.f?` (${fx.f} only)`:""}.</p>`:""}${need?`<p class="down">Missing ${esc(need)}.</p>`:""}<div class="eqacts"><button type="button" class="btn" data-x="have">I have this now</button></div>`;
  $("eqBody").querySelectorAll("img.gi").forEach(i=>i.onerror=()=>giconFail(i));
  $("eqBody").onclick=e=>{const b=e.target.closest("button");if(!b)return;dlg.close();if(b.dataset.x!=="have")return;setAll(r[2],true);
   eqSave(L=>{if(u.sl==="Armour"){for(const s of ["head","body","legs","gloves","boots"]){const x=eqItems(st,s).find(x=>x.r===r);if(x)L.eq[s]=x.p}}else{const x=eqItems(st,u.eq).find(x=>x.r===r);if(x)L.eq[u.eq]=x.p}})};
@@ -1760,6 +1820,38 @@ function loadUnl(){const k=ownKey();try{UNL=JSON.parse(localStorage.getItem("rs3
  if(unlUnsub){try{unlUnsub()}catch(e){}unlUnsub=null}
  if(dbRef){try{unlUnsub=dbRef.collection("unl/"+k+"/items").onSnapshot(sn=>{if(k!==ownKey()||(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length))return;const m={};sn.docs.forEach(d=>{const v=d.data();if(v&&v.n)m[v.n]=!!v.have});UNL=m;try{localStorage.setItem("rs3unl_"+k,JSON.stringify(UNL))}catch(e){}if(tab==="rev"&&RB)renderRev()})}catch(e){}}}
 async function setUnl(n,v){const k=ownKey();UNL[n]=v;try{localStorage.setItem("rs3unl_"+k,JSON.stringify(UNL))}catch(e){}const y=scrollY;renderRev();scrollTo(0,y);const f=[...document.querySelectorAll("#rUnl [data-unl]")].find(x=>x.dataset.unl===n);if(f)f.focus();if(dbRef){try{await dbRef.doc("unl/"+k+"/items/"+islug(n)).set({n,have:v,updated:new Date().toISOString()})}catch(e){alertBox("Saving for the team failed. It is saved in this browser.")}}}
+// How much each unlock matters, from the RuneScape Wiki ability pages and the Revolution calculator bars in data/revopt.json.
+// [verdict, reason, styles for which it is different]
+const CUSE={
+"Tuska's Wrath":["press","80% damage and +9% adrenaline every 15 seconds. On a Slayer task one big hit (100 times your Slayer level, max 15,000) every 2 minutes; almost every boss is immune to that part."],
+"Greater Ricochet":["bar","On the best bow and crossbow bar."],"Greater Death's Swiftness":["bar","On the best Ranged bar."],"Corruption Shot":["bar","270 to 330% damage over a few seconds, every 15 seconds."],
+"Corruption Blast":["bar","The Magic version of Corruption Shot; on wiki bars."],"Shadow Tendrils":["bar","On the best Ranged bar. It also hits you, so keep Soul Split up."],
+"Greater Sunshine":["bar","On the best Magic bar."],"Greater Sonic Wave":["bar","On the best Magic bar."],"Greater Concentrated Blast":["bar","On the best Magic bar."],
+"Greater Chain":["groups","Reaches 6 extra targets instead of 2 and passes on 50% instead of 30%. Main hit about 13% higher than Chain. Not needed against one boss."],
+"Magma Tempest":["groups","Area ability, up to 25 enemies. Not for single bosses."],
+"Greater Fury":["bar","On both melee bars."],"Chaos Roar":["bar","On both melee bars."],
+"Greater Flurry":["bar","On the dual-wield bar. Beats Assault only with Bloodlust stacks and a target below 61% health."],
+"Greater Barge":["press","For manual melee: hits harder the longer you have not attacked. Revolution cannot use that bonus."],
+"Malevolence":["press","Top damage curse: +12%."],
+"Divine Rage":["press","+5% damage for every style, stacks with your curse. Costs a lot of prayer points."],
+"Eclipsed Soul":["press","+4% critical strike chance and heals on critical hits."],
+"Demon Slayer (ability)":["situational","+15% damage against demons for 10 seconds, once a minute."],
+"Dragon Slayer (ability)":["situational","Only against dragons."],"Undead Slayer (ability)":["situational","Only against undead."],"Vampyre Slayer (ability)":["situational","Only against vampyres."],
+"Reprisal":["situational","Stores the damage you take for 6 seconds and hits it back, max 30,000, once a minute. Only good when a boss hits you hard; it does not raise your normal damage."],
+"Storm Shards":["situational","Stores damage and releases it at once. For long fights or a burst window, such as Araxxor or Solak."],
+"Onslaught":["situational","Very strong on paper, but costs adrenaline or life and a full channel rarely happens."],
+"Divert":["situational","Turns the next hit into adrenaline. Needs a shield, so your two-handed setups must switch."],
+"Ice Asylum":["situational","Healing crystal for long fights, once every 5 minutes."],
+"Vital Drain":["press","Heals 8% of your damage for a few seconds. Press it yourself."],
+"Sanguine offering":["situational","Resets Runic Charge at the cost of 40% of your base life points."],
+"Ingenuity of the Humans":["situational","Your next ability cannot miss. Mainly for special attacks from another style."],
+"Smoke Tendrils":["skip","Left off the best Magic bar: its channel takes the place of basic abilities."],
+"Surge":["situational","A second Surge charge. Movement only, no damage."],"Escape":["situational","A second Escape charge. Movement only, no damage."],
+"Invoke Lord of Bones":["press","An incantation you cast yourself; Revolution never uses it."],"Invoke Arisen Flesh":["press","An incantation you cast yourself; Revolution never uses it."],
+"Limitless":["skip","Since March 2026 it only helps a few Defence and Constitution abilities."],
+"Unsullied":["skip","Only for the Sophanem Slayer Dungeon."],"Golden Touch":["skip","Turns drops into coins. Not a combat upgrade."]};
+const CVERD={bar:["Use it","up",0],press:["Press it yourself","gold",1],groups:["Groups only","gold",2],situational:["Only sometimes","mute",3],skip:["Skip it","down",4]};
+const cuse=c=>c.codex==="Codex Ultimatus"?[rbStyle==="Ranged"?"bar":"situational","One book, three abilities: Shadow Tendrils is on the best Ranged bar (it also hits you), Smoke Tendrils is left off the Magic bar, and Ice Asylum is a healing ultimate for long fights."]:CUSE[c.abilities[0]]||["situational","No verdict yet."];
 const locked=a=>CDXA[a]&&!UNL[CDXA[a]];
 function renderRev(){
  ["rSit","rStyle"].forEach(id=>$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===(id==="rSit"?rbSit:rbStyle)))));
@@ -1772,7 +1864,7 @@ function renderRev(){
   const head=`<span class="abrev" style="grid-column:1 / span ${rev}">${b.revolution?`Revolution: slot 1 to ${rev}`:"Revolution"}</span>`+(rev<n?`<span class="abkb" style="grid-column:${rev+1} / span ${n-rev}">Keybind</span>`:"");
   const slots=b.abilities.map((a,i)=>`<div class="as${a?"":" empty"}${i>=rev?" kb":""}" style="grid-column:${i+1}"${a?` title="${i+1}. ${esc(nm(a))}${keys[i]?` (key ${keys[i]})`:""}"`:""}><i>${i+1}</i>${a?icon(a):""}${keys[i]?`<u>${esc(keys[i])}</u>`:""}${a&&locked(a)?`<s title="Needs ${esc(CDXA[a])}">${ic("lock")}</s>`:""}</div>`).join("");
   const lg=b.abilities.map((a,i)=>a?`<li><b>${i+1}</b>${esc(nm(a))}${locked(a)?` <span class="kbt lk">needs codex</span>`:""}${keys[i]?` <span class="kbt">key ${esc(keys[i])}</span>`:i>=rev?` <span class="kbt">(keybind)</span>`:""}</li>`:"").join("");
-  return `<div class="abw"><div class="abar" role="img" aria-label="Action bar with ${b.abilities.filter(Boolean).length} abilities">${head}${slots}</div></div><ol class="ablg">${lg}</ol>`};
+  return `<div class="abw"><div class="abar" role="img" aria-label="Action bar with ${b.abilities.filter(Boolean).length} abilities">${head}${slots}</div></div><details class="lgd"><summary>Ability names</summary><ol class="ablg">${lg}</ol></details>`};
  const card=(b,from)=>{const t=[b.weapon,b.label].filter(Boolean).join(": ");
   return `<article class="rb"><h2>${esc(t||"Revolution bar")}</h2><p class="rbm">${b.revolution?`Set the Revolution size to ${b.revolution}.`:"Revolution uses the whole bar."}${from?" From the bossing guide.":""}</p>${b.intro?`<p class="rbi">${esc(b.intro)}</p>`:""}${bar(b)}${b.notes.length?`<ul>${b.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</article>`};
  const isMan=b=>/manual/i.test(b.label);
@@ -1783,14 +1875,19 @@ function renderRev(){
   <li>Put the manual bar below on your action bar in exactly this order and set the Revolution size to ${man[0].revolution||"the number shown"}. Revolution keeps doing slot 1 to ${man[0].revolution||"that number"} for you.</li>
   <li>Bind the keybind slots to the keys shown in their corner (Settings, Controls, Keybinds), and the rest of your kit to the keys below. Press them yourself: your big hitters and ultimates as soon as they are off cooldown, defensives when you need them.</li>
   <li>Practise on a combat dummy or an easy boss until it feels natural. Then lower the Revolution size step by step until you play fully manual.</li></ol></div><div class="rb"><h2>Keybinds</h2><p class="rbm">The same keys in every combat style, so switching styles does not mean learning everything again.</p><ul class="kbl">${kbUtil(rbStyle).map(([key,a,t])=>`<li><kbd>${esc(key)}</kbd>${a?icon(a):`<span class="gi gx">${ic("chest")}</span>`}<span>${esc(t)}</span></li>`).join("")}</ul><p class="rbm">Rotation abilities on your manual bar go on 1 to 6, then Z, X, C and V: the bottom row your hand already rests above, so nothing sits on far keys like G, H or B. Shown in the corner of each slot.</p></div>${man.map(b=>card(b,!own.length)).join("")}</section>`:"";
- const cx=CDX.filter(c=>c.style===rbStyle||c.style==="All").sort((a,b)=>(a.style==="All")-(b.style==="All")||a.codex.localeCompare(b.codex));
+ const cx=CDX.filter(c=>c.style===rbStyle||c.style==="All").sort((a,b)=>CVERD[cuse(a)[0]][2]-CVERD[cuse(b)[0]][2]||a.codex.localeCompare(b.codex));
  const nCx=cx.filter(c=>UNL[c.codex]).length;
- const unl=cx.length?`<section class="rman" id="rUnl"><h2>${ic("lock")}Ability unlocks <span class="ownc">${nCx} of ${cx.length} unlocked</span></h2><p class="sub" style="margin:0 0 10px">Codices for ${esc(rbStyle)} and the ones every style uses. Tick what you have; abilities you still need show a lock on the bars above. As an ironman you need the untradeable version or your own drop.</p><div class="gcards">${cx.map(c=>`<article class="gc${UNL[c.codex]?" owned":""}"><div class="gis">${c.abilities.filter(a=>RBI[a]).map(a=>icon(a).replace('class="gi"','class="gi ld" title="'+esc(nm(a))+'"')).join("")||icon(c.codex)}</div><div class="gch"><b class="gn">${esc(c.abilities.map(nm).join(", "))}</b><span class="gm">${esc(c.codex)} · ${esc(c.skill)}</span></div><label class="hv"><input type="checkbox" data-unl="${esc(c.codex)}"${UNL[c.codex]?" checked":""}><span>${UNL[c.codex]?"Unlocked":"Not yet"}</span></label>${c.how?`<p class="gh">${esc(c.how.replace(/\s+[a-z]{2}:\S.*$/,"").replace(/&#0?39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,"&"))}</p>`:""}<p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(c.codex.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></article>`).join("")}</div></section>`:"";
-
-
+ const clean=h=>h.replace(/\s+[a-z]{2}:\S.*$/,"").replace(/&#0?39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,"&");
+ const gains=((RO&&RO.styles&&RO.styles[rbStyle]||{}).bars||[]).map(b=>({w:b.weapon,g:Math.round((b.best_score[0]/b.free_score[0]-1)*100),f:b.free_label}));
+ const gainH=gains.length?`<div class="pick cgain">${gains.map(x=>`<p><b class="${x.g>0?"up":""}">${x.g>0?"+"+x.g+"%":"about the same"}</b> ${esc(x.w)} bar with its unlocks, compared with the bar without${x.f?` (${esc(x.f.toLowerCase())})`:""}.</p>`).join("")}<p class="gm">From the wiki's Revolution calculator. There is no separate figure per ability.</p></div>`:"";
+ const unl=cx.length?`<section class="rman" id="rUnl"><h2>${ic("lock")}Ability unlocks <span class="ownc">${nCx} of ${cx.length} unlocked</span></h2>${gainH}<div class="gcards">${cx.map(c=>{const [v,why]=cuse(c),[lab,cls]=CVERD[v];return `<article class="gc ucard${UNL[c.codex]?" owned":""}"><div class="uhead">${icon(c.abilities.find(a=>RBI[a])||c.codex)}<div><b class="gn">${esc(c.abilities.filter(a=>!/Targeted/.test(a)).map(nm).join(", "))}</b><span class="verd ${cls}">${lab}</span></div></div><p class="gh">${esc(why)}</p>${c.how?`<details class="uhow"><summary>Where to get it</summary><p class="gh">${esc(clean(c.how))} <a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(c.codex.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></details>`:""}<label class="hv"><input type="checkbox" data-unl="${esc(c.codex)}"${UNL[c.codex]?" checked":""}><span>${UNL[c.codex]?"Unlocked":"Not yet"}</span></label></article>`}).join("")}</div></section>`:"";
+ // Unlocked abilities that are not on a shown bar still get a place: your own keys
+ const extras=used=>{const L=cx.filter(c=>UNL[c.codex]&&!c.abilities.some(a=>used.has(a)));return L.length?`<article class="rb extra"><h2>Unlocked, not on this bar</h2><ul class="xl">${L.map(c=>{const [v,why]=cuse(c),[lab,cls]=CVERD[v];return `<li>${icon(c.abilities.find(a=>RBI[a])||c.codex)}<div><b>${esc(nm(c.abilities[0]))}</b> <span class="verd ${cls}">${v==="bar"?"Swap it in":v==="press"?"Put it on a key":lab}</span><span class="gm">${esc(why)}</span></div></li>`}).join("")}</ul></article>`:""};
  const O=RO&&RO.styles&&RO.styles[rbStyle];let optH="",cmpH="";
  const sl=(u,t)=>`<a class="wl" href="${esc(u)}" target="_blank" rel="noopener">${esc(t||"source")}</a>`;const f1=x=>x.toLocaleString("en-GB");const rg=v=>v?`${v[0]} / ${v[1]}`:"not tested";
  if(O){
+  const mineBar=b=>b.best.map(a=>!locked(a)?a:/^Greater /.test(a)?a.slice(8):null).filter(Boolean);
+  const yours=O.bars.map(b=>{const m=mineBar(b),w=O.bars.length>1?": "+esc(b.weapon):"";return `<article class="rb yours"><h2>Your bar${w}</h2><p class="rbm">The best bar with what you have unlocked. Set the Revolution size to ${m.length}.</p>${bar({abilities:m,revolution:m.length,label:"Revolution++",notes:[]})}</article>`}).join("")+extras(new Set(O.bars.flatMap(mineBar)));
   const bars=O.bars.map(b=>{const B={abilities:b.best,revolution:b.best.length,label:"Revolution++",notes:[]},F={abilities:b.free,revolution:b.free.length,label:"Revolution++",notes:[]};const w=O.bars.length>1?": "+esc(b.weapon):"";
    return `<article class="rb"><h2>Best Revolution++ bar${w}</h2><p class="rbm">Set the Revolution size to ${b.best.length}.</p>${bar(B)}${b.note?`<p class="rbi">${esc(b.note)}</p>`:""}
    <table class="rot"><thead><tr><th>Bar</th><th class="n">Calculator score</th></tr></thead><tbody><tr><td>This bar</td><td class="n">${rg(b.best_score)}</td></tr><tr><td>PvME bar (tested in game)</td><td class="n">${rg(b.pvme_score)}</td></tr>${b.wiki_score?`<tr><td>RuneScape Wiki Revolution++ bar</td><td class="n">${rg(b.wiki_score)}</td></tr>`:""}<tr><td>${esc(b.free_label||"Without codices")} (below)</td><td class="n">${rg(b.free_score)}</td></tr></tbody></table></article>
@@ -1800,13 +1897,13 @@ function renderRev(){
   const prayH=`<article class="rb"><h2>Prayer</h2><ul class="kbl"><li>${icon("Soul Split")}<span><b>Soul Split</b> with <b>${esc(O.prayer[0])}</b>: +10% damage (95 Prayer, The Temple at Senntisten)</span></li><li>${icon(O.prayer[1])}<span><b>${esc(O.prayer[1])}</b> later: +12% damage. Needs a Praesul codex from Nex: Angel of Death${rbStyle==="Necromancy"?", given to Selene at 95 Necromancy":""}.</span></li></ul><p class="rbm">Switch to the protection prayer for the boss's style on big hits, with Devotion for a full block.</p></article>`;
   const manH=`<article class="rb"><h2>Press these yourself</h2><ul>${O.manual.map(n=>`<li>${esc(n)}</li>`).join("")}<li>${esc(RO.never)}</li></ul>${O.why.length?`<p class="rbm">Why the bar looks like this:</p><ul>${O.why.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</article>`;
   const setH=`<article class="rb"><h2>Revolution settings</h2><ol>${RO.settings.map(n=>`<li>${esc(n)}</li>`).join("")}</ol></article>`;
-  const L=RO.loss;const lossH=`<article class="rb"><h2>What Revolution costs you</h2><p class="rbm">Best guess of damage lost against good full manual play:</p><table class="rot"><thead><tr><th>Style</th><th class="n">Lost</th></tr></thead><tbody>${L.estimate.map(([n,v])=>`<tr${n===rbStyle?' style="color:var(--gold)"':""}><td>${esc(n)}</td><td class="n">${esc(v)}</td></tr>`).join("")}</tbody></table><p class="rbm">${esc(L.estimate_note)}</p><p class="rbm">The only measured test, damage per minute on one target:</p><table class="rot"><thead><tr><th>Style</th><th class="n">Revolution</th><th class="n">Manual</th><th class="n">Lost</th></tr></thead><tbody>${L.rows.map(([n,r,m])=>`<tr><td>${esc(n)}</td><td class="n">${f1(r)}</td><td class="n">${f1(m)}</td><td class="n">${Math.round((1-r/m)*100)}%</td></tr>`).join("")}</tbody></table><p class="rbm">${esc(L.caveat)} ${sl(L.source,L.source_name)}</p><p class="rbm">Where the damage goes:</p><ul>${L.reasons.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></article>`;
-  optH=`<div class="rman" style="margin-top:0">${setH}${bars}${manH}${cdxH}${defH}${prayH}${lossH}<p class="rbs">${esc(RO.calc.note)} ${sl(RO.calc.src)}. PvME bars: ${sl(RO.pvme)}.</p></div>`}
+  const L=RO.loss;const lossH=`<article class="rb"><h2>What Revolution costs you</h2><p class="rbm">Best guess of damage lost against good full manual play:</p><table class="rot"><thead><tr><th>Style</th><th class="n">Lost</th></tr></thead><tbody>${L.estimate.map(([n,v])=>`<tr${n===rbStyle?' style="color:var(--gold)"':""}><td>${esc(n)}</td><td class="n down">${esc(v)}</td></tr>`).join("")}</tbody></table><p class="rbm">${esc(L.estimate_note)}</p><p class="rbm">The only measured test, damage per minute on one target:</p><table class="rot"><thead><tr><th>Style</th><th class="n">Revolution</th><th class="n">Manual</th><th class="n">Lost</th></tr></thead><tbody>${L.rows.map(([n,r,m])=>`<tr><td>${esc(n)}</td><td class="n">${f1(r)}</td><td class="n">${f1(m)}</td><td class="n down">${Math.round((1-r/m)*100)}%</td></tr>`).join("")}</tbody></table><p class="rbm">${esc(L.caveat)} ${sl(L.source,L.source_name)}</p><p class="rbm">Where the damage goes:</p><ul>${L.reasons.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></article>`;
+  optH=`<div class="rman" style="margin-top:0">${yours}${setH}${bars}${manH}${cdxH}${defH}${prayH}${lossH}<p class="rbs">${esc(RO.calc.note)} ${sl(RO.calc.src)}. PvME bars: ${sl(RO.pvme)}.</p></div>`}
  if(RO&&RO.compare){const C=RO.compare,S=Object.keys(C.rows).sort((a,b)=>C.rows[b].score-C.rows[a].score);
   cmpH=`<div class="rman" style="margin-top:0"><article class="rb"><h2>Which style to use on Revolution</h2><p class="rbm">Marks out of 10. Weights: ${C.weights.map(([n,w])=>`${esc(n)} ${w}%`).join(", ")}.</p><table class="rot"><thead><tr><th>Style</th><th class="n">Damage</th><th class="n">Healing and avoiding</th><th class="n">Easy on Revolution</th><th class="n">Ironman cost</th><th class="n">Total</th></tr></thead><tbody>${S.map(k=>{const r=C.rows[k];return `<tr><td>${esc(k)}</td><td class="n">${r.damage.toFixed(1)}</td><td class="n">${r.survive.toFixed(1)}</td><td class="n">${r.ease.toFixed(1)}</td><td class="n">${r.cost.toFixed(1)}</td><td class="n"><b>${r.score.toFixed(1)}</b></td></tr>`}).join("")}</tbody></table><p class="rbm">If damage counts for 60%: ${S.slice().sort((a,b)=>C.rows[b].dmg_heavy-C.rows[a].dmg_heavy).map(k=>`${esc(k)} ${C.rows[k].dmg_heavy.toFixed(1)}`).join(", ")}. If safety counts for 40%: ${S.slice().sort((a,b)=>C.rows[b].safe_heavy-C.rows[a].safe_heavy).map(k=>`${esc(k)} ${C.rows[k].safe_heavy.toFixed(1)}`).join(", ")}.</p></article>
   <article class="rb"><h2>Pick by situation</h2><table class="rot"><tbody>${C.picks.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></article>
   <article class="rb"><h2>Healing, avoiding and cost</h2><table class="rot"><thead><tr><th>Style</th><th>Healing</th><th>Avoiding damage</th><th>Cost</th></tr></thead><tbody>${S.map(k=>`<tr><td>${esc(k)}</td><td>${esc(C.heal[k])}</td><td>${esc(C.avoid[k])}</td><td>${esc(C.costtxt[k])}</td></tr>`).join("")}</tbody></table><p class="rbm">Soul Split, Vampyrism, Darkness, Vital Drain and Sacrifice work for every style, so they are not counted.</p></article><p class="rbs">${esc(C.method)}</p></div>`}
- $("revBody").innerHTML=`<div data-sv="cmp">`+(cmpH||`<p class="empty">No style comparison yet.</p>`)+`</div><div data-sv="opt">`+(optH||`<p class="empty">No best setup for ${esc(rbStyle)} yet.</p>`)+`</div><div data-sv="bars">`+(auto.length?auto.map(b=>card(b,false)).join(""):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+`</div><div data-sv="man">`+(learn||`<p class="empty">The wiki has no manual ${esc(rbStyle)} bar yet.</p>`)+`</div><div data-sv="unl">`+(unl||`<p class="empty">No ability unlocks for ${esc(rbStyle)}.</p>`)+`</div>`;
+ $("revBody").innerHTML=`<div data-sv="cmp">`+(cmpH||`<p class="empty">No style comparison yet.</p>`)+`</div><div data-sv="opt">`+(optH||`<p class="empty">No best setup for ${esc(rbStyle)} yet.</p>`)+`</div><div data-sv="bars">`+(auto.length?auto.map(b=>card(b,false)).join("")+extras(new Set(auto.flatMap(b=>b.abilities))):`<p class="empty">The wiki has no ${esc(rbStyle)} Revolution bar for this situation.</p>`)+`</div><div data-sv="man">`+(learn||`<p class="empty">The wiki has no manual ${esc(rbStyle)} bar yet.</p>`)+`</div><div data-sv="unl">`+(unl||`<p class="empty">No ability unlocks for ${esc(rbStyle)}.</p>`)+`</div>`;
  $("revBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
 // Bosses (data/bosses.json, made by scripts/bosses.mjs). Kill counts: this browser, plus one db doc per player and boss in Claude (kc/<player>/items/<slug>)
@@ -1833,7 +1930,27 @@ function bTeam(b,acc){const nm=k=>(PL[k].player||k),ok=acc.filter(([,a])=>a.ok),
  const me=acc.some(([k])=>k===cur)?cur:acc[0]&&acc[0][0],kcOf=k=>(KC[k]&&+KC[k][b.slug])||0,team=acc.reduce((x,[k])=>x+kcOf(k),0);
  return `<p class="bgo ${ok.length===acc.length?"yes":ok.length?"part":"no"}">${who}</p>${no.length?`<ul class="bteam">${no.map(([k,a])=>`<li><span class="bn">${esc(nm(k))}</span><span class="bs">needs ${esc(a.miss.join(", "))}</span></li>`).join("")}</ul>`:""}
  ${me?`<div class="bkcl"><label class="bkc">${esc(nm(me))} KC <input type="number" min="0" inputmode="numeric" data-kc="${esc(me)}" data-b="${esc(b.slug)}" value="${kcOf(me)||""}" placeholder="0" aria-label="${esc(nm(me))} kill count for ${esc(b.name)}"></label>${team>kcOf(me)?`<span>team ${team.toLocaleString("en-GB")}</span>`:""}</div>`:""}`}
+// Which drops matter: gear on an upgrade route, materials that gear needs, and ability unlocks. The rest is folded away.
+const onRoute=(st,r)=>{const L=(ROUTE[st]||{})[r[0]];if(!L)return null;const i=L.indexOf(r[2]);if(i<0)return null;let at=-1;L.forEach((n,k)=>{if(own(n))at=k});return {passed:i<at}};
+// Hard mode, from the RuneScape Wiki "Hard mode" page: bosses that have one, and what only drops there
+const HARD={"Arch-Glacor":["Frozen core of Leng","Dark Shard of Leng","Dark Sliver of Leng"],"Kerapac, the bound":["Fractured Staff of Armadyl"],"TzKal-Zuk":["Ek-ZekKil"],"Zemouregal & Vorkath":["Vorkath's scale"],"Nakatra, Devourer Eternal":["Shard of Genesis Essence"],"Amascut, the Devourer":["Shard of Genesis Essence"],"Vorago":["Ancient artefact"],"Giant Mole":["Ultra-growth potion"],
+ "General Graardor":[],"Commander Zilyana":[],"K'ril Tsutsaroth":[],"Kree'arra":[],"Gregorovic":[],"Helwyr":[],"The Twin Furies":[],"Vindicta & Gorvek":[],"The Ghrazi Blood Knights":[]};
+const hardOnly=(b,n)=>(HARD[b.name]||[]).includes(n);
+function bossDrops(b){const out=[],used=new Set(),seen=new Set();
+ const hit=r=>b.rewards.forEach(x=>{const xl=x.toLowerCase().replace(/ (armour|equipment)$/,""),l=r[2].toLowerCase();if(l.includes(xl)||xl===l.replace(/ (armour|robes)$/,"")||(r[4]||"").toLowerCase().includes(x.toLowerCase()))used.add(x)});
+ for(const [title,st] of [["Ranged","ranged"],["Necro","necro"],["Magic","magic"],["Melee","melee"]])for(const r of GEAR[st]){if(gearBoss(r[2],r[4])!==b||seen.has(r[2]))continue;const route=onRoute(st,r);if(!route)continue;seen.add(r[2]);hit(r);
+  const have=own(r[2]);if(!have&&route.passed)continue;
+  out.push({pic:gicon(faceOf(r[2]),r[0]),n:r[2],state:have?"You have it":title+" upgrade",cls:have?"got":"want",info:st+"|"+r[2]})}
+ for(const x of b.rewards){if(!/codex/i.test(x))continue;const base=x.replace(/ (ability|prayer|incantation) codex.*$/i,"").toLowerCase();
+  const list=CDX.filter(c=>c.codex===x||c.abilities.some(a=>a.toLowerCase()===base)||/lost knowledge/i.test(x)&&/Greater (Sunshine|Death)/.test(c.abilities[0]));
+  for(const c of list){const [v]=cuse(c);used.add(x);if(v==="skip"||seen.has(c.codex))continue;seen.add(c.codex);const have=!!UNL[c.codex],f=RBI[c.abilities[0]];
+   out.push({pic:f?`<img class="gi" src="${esc(f)}" alt="" data-sl="Other">`:gicon(c.abilities[0],"Other"),n:c.abilities[0],state:have?"You have it":CVERD[v][0],cls:have?"got":v==="bar"?"want":""})}}
+ if(HARD[b.name])for(const o of out)o.mode=hardOnly(b,o.n)?"Hard mode only":"Normal and hard";
+ return {out,rest:b.rewards.filter(x=>!used.has(x))}}
+function dropsHTML(b){const {out,rest}=bossDrops(b);
+ const hm=HARD[b.name];return `<div class="bdrops">${hm?`<p class="gm hmline">Has a hard mode. ${hm.length?"Only there: "+esc(hm.filter(n=>!/Dark S/.test(n)).join(", "))+".":"No extra items in it."}</p>`:""}${out.length?`<ul>${out.map(o=>`<li class="${o.cls}">${o.info?`<button type="button" data-info="${esc(o.info)}">`:"<div>"}${o.pic}<span>${esc(o.n)}<em>${esc(o.state)}</em>${o.mode?`<i class="${o.mode==="Hard mode only"?"hm":""}">${o.mode}</i>`:""}</span>${o.info?"</button>":"</div>"}</li>`).join("")}</ul>`:`<p class="gm">Nothing here is on your upgrade path.</p>`}${rest.length?`<details class="uhow"><summary>Other drops</summary><p class="gm">${esc(rest.map(x=>hardOnly(b,x)?x+" (hard mode only)":x).join(", "))}. Not needed for your upgrades.</p></details>`:""}</div>`}
 function renderBoss(){
+ if(!RB)loadRev().then(()=>{if(tab==="boss"&&BS)renderBoss()}).catch(()=>{});
  if(!BS){$("bossBody").innerHTML='<div class="rb"><div class="rsk"></div></div>'.repeat(3);loadBoss().then(()=>{loadKC();renderBoss()}).catch(()=>{$("bossBody").innerHTML='<p class="empty">The boss list could not load. Try again later.</p>'});return}
  const keys=teamKeys(),nm=k=>(PL[k].player||k);
  const rows=BS.map(b=>{const acc=keys.map(k=>[k,access(PL[k],b)]);return {b,acc,n:acc.filter(([,a])=>a.ok).length,missN:acc.reduce((x,[,a])=>x+a.miss.length,0)}});
@@ -1844,11 +1961,10 @@ function renderBoss(){
  const everyone=rows.filter(r=>r.n===keys.length&&r.b.tier!=="Free tier").length;
  const almost=rows.filter(r=>r.n<keys.length&&r.n>0).sort((a,b)=>a.missN-b.missN).slice(0,3);
  $("bossTop").innerHTML=`<div class="pick"><h3>For the group</h3><p style="margin:0 0 6px">The whole team can already fight <b>${everyone}</b> bosses (not counting free-to-play ones).</p>${(t=>t?`<p style="margin:0 0 6px">Kills logged: ${t}.</p>`:"")(keys.map(k=>[nm(k),Object.values(KC[k]||{}).reduce((x,y)=>x+(+y||0),0)]).filter(x=>x[1]).map(([n,v])=>`${esc(n)} <b>${v.toLocaleString("en-GB")}</b>`).join(", "))}${almost.length?`<ul>${almost.map(r=>`<li><b>${esc(r.b.name)}</b>: ${r.acc.filter(([,a])=>!a.ok).map(([k,a])=>`${esc(nm(k))} needs ${esc(a.miss.join(", "))}`).join("; ")}</li>`).join("")}</ul>`:""}</div>`;
- const dropIcon=d=>`<img class="gi" src="${bIcon("drops",islug(d))}" width="32" height="32" alt="" title="${esc(d)}" loading="lazy" decoding="async" data-sl="Other">`;
  $("bossBody").innerHTML=`<div class="bcards">${L.map(({b,acc})=>`<article class="bc"><div class="bh">${b.icon?`<img class="bimg" src="${bIcon("bosses",b.slug)}" alt="" loading="lazy" decoding="async">`:""}<div><h2>${esc(b.name)}</h2><p class="gm">${esc(b.tier)} · ${esc(b.type)}${b.level?" · level "+esc(b.level):""}</p></div></div>
   ${b.req.length?`<ul class="breq">${b.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="breq0">No quest or level requirements.</p>`}
   ${bTeam(b,acc)}
-  ${b.rewards.length?`<div class="bdrops">${b.rewards.map(dropIcon).join("")}<span>${esc(b.rewards.join(", "))}</span></div>`:""}
+  ${b.rewards.length?dropsHTML(b):""}
   <button type="button" class="bsetup" data-setup="${esc(b.slug)}">Gear setup</button>
   <p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(b.name.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></article>`).join("")}</div>`;
  $("bossBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else i.remove()}});
@@ -1868,22 +1984,30 @@ function bsPick(rows,slot){const L=rows.filter(r=>r[0]===slot&&r[5]!=="Tank");co
  const next=route.slice(pos+1).find(r=>!have||slot!=="Weapon"&&slot!=="Armour"||r[1]>=have[1]);
  return {use:have||next,have:!!have,goal:have?next:null}}
 function openSetup(slug){bsSlug=slug;renderSetup();const d=$("bsDlg");if(!d.open)d.showModal()}
-function renderSetup(){const b=BS.find(x=>x.slug===bsSlug);if(!b)return;const rows=GEAR[ASTY[bsStyle]],undead=UNDEAD.includes(b.name),vork=b.name==="Zemouregal & Vorkath";
- const slot=(label,sl)=>{if(sl==="Amulet"&&undead)return `<li><span>Amulet</span><b>Salve amulet (e)</b><em>+20% damage and hit chance on undead, all styles</em></li>`;
-  const p=bsPick(rows,sl);if(!p.use&&!p.goal)return "";return `<li><span>${label}</span><b>${esc(p.use?p.use[2]:"Nothing you can wear yet")}</b><em>${p.use?(p.have?"You have this":"Get this first. Tick what you own under Gear"):""}${p.goal?`${p.use?". ":""}Aim for: ${esc(p.goal[2])}`:""}</em></li>`};
+const INVPIC={"Overload":"overload_4","Elder overload salve":"elder_overload_salve_6","Adrenaline potion":"adrenaline_potion_4","Super restore":"super_restore_4","Vulnerability bomb":"vulnerability_bomb","Powder of protection":"powder_of_protection","Necklace for Zemouregal":"amulet_of_souls","Spare necklace":"amulet_of_souls","Teleport out":"war_s_retreat_teleport","Food":"rocktail"};
+function renderSetup(){const b=BS.find(x=>x.slug===bsSlug);if(!b)return;const st=ASTY[bsStyle],rows=GEAR[st],undead=UNDEAD.includes(b.name),vork=b.name==="Zemouregal & Vorkath";
+ const tile=(label,r,sub,cls)=>`<li class="rtile"><button type="button" class="rt ${cls||""}" data-info="${st}|${esc(r[2])}" aria-label="${label}: ${esc(r[2])}"><small>${label}</small>${gicon(faceOf(r[2]),r[0])}<span>${esc(r[2])}</span>${sub}</button></li>`;
+ const goals=[];
+ const slot=sl=>{if(sl==="Amulet"&&undead)return `<li class="rtile"><div class="rt"><small>Amulet</small>${gicon("Salve amulet (e)","Amulet")}<span>Salve amulet (e)</span><em class="up">+20% on undead</em></div></li>`;
+  const p=bsPick(rows,sl);if(!p.use&&!p.goal)return "";if(p.goal&&p.use)goals.push([sl,p.goal]);
+  return p.use?tile(sl,p.use,p.have?`<em class="up">You have it</em>`:`<em class="down">Get this first</em>`):tile(sl,p.goal,`<em class="down">Get this first</em>`)};
+ const wear=["Weapon","Armour","Amulet","Ring","Cape","Pocket"].map(slot).join("");
  const inv=[];const add=(n,c=1)=>{for(let i=0;i<c;i++)inv.push(n)};
  add(vork?"Elder overload salve":"Overload",2);add("Adrenaline potion",2);add("Super restore",3);
  if(vork){add("Powder of protection");add("Necklace for Zemouregal")}else if(undead)add("Spare necklace");
  add("Vulnerability bomb");add("Teleport out");add("Food",28-inv.length);
  const notes=[...(undead?["This boss is undead, so the salve amulet (e) and the Undead Slayer perk work."]:[]),...(BNOTE[b.name]||[]).filter(t=>bsStyle==="Ranged"||!/^(Ranged|The wiki notes ranged)/.test(t))];
- $("bsBody").innerHTML=`<div class="bsh"><h2 id="bsTitle">${esc(b.name)}</h2><button type="button" data-bsclose>Close</button></div>
+ $("bsBody").innerHTML=`<div class="bsh">${b.icon?`<img class="bimg" src="${bIcon("bosses",b.slug)}" alt="">`:""}<h2 id="bsTitle">${esc(b.name)}</h2><button type="button" data-bsclose>Close</button></div>
  <div class="seg" role="group" aria-label="Combat style">${Object.keys(ASTY).map(s=>`<button type="button" data-bsstyle="${s}" aria-pressed="${s===bsStyle}">${s}</button>`).join("")}</div>
- ${notes.length?`<ul class="bsn">${notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p class="sub">No boss specific notes yet. This is your general ${bsStyle.toLowerCase()} setup.</p>`}
- <h3>Wear</h3><ul class="bsw">${slot("Weapon","Weapon")}${slot("Armour","Armour")}${slot("Amulet","Amulet")}${slot("Ring","Ring")}${slot("Cape","Cape")}${slot("Pocket","Pocket")}</ul>
- <h3>Example inventory</h3><ol class="bsinv">${inv.map(n=>`<li class="${n==="Food"?"food":""}">${esc(n)}</li>`).join("")}</ol>
- <p class="sub">Picks use what you ticked under Gear and your levels. The inventory is an example, change it to what you have.</p>`}
-$("bsDlg").addEventListener("click",e=>{const s=e.target.closest("[data-bsstyle]");if(s){bsStyle=s.dataset.bsstyle;try{localStorage.setItem("rs3bs",bsStyle)}catch(x){}renderSetup();return}if(e.target.closest("[data-bsclose]")||e.target===$("bsDlg"))$("bsDlg").close()});
-$("bossBody").addEventListener("click",e=>{const b=e.target.closest("[data-setup]");if(b)openSetup(b.dataset.setup)});
+ <h3>Wear</h3><ul class="rgrid">${wear}</ul>
+ ${goals.length?`<h3>Upgrade next</h3><ul class="rgrid">${goals.map(([sl,r])=>tile(sl,r,"","goal")).join("")}</ul>`:""}
+ <h3>Backpack</h3><ol class="bsinv">${inv.map(n=>`<li title="${esc(n)}"><img src="icons/${INVPIC[n]}.png" alt="${esc(n)}"></li>`).join("")}</ol>
+ ${notes.length?`<details class="bsnotes"><summary>Boss tips</summary><ul class="bsn">${notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}`;
+ $("bsBody").querySelectorAll(".bsinv img").forEach(i=>i.onerror=()=>i.replaceWith(Object.assign(document.createElement("span"),{textContent:i.alt})));
+ $("bsBody").querySelectorAll("img.gi").forEach(i=>{i.onload=()=>i.classList.add("ld");i.onerror=()=>giconFail(i);if(i.complete&&i.naturalWidth)i.classList.add("ld")})}
+$("bsDlg").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i){openInfo(...i.dataset.info.split("|"));return}const s=e.target.closest("[data-bsstyle]");if(s){bsStyle=s.dataset.bsstyle;try{localStorage.setItem("rs3bs",bsStyle)}catch(x){}renderSetup();return}if(e.target.closest("[data-bsclose]")||e.target===$("bsDlg"))$("bsDlg").close()});
+$("bossBody").addEventListener("load",e=>{if(e.target.matches("img.gi"))e.target.classList.add("ld")},true);
+$("bossBody").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i){openInfo(...i.dataset.info.split("|"));return}const b=e.target.closest("[data-setup]");if(b)openSetup(b.dataset.setup)});
 // Diaries (data/diaries.json, made by scripts/diaries.mjs). Done ticks: this browser, plus one db doc per player and tier in Claude (dia/<player>/items/<slug>)
 let DI=null,diLoad=null,DD={},ddUnsub=[];
 const DTO={Beginner:0,Easy:1,Medium:2,Hard:3,Elite:4};
@@ -2178,6 +2302,9 @@ $("gearBody").addEventListener("toggle",saveOpen,true);$("gearPick").addEventLis
 try{const f=JSON.parse(localStorage.getItem("rs3gf")||"{}");GF.forEach(id=>{if(id in f){if($(id).type==="checkbox")$(id).checked=!!f[id];else $(id).value=f[id]}})}catch(e){}
 GF.forEach(id=>$(id).addEventListener(id==="gq"?"input":"change",()=>{try{localStorage.setItem("rs3gf",JSON.stringify(Object.fromEntries(GF.map(i=>[i,$(i).type==="checkbox"?$(i).checked:$(i).value]))))}catch(e){}renderGear()}));
 $("gearBody").addEventListener("click",e=>{const b=e.target.closest("[data-goq]");if(b){setTab("quests");go(b.dataset.goq)}});
+$("gearPick").addEventListener("click",e=>{const b=e.target.closest("[data-info]");if(b)openInfo(...b.dataset.info.split("|"))});
+$("gearPick").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
+$("gearPick").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
 $("gearPick").addEventListener("click",e=>{const b=e.target.closest("[data-goq]");if(b){setTab("quests");go(b.dataset.goq)}});
 $("addForm").addEventListener("submit",async e=>{e.preventDefault();const n=$("addName").value.trim();if(!n)return;if(!dbRef){alertBox("Adding teammates only works when you are signed in to claude.ai.");return}if(!/^[A-Za-z0-9 _-]{1,12}$/.test(n)){alertBox("An RS3 name is at most 12 characters: letters, numbers, spaces, - or _.");return}try{await dbRef.doc("team/"+slug(n)).set({name:n,added:new Date().toISOString()});$("addName").value="";alertBox(`${n} has been added. The data arrives with the next sync.`)}catch(err){alertBox("Adding failed.")}});
 }
