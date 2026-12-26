@@ -759,6 +759,10 @@ div.rt{cursor:default}
 .pfocus img{width:56px;height:56px;object-fit:contain}.pfocus em{font-style:normal;font-size:14px}
 .blv{margin:0 0 14px;scroll-margin-top:80px}.blv>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;cursor:pointer;background:var(--card);border:1px solid var(--edge);padding:14px 18px}
 .blv>summary .ln{font-size:21px;font-weight:700;color:var(--gold)}.blv>summary .lvd{flex:1}.blv>.bcards{margin-top:12px}
+.bdrops .rate,.dtab .rate{display:block;font-size:12.5px;color:var(--ink);opacity:.85}.bdrops .rate.luck,.dtab .rate.luck{color:var(--gold);opacity:1}
+.bdrops .mh{margin:10px 0 6px;font-size:15px;color:var(--ink)}.bdrops .mats{grid-template-columns:1fr}.mats li{display:flex;gap:10px;align-items:center;border:1px solid var(--edge);background:var(--bg);padding:8px;color:var(--ink)}
+.bdrops .mats small{display:block}.bdrops .dtab li>span:first-child{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.bdrops .dtab .rate{display:block}.bdrops .mats li>span{flex:1}.bdrops .mats .gi{width:32px;height:32px;flex:none}
+.bdrops .dtab{display:block;max-height:320px;overflow:auto}.dtab li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--edge);color:var(--ink)}.bdrops .dtab li>span:last-child{text-align:right;flex:none;max-width:55%}
 .bc .gw{margin:0}.bc .bsetup{margin-top:auto;width:100%;flex:none}
 /* Wide screens: the player cards get their own column, so they never cover the header or filters */
 @media (min-width:1600px){#pQuests,#pTeam,#pGear,#pRev,#pBoss,#pDia,.sitefoot{margin-left:228px}}
@@ -1982,8 +1986,38 @@ function bossDrops(b){const out=[],used=new Set(),seen=new Set();
    out.push({pic:f?`<img class="gi" src="${esc(f)}" alt="" data-sl="Other">`:gicon(c.abilities[0],"Other"),n:c.abilities[0],state:have?"You have it":CVERD[v][0],cls:have?"got":v==="bar"?"want":""})}}
  if(HARD[b.name])for(const o of out)o.mode=hardOnly(b,o.n)?"Hard mode only":"Normal and hard";
  return {out,rest:b.rewards.filter(x=>!used.has(x))}}
-function dropsHTML(b){const {out,rest}=bossDrops(b);
- const hm=HARD[b.name];return `<div class="bdrops">${hm?`<p class="gm hmline">Has a hard mode. ${hm.length?"Only there: "+esc(hm.filter(n=>!/Dark S/.test(n)).join(", "))+".":"No extra items in it."}</p>`:""}${out.length?`<ul>${out.map(o=>`<li class="${o.cls}">${o.info?`<button type="button" data-info="${esc(o.info)}">`:"<div>"}${o.pic}<span>${esc(o.n)}<em>${esc(o.state)}</em>${o.mode?`<i class="${o.mode==="Hard mode only"?"hm":""}">${o.mode}</i>`:""}</span>${o.info?"</button>":"</div>"}</li>`).join("")}</ul>`:`<p class="gm">Nothing here is on your upgrade path.</p>`}${rest.length?`<details class="uhow"><summary>Other drops</summary><p class="gm">${esc(rest.map(x=>hardOnly(b,x)?x+" (hard mode only)":x).join(", "))}. Not needed for your upgrades.</p></details>`:""}</div>`}
+// Drop rates from the wiki drop tables (data/droprates.json, made by scripts/droprates.mjs)
+let DR={};fetch("data/droprates.json?"+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{DR=j||{};if(tab==="boss"&&BS)renderBoss()}).catch(()=>{});
+// "1/500" or "3 × 1/760" (three rolls per kill) as a chance per kill
+function pOf(r){const m=String(r||"").replace(/,/g,"").match(/^(?:(\d+)\s*[×x]\s*)?~?\s*([\d.]+)\s*\/\s*([\d.]+)/);if(!m)return /^always$/i.test(r)?1:null;const p=+m[2]/+m[3];return p>0&&p<=1?1-Math.pow(1-p,+(m[1]||1)):null}
+const pctS=p=>p>=.995&&p<1?"over 99%":(p*100<1?(p*100).toFixed(p*100<.1?3:2):p*100<10?(p*100).toFixed(1):Math.round(p*100))+"%";
+// Looks a drop up by name. Armour sets are listed per piece on the wiki.
+function rateOf(b,name){const t=DR[b.name];if(!t)return null;const k=name.toLowerCase();const x=t[k]||t["dormant "+k]||t[Object.keys(t).find(n=>n.startsWith(k+" ")&&n.endsWith(" codex"))];if(x)return x;
+ const core=/^anima core of/.test(k)?"dormant anima core ":/ (armour|equipment)$/.test(k)?k.replace(/ (robe )?(armour|equipment)$/,"").replace(/^warpriest of /,"warpriest of ")+" ":"";
+ if(!core)return null;const L=Object.entries(t).filter(([n])=>n.startsWith(core)).map(([,v])=>v);return L.length&&L.every(v=>v.r===L[0].r)?{...L[0],piece:true}:null}
+function rateHTML(b,name){const x=rateOf(b,name),kc=(KC[cur]&&+KC[cur][b.slug])||0;if(!x)return `<small class="rate">No direct drop rate</small>`;
+ const r=x.r||x.h,p=pOf(r),hard=hardOnly(b,name)||!x.r;
+ const main=p==null?`Rate: ${esc(r.toLowerCase())}`:p===1?"Every kill":`${esc(r)} (${pctS(p)})${x.piece?" per piece":""}`;
+ const hm=x.r&&x.h&&x.h!==x.r&&pOf(x.h)!=null?`<small class="rate">Hard mode: ${esc(x.h)} (${pctS(pOf(x.h))})</small>`:"";
+ const luck=!hard&&p!=null&&p<=.02&&kc?`<small class="rate luck">${pctS(1-Math.pow(1-p,kc))} chance of at least one in your ${kc.toLocaleString("en-GB")} kills</small>`:"";
+ return `<small class="rate">${main}</small>${hm}${luck}`}
+// Crafting materials worth picking up, with what the wiki says they make
+const ESS="Refined anima core armour",BSH="Ability codices and overcharging the ring of death",SIR="Sirenic armour";
+const MATS={"Hermod, the Spirit of War":[["Hermodic plate","Deathdealer robe armour"]],
+ "Seiryu the Azure Serpent":[["Ancient scale","Elite sirenic and elite dracolich armour"],["Sirenic scale",SIR]],
+ "Black Stone Dragon":[["Draconic energy","Elite tectonic armour"]],
+ "Rex Matriarchs":[["Draconic energy","Elite tectonic armour"],["Ancient scale","Elite sirenic armour"]],
+ "The Barrows: Rise of the Six":[["Malevolent energy","Malevolent armour"]],
+ "Vorago":[["Tectonic energy","Tectonic armour"]],
+ "Zemouregal & Vorkath":[["Vorkath's spike","Dracolich armour, 99 for the full set"],["Black stone heart",BSH]],
+ "Taraket the Necromancer":[["Black stone heart",BSH]],"Crassian Leviathan":[["Black stone heart",BSH]],
+ "The Ambassador":[["Black stone heart",BSH],["Sirenic scale",SIR]],
+ "Nex":[["Sirenic scale",SIR]],"Araxxi":[["Sirenic scale",SIR]],"Beastmaster Durzag":[["Sirenic scale",SIR]],"Yakamaru":[["Sirenic scale",SIR]],"TzKal-Zuk":[["Sirenic scale",SIR]],
+ "Gregorovic":[["Sliskean essence",ESS]],"Helwyr":[["Serenic essence",ESS]],"Vindicta & Gorvek":[["Zarosian essence",ESS]],"The Twin Furies":[["Zamorakian essence",ESS]]};
+const matsHTML=b=>MATS[b.name]?`<h4 class="mh">Worth picking up</h4><ul class="mats">${MATS[b.name].map(([n,use])=>`<li>${gicon(n,"Other")}<span><b>${esc(n)}</b><small>${esc(use)}</small>${rateHTML(b,n)}</span></li>`).join("")}</ul>`:"";
+const tableHTML=b=>`<ul class="dtab">${Object.values(DR[b.name]||{}).sort((a,c)=>(pOf(a.r||a.h)??2)-(pOf(c.r||c.h)??2)).map(v=>`<li><span>${esc(v.n)}</span><span>${rateHTML(b,v.n)}</span></li>`).join("")}</ul>`;
+function dropsHTML(b){const {out,rest:all}=bossDrops(b),rest=all.filter(x=>!(MATS[b.name]||[]).some(m=>m[0]===x));
+ const hm=HARD[b.name];return `<div class="bdrops">${hm?`<p class="gm hmline">Has a hard mode. ${hm.length?"Only there: "+esc(hm.filter(n=>!/Dark S/.test(n)).join(", "))+".":"No extra items in it."}</p>`:""}${out.length?`<ul>${out.map(o=>`<li class="${o.cls}">${o.info?`<button type="button" data-info="${esc(o.info)}">`:"<div>"}${o.pic}<span>${esc(o.n)}<em>${esc(o.state)}</em>${rateHTML(b,o.n)}${o.mode?`<i class="${o.mode==="Hard mode only"?"hm":""}">${o.mode}</i>`:""}</span>${o.info?"</button>":"</div>"}</li>`).join("")}</ul>`:`<p class="gm">Nothing here is on your upgrade path.</p>`}${matsHTML(b)}${rest.length?`<details class="uhow"><summary>Other special drops</summary><ul class="dtab">${rest.map(x=>`<li><span>${esc(x)}${hardOnly(b,x)?" (hard mode only)":""}</span><span>${rateHTML(b,x)}</span></li>`).join("")}</ul></details>`:""}${DR[b.name]?`<details class="uhow full" data-full="${esc(b.slug)}"><summary>Full drop table</summary><div></div></details>`:""}</div>`}
 // Boss levels, easiest first inside each level. A judgement for ironman solo play, not a wiki rating.
 const BLV=[
  ["Beginner","Easy kills to learn on",["Giant Mole","Ivar, King of Bones","King Black Dragon","Chaos Elemental","Silverquill, the Dreadhog","Flesh-hatcher Mhekarnahz","The Barrows Brothers","Dagannoth Kings","Kalphite Queen","General Graardor","K'ril Tsutsaroth","Kree'arra","Commander Zilyana","Hermod, the Spirit of War"]],
@@ -2075,7 +2109,7 @@ function renderSetup(){const b=BS.find(x=>x.slug===bsSlug);if(!b)return;const st
  $("bsBody").querySelectorAll("img.gi").forEach(i=>{i.onload=()=>i.classList.add("ld");i.onerror=()=>giconFail(i);if(i.complete&&i.naturalWidth)i.classList.add("ld")})}
 $("bsDlg").addEventListener("click",e=>{const k=e.target.closest("[data-kit]");if(k){bsKit=k.dataset.kit;try{localStorage.setItem("rs3kit",bsKit)}catch(x){}renderSetup();return}const i=e.target.closest("[data-info]");if(i){openInfo(...i.dataset.info.split("|"));return}const s=e.target.closest("[data-bsstyle]");if(s){bsStyle=s.dataset.bsstyle;try{localStorage.setItem("rs3bs",bsStyle)}catch(x){}renderSetup();return}if(e.target.closest("[data-bsclose]")||e.target===$("bsDlg"))$("bsDlg").close()});
 $("bossBody").addEventListener("load",e=>{if(e.target.matches("img.gi"))e.target.classList.add("ld")},true);
-$("bossBody").addEventListener("toggle",e=>{const d=e.target;if(!d.matches("details.blv")||$("bq").value.trim()||$("bTier").value)return;d.open?bsOpen.add(+d.dataset.lv):bsOpen.delete(+d.dataset.lv)},true);
+$("bossBody").addEventListener("toggle",e=>{const d=e.target;if(d.matches("details.full")&&d.open){const b=BS.find(x=>x.slug===d.dataset.full);d.lastElementChild.innerHTML=tableHTML(b);return}if(!d.matches("details.blv")||$("bq").value.trim()||$("bTier").value)return;d.open?bsOpen.add(+d.dataset.lv):bsOpen.delete(+d.dataset.lv)},true);
 $("bossBody").addEventListener("click",e=>{const g=e.target.closest("[data-lvgo]");if(g){const d=$("bossBody").querySelector(`details.blv[data-lv="${g.dataset.lvgo}"]`);if(d){d.open=true;d.scrollIntoView({block:"start"})}return}const i=e.target.closest("[data-info]");if(i){openInfo(...i.dataset.info.split("|"));return}const b=e.target.closest("[data-setup]");if(b)openSetup(b.dataset.setup)});
 // Diaries (data/diaries.json, made by scripts/diaries.mjs). Done ticks: this browser, plus one db doc per player and tier in Claude (dia/<player>/items/<slug>)
 let DI=null,diLoad=null,DD={},ddUnsub=[];
