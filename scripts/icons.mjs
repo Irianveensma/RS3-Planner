@@ -13,7 +13,7 @@ const DELAY = 500; // ms between requests
 const MIN_TIER = 70;
 const ARMOUR_SLOTS = ["Head", "Torso", "Legs", "Hand", "Feet", "Off-hand"];
 // Items the gear guide uses that the categories above miss (these arrows only have stack images on the wiki)
-const EXTRA = ["Araxyte arrow 5", "Dinarrow 5"];
+const EXTRA = ["Araxyte arrow 5", "Dinarrow 5", "Amulet of defence", "Amulet of glory", "Pernix's quiver", "Cape of Accomplishment", "Expert cape of Accomplishment", "Berserk blood essence", "Tireless blood essence"];
 const STYLES = ["Melee", "Ranged", "Magic", "Necromancy", "Hybrid"];
 const INCLUDE_VARIANTS = process.env.INCLUDE_VARIANTS === "1";
 const VARIANT = /\((barrows|aurora|blood|shadow|ice|soul|third age|historical|dominion tower|class \d+|dungeoneering|crucible|deathmatch|passive|red|blue|green|yellow|purple|white|black)\)|^(golden|forsaken) |^mod hat$/i;
@@ -100,8 +100,8 @@ const base = await imageUrls(retry.map(i => i.name.slice("Augmented ".length)));
 for (const i of retry) { const u = base[i.name.slice("Augmented ".length)]; if (u) urls[i.name] = u; }
 
 // 4. Download
-fs.rmSync("icons", { recursive: true, force: true });
 fs.mkdirSync("icons", { recursive: true });
+for (const f of fs.readdirSync("icons")) if (f.endsWith(".png")) fs.rmSync("icons/" + f);
 const index = {}, b64 = {}, missing = [], used = new Set();
 for (const it of items) {
   const url = urls[it.name];
