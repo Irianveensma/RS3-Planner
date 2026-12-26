@@ -335,6 +335,20 @@ img.gi.ld{animation:none}
 .ownc{font-size:15.5px;font-weight:500;color:var(--mute);margin-left:8px}
 .pc .acts{display:flex;gap:8px;flex-wrap:wrap}
 .gsec{margin-bottom:26px}
+.grec ul{margin:0;padding:10px 14px 10px 30px;border-top:1px solid var(--edge)}
+.grec li{margin-bottom:8px}
+.grec .then,.grec .how{display:block;color:var(--mute);font-size:15px}
+.bsetup{min-height:44px;border:1px solid var(--edge);border-radius:2px;background:transparent;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+#bsDlg{width:min(640px,94vw);max-height:90vh;padding:16px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:2px}
+#bsDlg::backdrop{background:rgba(0,0,0,.7)}
+.bsh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.bsh button{min-height:44px;padding:0 14px;border:1px solid var(--edge);border-radius:2px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.bsw{list-style:none;padding:0;margin:0 0 14px}
+.bsw li{display:grid;grid-template-columns:80px 1fr;gap:0 10px;padding:8px 10px;border:1px solid var(--edge);background:var(--card);margin-bottom:4px}
+.bsw em{grid-column:2;font-style:normal;color:var(--mute);font-size:15px}
+.bsinv{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.bsinv li{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;font-size:13px;line-height:1.2;border:1px solid var(--edge);background:var(--card)}
+.bsinv li.food{color:var(--mute)}
 .gslot{border:1px solid var(--edge);border-radius:2px;background:var(--card);margin:0 0 6px}
 .gslot summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 14px;cursor:pointer;font-weight:700}
 .gslot summary::before{content:"+";width:14px;color:var(--acc)}
@@ -439,6 +453,7 @@ img.gi.ld{animation:none}
  <div id="bossBody"></div>
  <p class="sub">Bosses, requirements and special drops come from the RuneScape Wiki and refresh every week. "Can go" checks the quests and levels the wiki lists (a * means that player's quests are not visible, so only levels were checked); other unlocks (like access to Morytania) are shown as text.</p>
 </div></section></div>
+<dialog id="bsDlg" aria-labelledby="bsTitle"><div id="bsBody"></div></dialog>
 <div id="pDia" hidden><section class="pane"><div class="wrap">
  <h1>Diaries</h1>
  <p class="lead2">Every achievement diary tier, checked against your quests and levels. Tick the tiers you have done.</p>
@@ -466,9 +481,9 @@ img.gi.ld{animation:none}
 <div id="pGear" hidden><section class="pane"><div class="wrap">
  <h1>Gear</h1>
  <p class="lead2" id="gearLead"></p>
- <div class="snav" role="tablist" aria-label="Gear views" data-page="gear"><button data-s="path">Your path</button><button data-s="all">All gear</button></div>
+ <div class="snav" role="tablist" aria-label="Gear views" data-page="gear"><button data-s="path">Your path</button><button data-s="all">All gear</button><button data-s="unlocks">Unlocks</button></div>
  <div id="gearPick" data-sv="path"></div>
- <div class="gbar" role="search" aria-label="Filter gear">
+ <div class="gbar" id="gFilter" role="search" aria-label="Filter gear">
   <input type="search" id="gq" placeholder="Search gear or item" aria-label="Search gear">
   <select id="gStyle" aria-label="Combat style"><option value="">All styles</option><option>Necromancy</option><option>Ranged</option><option>Magic</option><option>Melee</option></select>
   <label><input type="checkbox" id="gWear"> Only what I can wear</label>
@@ -551,6 +566,8 @@ section.train{padding-bottom:30px}
 #pTeam:not([data-sub=act]) [data-sv=act]{display:none!important}
 #pGear:not([data-sub=path]) [data-sv=path]{display:none!important}
 #pGear:not([data-sub=all]) [data-sv=all]{display:none!important}
+#pGear:not([data-sub=unlocks]) [data-sv=unlocks]{display:none!important}
+#pGear[data-sub=unlocks] #gFilter{display:none}
 #pRev:not([data-sub=bars]) [data-sv=bars]{display:none!important}
 #pRev:not([data-sub=man]) [data-sv=man]{display:none!important}
 #pRev:not([data-sub=opt]) [data-sv=opt]{display:none!important}
@@ -1418,6 +1435,51 @@ function tgtTxt(nx,L){const b=laneBest(L);const c=L.filter(r=>!own(r[2])&&!GSK[r
  if(!c||!b)return "";return ` Biggest gain you can wear now: <b>${esc(c.r[2])}</b>, +${dpct(c.d.v,b)}% over your best (${laneBest(L).toLocaleString("en-GB",{maximumFractionDigits:1})}).`}
 const SLOTS=["Weapon","Armour","Amulet","Ring","Cape","Pocket","Ammo"];
 let GOPEN={};try{GOPEN=JSON.parse(localStorage.getItem("rs3gopen")||"{}")}catch(e){}
+// Permanent unlocks, from the RuneScape Wiki (Enchantments, Passive effect, Unlockable content, Totem of Vitality)
+const PASSIVE=[
+ {n:"Ring of vigour",t:"Keeps 10% adrenaline after an ultimate and cuts special attack cost by 10%. Once unlocked you never wear the ring again.",how:"Buy the ring for 50,000 Dungeoneering tokens. After Extinction, visit the Dream of Iaia, talk to Vicendithas in the Effigy Incubator for a warped gem and use it on the ring.",q:"Extinction",req:[["Attack",62],["Dungeoneering",62]],pri:"Get this first"},
+ {n:"Totem of Vitality",t:"25% more life points, up to 1,500 extra. Replaces the bonfire boost.",how:"Combine the top, middle and base pieces, each from a different activity on Anachronia (the base drops on the Anachronia Agility Course).",req:[["Crafting",10]],pri:"Get this early"},
+ {n:"Spirit cape",t:"Familiar special moves cost 20% less. Owning it is enough.",how:"Buy for 45,000 Dungeoneering tokens from Daemonheim Rewards.",req:[["Defence",50],["Summoning",50],["Dungeoneering",50]]},
+ {n:"Slayer helmet stand",t:"Gives the effects of the Slayer helmet on the stand without wearing it (not its stats or teleports).",how:"Needs the tier 3 Slayer Lodge at the Anachronia base camp.",req:[]},
+ {n:"Ring of visibility",t:"See the Shadow Realm without wearing the ring.",how:"Complete the Gift from Sliske achievement.",req:[]}];
+const ENCH=[
+ ["Enchantment of shadows","Stalker's ring","+1% critical strike chance and +3% critical strike damage with a bow","10 sliver of power, tracking gloves, 3 scrimshaw of ranging, 3,000 brilliant energy"],
+ ["Enchantment of dread","Enhanced nightmare gauntlets","Snipe fires an extra shot (half damage) at targets not facing you","8 sliver of power, 6 shifting components, 2 dark bows"],
+ ["Enchantment of dispelling","Hexhunter bow","Damage boost raised by 5%","15 sliver of power, 10 sirenic scales, 3 chaos stars"],
+ ["Enchantment of agony","Enhanced gloves of passage","Damage boost +6%, bleed debuff +5%","8 sliver of strength, 6 shadow components, abyssal vine whip"],
+ ["Enchantment of heroism","Champion's ring","+1% critical strike chance and +1.5% critical strike damage per bleed","10 sliver of strength, pneumatic gloves, 3 scrimshaw of attack, 3,000 brilliant energy"],
+ ["Enchantment of savagery","Terrasaur maul","Damage boost raised by 5%","15 sliver of strength, 2 glorious bars, 2 ork cleaver swords"],
+ ["Enchantment of affliction","Inquisitor staff","Damage boost raised by 5%","15 sliver of pain, 3 onyx, necromantic focus"],
+ ["Enchantment of flames","Enhanced Kerapac's wrist wraps","Damage boost raised by 15%","8 sliver of pain, 6 ilujankan components, 2 staff of light"],
+ ["Enchantment of metaphysics","Channeller's ring","Channelled abilities gain 2.5% critical strike damage, more with each hit","10 sliver of pain, static gloves, 3 scrimshaw of magic, 3,000 brilliant energy"],
+ ["Dark Facet of Grace","Grace of the elves","Slower prayer drain while skilling and more porter storage","dark onyx core, 7 Seren components, 10 onyx, 5 crystal tool seeds"],
+ ["Dark Facet of Luck","Luck of the Dwarves or Hazelmere's signet ring","Chance to skip clue steps and get double caskets, plus a teleport","dark onyx core, 7 corporeal components, 10 onyx, 10 muddy keys"],
+ ["Dark Facet of Passage","Passage of the abyss","Infinite teleport charges","dark onyx core, 7 ascended components, 10 onyx, abyssal wand, abyssal orb"]];
+function unlocksHTML(ok,miss,qlink){
+ const tick=n=>`<label class="hv"><input type="checkbox" data-own="${esc(n)}"${own(n)?" checked":""} aria-label="Unlocked ${esc(n)}"><span>${own(n)?"Unlocked":"Not yet"}</span></label>`;
+ const box=(n,inner)=>`<article class="gc${own(n)?" owned":""}" data-n="${esc(n)}"><div class="gch"><b class="gn">${esc(n)}</b></div>${tick(n)}${inner}</article>`;
+ return `<div data-sv="unlocks"><section class="gsec"><h2>No need to wear it</h2><div class="gcards">${PASSIVE.map(u=>box("Unlock: "+u.n,`${u.pri&&!own("Unlock: "+u.n)?`<p class="gh"><b>${u.pri}</b></p>`:""}<p class="gh">${esc(u.t)}</p><p class="gh">${esc(u.how)}${qlink(u.q)}</p>${ok(u.req)?"":`<p class="gh">Missing ${esc(miss(u.req))}.</p>`}`).replace(`>Unlock: `,">")).join("")}</div></section>
+ <section class="gsec"><h2>Permanent upgrades</h2><p class="sub">Use once and the item stays better. You still wear the item. Slivers of power (ranged), strength (melee) and pain (magic) drop in the Zamorakian Undercity.</p><div class="gcards">${ENCH.map(([n,item,eff,mats])=>box(n,`<p class="gh"><b>${esc(item)}:</b> ${esc(eff)}.</p><p class="gh">Make it with ${esc(mats)}.</p>`)).join("")}</div></section></div>`}
+// Upgrade route per style and slot, weakest first. A slot keeps showing next steps until the last item is ticked.
+const ROUTE={
+ ranged:{Weapon:["Noxious longbow","Seren godbow","Bow of the Last Guardian"],Armour:["Sirenic armour","Dracolich armour","Elite Dracolich armour","Masterwork ranged armour"],Amulet:["Farsight sniper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Archers' ring (i)","Stalker's ring"],Cape:["TokHaar-Kal-Xil","Igneous Kal-Xil","Igneous Kal-Zuk"],Pocket:["Underworld Grimoire 4","Erethdor's grimoire","Scripture of Ful"]},
+ necro:{Weapon:["Death guard and Skull lantern (tier 90)","Omni guard and Soulbound lantern","Devourer's Guard"],Armour:["Deathdealer robes (tier 90)","First Necromancer's robes"],Amulet:["Amulet of souls","Essence of Finality amulet"],Ring:["Zorgoth's ring","Occultist's ring"],Cape:["TokHaar-Kal-Mor","Igneous Kal-Mor"],Pocket:["Erethdor's grimoire","Scripture of Ful"]},
+ magic:{Weapon:["Noxious staff","Fractured Staff of Armadyl","Roar of Awakening and Ode to Deceit"],Armour:["Tectonic robes","Elite tectonic robes","Tumeken's resplendence","Masterwork magic armour"],Amulet:["Amulet of souls","Essence of Finality amulet"],Ring:["Seers' ring (i)","Channeller's ring"],Cape:["TokHaar-Kal-Mej","Igneous Kal-Mej","Igneous Kal-Zuk"],Pocket:["Erethdor's grimoire","Scripture of Ful"]},
+ melee:{Weapon:["Drygore rapier / longsword","Dark Shard of Leng","Ek-ZekKil"],Armour:["Malevolent armour","Masterwork melee armour","Vestments of havoc","Trimmed masterwork armour"],Amulet:["Amulet of souls","Essence of Finality amulet"],Ring:["Champion's ring"],Cape:["TokHaar-Kal-Ket","Igneous Kal-Ket","Igneous Kal-Zuk"],Pocket:["Scripture of Ful"]}};
+const XBOW=["Ascension crossbows","Eldritch crossbow","Blightbound crossbows","Malachi's tooth and claw"];
+function recHTML(ok,miss,qlink){const fs=$("gStyle").value;
+ const styles=[["Ranged","ranged"],["Necromancy","necro"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t);
+ return `<div class="pick"><h3>Recommended next</h3>${styles.map(([title,st])=>{const rows=GEAR[st],row=(sl,n)=>rows.find(r=>r[0]===sl&&r[2]===n);
+  const lines=Object.entries(ROUTE[st]).map(([sl,names])=>{
+   if(st==="ranged"&&sl==="Weapon"&&XBOW.some(n=>own(n))&&!names.some(n=>own(n)))names=XBOW;
+   const L=names.map(n=>row(sl,n)).filter(Boolean);let pos=-1;L.forEach((r,i)=>{if(own(r[2]))pos=i});
+   const top=sl==="Weapon"||sl==="Armour"?Math.max(0,...rows.filter(r=>r[0]===sl&&r[5]!=="Tank"&&own(r[2])).map(r=>r[1])):0;
+   const next=L.slice(pos+1).filter(r=>r[1]>=top||sl!=="Weapon"&&sl!=="Armour");
+   if(!next.length)return `<li><b>${sl}:</b> you have the best on this route.</li>`;
+   const [n1,...more]=next;
+   return `<li><b>${sl}: ${esc(n1[2])}</b>${more.length?`<span class="then">then ${more.slice(0,3).map(r=>esc(r[2])).join(", then ")}</span>`:""}<span class="how">${esc(n1[4])}${qlink(n1[6])}${ok(n1[3])?"":` Missing ${esc(miss(n1[3]))}.`}</span></li>`}).join("");
+  const k="rec:"+st,open=fs||(k in GOPEN?GOPEN[k]:st==="ranged");
+  return `<details class="gslot grec" data-k="${k}"${open?" open":""}><summary><span>${title}</span></summary><ul>${lines}</ul></details>`}).join("")}<p class="sub">Tick what you own under All gear and the next step moves up.</p></div>`}
 function renderGear(){
  if(!BS){loadBoss().then(()=>{loadKC();if(tab==="gear")renderGear()}).catch(()=>{})}
  const nm=ST.player||"this player";
@@ -1425,19 +1487,7 @@ function renderGear(){
  const ok=req=>req.every(([k,v])=>lvl(k)>=v);
  const miss=req=>req.filter(([k,v])=>lvl(k)<v).map(([k,v])=>`${k} ${v} (now ${lvl(k)})`).join(", ");
  const qlink=q=>q?` <button class="lnk" data-goq="${esc(q)}">${esc(q)}</button>${isOpen(q)?" (to do)":" (done)"}`:"";
- const picks=[];
- // A recommendation drops off once the player owns (ticks) that item or something as good in the same slot
- const has=(st,slot,tier)=>GEAR[st].some(r=>r[0]===slot&&r[1]>=tier&&r[5]!=="Tank"&&own(r[2]));
- if(lvl("Ranged")>=90&&isOpen("Battle of Forinthry")&&!own("Dracolich armour")&&!own("Elite Dracolich armour"))picks.push(`<li><b>Ranged:</b> do Battle of Forinthry. It opens Zemouregal & Vorkath, where you get the parts for Dracolich armour. Making it needs 90 Crafting${lvl("Crafting")<90?` (you: ${lvl("Crafting")}, so have a teammate make it or train Crafting)`:""}.</li>`);
- if(lvl("Ranged")>=90&&!has("ranged","Weapon",90))picks.push(`<li><b>Ranged weapon:</b> Noxious longbow (Araxxor) or Ascension crossbows (Legiones) are the first big step at tier 90. Araxxor also drops your araxyte arrows.</li>`);
- if(lvl("Necromancy")>=95&&!(own("Omni guard and Soulbound lantern")&&own("First Necromancer's robes")))picks.push(`<li><b>Necromancy:</b> the big upgrade is Rasial (Omni guard, Soulbound lantern, First Necromancer's armour). For that you need to do Alpha vs Omega${isOpen("Alpha vs Omega")?", which sits behind Remains of the Necrolord (Archaeology 86 via Tomes of the Warlock)":""}.</li>`);
- {const m=lvl("Magic"),a=lvl("Attack"),d=lvl("Defence");
- if(m>=90){if(!(has("magic","Weapon",90)&&has("magic","Armour",90)))picks.push(`<li><b>Magic:</b> ${m>=95?"Roar of Awakening and Ode to Deceit (Nakatra) do not degrade, so they suit an ironman well":"the Noxious staff (Araxxor) is the easiest tier 90 step, with Seismic wand and singularity (Vorago) as the dual-wield option"}. For armour, ${d>=90?"Tectonic robes (Vorago) are tier 90":"Anima core of Seren (Heart of Gielinor) does not degrade"}.</li>`)}
- else if(!has("magic","Weapon",90))picks.push(`<li><b>Magic:</b> ${m>=85?`at ${m} Magic you can already use the Wand of the Cywir elders (Helwyr); at 90 the Noxious staff opens up`:`at ${m} Magic, aim for 85 (Wand of the Cywir elders from Helwyr) and 90 (Noxious staff)`}. Anima core of Seren is good armour that does not degrade.</li>`);
- if(a>=90){if(!has("melee","Weapon",90))picks.push(`<li><b>Melee:</b> Drygore weapons (Kalphite King) or the Noxious scythe are the first tier 90 step. For armour, Masterwork melee armour is a classic ironman goal if your team smiths.</li>`)}
- else if(!has("melee","Weapon",80))picks.push(`<li><b>Melee:</b> at ${a} Attack, the Terrasaur maul only needs ${lvl("Strength")>=80?"80 Strength, which you already have":"80 Strength"}, and Bandos or Torva armour cover you until tier 90.</li>`);}
- if(lvl("Necromancy")>=95&&isOpen("Eclipse of the Heart")&&!own("Devourer's Guard"))picks.push(`<li><b>Later:</b> Eclipse of the Heart opens Amascut, for the Devourer's Guard.</li>`);
- $("gearPick").innerHTML=picks.length?`<div class="pick"><h3>Recommended for now</h3><ul>${picks.join("")}</ul></div>`:"";
+ $("gearPick").innerHTML=recHTML(ok,miss,qlink);
  const fq=$("gq").value.trim().toLowerCase(),fs=$("gStyle").value,fw=$("gWear").checked,fh=$("gHide").checked;
  const keep=([sl,t,n,req,how,typ,q],title)=>(!fs||fs===title)&&(!fw||ok(req))&&(!fh||!own(n))&&(!fq||(n+" "+how+" "+piecesOf(n).join(" ")+" "+sl+" "+(typ||"")).toLowerCase().includes(fq));
  let shown=0,total=0;
@@ -1465,7 +1515,7 @@ function renderGear(){
  const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>a[1]-b[1]);
   return `<section class="pstyle"><h3>${ic({Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"}[t])}${t}</h3>${lane("Armour",R.filter(r=>r[0]==="Armour"&&r[5]!=="Tank"),t)}${lane("Weapon",R.filter(r=>r[0]==="Weapon"),t)}${lane("Ring",R.filter(r=>r[0]==="Ring"),t)}${lane("Amulet",R.filter(r=>r[0]==="Amulet"),t)}${lane("Cape",R.filter(r=>r[0]==="Cape"),t)}</section>`}).join("");
  const path=`<section class="gsec gpath" data-sv="path"><p class="sub" style="margin:0 0 10px">Each lane shows what you have, what you skipped and your next step. Tick what you own under All gear; click a step to open its card there.</p>${prog}</section>`;
- $("gearBody").innerHTML=path+`<div data-sv="all">`+table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div)+`</div>`;
+ $("gearBody").innerHTML=path+`<div data-sv="all">`+table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div)+`</div>`+unlocksHTML(ok,miss,qlink);
  $("gCount").textContent=filt?`${shown} of ${total} shown`:`${total} items`;
  $("gearBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
@@ -1572,9 +1622,41 @@ function renderBoss(){
   ${b.req.length?`<ul class="breq">${b.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="breq0">No quest or level requirements.</p>`}
   ${bTeam(b,acc)}
   ${b.rewards.length?`<div class="bdrops">${b.rewards.map(dropIcon).join("")}<span>${esc(b.rewards.join(", "))}</span></div>`:""}
+  <button type="button" class="bsetup" data-setup="${esc(b.slug)}">Gear setup</button>
   <p class="gw"><a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(b.name.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></p></article>`).join("")}</div>`;
  $("bossBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else i.remove()}});
 }
+// Boss gear setups: picks come from GEAR and what this player ticked. Boss notes only where the wiki confirms them.
+const UNDEAD=["Zemouregal & Vorkath","The Barrows Brothers","The Barrows: Rise of the Six","Hermod, the Spirit of War","Rasial, the First Necromancer","Osseous","Masuta the Ascended"];
+const BNOTE={"Zemouregal & Vorkath":["Vorkath needs dragonfire protection: super antifire or elder overload salve.","The salve amulet (e) does nothing on Zemouregal, so bring a second necklace and swap.","Ranged: Jas dragonbane arrows give +30% damage and +20% hit chance on Vorkath.","The wiki notes ranged struggles here because it lacks multi target damage."],
+ "Raksha, the Shadow Colossus":["Step out of melee range when the tail swipe starts.","Use Anticipation or Freedom before the shadow bomb, then move out.","The five shadow waves cannot be dodged, so heal with Soul Split."]};
+const ASTY={Ranged:"ranged",Necromancy:"necro",Magic:"magic",Melee:"melee"};
+const PREF={Amulet:["Essence of Finality amulet","Amulet of souls","Farsight blood necklace","Farsight sniper necklace","Saradomin's murmur"],Ring:["Stalker's ring","Reaver's ring","Archers' ring (i)","Archers' ring"],Cape:["Igneous Kal-Xil","TokHaar-Kal-Xil","Ava's alerter","Ava's accumulator","Ava's attractor"],Pocket:["Scripture of Ful","Scripture of Jas","Scripture of Wen","Erethdor's grimoire","Underworld Grimoire 4","Underworld Grimoire 3","Underworld Grimoire 2","Underworld Grimoire 1"]};
+let bsSlug="",bsStyle="Ranged";try{bsStyle=localStorage.getItem("rs3bs")||"Ranged"}catch(e){}
+function bsPick(rows,slot){const L=rows.filter(r=>r[0]===slot&&r[5]!=="Tank");const pref=PREF[slot]||[];
+ const rank=r=>{const i=pref.indexOf(r[2]);return i<0?0:pref.length-i};
+ const mine=L.filter(r=>own(r[2])).sort((a,b)=>(slot==="Weapon"||slot==="Armour")?b[1]-a[1]:rank(b)-rank(a)||b[1]-a[1]);
+ const st=Object.keys(GEAR).find(k=>GEAR[k]===rows),route=(ROUTE[st][slot]||[]).map(n=>L.find(r=>r[2]===n)).filter(Boolean);
+ let pos=-1;route.forEach((r,i)=>{if(own(r[2]))pos=i});const have=mine[0];
+ const next=route.slice(pos+1).find(r=>!have||slot!=="Weapon"&&slot!=="Armour"||r[1]>=have[1]);
+ return {use:have||next,have:!!have,goal:have?next:null}}
+function openSetup(slug){bsSlug=slug;renderSetup();const d=$("bsDlg");if(!d.open)d.showModal()}
+function renderSetup(){const b=BS.find(x=>x.slug===bsSlug);if(!b)return;const rows=GEAR[ASTY[bsStyle]],undead=UNDEAD.includes(b.name),vork=b.name==="Zemouregal & Vorkath";
+ const slot=(label,sl)=>{if(sl==="Amulet"&&undead)return `<li><span>Amulet</span><b>Salve amulet (e)</b><em>+20% damage and hit chance on undead, all styles</em></li>`;
+  const p=bsPick(rows,sl);if(!p.use&&!p.goal)return "";return `<li><span>${label}</span><b>${esc(p.use?p.use[2]:"Nothing you can wear yet")}</b><em>${p.use?(p.have?"You have this":"Get this first. Tick what you own under Gear"):""}${p.goal?`${p.use?". ":""}Aim for: ${esc(p.goal[2])}`:""}</em></li>`};
+ const inv=[];const add=(n,c=1)=>{for(let i=0;i<c;i++)inv.push(n)};
+ add(vork?"Elder overload salve":"Overload",2);add("Adrenaline potion",2);add("Super restore",3);
+ if(vork){add("Powder of protection");add("Necklace for Zemouregal")}else if(undead)add("Spare necklace");
+ add("Vulnerability bomb");add("Teleport out");add("Food",28-inv.length);
+ const notes=[...(undead?["This boss is undead, so the salve amulet (e) and the Undead Slayer perk work."]:[]),...(BNOTE[b.name]||[]).filter(t=>bsStyle==="Ranged"||!/^(Ranged|The wiki notes ranged)/.test(t))];
+ $("bsBody").innerHTML=`<div class="bsh"><h2 id="bsTitle">${esc(b.name)}</h2><button type="button" data-bsclose>Close</button></div>
+ <div class="seg" role="group" aria-label="Combat style">${Object.keys(ASTY).map(s=>`<button type="button" data-bsstyle="${s}" aria-pressed="${s===bsStyle}">${s}</button>`).join("")}</div>
+ ${notes.length?`<ul class="bsn">${notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p class="sub">No boss specific notes yet. This is your general ${bsStyle.toLowerCase()} setup.</p>`}
+ <h3>Wear</h3><ul class="bsw">${slot("Weapon","Weapon")}${slot("Armour","Armour")}${slot("Amulet","Amulet")}${slot("Ring","Ring")}${slot("Cape","Cape")}${slot("Pocket","Pocket")}</ul>
+ <h3>Example inventory</h3><ol class="bsinv">${inv.map(n=>`<li class="${n==="Food"?"food":""}">${esc(n)}</li>`).join("")}</ol>
+ <p class="sub">Picks use what you ticked under Gear and your levels. The inventory is an example, change it to what you have.</p>`}
+$("bsDlg").addEventListener("click",e=>{const s=e.target.closest("[data-bsstyle]");if(s){bsStyle=s.dataset.bsstyle;try{localStorage.setItem("rs3bs",bsStyle)}catch(x){}renderSetup();return}if(e.target.closest("[data-bsclose]")||e.target===$("bsDlg"))$("bsDlg").close()});
+$("bossBody").addEventListener("click",e=>{const b=e.target.closest("[data-setup]");if(b)openSetup(b.dataset.setup)});
 // Diaries (data/diaries.json, made by scripts/diaries.mjs). Done ticks: this browser, plus one db doc per player and tier in Claude (dia/<player>/items/<slug>)
 let DI=null,diLoad=null,DD={},ddUnsub=[];
 const DTO={Beginner:0,Easy:1,Medium:2,Hard:3,Elite:4};
@@ -1861,7 +1943,8 @@ $("gearBody").addEventListener("change",e=>{const c=e.target.closest("[data-own]
 $("gearBody").addEventListener("click",e=>{const sk=e.target.closest("[data-skip]");if(sk){setSkip(sk.dataset.skip,sk.getAttribute("aria-pressed")!=="true");return}const g=e.target.closest("[data-goto]");if(g){setSub("gear","all",true);const c=[...document.querySelectorAll("#gearBody .gc")].find(x=>x.dataset.n===g.dataset.goto);if(c){const acc=c.closest("details");if(acc)acc.open=true;c.scrollIntoView({block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}return}const b=e.target.closest(".gp");if(!b)return;const n=b.closest(".gc").dataset.n;setPiece(n,b.dataset.p,b.getAttribute("aria-pressed")!=="true")});
 const GF=["gq","gStyle","gWear","gHide"];
 // remember which slots are open
-$("gearBody").addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matches("details.gslot")||$("gq").value.trim()||$("gWear").checked)return;GOPEN[d.dataset.k]=d.open;try{localStorage.setItem("rs3gopen",JSON.stringify(GOPEN))}catch(e){}},true);
+const saveOpen=e=>{const d=e.target;if(!d.matches||!d.matches("details.gslot")||$("gq").value.trim()||$("gWear").checked)return;GOPEN[d.dataset.k]=d.open;try{localStorage.setItem("rs3gopen",JSON.stringify(GOPEN))}catch(e){}};
+$("gearBody").addEventListener("toggle",saveOpen,true);$("gearPick").addEventListener("toggle",saveOpen,true);
 try{const f=JSON.parse(localStorage.getItem("rs3gf")||"{}");GF.forEach(id=>{if(id in f){if($(id).type==="checkbox")$(id).checked=!!f[id];else $(id).value=f[id]}})}catch(e){}
 GF.forEach(id=>$(id).addEventListener(id==="gq"?"input":"change",()=>{try{localStorage.setItem("rs3gf",JSON.stringify(Object.fromEntries(GF.map(i=>[i,$(i).type==="checkbox"?$(i).checked:$(i).value]))))}catch(e){}renderGear()}));
 $("gearBody").addEventListener("click",e=>{const b=e.target.closest("[data-goq]");if(b){setTab("quests");go(b.dataset.goq)}});
