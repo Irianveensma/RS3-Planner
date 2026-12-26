@@ -1582,7 +1582,7 @@ function bossLine(b){if(!b)return "";const mine=(KC[ownKey()]||{})[b.slug]|0;con
 const WDMG=[[70,1043],[75,1117.5],[80,1192],[85,1266.5],[90,1341],[92,1370.8],[95,1415.5],[100,1490]];
 const ABON=[[70,[17.5,26.2,21.8,10.9]],[75,[18.7,28.1,23.4,11.7]],[80,[20,30,25,12.5]],[85,[21.2,31.8,26.5,13.2]],[90,[22.5,33.7,28.1,14]],[92,[23,34.5,28.7,14.3]],[95,[23.7,35.6,29.6,14.8]],[100,[25,37.5,31.2,15.6]]];
 const DTIER={"Dragon Rider lance":80,"Wand of the Cywir elders":85};
-const ONEH=new Set(["Varanus's Mercy","Abyssal whip","Abyssal vine whip","Lava whip","Linza's hammer","Second-Age sword","Swordy McSwordFace","Wand of treachery","Abyssal scourge","Vesta's and Statius's weapons","Superior Statius's warhammer","Superior Vesta's longsword and spear"]);
+const ONEH=new Set(["Varanus's Mercy","Abyssal whip","Abyssal vine whip","Lava whip","Linza's hammer","Second-Age sword","Sunspear","Devourer's Guard","Wand of treachery","Abyssal scourge","Vesta's and Statius's weapons","Superior Statius's warhammer","Superior Vesta's longsword and spear"]);
 const NODMG=/defender|rebounder|lantern|Excalibur|Jessika/i;
 function interp(T,t,f){if(t<=T[0][0])return f(T[0][1]);for(let i=1;i<T.length;i++){if(t<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i],k=(t-a)/(b-a);return f(x)+(f(y)-f(x))*k}}return f(T[T.length-1][1])}
 function dmgOf(r){const[sl,t,n,,,typ]=r;
@@ -2019,7 +2019,7 @@ function kit(b){const L=k=>lvl(k),best=bsKit==="best";const size={"High tier":2,
  const food=[[90,93,"Rocktail"],[76,80,"Shark"],[62,62,"Monkfish"],[40,40,"Lobster"]].find(([f,c])=>L("Fishing")>=f&&L("Cooking")>=c);
  const inv=[],add=(n,c=1)=>{for(let i=0;i<c;i++)inv.push(n)};
  if(H>=96&&(best||size===2))add("Overload",size?2:1);else if(H>=boost[0]&&(best||size))add(boost[1],size===2?2:1);
- const restore=H>=63?"Super restore":H>=38?"Prayer potion":"";if(restore)add(restore,[0,2,4][size]+(best?1:0));
+ const restore=H>=63?"Super restore":H>=38?"Prayer potion":"";if(restore)add(restore,[0,2,4][size]+(best&&size?1:0));
  if(best&&size===2&&H>=81)add("Saradomin brew",2);
  if(DRAGONS.includes(b.name)){if(H>=69)add(H>=85?"Super antifire":"Antifire")}
  if(b.name==="Zemouregal & Vorkath")add("Necklace for Zemouregal");
