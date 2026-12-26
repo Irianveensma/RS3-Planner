@@ -11933,5 +11933,138 @@
   "type": "ammo",
   "style": "Ranged",
   "slot": "Ammunition"
+ },
+ "Adrenaline potion (4)": {
+  "file": "icons/adrenaline_potion_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Amulet of souls": {
+  "file": "icons/amulet_of_souls.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Champion's ring": {
+  "file": "icons/champion_s_ring.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Channeller's ring": {
+  "file": "icons/channeller_s_ring.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Elder overload salve (6)": {
+  "file": "icons/elder_overload_salve_6.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Grace of the elves": {
+  "file": "icons/grace_of_the_elves.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Luck of the Dwarves": {
+  "file": "icons/luck_of_the_dwarves.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Overload (4)": {
+  "file": "icons/overload_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Passage of the abyss": {
+  "file": "icons/passage_of_the_abyss.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Powder of protection": {
+  "file": "icons/powder_of_protection.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Ring of vigour": {
+  "file": "icons/ring_of_vigour.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Ring of visibility": {
+  "file": "icons/ring_of_visibility.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Rocktail": {
+  "file": "icons/rocktail.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Salve amulet (e)": {
+  "file": "icons/salve_amulet_e.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Slayer helmet": {
+  "file": "icons/slayer_helmet.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Spirit cape": {
+  "file": "icons/spirit_cape.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Stalker's ring": {
+  "file": "icons/stalker_s_ring.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Super restore (4)": {
+  "file": "icons/super_restore_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Vulnerability bomb": {
+  "file": "icons/vulnerability_bomb.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
  }
 }
