@@ -12066,5 +12066,89 @@
   "type": "ammo",
   "style": "Ranged",
   "slot": "Ammunition"
+ },
+ "Antifire (4)": {
+  "file": "icons/antifire_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Lobster": {
+  "file": "icons/lobster.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Monkfish": {
+  "file": "icons/monkfish.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Prayer potion (4)": {
+  "file": "icons/prayer_potion_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Saradomin brew (4)": {
+  "file": "icons/saradomin_brew_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Shark": {
+  "file": "icons/shark.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Super antifire (4)": {
+  "file": "icons/super_antifire_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Super magic potion (4)": {
+  "file": "icons/super_magic_potion_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Super necromancy (4)": {
+  "file": "icons/super_necromancy_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Super ranging potion (4)": {
+  "file": "icons/super_ranging_potion_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Super strength (4)": {
+  "file": "icons/super_strength_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Totem of Vitality": {
+  "file": "icons/totem_of_vitality.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
  }
 }
