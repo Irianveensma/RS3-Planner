@@ -1,5 +1,5 @@
 // Reads the drop tables of every boss page on the RuneScape Wiki into data/droprates.json:
-// { boss: { "item name in lower case": { n: name, r: rarity as the wiki prints it, p: chance or null, h: hard mode rarity, hp: hard mode chance } } }
+// { boss: { "item name in lower case": { n: name, i: picture path, r: rarity as the wiki prints it, p: chance or null, h: hard mode rarity, hp: hard mode chance } } }
 // Run by .github/workflows/drops.yml (on change and weekly).
 import fs from "node:fs";
 
@@ -41,6 +41,9 @@ function read(html, out) {
       if (!r) for (const c of cells.slice(at + 1)) { const t = text(c); if (RARITY.test(t)) { r = t; break; } }
       if (!r) continue;
       const k = name.toLowerCase(), o = out[k] || (out[k] = { n: name });
+      // the item's inventory picture, as a path on the wiki
+      const img = (row.match(/<img[^>]+src="(\/images\/[^"]+)"/) || [])[1];
+      if (img && !o.i) o.i = img.replace(/&amp;/g, "&");
       if (hard) { if (!o.h) { o.h = r; o.hp = chance(r); } }
       else if (!o.r) { o.r = r; o.p = chance(r); }
     }
