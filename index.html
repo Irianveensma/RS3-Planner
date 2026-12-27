@@ -1026,7 +1026,7 @@ ranged:[
  ["Weapon",90,"Ascension crossbows",[["Ranged",90]],"Six Ascension signets from the Legiones in the Monastery of Ascension.",""],
  ["Weapon",90,"Gloomfire bow",[["Ranged",90]],"Heists: Vault of Hereditas (95 Thieving and the Breaking the Seal mystery). Fires two arrows per basic attack and does not degrade.",""],
  ["Weapon",90,"Ruinous crossbows",[["Ranged",90]],"Dungeoneering reward: 1,000,000 tokens and a warped stone at Marmaros (main-hand and off-hand together). Tier 100 accuracy, tier 90 damage. Degrades, repaired at Marmaros.",""],
- ["Weapon",90,"Elder rune bows and crossbows",[["Ranged", 90]],"Elder shortbow, longbow, crossbow (main-hand, off-hand and 2h). Smithed and crafted from elder rune.",""],
+ ["Weapon",80,"Elder rune bows and crossbows",[["Ranged", 90]],"Needs 90 Ranged but only performs like tier 80. The shortbow, 2h crossbow and off-hand are tier 80; the main hand crossbow has tier 90 damage with tier 80 accuracy. Smithed and crafted from elder rune.",""],
  ["Weapon",90,"Hellfire bow",[["Ranged", 90]],"Two-handed. Source: see the RuneScape Wiki.",""],
  ["Weapon",90,"Dominion crossbow",[["Ranged", 90]],"Only usable inside the Dominion Tower.",""],
  ["Weapon",92,"Seren godbow",[["Ranged",92]],"Telos, the Warden (dormant bow + three orbs, 92 Crafting).",""],
@@ -1034,10 +1034,10 @@ ranged:[
  ["Weapon",92,"Blightbound crossbows",[["Ranged",92]],"Solak (rare drop).",""],
  ["Weapon",95,"Bow of the Last Guardian",[["Ranged",95]],"Zamorak, Lord of Chaos. Assembled with 95 Fletching.","","Twilight of the Gods"],
  ["Weapon",95,"Malachi's tooth and claw",[["Ranged",95]],"The Ghrazi Blood Knights on Havenhythe (solo or duo). About 1/600 on normal, much better at higher enrage. Dual crossbows: the Sanguine Volley special and a set bonus that can refresh your ability cooldowns.","","Heralds of Crimson"],
- ["Weapon",99,"Eternal magic shortbow",[["Ranged",99]],"Made at 100 Fletching, upgrade to Mk. 5 for top stats.",""],
- ["Weapon",99,"Primal crossbows",[["Ranged", 99]],"Primal crossbow Mk. 5 (main-hand and off-hand) and primal 2h crossbow. Smithed from primal bars.",""],
- ["Weapon",99,"Masterwork bow",[["Ranged", 99]],"Source: see the RuneScape Wiki.",""],
- ["Weapon",99,"Eternal magic longbow",[["Ranged", 99]],"Made at 100 Fletching, upgrade to Mk. 5 for top stats.",""],
+ ["Weapon",90,"Eternal magic shortbow",[["Ranged",99]],"Needs 99 Ranged. Tier 85 as made at 100 Fletching, tier 90 once upgraded to Mk. 5.",""],
+ ["Weapon",90,"Primal crossbows",[["Ranged", 99]],"Needs 99 Ranged. The main hand and off-hand are tier 85, tier 90 once upgraded to Mk. 5. The primal 2h crossbow stays tier 85. Smithed from primal bars.",""],
+ ["Weapon",100,"Masterwork bow",[["Ranged", 99]],"Needs 99 Ranged to wield and 110 Fletching and Woodcutting to make. Tier 100, the strongest bow.",""],
+ ["Weapon",85,"Eternal magic longbow",[["Ranged", 99]],"Needs 99 Ranged but only performs like tier 85. Made at 100 Fletching.",""],
  ["Ammo",70,"Necronium arrows and bolts",[["Ranged", 70]],"Smithed and fletched from necronium.",""],
  ["Ammo",70,"Dark arrows",[["Ranged", 70]],"Fired by the dark bow. Source: see the RuneScape Wiki.",""],
  ["Ammo",70,"Onyx, diamond and dragon bolts (e)",[["Ranged", 70]],"Enchanted bolts. Fletch the bolt, then enchant it.",""],
@@ -1695,15 +1695,18 @@ function recHTML(ok,miss,qlink){const fs=$("gStyle").value;
    const next=L.slice(pos+1).filter(r=>r[1]>=top||sl!=="Weapon"&&sl!=="Armour");
    if(!next.length){done.push(sl);return ""}
    const [n1,...more]=next,open=ok(n1[3]);
-   return `<li class="rtile"><button type="button" class="rt" data-info="${st}|${esc(n1[2])}" aria-label="${sl}: ${esc(n1[2])}"><small>${sl==="Pocket"?"Book":sl}</small>${gicon(faceOf(n1[2]),sl)}<span>${esc(n1[2])}</span>${meter(n1)}${hardness(n1)===4?`<em class="down">Skip for now</em>`:open?"":`<em class="down">Locked</em>`}</button><div class="rthen">${more.length?`<small>then</small>${more.slice(0,3).map(r=>`<button type="button" data-info="${st}|${esc(r[2])}" title="${esc(r[2])}" aria-label="Later: ${esc(r[2])}">${gicon(faceOf(r[2]),sl)}</button>`).join("")}`:`<small>last step</small>`}</div></li>`}).join("");
+   return `<li class="rtile"><button type="button" class="rt" data-info="${st}|${esc(n1[2])}" aria-label="${sl}: ${esc(n1[2])}"><small>${sl==="Pocket"?"Book":sl}</small>${gicon(faceOf(n1[2]),sl)}<span>${esc(n1[2])}</span>${meter(n1)}${hardness(n1)===4?`<em class="down">Skip for now</em>`:open?"":`<em class="down">${needTxt(n1[3])||"Locked"}</em>`}</button><div class="rthen">${more.length?`<small>then</small>${more.slice(0,3).map(r=>`<button type="button" data-info="${st}|${esc(r[2])}" title="${esc(r[2])}" aria-label="Later: ${esc(r[2])}">${gicon(faceOf(r[2]),sl)}</button>`).join("")}`:`<small>last step</small>`}</div></li>`}).join("");
   const k="rec:"+st,open=fs||(k in GOPEN?GOPEN[k]:st==="ranged");
   return `<details class="gslot grec" data-k="${k}"${open?" open":""}><summary><span>${title}</span></summary><ul class="rgrid">${tiles}</ul>${done.length?`<p class="sub rdone">Best already: ${done.join(", ")}.</p>`:""}</details>`}).join("")}<p class="sub">Tap a picture to see how to get it.</p></div>`}
 // How hard an item is for an ironman: 1 easy to 4 very hard. Very hard steps are never offered as the next one.
+// Every gear list runs from weakest to strongest, by what the item really does (not by the level it asks for)
+Object.values(GEAR).forEach(L=>L.sort((a,b)=>a[1]-b[1]));
 const VHARD=/^(Max cape|Master max cape|Completionist cape|Igneous Kal-Zuk|Trimmed masterwork armour|Masterwork (ranged|magic) armour|Masterwork (bow|staff|2h sword|Spear of Annihilation))$/;
 const DIFF=["","Easy","Medium","Hard","Very hard"];
 function hardness(r){const n=r[2];if(VHARD.test(n))return 4;if(/^Chaotic /.test(n))return 2;if(/^Igneous|^Underworld Grimoire 4$/.test(n))return 3;if(/^Underworld Grimoire [12]$/.test(n))return 1;
  const b=gearBoss(n,r[4]),t=b?({"High tier":3,"Mid tier":2}[b.tier]||1):0;return t||(r[1]>=92?3:r[1]>=85?2:1)}
 const meter=r=>{const d=hardness(r);return `<span class="diff d${d}" title="Difficulty for an ironman"><span><i></i><i></i><i></i><i></i></span>${DIFF[d]}</span>`};
+const needTxt=req=>req.filter(([k,v])=>lvl(k)<v).map(([k,v])=>`Needs ${v} ${k}`).join(", ");
 const faceOf=n=>{const P=piecesOf(n);return P.find(p=>pieceSlot(p)==="body")||P[0]};
 // One popup for any item: picture first, then how to get it
 // Upkeep items: compared with the best pocket item you own, from the bonuses in the gear list
@@ -1822,7 +1825,7 @@ function upgrades(st){const W=wornSet(st),out=[];
   out.push({sl,eq,worn,items:items.slice(0,6)})}
  return out}
 function upTile(o,cur){const g=o.g===null||o.g===undefined?"":o.g==="adds"?`<b class="up">adds damage</b>`:o.g>0?`<b class="up">+${o.g}%</b>`:o.g<0?`<b class="down">${o.g}%</b>`:`<b>same</b>`;
- return `<button type="button" class="upt${cur?" cur":""}" ${cur?`data-eq="${o.eq}"`:`data-up="${o.sl}|${esc(o.r[2])}"`} title="${esc(o.r[2])}">${gicon(o.p,o.sl)}<span>${esc(cur?o.p:o.r[2])}</span>${cur?"<small>You wear</small>":g+meter(o.r)}</button>`}
+ return `<button type="button" class="upt${cur?" cur":""}" ${cur?`data-eq="${o.eq}"`:`data-up="${o.sl}|${esc(o.r[2])}"`} title="${esc(o.r[2])}">${gicon(o.p,o.sl)}<span>${esc(cur?o.p:o.r[2])}</span>${cur?"<small>You wear</small>":g+meter(o.r)+(needTxt(o.r[3])?`<small class="down">${needTxt(o.r[3])}</small>`:"")}</button>`}
 function upsHTML(st){return `<div class="ups">${upgrades(st).map(u=>`<div class="uprow"><h4>${u.sl==="Pocket"?"Book":u.sl==="Armour"?"Armour set":u.sl}</h4><div class="upline">${u.worn?upTile({r:u.worn.r,p:u.worn.p,sl:u.sl,eq:u.eq},true):`<button type="button" class="upt cur" data-eq="${u.eq}"><i></i><span>Empty</span><small>Tap to set</small></button>`}${u.items.length?u.items.map(o=>upTile(o)).join(""):`<p class="sub">Best on this route.</p>`}</div></div>`).join("")}</div>`}
 function upOpen(key){const st=GSTK[CST],[sl,n]=key.split("|"),u=upgrades(st).find(u=>u.sl===sl),o=u.items.find(o=>o.r[2]===n),r=o.r,dlg=$("eqDlg");
  const need=r[3].filter(([k,v])=>lvl(k)<v).map(([k,v])=>`${k} ${v} (now ${lvl(k)})`).join(", "),fx=SETFX[r[2]];
@@ -1862,10 +1865,10 @@ function renderGear(){
  const face=n=>{const P=piecesOf(n);return P.find(p=>/body|top|chest|cuirass|platebody|hauberk|garb|poncho|torso|robe top/i.test(p))||P[0]};
  const lane=(label,L,style,route)=>{if(!L.some(r=>keep(r,style)))return "";const top=Math.max(0,...L.filter(r=>own(r[2])).map(r=>r[1]));let nx=L.find(r=>!own(r[2])&&!GSK[r[2]]&&r[1]>top&&hardness(r)<4)||null;if(route){let at=-1;route.forEach((n,i)=>{if(own(n))at=i});const n=route.slice(at+1).find(n=>!GSK[n]);nx=L.find(r=>r[2]===n)||(at>=0?null:nx)}
   const node=r=>{const [sl,t,n,req,how,typ,q]=r;const h=own(n),w=ok(req),st=h?"done":GSK[n]?"skip uskip":r===nx?"nx":t<=top?"skip":"later";const part=ownN(n),all=piecesOf(n).length;
-   return `<li class="pn ${st}"><button type="button" class="pb" data-goto="${esc(n)}" title="${esc(n)}">${gicon(face(n),sl)}<b>T${t}</b><span>${esc(n)}</span>${meter(r)}${pgTxt(r,L)}<em>${h?"Have it":GSK[n]?"You skip this":st==="nx"?(w?"Next step":"Next: "+esc(miss(req))):st==="skip"?"Passed":part?`${part} of ${all}`:w?"Can wear":"Locked"}</em></button>${h?"":`<button type="button" class="psk" data-skip="${esc(n)}" aria-pressed="${!!GSK[n]}">${GSK[n]?"Undo skip":"Skip"}</button>`}</li>`};
+   return `<li class="pn ${st}"><button type="button" class="pb" data-goto="${esc(n)}" title="${esc(n)}">${gicon(face(n),sl)}<b>T${t}</b><span>${esc(n)}</span>${meter(r)}${pgTxt(r,L)}<em>${h?"Have it":GSK[n]?"You skip this":st==="nx"?(w?"Next step":"Next: "+esc(miss(req))):st==="skip"?"Passed":part?`${part} of ${all}`:w?"Can wear":needTxt(req)||"Locked"}</em></button>${h?"":`<button type="button" class="psk" data-skip="${esc(n)}" aria-pressed="${!!GSK[n]}">${GSK[n]?"Undo skip":"Skip"}</button>`}</li>`};
   const nxt=nx?`<p class="pnx"><b>${label} next:</b> ${esc(nx[2])}${/tier \d/i.test(nx[2])?"":` (tier ${nx[1]})`}. ${ok(nx[3])?"You can wear it now.":"Missing "+esc(miss(nx[3]))+"."} ${esc(nx[4])}${qlink(nx[6])}${(b=>b?" "+bossLine(b)+".":"")(gearBoss(nx[2],nx[4]))}${tgtTxt(nx,L)}</p>`:`<p class="pnx"><b>${label}:</b> you have the top of this list.</p>`;
   return `<div class="plane"><h4>${label}</h4><ol class="ptrack">${L.filter(r=>keep(r,style)).map(node).join("")}</ol>${nxt}</div>`};
- const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>(hardness(a)===4)-(hardness(b)===4)||a[1]-b[1]);
+ const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>a[1]-b[1]||hardness(a)-hardness(b));
   return `<section class="pstyle"><h3>${ic({Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"}[t])}${t}</h3>${lane("Weapon",R.filter(r=>r[0]==="Weapon"),t)}${lane("Armour",R.filter(r=>r[0]==="Armour"&&r[5]!=="Tank"),t)}${["Helmet","Gloves","Boots"].map(sl=>lane(sl,R.filter(r=>r[0]===sl&&r[5]!=="Tank"),t,(ROUTE[st]||{})[sl])).join("")}${["Shield","Amulet","Ring","Cape","Pocket"].map(sl=>lane(sl,R.filter(r=>r[0]===sl&&r[5]!=="Tank"),t)).join("")}</section>`}).join("");
  const path=`<section class="gsec gpath" data-sv="path"><p class="sub" style="margin:0 0 10px">Each lane shows what you have, what you skipped and your next step. Tick what you own under All gear; click a step to open its card there.</p>${prog}</section>`;
  $("gearBody").innerHTML=path+`<div data-sv="all">`+table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div)+`</div>`+unlocksHTML(ok,miss,qlink)+compareHTML();
