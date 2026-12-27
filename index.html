@@ -28,6 +28,7 @@ h2 .i,h1 .i{margin-right:8px;width:.9em;height:.9em;vertical-align:-.08em}
 .seg button{display:inline-flex;gap:7px;align-items:center}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bdrops .picks{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.bdrops ul li .picks img{width:22px;height:22px;min-width:0;padding:0;border:0;background:none;object-fit:contain}
 </style>
 </head>
 <body>
@@ -1172,14 +1173,20 @@ ranged:[
  ["Shield", 80, "Attuned crystal deflector", [["Defence", 80], ["Agility", 50]], "Upgrade at the crystal singing bowl from an attuned crystal armour seed and 1,000 harmonic dust (90 Smithing). Degradable Ranged shield.", "", "Roving Elves"],
  ["Shield", 90, "Kalphite repriser", [["Ranged", 90], ["Defence", 90]], "Combine perfect chitin (Kalphite King drop) with an off-hand Ascension crossbow. Best repriser; dual wield with shield abilities, 3% accuracy.", "", ""],
  ["Ammo",99,"Pernix's quiver",[["Fletching",99]],"A very long grind for about 1% more damage, so it is not on your path. 100 fragments, each a 1 in 10 drop from tier 3 elder troves with the pontifex shadow ring at tier 6. Holds two ammo types; +4% max hit under 25% life.","",null],
- ["Ammo",1,"Tirannwn quiver 4",[],"All Tirannwn achievements. Holds one ammo type and gives +4 Prayer.","",null]
+ ["Ammo",1,"Tirannwn quiver 1",[],"Easy Tirannwn achievements. Holds one ammo type and gives +1 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 2",[],"Medium Tirannwn achievements. Holds one ammo type and gives +2 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 3",[],"Hard Tirannwn achievements. Holds one ammo type and gives +3 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 4",[],"Elite Tirannwn achievements. Holds one ammo type and gives +4 Prayer.","",null]
 ],
 magic:[
  ["Pocket",1,"Underworld Grimoire 1",[],"Reward for the Easy Underworld achievements from Icthlarin in the City of Um. You earn the grimoires in order.","",null],
  ["Pocket",1,"Underworld Grimoire 2",[],"Reward for the Medium Underworld achievements. You earn the grimoires in order.","",null],
  ["Pocket",1,"Underworld Grimoire 3",[],"Reward for the Hard Underworld achievements from Kili. You earn the grimoires in order.","",null],
  ["Pocket",1,"Underworld Grimoire 4",[],"Reward for the Elite Underworld achievements from Crunchy. You earn the grimoires in order.","",null],
- ["Ammo",1,"Tirannwn quiver 4",[],"All Tirannwn achievements. Holds one ammo type and gives +4 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 1",[],"Easy Tirannwn achievements. Holds one ammo type and gives +1 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 2",[],"Medium Tirannwn achievements. Holds one ammo type and gives +2 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 3",[],"Hard Tirannwn achievements. Holds one ammo type and gives +3 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 4",[],"Elite Tirannwn achievements. Holds one ammo type and gives +4 Prayer.","",null],
  ["Armour",70,"Subjugation robes",[["Defence",70]],"K'ril Tsutsaroth (God Wars Dungeon). Does not degrade.","Power"],
  ["Armour",70,"Ahrim's equipment",[["Defence", 70]],"Barrows minigame. Degrades. Hood, robe top and robe skirt only.","Tank"],
  ["Armour",75,"Ganodermic armour",[["Defence",75]],"Ganodermic beasts in the Polypore Dungeon.","Tank"],
@@ -1313,7 +1320,10 @@ melee:[
  ["Pocket",1,"Underworld Grimoire 1",[],"Reward for the Easy Underworld achievements from Icthlarin in the City of Um. You earn the grimoires in order.","",null],
  ["Pocket",1,"Underworld Grimoire 2",[],"Reward for the Medium Underworld achievements. You earn the grimoires in order.","",null],
  ["Pocket",1,"Underworld Grimoire 3",[],"Reward for the Hard Underworld achievements from Kili. You earn the grimoires in order.","",null],
- ["Ammo",1,"Tirannwn quiver 4",[],"All Tirannwn achievements. Holds one ammo type and gives +4 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 1",[],"Easy Tirannwn achievements. Holds one ammo type and gives +1 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 2",[],"Medium Tirannwn achievements. Holds one ammo type and gives +2 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 3",[],"Hard Tirannwn achievements. Holds one ammo type and gives +3 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 4",[],"Elite Tirannwn achievements. Holds one ammo type and gives +4 Prayer.","",null],
  ["Armour",70,"Bandos armour",[["Defence",70]],"General Graardor (God Wars Dungeon). Does not degrade.","Power"],
  ["Armour",70,"Dharok's equipment",[["Defence", 70]],"Barrows minigame. Degrades.","Tank"],
  ["Armour",70,"Guthan's equipment",[["Defence", 70]],"Barrows minigame. Degrades.","Tank"],
@@ -1492,7 +1502,10 @@ necro:[
  ["Pocket",1,"Underworld Grimoire 1",[],"Reward for the Easy Underworld achievements from Icthlarin in the City of Um. You earn the grimoires in order.","",null],
  ["Pocket",1,"Underworld Grimoire 2",[],"Reward for the Medium Underworld achievements. You earn the grimoires in order.","",null],
  ["Pocket",1,"Underworld Grimoire 3",[],"Reward for the Hard Underworld achievements from Kili. You earn the grimoires in order.","",null],
- ["Ammo",1,"Tirannwn quiver 4",[],"All Tirannwn achievements. Holds one ammo type and gives +4 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 1",[],"Easy Tirannwn achievements. Holds one ammo type and gives +1 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 2",[],"Medium Tirannwn achievements. Holds one ammo type and gives +2 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 3",[],"Hard Tirannwn achievements. Holds one ammo type and gives +3 Prayer.","",null],
+ ["Ammo",1,"Tirannwn quiver 4",[],"Elite Tirannwn achievements. Holds one ammo type and gives +4 Prayer.","",null],
  ["Armour",70,"Deathwarden robes (tier 70)",[["Defence", 70]],"First tier of the Necromancy robes. Upgrade to tier 80 and tier 90 at a soul forge.","Tank"],
  ["Armour",70,"Deathdealer robes (tier 70)",[["Defence", 70]],"Upgrade the tier 70 Deathwarden pieces with Hermodic plate from Hermod, the Spirit of War.","Power"],
  ["Armour",80,"Deathwarden robes (tier 80)",[["Defence", 80]],"Upgrade the tier 70 pieces at a soul forge.","Tank"],
@@ -1698,17 +1711,17 @@ function unlocksHTML(ok,miss,qlink){
  <section class="gsec"><h2>Permanent upgrades</h2><p class="sub">Use once and the item stays better. You still wear the item.</p><div class="gcards">${ENCH.map(([n,item,eff,mats])=>box(n,item.split(" or ")[0],item,eff,`<details class="uhow"><summary>What you need</summary><p class="gh">${esc(n)}: ${esc(mats)}.</p></details>`)).join("")}</div><p class="sub">Slivers of power (ranged), strength (melee) and pain (magic) drop in the Zamorakian Undercity.</p></section></div>`}
 // Upgrade route per style and slot, weakest first. A slot keeps showing next steps until the last item is ticked.
 const ROUTE={
- ranged:{Weapon:["Chaotic crossbows","Noxious longbow","Seren godbow","Bow of the Last Guardian"],Armour:["Sirenic armour","Dracolich armour","Elite Dracolich armour","Masterwork ranged armour"],Ammo:["Tirannwn quiver 4"],Gloves:["Nightmare gauntlets","Enhanced nightmare gauntlets"],Boots:["Fleeting boots","Enhanced fleeting boots"],Amulet:["Amulet of glory","Amulet of fury","Farsight sniper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Archers' ring","Archers' ring (i)","Stalker's ring"],Cape:["Ava's accumulator","Ava's alerter","TokHaar-Kal-Xil","Igneous Kal-Xil","Igneous Kal-Zuk"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Erethdor's grimoire","Scripture of Ful"]},
- necro:{Weapon:["Death guard and Skull lantern (tier 70)","Death guard and Skull lantern (tier 80)","Death guard and Skull lantern (tier 90)","Omni guard and Soulbound lantern","Devourer's Guard"],Armour:["Deathdealer robes (tier 90)","First Necromancer's robes"],Ammo:["Deathwarden nexus","Zemouregal's nexus"],Amulet:["Amulet of glory","Amulet of fury","Reaper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Zorgoth's ring","Occultist's ring"],Cape:["Soul cape","TokHaar-Kal-Mor","Igneous Kal-Mor"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Erethdor's grimoire","Scripture of Ful"]},
- magic:{Weapon:["Chaotic staff","Noxious staff","Fractured Staff of Armadyl","Roar of Awakening and Ode to Deceit"],Armour:["Tectonic robes","Elite tectonic robes","Tumeken's resplendence","Masterwork magic armour"],Ammo:["Large rune pouch","Grasping rune pouch"],Gloves:["Kerapac's wrist wraps","Enhanced Kerapac's wrist wraps"],Boots:["Blast diffusion boots","Enhanced blast diffusion boots"],Amulet:["Amulet of glory","Amulet of fury","Reaper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Seers' ring","Seers' ring (i)","Channeller's ring"],Cape:["God cape","TokHaar-Kal-Mej","Igneous Kal-Mej","Igneous Kal-Zuk"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Erethdor's grimoire","Scripture of Ful"]},
- melee:{Weapon:["Chaotic melee weapons","Drygore rapier / longsword","Dark Shard of Leng","Ek-ZekKil"],Armour:["Malevolent armour","Masterwork melee armour","Vestments of havoc","Trimmed masterwork armour"],Gloves:["Gloves of passage","Enhanced gloves of passage"],Boots:["Laceration boots","Enhanced laceration boots"],Ammo:["Tirannwn quiver 4","Nodon spike harness"],Amulet:["Amulet of glory","Amulet of fury","Reaper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Warrior ring","Warrior ring (i)","Champion's ring"],Cape:["Fire cape","TokHaar-Kal-Ket","Igneous Kal-Ket","Igneous Kal-Zuk"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Scripture of Ful"]}};
+ ranged:{Weapon:["Crystal bow","Chaotic crossbows","Noxious longbow","Seren godbow","Bow of the Last Guardian"],Armour:["Armadyl armour","Anima core of Zamorak","Refined anima core of Zamorak","Sirenic armour","Elite sirenic armour","Dracolich armour","Elite Dracolich armour","Masterwork ranged armour"],Ammo:["Tirannwn quiver 1","Tirannwn quiver 2","Tirannwn quiver 3","Tirannwn quiver 4"],Gloves:["Superior spined gloves","Culinaromancer's gloves 10","Nightmare gauntlets","Enhanced nightmare gauntlets"],Boots:["Basilisk boots","Turoth boots","Kurask boots","Fleeting boots","Enhanced fleeting boots"],Amulet:["Amulet of glory","Amulet of fury","Farsight sniper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Archers' ring","Archers' ring (i)","Stalker's ring"],Cape:["Ava's accumulator","Ava's alerter","TokHaar-Kal-Xil","Igneous Kal-Xil","Igneous Kal-Zuk"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Erethdor's grimoire","Scripture of Ful"]},
+ necro:{Weapon:["Death guard and Skull lantern (tier 70)","Death guard and Skull lantern (tier 80)","Death guard and Skull lantern (tier 90)","Omni guard and Soulbound lantern","Devourer's Guard"],Armour:["Deathdealer robes (tier 70)","Deathdealer robes (tier 80)","Deathdealer robes (tier 90)","First Necromancer's robes"],Ammo:["Deathwarden nexus","Zemouregal's nexus"],Amulet:["Amulet of glory","Amulet of fury","Reaper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Zorgoth's ring","Occultist's ring"],Cape:["Soul cape","TokHaar-Kal-Mor","Igneous Kal-Mor"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Erethdor's grimoire","Scripture of Ful"]},
+ magic:{Weapon:["Crystal staff, wand and orb","Chaotic staff","Noxious staff","Fractured Staff of Armadyl","Roar of Awakening and Ode to Deceit"],Armour:["Subjugation robes","Anima core of Seren","Refined anima core of Seren","Tectonic robes","Elite tectonic robes","Tumeken's resplendence","Masterwork magic armour"],Ammo:["Large rune pouch","Grasping rune pouch"],Gloves:["Superior skeletal gloves","Kerapac's wrist wraps","Enhanced Kerapac's wrist wraps"],Boots:["Superior skeletal boots","Blast diffusion boots","Enhanced blast diffusion boots"],Amulet:["Amulet of glory","Amulet of fury","Reaper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Seers' ring","Seers' ring (i)","Channeller's ring"],Cape:["God cape","TokHaar-Kal-Mej","Igneous Kal-Mej","Igneous Kal-Zuk"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Erethdor's grimoire","Scripture of Ful"]},
+ melee:{Weapon:["Abyssal whip","Chaotic melee weapons","Drygore rapier / longsword","Dark Shard of Leng","Ek-ZekKil"],Armour:["Bandos armour","Anima core of Zaros","Refined anima core of Zaros","Malevolent armour","Masterwork melee armour","Vestments of havoc","Trimmed masterwork armour"],Gloves:["Dragon gauntlets","Culinaromancer's gloves 10","Gloves of passage","Enhanced gloves of passage"],Boots:["Dragon boots","Laceration boots","Enhanced laceration boots"],Ammo:["Tirannwn quiver 1","Tirannwn quiver 2","Tirannwn quiver 3","Tirannwn quiver 4","Nodon spike harness"],Amulet:["Amulet of glory","Amulet of fury","Reaper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Warrior ring","Warrior ring (i)","Champion's ring"],Cape:["Fire cape","TokHaar-Kal-Ket","Igneous Kal-Ket","Igneous Kal-Zuk"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Scripture of Ful"]}};
 const XBOW=["Ascension crossbows","Eldritch crossbow","Blightbound crossbows","Malachi's tooth and claw"];
 function recNext(st){const rows=GEAR[st],row=(sl,n)=>rows.find(r=>r[0]===sl&&r[2]===n),done=[],list=[];
  for(let [sl,names] of Object.entries(ROUTE[st])){
   if(st==="ranged"&&sl==="Weapon"&&XBOW.some(n=>own(n))&&!names.some(n=>own(n)))names=XBOW;
   const L=names.map(n=>row(sl,n)).filter(Boolean);let pos=-1;L.forEach((r,i)=>{if(own(r[2]))pos=i});
-  const top=sl==="Weapon"||sl==="Armour"?Math.max(0,...rows.filter(r=>r[0]===sl&&r[5]!=="Tank"&&own(r[2])).map(r=>r[1])):0;
-  const next=L.slice(pos+1).filter(r=>r[1]>=top||sl!=="Weapon"&&sl!=="Armour");
+  const tiered=["Weapon","Armour","Gloves","Boots"].includes(sl),top=tiered?Math.max(0,...rows.filter(r=>r[0]===sl&&r[5]!=="Tank"&&own(r[2])).map(r=>r[1])):0;
+  const next=L.slice(pos+1).filter(r=>!tiered||r[1]>=top);
   if(!next.length){done.push(sl);continue}
   const [n1,...more]=next;list.push({sl,n1,more})}
  return {list,done}}
@@ -2080,8 +2093,8 @@ function bossDrops(b){const out=[],used=new Set(),seen=new Set();
   out.push({pic:gicon(faceOf(r[2]),r[0]),n:r[2],state:have?"You have it":title+" upgrade",cls:have?"got":"want",info:st+"|"+r[2]})}
  for(const x of b.rewards){if(!/codex/i.test(x))continue;const base=x.replace(/ (ability|prayer|incantation) codex.*$/i,"").toLowerCase();
   const list=CDX.filter(c=>c.codex===x||c.abilities.some(a=>a.toLowerCase()===base)||/lost knowledge/i.test(x)&&/Greater (Sunshine|Death)/.test(c.abilities[0]));
-  for(const c of list){const [v]=cuse(c);used.add(x);if(v==="skip"||seen.has(c.codex))continue;seen.add(c.codex);const have=!!UNL[c.codex],f=RBI[c.abilities[0]];
-   out.push({pic:f?`<img class="gi" src="${esc(f)}" alt="" data-sl="Other">`:gicon(c.abilities[0],"Other"),n:c.abilities[0],state:have?"You have it":CVERD[v][0],cls:have?"got":v==="bar"?"want":""})}}
+  for(const c of list){const [v]=cuse(c);used.add(x);if(v==="skip"||seen.has(c.codex))continue;seen.add(c.codex);const have=!!UNL[c.codex],many=c.abilities.length>1,name=many?c.codex:c.abilities[0],f=RBI[name];
+   out.push({pic:f?`<img class="gi" src="${esc(f)}" alt="" data-sl="Other">`:gicon(name,"Other"),n:name,picks:many?c.abilities.filter(a=>RBI[a]):null,state:have?"You have it":CVERD[v][0],cls:have?"got":v==="bar"?"want":""})}}
  if(HARD[b.name])for(const o of out)o.mode=hardOnly(b,o.n)?"Hard mode only":"Normal and hard";
  return {out,rest:b.rewards.filter(x=>!used.has(x))}}
 // Drop rates from the wiki drop tables (data/droprates.json, made by scripts/droprates.mjs)
@@ -2118,7 +2131,7 @@ const MATS={"Hermod, the Spirit of War":[["Hermodic plate","Deathdealer robe arm
 const matsHTML=b=>MATS[b.name]?`<h4 class="mh">Worth picking up</h4><ul class="mats">${MATS[b.name].map(([n,use])=>`<li>${dimg(b,n)}<span><b>${esc(n)}</b><small>${esc(use)}</small>${rateHTML(b,n)}</span></li>`).join("")}</ul>`:"";
 const tableHTML=b=>`<ul class="dtab">${Object.values(DR[b.name]||{}).sort((a,c)=>(pOf(a.r||a.h)??2)-(pOf(c.r||c.h)??2)).map(v=>`<li>${dimg(b,v.n)}<span>${esc(v.n)}</span><span>${rateHTML(b,v.n)}</span></li>`).join("")}</ul>`;
 function dropsHTML(b){const {out,rest:all}=bossDrops(b),rest=all.filter(x=>!(MATS[b.name]||[]).some(m=>m[0]===x));
- const hm=HARD[b.name];return `<div class="bdrops">${hm?`<p class="gm hmline">Has a hard mode. ${hm.length?"Only there: "+esc(hm.filter(n=>!/Dark S/.test(n)).join(", "))+".":"No extra items in it."}</p>`:""}${out.length?`<ul>${out.map(o=>`<li class="${o.cls}">${o.info?`<button type="button" data-info="${esc(o.info)}">`:"<div>"}${o.pic}<span>${esc(o.n)}<em>${esc(o.state)}</em>${rateHTML(b,o.n)}${o.mode?`<i class="${o.mode==="Hard mode only"?"hm":""}">${o.mode}</i>`:""}</span>${o.info?"</button>":"</div>"}</li>`).join("")}</ul>`:`<p class="gm">Nothing here is on your upgrade path.</p>`}${matsHTML(b)}${rest.length?`<details class="uhow"><summary>Other special drops</summary><ul class="dtab">${rest.map(x=>`<li>${dimg(b,x)}<span>${esc(x)}${hardOnly(b,x)?" (hard mode only)":""}</span><span>${rateHTML(b,x)}</span></li>`).join("")}</ul></details>`:""}${DR[b.name]?`<details class="uhow full" data-full="${esc(b.slug)}"><summary>Full drop table</summary><div></div></details>`:""}</div>`}
+ const hm=HARD[b.name];return `<div class="bdrops">${hm?`<p class="gm hmline">Has a hard mode. ${hm.length?"Only there: "+esc(hm.filter(n=>!/Dark S/.test(n)).join(", "))+".":"No extra items in it."}</p>`:""}${out.length?`<ul>${out.map(o=>`<li class="${o.cls}">${o.info?`<button type="button" data-info="${esc(o.info)}">`:"<div>"}${o.pic}<span>${esc(o.n)}${o.picks?`<span class="picks">${o.picks.map(a=>`<img src="${esc(RBI[a])}" alt="${esc(a)}" title="${esc(a)}">`).join("")}</span>`:""}<em>${esc(o.state)}</em>${rateHTML(b,o.n)}${o.mode?`<i class="${o.mode==="Hard mode only"?"hm":""}">${o.mode}</i>`:""}</span>${o.info?"</button>":"</div>"}</li>`).join("")}</ul>`:`<p class="gm">Nothing here is on your upgrade path.</p>`}${matsHTML(b)}${rest.length?`<details class="uhow"><summary>Other special drops</summary><ul class="dtab">${rest.map(x=>`<li>${dimg(b,x)}<span>${esc(x)}${hardOnly(b,x)?" (hard mode only)":""}</span><span>${rateHTML(b,x)}</span></li>`).join("")}</ul></details>`:""}${DR[b.name]?`<details class="uhow full" data-full="${esc(b.slug)}"><summary>Full drop table</summary><div></div></details>`:""}</div>`}
 // Boss levels, easiest first inside each level. A judgement for ironman solo play, not a wiki rating.
 const BLV=[
  ["Beginner","Easy kills to learn on",["Giant Mole","Ivar, King of Bones","King Black Dragon","Chaos Elemental","Silverquill, the Dreadhog","Flesh-hatcher Mhekarnahz","The Barrows Brothers","Dagannoth Kings","Kalphite Queen","General Graardor","K'ril Tsutsaroth","Kree'arra","Commander Zilyana","Hermod, the Spirit of War"]],
