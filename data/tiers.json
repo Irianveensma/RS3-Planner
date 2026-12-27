@@ -1,4 +1,179 @@
 {
+ "Elder rune longsword": {
+  "page": "Elder rune longsword",
+  "box": "Requirements Degrades 90 10,000 charges Class Melee Slot Tier 80 Offensive attributes Base Ability Damage 980.0 768 Accuracy 1924 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 90 2,000 Mater",
+  "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 , +5 . For this item's off-hand variants, see elder rune off hand longsword , +1 , +2 , +3 , +4 , +5 . "
+ },
+ "Elder shortbow": {
+  "page": "Elder shortbow",
+  "box": "Requirements 90 Class Ranged Slot Tier 80 Offensive attributes Base Ability Damage 702.0 1152 Accuracy 1924 Style Arrows Range 7 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] This content has multiple versions and requires JavaScript to be enabled for it to display correctly. Using bowstring Using fungal b",
+  "lead": "Elder shortbow Release 8 October 2013 ( Update ) Members Yes Quest item No Properties Tradeable Yes Lendable Yes Equipable Yes Stackable No Disassembly Yes Note"
+ },
+ "Elder rune arrow": {
+  "page": "Elder rune arrow",
+  "box": "Requirements 90 Class Ranged Slot Tier 90 Offensive attributes Base Ability Damage 864.0 1296 Accuracy - Style Arrows Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 90 280.5 Material Quantity Cost Elder rune arrowheads 15 5,640",
+  "lead": "Elder rune arrow Release 20 July 2026 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable Yes Stackable Yes Disassembly Yes Noteable No Dest"
+ },
+ "Necronium longsword": {
+  "missing": true,
+  "hits": [
+   "Mining and Smithing beta",
+   "Longsword shop",
+   "Off-hand longsword shop",
+   "Anvil",
+   "Burial anvil",
+   "Necronium battleaxe"
+  ],
+  "page": "Mining and Smithing beta",
+  "box": "",
+  "lead": "Mining and Smithing beta was removed after an update. The contents of this page no longer exist in RuneScape , and this article is kept for historical purposes."
+ },
+ "Crystal halberd": {
+  "page": "Crystal halberd",
+  "box": "Requirements Degrades 70 , 50 50,000 charges Class Melee Slot Tier Type 70 Halberd Offensive attributes Base Ability Damage 1564.5 1008 Accuracy 1486 Style Slash Range 2 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] This content has multiple versions and requires JavaScript to be enabled for it to display ",
+  "lead": "Crystal halberd For other variants of this item, see attuned . For this item's augmented variant, see augmented crystal halberd . new used Crystal halberd Relea"
+ },
+ "Attuned crystal halberd": {
+  "page": "Attuned crystal halberd",
+  "box": "Requirements Degrades 80 , 50 50,000 charges Class Melee Slot Tier Type 80 Halberd Offensive attributes Base Ability Damage 1788.0 1152 Accuracy 1924 Style Slash Range 2 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 1 (0.6s) Facility Singing bowl (Ithell district) Skill Level",
+  "lead": "For other variants of this item, see non-attuned . For this item's augmented variant, see augmented attuned crystal halberd . new used Attuned crystal halberd R"
+ },
+ "Bane longsword": {
+  "page": "Bane longsword",
+  "box": "Requirements Degrades 80 10,000 charges Class Melee Slot Tier 75 Offensive attributes Base Ability Damage 918.8 720 Accuracy 1694 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 80 1,400 Mater",
+  "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 . For this item's off-hand variants, see bane off hand longsword , +1 , +2 , +3 , +4 . new used broken "
+ },
+ "Bane crossbow": {
+  "page": "Bane crossbow",
+  "box": "Requirements 80 Class Ranged Slot Tier 75 Offensive attributes Base Ability Damage 0.0 720 Accuracy 1694 Style Bolts Range 7 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 83 57 Material Quantity Cost Bane crossbow (unstrung) 1 15,565 ",
+  "lead": "For this item's off-hand variant, see off-hand bane crossbow . For the two-handed version, see Bane 2h crossbow . Bane crossbow Release 20 July 2026 ( Update ) "
+ },
+ "Magic longbow": {
+  "page": "Magic longbow",
+  "box": "Requirements 80 Class Ranged Slot Tier 75 Offensive attributes Base Ability Damage 956.3 1080 Accuracy 1694 Style Arrows Range 9 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Special attack [ edit | edit source ] Powershot is the special attack of the magic longbow , sighted magic longbow and the magic composite bow . It costs 35% adrena",
+  "lead": "Magic longbow Magic Longbow Magic longbow Release 25 March 2002 ( Update ) Members Yes Quest item No Properties Tradeable Yes Lendable Yes Equipable Yes Stackab"
+ },
+ "Chaotic rapier": {
+  "page": "Chaotic rapier",
+  "box": "Requirements Degrades 80 30,000 charges Class Melee Slot Tier 80 Offensive attributes Base Ability Damage 980 768 Accuracy 1924 Style Stab Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Products [ edit | edit source ] Product Members Using Skills Experience Materials GE price GE volume 1 × Augmented chaotic rapier N/A 2 ? 1 × Chao",
+  "lead": "\"Cr\" redirects here. For the quest, see Carnillean Rising . For this item's off-hand variant, see off-hand chaotic rapier . For this item's augmented variant, s"
+ },
+ "Chaotic death guard": {
+  "missing": true,
+  "hits": [
+   "Value",
+   "Marketplace",
+   "Dungeoneering token",
+   "Spirit cape",
+   "Furniture plans: Ritual marker",
+   "Furniture plans: Tied ritual marker"
+  ]
+ },
+ "Death guard (tier 70)": {
+  "page": "Death guard (tier 70)",
+  "box": "Requirements 70 Class Necromancy Slot Tier 70 Offensive attributes Base Ability Damage 1043.0 672 Accuracy 1486 Style Necromancy Range 6 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Special attack [ edit | edit source ] Death Grasp is the special attack of the tier 70 and higher death guards . It costs 25% adrenaline and has a cooldown ",
+  "lead": "For this item's off-hand variant, see Skull lantern (tier 70) . For this item's augmented variant, see augmented Death guard (tier 70) . Death guard Release 7 A"
+ },
+ "Death guard (tier 80)": {
+  "page": "Death guard (tier 80)",
+  "box": "Requirements 80 Class Necromancy Slot Tier 80 Offensive attributes Base Ability Damage 1192.0 768 Accuracy 1924 Style Necromancy Range 6 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Special attack [ edit | edit source ] Death Grasp is the special attack of the tier 70 and higher death guards . It costs 25% adrenaline and has a cooldown ",
+  "lead": "For this item's off-hand variant, see Skull lantern (tier 80) . For this item's augmented variant, see augmented Death guard (tier 80) . Death guard Release 7 A"
+ },
+ "Khopesh of Tumeken": {
+  "page": "Khopesh of Tumeken",
+  "box": "Requirements Degrades 92 60,000 charges Class Melee Slot Tier 92 Offensive attributes Base Ability Damage 883.2 883.2 Accuracy 2577 Style Stab Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Crafting 92 1,000 Material Quantity Cost Khopes",
+  "lead": "For this item's off-hand variant, see Khopesh of Elidinis . For this item's augmented variant, see augmented khopesh of Tumeken . For this item's dyed variants,"
+ },
+ "Blade of Nymora": {
+  "page": "Blade of Nymora",
+  "box": "Requirements Degrades 85 60,000 charges Class Melee Slot Tier Level 85 Damage 80 Accuracy 90 Offensive attributes Base Ability Damage 768.0 768 Accuracy 2458 Style Stab Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Products [ edit | edit source ] Product Members Using Skills Experience Materials GE price GE volume 1 × Augmented B",
+  "lead": "For this item's off-hand variant, see Blade of Avaryss . For this item's augmented variant, see augmented Blade of Nymora . new used broken Blade of Nymora Rele"
+ },
+ "Dark Shard of Leng": {
+  "page": "Dark Shard of Leng",
+  "box": "Requirements Degrades 95 60,000 charges Class Melee Slot Tier Level 95 Damage 95 Accuracy 95 Offensive attributes Base Ability Damage 912.0 912 Accuracy 2765 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 9 PvP 0% ? (edit) ? (edit) 95 melee Melee melee 95 ? (edit) 95 100 ? (edit) 95 100 ? (edit) ? (edit) ? (edit) main hand weap",
+  "lead": "\"Dark shard\" redirects here. For other uses, see Dark shard (disambiguation) . For this item's off-hand variant, see Dark Sliver of Leng . For this item's augme"
+ },
+ "Primal longsword": {
+  "page": "Primal longsword",
+  "box": "Requirements 99 Class Melee Slot Tier 99 Offensive attributes Base Ability Damage 1212.8 950.4 Accuracy 3031 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Drop sources [ edit | edit source ] Source Level Quantity Rarity League region Blink 91; 93; 96; 99; 102; 105; 107; 110; 113; 116; 119; 121; 124; 127 1 Random Updat",
+  "lead": "\"Primal sword\" redirects here. For the smithable item, see Primal 2h sword . For this item's off-hand variant, see off-hand primal longsword . unbound bound Pri"
+ },
+ "Crystal staff": {
+  "page": "Crystal staff",
+  "box": "Requirements Degrades 70 , 50 50,000 charges Class Magic Slot Tier 70 Offensive attributes Base Ability Damage 0.0 1008 Accuracy 1486 Style Spell-casting Range 8 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] This content has multiple versions and requires JavaScript to be enabled for it to display correctl",
+  "lead": "For other variants of this item, see attuned . For this item's augmented variant, see augmented crystal staff . new used Crystal staff Release 22 September 2014"
+ },
+ "Attuned crystal staff": {
+  "page": "Attuned crystal staff",
+  "box": "Requirements Degrades 80 , 50 50,000 charges Class Magic Slot Tier 80 Offensive attributes Base Ability Damage 0.0 1152 Accuracy 1924 Style Spell-casting Range 8 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 1 (0.6s) Facility Singing bowl (Ithell district) Skill Level Experie",
+  "lead": "For other variants of this item, see non-attuned . For this item's augmented variant, see augmented attuned crystal staff . new used Attuned crystal staff Relea"
+ },
+ "Blisterwood staff": {
+  "page": "Blisterwood staff",
+  "box": "Requirements 70 Class Magic Slot Tier 70 Offensive attributes Base Ability Damage 0.0 1008 Accuracy 1486 Style Spell-casting Range 8 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Blisterwood benefits [ edit | edit source ] Blisterwood is fully effective against all vampyres, vyrewatch, and vyrelords/ladies; when fighting them, blisterwoo",
+  "lead": "For the Dominion Tower version, see Blisterwood staff (Dominion Tower) . Blisterwood staff Release 31 August 2011 ( Update ) Members Yes Quest item The Branches"
+ },
+ "Staff of limitless fire": {
+  "page": "Staff of limitless fire",
+  "box": "Requirements Degrades 82 60,000 charges Class Magic Slot Tier 82 Offensive attributes Base Ability Damage 0.0 1180.8 Accuracy 2023 Style Spell-casting Range 8 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Crafting 75 800 Material Quantity Cost ",
+  "lead": "For this item's augmented variant, see augmented staff of limitless fire . new used broken Staff of limitless fire Release 26 February 2018 ( Update ) Members Y"
+ },
+ "Meagre eternal magic staff": {
+  "missing": true,
+  "hits": [
+   "Runecrafting/Experience table",
+   "Meagre",
+   "Magic weapons",
+   "Rune essence",
+   "Runecrafting",
+   "Pure essence"
+  ]
+ },
+ "Saturated eternal magic staff": {
+  "missing": true,
+  "hits": [
+   "Ourania Runecrafting Altar",
+   "Runecrafting/Experience table",
+   "Comparison of high-level magic weapons",
+   "Magic weapons",
+   "Runecrafting",
+   "Rune essence"
+  ]
+ },
+ "Elite seasinger's kiba": {
+  "missing": true,
+  "hits": [
+   "Seasinger kiba",
+   "Seasinger's equipment",
+   "Chi",
+   "Elite seasinger kiba",
+   "Seasinger's robe top",
+   "Seasinger's robe bottom"
+  ],
+  "near": [
+   {
+    "page": "Seasinger kiba",
+    "box": "Requirements Degrades 85 30,000 charges Class Magic Slot Tier 85 Offensive attributes Base Ability Damage 0.0 816 Accuracy 2178 Style Spell-casting Range 8 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 3 (1.8s) Facility Workbench (player-owned port) Skill Level Experience Run",
+    "lead": "For this item's off-hand variant, see Seasinger makigai . For this item's augmented variant, see augmented seasinger kiba . For other variants, see elite . new "
+   }
+  ]
+ },
+ "Splintering arrow": {
+  "page": "Splintering arrows",
+  "box": "Requirements 95 Class Ranged Slot Tier 95 Offensive attributes Base Ability Damage 912.0 1368 Accuracy - Style Arrows Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Effects [ edit | edit source ] Splintering arrows have a passive effect, Splintered Spores , which does the following: All Ranged attacks apply a stack of Punctured wi",
+  "lead": "Splintering arrows Release 27 September 2021 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable Yes Stackable Yes Disassembly Yes Noteable "
+ },
+ "Yew longbow": {
+  "page": "Yew longbow",
+  "box": "Requirements 70 Class Ranged Slot Tier 70 Offensive attributes Base Ability Damage 892.0 1008 Accuracy 1486 Style Arrows Range 9 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] This content has multiple versions and requires JavaScript to be enabled for it to display correctly. Using bowstring Using fungal b",
+  "lead": "Yew longbow Yew Longbow Yew longbow Release 25 March 2002 ( Update ) Members Yes Quest item No Properties Tradeable Yes Lendable Yes Equipable Yes Stackable No "
+ },
+ "Saradomin godsword": {
+  "page": "Saradomin godsword",
+  "box": "Requirements 75 Class Melee Slot Tier 75 Offensive attributes Base Ability Damage 1676.3 1080 Accuracy 1694 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 4 PvP 0% Special attack [ edit | edit source ] Healing Blade is the special attack of some of the Saradomin godsword variants. It costs 50% adrenaline , strikes the opponent ",
+  "lead": "Saradomin godsword \"SGS\" redirects here. For the microtransaction store, see Solomon's General Store . For this item's augmented variant, see augmented Saradomi"
+ },
  "Armadyl helmet": {
   "page": "Armadyl helmet",
   "box": "Requirements 70 Class Ranged Slot Tier Type Level 70 Power armour Armour 65 Damage 70 Style attributes Damage 0.0 17.5 0.0 0.0 Accuracy -389 0 -207 -389 Defensive attributes Armour 259.8 Reduction LP 0 PvM 0% Prayer 1 PvP 1.3125% Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Forsaken Armadyl helmet None None 1 × Armadyl helmet 1 × Forsaken dye kit N/A N/A Drop sour",
@@ -3681,11 +3856,6 @@
   "page": "Abyssal scourge",
   "box": "Requirements Degrades 92 60,000 charges Class Melee Slot Tier 92 Offensive attributes Base Ability Damage 883.2 883.2 Accuracy 2577 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Passive effect [ edit | edit source ] The abyssal scourge and abyssal armour spikes have a passive effect called Abyssal Parasite , which is ",
   "lead": "\"Scourge\" redirects here. For the NPC involved in the 2009 Christmas event, see Ebenezer Scourge . For this item's augmented variant, see Augmented Abyssal scou"
- },
- "Dark Shard of Leng": {
-  "page": "Dark Shard of Leng",
-  "box": "Requirements Degrades 95 60,000 charges Class Melee Slot Tier Level 95 Damage 95 Accuracy 95 Offensive attributes Base Ability Damage 912.0 912 Accuracy 2765 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 9 PvP 0% ? (edit) ? (edit) 95 melee Melee melee 95 ? (edit) 95 100 ? (edit) 95 100 ? (edit) ? (edit) ? (edit) main hand weap",
-  "lead": "\"Dark shard\" redirects here. For other uses, see Dark shard (disambiguation) . For this item's off-hand variant, see Dark Sliver of Leng . For this item's augme"
  },
  "Dark Sliver of Leng": {
   "page": "Dark Sliver of Leng",
