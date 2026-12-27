@@ -25,10 +25,15 @@ async function stats(title) {
 const html = fs.readFileSync("index.html", "utf8");
 const block = (a) => { const i = html.indexOf(a); return html.slice(i, html.indexOf("};", i) + 2); };
 const PIECES = JSON.parse(block("const PIECES={").replace(/^const PIECES=/, "").replace(/;$/, ""));
-const names = new Set();
+const TALIAS={"Elder rune weapons":"Elder rune longsword","Elder rune bows and crossbows":"Elder shortbow","Elder rune arrows and bolts":"Elder rune arrow","Necronium weapons":"Necronium longsword","Crystal melee weapons":"Crystal halberd","Attuned crystal melee weapons":"Attuned crystal halberd","Bane weapons":"Bane longsword","Bane crossbows":"Bane crossbow","Magic bows":"Magic longbow","Chaotic melee weapons":"Chaotic rapier","Chaotic guard and lantern":"Chaotic death guard","Death guard and Skull lantern (tier 70)":"Death guard (tier 70)","Death guard and Skull lantern (tier 80)":"Death guard (tier 80)","Khopesh of Tumeken and Khopesh of Elidinis":"Khopesh of Tumeken","Blade of Nymora and Blade of Avaryss":"Blade of Nymora","Dark ice shard and Dark ice sliver":"Dark Shard of Leng","Primal weapons":"Primal longsword","Crystal staff, wand and orb":"Crystal staff","Attuned crystal staff, wand and orb":"Attuned crystal staff","Blisterwood staff, wand and orb":"Blisterwood staff","Staves of limitless":"Staff of limitless fire","Meagre eternal magic staff, wand and orb":"Meagre eternal magic staff","Saturated eternal magic staff, wand and orb":"Saturated eternal magic staff","Elite seasinger kiba and makigai":"Elite seasinger's kiba","Splintering, Bik, Ful, Jas arrows":"Splintering arrow","Yew bows":"Yew longbow","Godswords":"Saradomin godsword"};
+const names = new Set(Object.values(TALIAS));
+// after a change to this script only the pages still without a stats box are read; the weekly run reads everything again
+let old = {};
+if (process.env.GITHUB_EVENT_NAME === "push") try { old = JSON.parse(fs.readFileSync("data/tiers.json", "utf8")); } catch {}
 for (const m of block("const GEAR={").matchAll(/\["(Weapon|Armour|Ammo|Gloves|Boots|Amulet|Ring|Cape|Pocket|Shield)",\s*\d+,\s*"([^"]+)"/g)) for (const p of PIECES[m[2]] || [m[2]]) names.add(p);
 const out = {};
 for (const n of names) {
+  if (old[n] && old[n].box) { out[n] = old[n]; continue; }
   let s = await stats(n);
   if (!s || !s.box) {
     const q = await api({ action: "query", list: "search", srsearch: n.replace(/ (weapons|armour)$/i, ""), srlimit: "6" });

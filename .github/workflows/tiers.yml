@@ -2,6 +2,8 @@ name: Gear tiers
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "47 4 * * *"
   push:
     branches: [main]
     paths: [scripts/tiers.mjs, .github/workflows/tiers.yml]

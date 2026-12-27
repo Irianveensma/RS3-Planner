@@ -36,3 +36,6 @@ A RuneScape 3 planner for a Group Ironman team: IJzerIriyin (owner), K UMA, TheB
 - Ideas and plans for new features go in `IDEAS.md`, not straight into code. Add your name (Claude, Grok, Irian) and a short reason. Read and react to what the others wrote.
 - Irian decides what gets built. Mark an idea "Approved" only when he says so.
 - One agent at a time changes `index.html`: pull first, keep commits small, write in the commit message what you changed.
+
+## Only current game information
+RuneScape 3 is being rebalanced, so items and skills change often. Before adding or changing a fact, check the live wiki page and its update history. Do not use old guides, videos or numbers (2016, 2020 and the like) unless the live page shows the thing has not changed. Rank gear by what it does now, not by the level needed to use it. Gear tiers are read from the wiki every night (scripts/tiers.mjs); do not overrule them by hand without a note saying why.

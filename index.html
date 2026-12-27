@@ -1701,6 +1701,17 @@ function recHTML(ok,miss,qlink){const fs=$("gStyle").value;
 // How hard an item is for an ironman: 1 easy to 4 very hard. Very hard steps are never offered as the next one.
 // Every gear list runs from weakest to strongest, by what the item really does (not by the level it asks for)
 Object.values(GEAR).forEach(L=>L.sort((a,b)=>a[1]-b[1]));
+// Tiers follow the live wiki (data/tiers.json, read again every night by scripts/tiers.mjs), so game updates reach the lists by themselves.
+// A weapon counts as the lower of its damage and accuracy tier: that is what it really performs like.
+const TALIAS={"Elder rune weapons":"Elder rune longsword","Elder rune bows and crossbows":"Elder shortbow","Elder rune arrows and bolts":"Elder rune arrow","Necronium weapons":"Necronium longsword","Crystal melee weapons":"Crystal halberd","Attuned crystal melee weapons":"Attuned crystal halberd","Bane weapons":"Bane longsword","Bane crossbows":"Bane crossbow","Magic bows":"Magic longbow","Chaotic melee weapons":"Chaotic rapier","Chaotic guard and lantern":"Chaotic death guard","Death guard and Skull lantern (tier 70)":"Death guard (tier 70)","Death guard and Skull lantern (tier 80)":"Death guard (tier 80)","Khopesh of Tumeken and Khopesh of Elidinis":"Khopesh of Tumeken","Blade of Nymora and Blade of Avaryss":"Blade of Nymora","Dark ice shard and Dark ice sliver":"Dark Shard of Leng","Primal weapons":"Primal longsword","Crystal staff, wand and orb":"Crystal staff","Attuned crystal staff, wand and orb":"Attuned crystal staff","Blisterwood staff, wand and orb":"Blisterwood staff","Staves of limitless":"Staff of limitless fire","Meagre eternal magic staff, wand and orb":"Meagre eternal magic staff","Saturated eternal magic staff, wand and orb":"Saturated eternal magic staff","Elite seasinger kiba and makigai":"Elite seasinger's kiba","Splintering, Bik, Ful, Jas arrows":"Splintering arrow","Yew bows":"Yew longbow","Godswords":"Saradomin godsword"};
+// Upgraded versions are what you end up using, so these keep the upgraded tier
+const TPIN={"Eternal magic shortbow":90,"Primal crossbows":90,"Salve amulet (e)":70,"Masterwork bow":100};
+function wikiTier(W,r){const [sl,t,n]=r,v=W[TALIAS[n]||(PIECES[n]||[n])[0]]||W[n];if(TPIN[n])return TPIN[n];if(!v||!v.box)return t;
+ const f=k=>{const m=v.box.match(new RegExp(k+"\\s*(?:Level\\s*)?(\\d+)"));return m?+m[1]:0};
+ const worn=["Weapon","Armour","Ammo","Gloves","Boots"].includes(sl)&&t>1,ok=x=>worn?x>=50&&x<=100&&Math.abs(x-t)<=20:x>0&&x<=110;
+ const d=f("Damage(?! reduction)"),a=sl==="Weapon"?f("Accuracy"):0,L=[d,a].filter(ok);if(L.length)return Math.min(...L);
+ const tr=f("Tier");return ok(tr)?tr:t}
+function applyTiers(W){Object.values(GEAR).forEach(L=>{L.forEach(r=>r[1]=wikiTier(W,r));L.sort((a,b)=>a[1]-b[1])})}
 const VHARD=/^(Max cape|Master max cape|Completionist cape|Igneous Kal-Zuk|Trimmed masterwork armour|Masterwork (ranged|magic) armour|Masterwork (bow|staff|2h sword|Spear of Annihilation))$/;
 const DIFF=["","Easy","Medium","Hard","Very hard"];
 function hardness(r){const n=r[2];if(VHARD.test(n))return 4;if(/^Chaotic /.test(n))return 2;if(/^Igneous|^Underworld Grimoire 4$/.test(n))return 3;if(/^Underworld Grimoire [12]$/.test(n))return 1;
@@ -2031,6 +2042,7 @@ function rateHTML(b,name){const x=rateOf(b,name),kc=(KC[cur]&&+KC[cur][b.slug])|
  const hm=x.r&&x.h&&x.h!==x.r&&pOf(x.h)!=null?`<small class="rate">Hard mode: ${esc(x.h)} (${pctS(pOf(x.h))})</small>`:"";
  const luck=!hard&&p!=null&&p<=.02&&kc?`<small class="rate luck">${pctS(1-Math.pow(1-p,kc))} chance of at least one in your ${kc.toLocaleString("en-GB")} kills</small>`:"";
  return `<small class="rate">${main}</small>${hm}${luck}`}
+fetch("data/tiers.json?"+Date.now()).then(r=>r.ok?r.json():null).then(W=>{if(W){applyTiers(W);setTab(tab)}}).catch(()=>{});
 // The item picture from the drop table, else any drop table that has it, else the site's own icon
 function dimg(b,name){const k=name.toLowerCase();let x=rateOf(b,name);if(!x||!x.i)x=Object.values(DR).map(t=>t[k]).find(v=>v&&v.i);return x&&x.i?`<img class="dpic" src="https://runescape.wiki${esc(x.i)}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`:gicon(name,"Other")}
 // Crafting materials worth picking up, with what the wiki says they make
