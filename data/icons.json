@@ -12234,5 +12234,61 @@
   "type": "ammo",
   "style": "Ranged",
   "slot": "Ammunition"
+ },
+ "Ascension Keystone": {
+  "file": "icons/ascension_keystone.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Barrows totem": {
+  "file": "icons/barrows_totem.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Frozen key": {
+  "file": "icons/frozen_key.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Key to the Crossing": {
+  "file": "icons/key_to_the_crossing.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Rope": {
+  "file": "icons/rope.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Stew": {
+  "file": "icons/stew.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Summer pie": {
+  "file": "icons/summer_pie.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Super antipoison (4)": {
+  "file": "icons/super_antipoison_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
  }
 }
