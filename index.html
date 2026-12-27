@@ -68,22 +68,7 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .tabs select{min-height:44px;padding:6px 10px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 </style>
 <div id="toast" role="status" aria-live="polite"></div>
-<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tDia" aria-pressed="false">Diaries</button><button id="tBoss" aria-pressed="false">Bosses</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Action bars</button><button id="tTeam" aria-pressed="false">Team</button></div><div class="navr"><div class="find"><input type="search" id="find" placeholder="Search quest, boss, item" aria-label="Search the whole website" role="combobox" aria-expanded="false" aria-controls="findList" autocomplete="off"><ul id="findList" role="listbox" hidden></ul></div><button type="button" id="helpBtn" aria-expanded="false" aria-controls="help">How it works</button><select id="who2" aria-label="Player" hidden></select></div></div></nav>
-<section id="help" class="help" aria-label="How this website works" hidden><div class="wrap">
- <div class="helph"><h2>New here? This is how it works</h2><button type="button" data-helpclose>Got it, close</button></div>
- <p>A planner for our Ironman team in RuneScape 3. It reads your levels and quests from the game and shows what to do next.</p>
- <ol class="hsteps"><li><b>Pick who you are</b> with the player list at the top or the team cards.</li><li><b>Choose a page</b> below, depending on what you want to know.</li><li><b>Tick what you already have</b> (gear, diaries, kill counts), so the advice fits you. The game does not share these.</li></ol>
- <ul class="hmap">
-  <li><button type="button" data-go="quests"><b>Quests</b><span>Which quest to do next, where to use XP lamps and what to train</span></button></li>
-  <li><button type="button" data-go="dia"><b>Diaries</b><span>Which achievement diaries you can finish</span></button></li>
-  <li><button type="button" data-go="boss"><b>Bosses</b><span>Which boss fits your level, what it drops and what to bring</span></button></li>
-  <li><button type="button" data-go="gear"><b>Gear</b><span>Your next weapon and armour upgrade, and how to get it</span></button></li>
-  <li><button type="button" data-go="rev"><b>Action bars</b><span>Which abilities to put where in combat</span></button></li>
-  <li><button type="button" data-go="team"><b>Team</b><span>What your teammates are doing and the XP they gain</span></button></li>
- </ul>
- <p>Looking for something specific? Type its name in the search box at the top.</p>
- <p class="hsmall">You can open this again with "How it works" at the top.</p>
-</div></section>
+<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tDia" aria-pressed="false">Diaries</button><button id="tBoss" aria-pressed="false">Bosses</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Action bars</button><button id="tTeam" aria-pressed="false">Team</button></div><div class="navr"><div class="find"><input type="search" id="find" placeholder="Search quest, boss, item" aria-label="Search the whole website" role="combobox" aria-expanded="false" aria-controls="findList" autocomplete="off"><ul id="findList" role="listbox" hidden></ul></div><select id="who2" aria-label="Player" hidden></select></div></div></nav>
 <div id="teamBar" class="tbar" aria-label="Team"></div>
 <div id="pQuests">
 <header>
@@ -216,10 +201,7 @@ footer p{margin:0 0 6px}
 #findList{position:absolute;z-index:20;top:calc(100% + 4px);right:0;width:min(380px,calc(100vw - 24px));max-height:60vh;overflow:auto;margin:0;padding:0;list-style:none;background:var(--card);border:1px solid var(--edge)}
 #findList button{width:100%;min-height:44px;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--edge);border-radius:0;padding:8px 12px;color:var(--ink);font:inherit;cursor:pointer}
 #findList li:first-child button{border-top:0}#findList button small{color:var(--mute);flex:none}#findList button.on,#findList button:focus-visible{background:var(--bg);outline:2px solid var(--gold);outline-offset:-2px}#findList .none{padding:12px;color:var(--mute)}
-@media (max-width:760px){.navr{width:100%}.find{flex:1;position:static}#find{width:100%}#findList{left:12px;right:12px;width:auto;top:auto}.navr{position:relative}#findList{left:0;right:0;top:calc(100% + 4px)}}#helpBtn,.helph button{min-height:44px;padding:8px 14px;background:transparent;border:1px solid var(--edge);border-radius:2px;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}#helpBtn[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
-.help{background:var(--card);border-bottom:1px solid var(--edge);padding:20px 0}.helph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.helph h2{margin:0;color:var(--gold)}.help p{max-width:70ch;margin:10px 0}.hsteps{margin:0 0 14px;padding-left:22px}.hsteps li{margin:4px 0}
-.hmap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 24px}.hmap button{width:100%;display:flex;gap:12px;text-align:left;align-items:baseline;background:none;border:0;border-top:1px solid var(--edge);border-radius:0;padding:12px 0;color:var(--ink);font:inherit;cursor:pointer}.hmap b{color:var(--acc);flex:0 0 7.5em}.help .hsmall{color:var(--mute);font-size:14px;margin-bottom:0}
-@media (max-width:400px){.hmap{grid-template-columns:1fr}}
+@media (max-width:760px){.navr{width:100%}.find{flex:1;position:static}#find{width:100%}#findList{left:12px;right:12px;width:auto;top:auto}.navr{position:relative}#findList{left:0;right:0;top:calc(100% + 4px)}}
 .subhint{color:var(--mute);margin:8px 0 16px;max-width:70ch}
 .pane .lead2{color:var(--mute);margin:0 0 18px;max-width:70ch}
 .addp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -790,6 +772,27 @@ div.rt{cursor:default}
 .bc .gw{margin:0}.bc .bsetup{margin-top:auto;width:100%;flex:none}
 /* Wide screens: the player cards get their own column, so they never cover the header or filters */
 @media (min-width:1600px){#pQuests,#pTeam,#pGear,#pRev,#pBoss,#pDia,.sitefoot{margin-left:228px}}
+
+/* One rule for the whole site: anything you can press has a border and a fill. The chosen one is solid gold. */
+body .tabs .seg,body .seg{border:0;gap:6px;flex-wrap:wrap;overflow:visible}
+body .snav{flex-wrap:wrap;gap:8px;border:0;overflow:visible}
+body .tabs .seg button,body .seg button,body .snav button,body .gonext button,body button.lnk,body .chain button,body button.psk,body button.tagbtn,body .tag.tagbtn,body .ptrack button,body .gp,body .pb,body .rthen button,body .upd button{background:var(--card);border:1px solid var(--edge);border-radius:2px;color:var(--ink);text-decoration:none;cursor:pointer;margin:0}
+body .snav button,body .gonext button{min-height:44px;padding:8px 16px}
+body .gonext button{margin:4px 2px}
+body button.lnk,body .chain button,body button.psk,body button.tagbtn,body .tag.tagbtn{min-height:34px;padding:5px 12px;font-weight:700}
+body button.psk{margin:4px auto 0}
+body .rthen button{padding:1px}body .gp{padding:3px}body .rthen{flex-wrap:wrap;justify-content:center;gap:4px}
+body .ptrack button{border-top:6px solid var(--edge);padding:8px}
+body .ptrack .past button{border-top-color:var(--ok)}body .ptrack .now button{border-color:var(--gold)}
+body .tabs .seg button[aria-pressed=true],body .seg button[aria-pressed=true],body .snav button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--goldink)}
+body .tabs .seg button:hover,body .snav button:hover,body .gonext button:hover,body button.lnk:hover,body button.psk:hover,body .pb:hover,body .gp:hover,body .ptrack button:hover,body summary:hover{border-color:var(--gold)}
+/* Things that open and close: a box with + or - */
+body details>summary{border:1px solid var(--edge);border-radius:2px;background:var(--card);cursor:pointer}
+body .uhow>summary,body .lgd>summary,body .bsnotes>summary,body .xdet>summary,body .dt summary,body .sitefoot summary{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;margin:4px 0;list-style:none}
+body .uhow>summary::before,body .lgd>summary::before,body .bsnotes>summary::before,body .xdet>summary::before,body .dt summary::before,body .sitefoot summary::before,body .blv>summary::before,body #routeBox>summary::before,body #trainBox>summary::before{content:"+";font-weight:700;color:var(--gold);width:.8em;flex:none}
+body details[open]>summary::before{content:"\2212"}
+body .tags .tag.tagbtn.r3,body .tags .tag.tagbtn.r2{background:var(--card);border:1px solid var(--edge);color:var(--ink)}
+body #routeBox>summary,body #trainBox>summary{background:var(--card);border:1px solid var(--edge);padding:12px 16px;gap:4px 10px;justify-content:flex-start}
 </style>
 <div class="sitefoot"><div class="wrap">
 <details><summary>Terms</summary><p>A free, unofficial fan tool for one RuneScape 3 group. Figures, percentages and time estimates are guides and can be wrong or out of date. Use them at your own risk. RuneScape is a trademark of Jagex Ltd; this site is not affiliated with or endorsed by Jagex.</p></details>
@@ -2434,19 +2437,14 @@ function findAll(q){const L=[],add=(name,kind,run,extra)=>{const n=name.toLowerC
 let found=[],fsel=0;
 function findShow(){const q=$("find").value.trim().toLowerCase(),ul=$("findList");found=q.length<2?[]:findAll(q);fsel=0;ul.hidden=q.length<2;$("find").setAttribute("aria-expanded",String(!ul.hidden));
  ul.innerHTML=found.map((f,i)=>`<li role="option"><button type="button" data-f="${i}" class="${i?"":"on"}"><span>${esc(f.name)}</span><small>${esc(f.kind)}</small></button></li>`).join("")||'<li class="none">Nothing found. Try part of a name.</li>'}
-function findGo(i){const f=found[i];if(!f)return;$("findList").hidden=true;$("find").value="";$("find").blur();closeHelp();f.run()}
+function findGo(i){const f=found[i];if(!f)return;$("findList").hidden=true;$("find").value="";$("find").blur();f.run()}
 $("find").addEventListener("focus",()=>{Promise.all([loadBoss(),loadDia(),loadRev()]).then(()=>{if(document.activeElement===$("find"))findShow()}).catch(()=>{})});
 $("find").addEventListener("input",findShow);
 $("find").addEventListener("keydown",e=>{if(e.key==="Escape"){$("findList").hidden=true;return}if(e.key==="Enter"){e.preventDefault();findGo(fsel);return}if((e.key==="ArrowDown"||e.key==="ArrowUp")&&found.length){e.preventDefault();fsel=(fsel+(e.key==="ArrowDown"?1:-1)+found.length)%found.length;$("findList").querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i===fsel);if(i===fsel)b.scrollIntoView({block:"nearest"})})}});
 $("findList").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)findGo(+b.dataset.f)});
 document.addEventListener("click",e=>{if(!e.target.closest(".find"))$("findList").hidden=true});
 
-// The guide opens by itself on a first visit, until it is closed
-function showHelp(on){$("help").hidden=!on;$("helpBtn").setAttribute("aria-expanded",String(on))}
-function closeHelp(){showHelp(false);try{localStorage.setItem("rs3help","seen")}catch(e){}}
-$("helpBtn").addEventListener("click",()=>{if($("help").hidden){showHelp(true);scrollTo(0,0)}else closeHelp()});
-$("help").addEventListener("click",e=>{if(e.target.closest("[data-helpclose]"))closeHelp();const g=e.target.closest("[data-go]");if(g){closeHelp();setTab(g.dataset.go)}});
-try{if(!localStorage.getItem("rs3help"))showHelp(true)}catch(e){showHelp(true)}
+
 $("teamGrid").addEventListener("click",async e=>{const g=e.target.closest("[data-gear]");if(g){setPlayer(g.dataset.gear);setTab("gear");return}const o=e.target.closest("[data-open]");if(o){setPlayer(o.dataset.open);setTab("quests");return}const d=e.target.closest("[data-del]");if(d&&dbRef){try{await dbRef.doc("team/"+d.dataset.del).delete();if(cur===d.dataset.del)setPlayer("me")}catch(err){alertBox("Removing failed.")}}});
 $("gearBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
 $("eqDlg").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
