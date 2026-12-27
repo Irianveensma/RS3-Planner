@@ -1,4 +1,59 @@
 {
+ "Necronium crossbow": {
+  "page": "Necronium crossbow",
+  "box": "Requirements 70 Class Ranged Slot Tier 70 Offensive attributes Base Ability Damage 0.0 672 Accuracy 1486 Style Bolts Range 7 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 73 51 Material Quantity Cost Necronium crossbow (unstrung) 1 11",
+  "lead": "For this item's off-hand variant, see off-hand necronium crossbow . For the two-handed version, see Necronium 2h crossbow . Necronium crossbow Release 20 July 2"
+ },
+ "Ahrim's wand": {
+  "page": "Ahrim's wand",
+  "box": "Requirements Degrades 70 100,000 charges Class Magic Slot Tier 70 Offensive attributes Base Ability Damage 0.0 672 Accuracy 1486 Style Spell-casting Range 8 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Augmented Ahrim's wand 2 50 1 × Ahrim",
+  "lead": "For this item's off-hand variant, see Ahrim's book of magic . For this item's augmented variant, see augmented ahrim's wand . new used broken Ahrim's wand Relea"
+ },
+ "Virtus wand": {
+  "page": "Virtus wand",
+  "box": "Requirements Degrades 80 30,000 charges Class Magic Slot Tier 80 Offensive attributes Base Ability Damage 0.0 768 Accuracy 1924 Style Spell-casting Range 8 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 2 PvP 0% Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Augmented Virtus wand 2 50 1 × Virtus ",
+  "lead": "For this item's off-hand variant, see Virtus book . For this item's augmented variant, see augmented Virtus wand . new used broken Virtus wand Release 20 Novemb"
+ },
+ "Dharok's greataxe": {
+  "page": "Dharok's greataxe",
+  "box": "Requirements Degrades 70 70 100,000 charges Class Melee Slot Tier 70 Offensive attributes Base Ability Damage 1564.5 1008 Accuracy 1486 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Set bonus [ edit | edit source ] Dharok the Wretched's equipment has a set bonus called Dharok's Might : while wearing the full equipment",
+  "lead": "Dharok's greataxe For this item's augmented variant, see augmented Dharok's greataxe . For other variants, see Forsaken , Golden . new used broken 100 75 50 25 "
+ },
+ "Blisterwood polearm": {
+  "page": "Blisterwood polearm",
+  "box": "Requirements 70 Class Melee Slot Tier 70 Offensive attributes Base Ability Damage 1564.5 1008 Accuracy 1486 Style Crush Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Blisterwood benefits [ edit | edit source ] Blisterwood is fully effective against all vampyres, vyrewatch, and vyrelords/ladies; when fighting them, blisterwood wea",
+  "lead": "For the Dominion Tower version, see Blisterwood polearm (Dominion Tower) . Blisterwood polearm Release 31 August 2011 ( Update ) Members Yes Quest item The Bran"
+ },
+ "Superior dragon longsword": {
+  "page": "Superior dragon longsword",
+  "box": "Requirements 70 Class Melee Slot Tier 70 Offensive attributes Base Ability Damage 857.5 672 Accuracy 1486 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Special attack [ edit | edit source ] Draconic Cleave is the special attack of the dragon longsword . It costs 25% adrenaline and strikes the opponent for 275-315% abi",
+  "lead": "For this item's off-hand variant, see superior off-hand dragon longsword . For other variants of this item, see inferior . For other variants, see corrupt . Sup"
+ },
+ "Korasi's sword": {
+  "page": "Korasi's sword",
+  "box": "Requirements 75 Class Melee Slot Tier 75 Offensive attributes Base Ability Damage 918.8 720 Accuracy 1694 Style Stab Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Special attack [ edit | edit source ] Disrupt is the special attack of Korasi's sword . It costs 60% adrenaline and strikes the target and up to 9 additional enemies ar",
+  "lead": "Voidwaker \"KS\" redirects here. For the Sliske's Game quest, see Kindred Spirits . For other uses, see Korasi's sword (disambiguation) . For this item's off-hand"
+ },
+ "Statius's warhammer": {
+  "page": "Statius's warhammer",
+  "box": "Requirements Degrades 78 100,000 charges Class Melee Slot Tier 78 Offensive attributes Base Ability Damage 1162.2 748.8 Accuracy 1829 Style Crush Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Special attack [ edit | edit source ] Obliterate is the special attack of Statius's warhammer . It costs 35% adrenaline , strikes the oppon",
+  "lead": "Statius's warhammer (bh) For other variants of this item, see superior . For other variants, see corrupt . new degraded Statius's warhammer Release 15 October 2"
+ },
+ "Vesta's longsword": {
+  "page": "Vesta's longsword",
+  "box": "Requirements Degrades 78 100,000 charges Class Melee Slot Tier 78 Offensive attributes Base Ability Damage 955.5 748.8 Accuracy 1829 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Special attack [ edit | edit source ] Feint is the special attack of Vesta's longsword . It costs 25% adrenaline and strikes the opponent fo",
+  "lead": "Vesta's longsword (bh) For other variants of this item, see superior . For other variants, see corrupt . new degraded Vesta's longsword Release 15 October 2008 "
+ },
+ "Superior Vesta's longsword": {
+  "page": "Superior Vesta's longsword",
+  "box": "Requirements Degrades 88 100,000 charges Class Melee Slot Tier 88 Offensive attributes Base Ability Damage 1078.0 844.8 Accuracy 2343 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Special attack [ edit | edit source ] Feint is the special attack of Vesta's longsword . It costs 25% adrenaline and strikes the opponent f",
+  "lead": "For other variants of this item, see inferior . For this item's augmented variant, see augmented superior vesta's longsword . new used Superior Vesta's longswor"
+ },
+ "Elite tetsu katana": {
+  "page": "Elite tetsu katana",
+  "box": "Requirements Degrades 88 60,000 charges Class Melee Slot Tier 88 Offensive attributes Base Ability Damage 1078.0 844.8 Accuracy 2343 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 3 (1.8s) Skill Level Experience Smithing 92 30,000 Crafting 1 5,000 Other req",
+  "lead": "For this item's off-hand variant, see elite tetsu wakizashi . For this item's augmented variant, see augmented elite tetsu katana . For other variants, see regu"
+ },
  "Elder rune longsword": {
   "page": "Elder rune longsword",
   "box": "Requirements Degrades 90 10,000 charges Class Melee Slot Tier 80 Offensive attributes Base Ability Damage 980.0 768 Accuracy 1924 Style Slash Range 1 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 90 2,000 Mater",
