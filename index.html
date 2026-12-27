@@ -531,7 +531,7 @@ img.gi.ld{animation:none}
 <div id="pGear" hidden><section class="pane"><div class="wrap">
  <h1>Gear</h1>
  <p class="lead2" id="gearLead"></p>
- <div class="snav" role="tablist" aria-label="Gear views" data-page="gear"><button data-s="path">Your path</button><button data-s="all">All gear</button><button data-s="compare">Compare</button><button data-s="unlocks">Unlocks</button></div>
+ <div class="snav" role="tablist" aria-label="Gear views" data-page="gear"><button data-s="path">Your path</button><button data-s="all">All gear</button><button data-s="compare">Compare</button><button data-s="team">For the team</button><button data-s="unlocks">Unlocks</button></div>
  <div id="gearPick" data-sv="path"></div>
  <div class="gbar" id="gFilter" role="search" aria-label="Filter gear">
   <input type="search" id="gq" placeholder="Search gear or item" aria-label="Search gear">
@@ -619,6 +619,15 @@ section.train{padding-bottom:30px}
 #pGear:not([data-sub=unlocks]) [data-sv=unlocks]{display:none!important}
 #pGear[data-sub=unlocks] #gFilter,#pGear[data-sub=compare] #gFilter{display:none}
 #pGear:not([data-sub=compare]) [data-sv=compare]{display:none!important}
+#pGear:not([data-sub=team]) [data-sv=team]{display:none!important}
+#pGear[data-sub=team] #gFilter{display:none}
+.rgain{display:block;font-style:normal;font-weight:700;color:var(--ok);font-size:14px}
+.rfirst{display:block;background:var(--gold);color:var(--goldink);font-weight:700;font-size:13px;padding:2px 6px;margin-bottom:4px}
+.goal ul,.tboss ul{list-style:none;margin:8px 0;padding:0}
+.goal li,.tboss li{padding:6px 0;border-top:1px solid var(--edge)}
+.goal .upbig{justify-content:flex-start}
+.tboss{margin-bottom:12px}
+.tboss .lnk{margin:2px 4px 2px 0}
 #pRev:not([data-sub=bars]) [data-sv=bars]{display:none!important}
 #pRev:not([data-sub=man]) [data-sv=man]{display:none!important}
 #pRev:not([data-sub=opt]) [data-sv=opt]{display:none!important}
@@ -1685,17 +1694,50 @@ const ROUTE={
  magic:{Weapon:["Chaotic staff","Noxious staff","Fractured Staff of Armadyl","Roar of Awakening and Ode to Deceit"],Armour:["Tectonic robes","Elite tectonic robes","Tumeken's resplendence","Masterwork magic armour"],Ammo:["Large rune pouch","Grasping rune pouch"],Gloves:["Kerapac's wrist wraps","Enhanced Kerapac's wrist wraps"],Boots:["Blast diffusion boots","Enhanced blast diffusion boots"],Amulet:["Amulet of glory","Amulet of fury","Reaper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Seers' ring","Seers' ring (i)","Channeller's ring"],Cape:["God cape","TokHaar-Kal-Mej","Igneous Kal-Mej","Igneous Kal-Zuk"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Erethdor's grimoire","Scripture of Ful"]},
  melee:{Weapon:["Chaotic melee weapons","Drygore rapier / longsword","Dark Shard of Leng","Ek-ZekKil"],Armour:["Malevolent armour","Masterwork melee armour","Vestments of havoc","Trimmed masterwork armour"],Gloves:["Gloves of passage","Enhanced gloves of passage"],Boots:["Laceration boots","Enhanced laceration boots"],Ammo:["Tirannwn quiver 4","Nodon spike harness"],Amulet:["Amulet of glory","Amulet of fury","Reaper necklace","Amulet of souls","Essence of Finality amulet"],Ring:["Warrior ring","Warrior ring (i)","Champion's ring"],Cape:["Fire cape","TokHaar-Kal-Ket","Igneous Kal-Ket","Igneous Kal-Zuk"],Pocket:["Underworld Grimoire 1","Underworld Grimoire 2","Underworld Grimoire 3","Chaotic grimoire","Underworld Grimoire 4","Scripture of Ful"]}};
 const XBOW=["Ascension crossbows","Eldritch crossbow","Blightbound crossbows","Malachi's tooth and claw"];
+function recNext(st){const rows=GEAR[st],row=(sl,n)=>rows.find(r=>r[0]===sl&&r[2]===n),done=[],list=[];
+ for(let [sl,names] of Object.entries(ROUTE[st])){
+  if(st==="ranged"&&sl==="Weapon"&&XBOW.some(n=>own(n))&&!names.some(n=>own(n)))names=XBOW;
+  const L=names.map(n=>row(sl,n)).filter(Boolean);let pos=-1;L.forEach((r,i)=>{if(own(r[2]))pos=i});
+  const top=sl==="Weapon"||sl==="Armour"?Math.max(0,...rows.filter(r=>r[0]===sl&&r[5]!=="Tank"&&own(r[2])).map(r=>r[1])):0;
+  const next=L.slice(pos+1).filter(r=>r[1]>=top||sl!=="Weapon"&&sl!=="Armour");
+  if(!next.length){done.push(sl);continue}
+  const [n1,...more]=next;list.push({sl,n1,more})}
+ return {list,done}}
+// What a step adds over the best you own in that slot, where the damage model can say
+function gainOf(st,sl,r){const d=dmgOf(r),b=laneBest(GEAR[st].filter(x=>x[0]===sl));if(!d||!b||d.v<=b+.05)return null;
+ if(d.k==="w"){const v=dpct(d.v,b);return{k:"w",v,t:`+${v}% damage`}}
+ const v=Math.round((d.v-b)*10)/10;return{k:d.k,v,t:`+${v} damage bonus`}}
+// Goal item: one per player, kept in this browser
+const goalGet=()=>{try{return localStorage.getItem("rs3goal_"+ownKey())||""}catch(e){return""}};
+const goalSet=v=>{try{v?localStorage.setItem("rs3goal_"+ownKey(),v):localStorage.removeItem("rs3goal_"+ownKey())}catch(e){}};
+function goalHTML(ok,qlink){const [st,name]=goalGet().split("|"),r=GEAR[st]&&GEAR[st].find(x=>x[2]===name);if(!r)return `<p class="sub">Want something specific? Press any item and choose "Make this my goal" to see everything on the way there.</p>`;
+ const [sl,t,n,req,how,typ,q]=r,P=piecesOf(n),b=gearBoss(n,how);
+ const lv=req.map(([k,v])=>`<li>${esc(k)} ${v}: <b class="${lvl(k)>=v?"up":"down"}">${lvl(k)>=v?"you have it":`you are ${lvl(k)}, ${v-lvl(k)} to go`}</b></li>`).join("");
+ const drops=b?P.map(p=>`<li>${esc(p)} ${rateHTML(b,p)}</li>`).join(""):"";
+ return `<div class="pick goal"><h3>Your goal: ${esc(n)}</h3><div class="upbig">${P.map(p=>gicon(p,sl)).join("")}</div>${own(n)?`<p class="up">You have it. Pick a new goal.</p>`:`<ul>${lv}${q?`<li>Quest: ${qlink(q)}</li>`:""}<li>${esc(how)}</li>${P.length>1?`<li>Pieces owned: ${ownN(n)} of ${P.length}</li>`:""}${b?`<li>${bossLine(b)}</li>${drops}`:""}</ul>`}<div class="eqacts"><button type="button" class="btn ghost" data-goalx>Remove goal</button></div></div>`}
+// Team view: every player's next upgrades, grouped by the boss that drops them
+let TST="Ranged";try{TST=localStorage.getItem("rs3tst")||"Ranged"}catch(e){}
+function asPlayer(k,fn){if(k===ownKey())return fn();const keep=[ST,PC,LEG,GSK],read=p=>{try{return JSON.parse(localStorage.getItem(p+k)||"{}")}catch(e){return{}}};
+ ST=PL[k];PC=read("rs3own2_");LEG=read("rs3own_");GSK=read("rs3gsk_");try{return fn()}finally{[ST,PC,LEG,GSK]=keep}}
+function teamHTML(){const st=GSTK[TST],bosses=new Map(),other=[];
+ for(const k of teamKeys()){const who=PL[k].player||(TEAM.find(t=>t.id===k)||{}).name||k;
+  asPlayer(k,()=>{for(const {sl,n1} of recNext(st).list){if(own(n1[2])||hardness(n1)===4)continue;const b=gearBoss(n1[2],n1[4]),w={who,n:n1[2],sl,need:needTxt(n1[3])};
+   if(b){if(!bosses.has(b.name))bosses.set(b.name,{b,w:[]});bosses.get(b.name).w.push(w)}else other.push(w)}})}
+ const btn=w=>`<button type="button" class="lnk" data-info="${st}|${esc(w.n)}">${esc(w.n)}</button>${w.need?` <span class="down">${w.need}</span>`:""}`;
+ const players=W=>new Set(W.map(w=>w.who)).size;
+ const group=W=>[...new Set(W.map(w=>w.who))].map(who=>`<li><b>${esc(who)}</b>: ${W.filter(w=>w.who===who).map(btn).join(", ")}</li>`).join("");
+ const L=[...bosses.values()].sort((a,b)=>players(b.w)-players(a.w)||b.w.length-a.w.length);
+ return `<div data-sv="team"><div class="seg" role="group" aria-label="Combat style">${Object.keys(GSTK).map(x=>`<button type="button" data-tst="${x}" aria-pressed="${x===TST}">${x}</button>`).join("")}</div>
+ <p class="sub">This uses what is ticked as owned in this browser. Tick each player's gear under All gear to make it accurate.</p>
+ ${L.map(({b,w},i)=>`<div class="pick tboss"><h3>${i===0?"Kill this first: ":""}${esc(b.name)}</h3><p>${players(w)} of you want ${w.length} upgrade${w.length>1?"s":""} here.</p><ul>${group(w)}</ul></div>`).join("")||`<p class="empty">No next upgrades come from a boss right now.</p>`}
+ ${other.length?`<div class="pick tboss"><h3>Not from a boss</h3><ul>${group(other)}</ul></div>`:""}</div>`}
 function recHTML(ok,miss,qlink){const fs=$("gStyle").value;
  const styles=[["Ranged","ranged"],["Necromancy","necro"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t);
  return `<div class="pick"><h3>Recommended next</h3>${styles.map(([title,st])=>{const rows=GEAR[st],row=(sl,n)=>rows.find(r=>r[0]===sl&&r[2]===n);
-  const done=[],tiles=Object.entries(ROUTE[st]).map(([sl,names])=>{
-   if(st==="ranged"&&sl==="Weapon"&&XBOW.some(n=>own(n))&&!names.some(n=>own(n)))names=XBOW;
-   const L=names.map(n=>row(sl,n)).filter(Boolean);let pos=-1;L.forEach((r,i)=>{if(own(r[2]))pos=i});
-   const top=sl==="Weapon"||sl==="Armour"?Math.max(0,...rows.filter(r=>r[0]===sl&&r[5]!=="Tank"&&own(r[2])).map(r=>r[1])):0;
-   const next=L.slice(pos+1).filter(r=>r[1]>=top||sl!=="Weapon"&&sl!=="Armour");
-   if(!next.length){done.push(sl);return ""}
-   const [n1,...more]=next,open=ok(n1[3]);
-   return `<li class="rtile"><button type="button" class="rt" data-info="${st}|${esc(n1[2])}" aria-label="${sl}: ${esc(n1[2])}"><small>${sl==="Pocket"?"Book":sl}</small>${gicon(faceOf(n1[2]),sl)}<span>${esc(n1[2])}</span>${meter(n1)}${hardness(n1)===4?`<em class="down">Skip for now</em>`:open?"":`<em class="down">${needTxt(n1[3])||"Locked"}</em>`}</button><div class="rthen">${more.length?`<small>then</small>${more.slice(0,3).map(r=>`<button type="button" data-info="${st}|${esc(r[2])}" title="${esc(r[2])}" aria-label="Later: ${esc(r[2])}">${gicon(faceOf(r[2]),sl)}</button>`).join("")}`:`<small>last step</small>`}</div></li>`}).join("");
+  const {list,done}=recNext(st);
+  const sc=o=>{const g=gainOf(st,o.sl,o.n1),h=hardness(o.n1),base=g?g.k==="w"?g.v:g.v*.5:o.sl==="Weapon"?5:o.sl==="Armour"?3:1;return{g,v:h===4?-1:base/h*(ok(o.n1[3])?1:.3)}};
+  const tiles=list.map(o=>({...o,s:sc(o)})).sort((a,b)=>b.s.v-a.s.v).map(({sl,n1,more,s:{g}},i)=>{const open=ok(n1[3]);
+   return `<li class="rtile"><button type="button" class="rt" data-info="${st}|${esc(n1[2])}" aria-label="${sl}: ${esc(n1[2])}">${i===0?`<b class="rfirst">Do first</b>`:""}<small>${sl==="Pocket"?"Book":sl}</small>${gicon(faceOf(n1[2]),sl)}<span>${esc(n1[2])}</span>${g?`<i class="rgain">${g.t}</i>`:""}${meter(n1)}${hardness(n1)===4?`<em class="down">Skip for now</em>`:open?"":`<em class="down">${needTxt(n1[3])||"Locked"}</em>`}</button><div class="rthen">${more.length?`<small>then</small>${more.slice(0,3).map(r=>`<button type="button" data-info="${st}|${esc(r[2])}" title="${esc(r[2])}" aria-label="Later: ${esc(r[2])}">${gicon(faceOf(r[2]),sl)}</button>`).join("")}`:`<small>last step</small>`}</div></li>`}).join("");
   const k="rec:"+st,open=fs||(k in GOPEN?GOPEN[k]:st==="ranged");
   return `<details class="gslot grec" data-k="${k}"${open?" open":""}><summary><span>${title}</span></summary><ul class="rgrid">${tiles}</ul>${done.length?`<p class="sub rdone">Best already: ${done.join(", ")}.</p>`:""}</details>`}).join("")}<p class="sub">Tap a picture to see how to get it.</p></div>`}
 // How hard an item is for an ironman: 1 easy to 4 very hard. Very hard steps are never offered as the next one.
@@ -1735,8 +1777,8 @@ function worth(n){const u=UPKEEP[n];if(!u||own(n))return "";const mine=Object.ke
  return `<div class="worth"><b class="${d>0?"up":"gold"}">${need?"Not yet: needs 60 Dungeoneering":d>0?"Worth it":"Only worth it for the effect"}</b><p>Damage bonus ${u.bon} against ${have} from ${mine?esc(mine):"an empty slot"}: <span class="${d>0?"up":d<0?"down":""}">${d>0?"+":""}${d}</span>. Plus ${esc(u.extra)}.</p><p class="gm">Cost: ${esc(u.cost)}. Charge it for bosses, not for training.</p></div>`}
 function openInfo(st,name){const r=GEAR[st].find(x=>x[2]===name);if(!r)return;const [sl,t,n,req,how,typ,q]=r,dlg=$("eqDlg");
  const need=req.filter(([k,v])=>lvl(k)<v).map(([k,v])=>`${k} ${v} (now ${lvl(k)})`).join(", ");
- $("eqBody").innerHTML=`<div class="eqhead"><h3>${esc(n)}</h3><button type="button" class="btn ghost" data-x="close">Close</button></div><div class="upbig">${piecesOf(n).map(p=>gicon(p,sl)).join("")}</div><p class="gm">${esc(sl)} · tier ${t}</p>${own(n)?"":meter(r)}<p>${esc(how)}</p>${worth(n)}${q?`<p>Quest: ${esc(q)}${isOpen(q)?` <span class="down">(to do)</span>`:` <span class="up">(done)</span>`}</p>`:""}${need?`<p class="down">Missing ${esc(need)}.</p>`:""}<div class="eqacts">${own(n)?`<p class="up">You have this.</p>`:`<button type="button" class="btn" data-x="have">I have this now</button>`}<a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(n.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></div>`;
- $("eqBody").onclick=e=>{const b=e.target.closest("button");if(!b)return;dlg.close();if(b.dataset.x==="have"){setAll(n,true);if($("bsDlg").open)renderSetup()}};
+ $("eqBody").innerHTML=`<div class="eqhead"><h3>${esc(n)}</h3><button type="button" class="btn ghost" data-x="close">Close</button></div><div class="upbig">${piecesOf(n).map(p=>gicon(p,sl)).join("")}</div><p class="gm">${esc(sl)} · tier ${t}</p>${own(n)?"":meter(r)}<p>${esc(how)}</p>${worth(n)}${q?`<p>Quest: ${esc(q)}${isOpen(q)?` <span class="down">(to do)</span>`:` <span class="up">(done)</span>`}</p>`:""}${need?`<p class="down">Missing ${esc(need)}.</p>`:""}<div class="eqacts">${own(n)?"":`<button type="button" class="btn ghost" data-x="goal">${goalGet()===st+"|"+n?"Remove goal":"Make this my goal"}</button>`}${own(n)?`<p class="up">You have this.</p>`:`<button type="button" class="btn" data-x="have">I have this now</button>`}<a class="wl" href="https://runescape.wiki/w/${encodeURIComponent(n.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki</a></div>`;
+ $("eqBody").onclick=e=>{const b=e.target.closest("button");if(!b)return;dlg.close();if(b.dataset.x==="goal"){goalSet(goalGet()===st+"|"+n?"":st+"|"+n);if(tab==="gear")renderGear();return}if(b.dataset.x==="have"){setAll(n,true);if($("bsDlg").open)renderSetup()}};
  if(!dlg.open)dlg.showModal()}
 // Compare: what you wear now against every other option. Percentages use the same damage model as the upgrade lines.
 let CST="Ranged",LO={};try{CST=localStorage.getItem("rs3cst")||"Ranged";LO=JSON.parse(localStorage.getItem("rs3load")||"{}")}catch(e){}
@@ -1857,7 +1899,7 @@ function renderGear(){
  const ok=req=>req.every(([k,v])=>lvl(k)>=v);
  const miss=req=>req.filter(([k,v])=>lvl(k)<v).map(([k,v])=>`${k} ${v} (now ${lvl(k)})`).join(", ");
  const qlink=q=>q?` <button class="lnk" data-goq="${esc(q)}">${esc(q)}</button>${isOpen(q)?" (to do)":" (done)"}`:"";
- $("gearPick").innerHTML=recHTML(ok,miss,qlink);
+ $("gearPick").innerHTML=goalHTML(ok,qlink)+recHTML(ok,miss,qlink);
  const fq=$("gq").value.trim().toLowerCase(),fs=$("gStyle").value,fw=$("gWear").checked,fh=$("gHide").checked;
  const keep=([sl,t,n,req,how,typ,q],title)=>(!fs||fs===title)&&(!fw||ok(req))&&(!fh||!own(n))&&(!fq||(n+" "+how+" "+piecesOf(n).join(" ")+" "+sl+" "+(typ||"")).toLowerCase().includes(fq));
  let shown=0,total=0;
@@ -1885,7 +1927,7 @@ function renderGear(){
  const prog=[["Necromancy","necro"],["Ranged","ranged"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t).map(([t,st])=>{const R=GEAR[st].slice().sort((a,b)=>a[1]-b[1]||hardness(a)-hardness(b));
   return `<section class="pstyle"><h3>${ic({Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"}[t])}${t}</h3>${(t==="Melee"?lane("Dual wield, for single targets",R.filter(r=>r[0]==="Weapon"&&!M2H.has(r[2])),t)+lane("Two-handed, hits an area",R.filter(r=>r[0]==="Weapon"&&(M2H.has(r[2])||MBOTH.has(r[2]))),t):lane("Weapon",R.filter(r=>r[0]==="Weapon"),t))}${lane("Armour",R.filter(r=>r[0]==="Armour"&&r[5]!=="Tank"),t)}${["Helmet","Gloves","Boots"].map(sl=>lane(sl,R.filter(r=>r[0]===sl&&r[5]!=="Tank"),t,(ROUTE[st]||{})[sl])).join("")}${["Shield","Amulet","Ring","Cape","Pocket"].map(sl=>lane(sl,R.filter(r=>r[0]===sl&&r[5]!=="Tank"),t)).join("")}</section>`}).join("");
  const path=`<section class="gsec gpath" data-sv="path"><p class="sub" style="margin:0 0 10px">Each lane shows what you have, what you skipped and your next step. Tick what you own under All gear; click a step to open its card there.</p>${prog}</section>`;
- $("gearBody").innerHTML=path+`<div data-sv="all">`+table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div)+`</div>`+unlocksHTML(ok,miss,qlink)+compareHTML();
+ $("gearBody").innerHTML=path+`<div data-sv="all">`+table("Necromancy","necro")+table("Ranged","ranged")+table("Magic","magic")+table("Melee","melee")+(shown?"":`<p class="empty">No gear matches these filters.</p>`)+(filt?"":div)+`</div>`+unlocksHTML(ok,miss,qlink)+compareHTML()+teamHTML();
  $("gCount").textContent=filt?`${shown} of ${total} shown`:`${total} items`;
  $("gearBody").querySelectorAll("img.gi").forEach(i=>{if(i.complete){if(i.naturalWidth)i.classList.add("ld");else giconFail(i)}});
 }
@@ -2433,7 +2475,7 @@ $("revBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches(
 const SUBD={quests:"next",team:"players",gear:"path",rev:"bars"},PAGEOF={quests:"pQuests",team:"pTeam",gear:"pGear",rev:"pRev"};
 let SUB={};try{SUB=JSON.parse(localStorage.getItem("rs3sub")||"{}")}catch(e){}
 // One plain line under each sub-page button row, saying what you see there
-const HINT={"quests:next":"The few quests to start with right now, and where your XP lamps go.","quests:all":"Every quest you still have open. Filter on what you can do now.","quests:route":"Quests, lamps and training in one order, from top to bottom.","quests:train":"Skills that are too low for your quests, and a fast way to train each.",
+const HINT={"gear:team":"Which boss gives the most wanted next upgrades to the four of you.","quests:next":"The few quests to start with right now, and where your XP lamps go.","quests:all":"Every quest you still have open. Filter on what you can do now.","quests:route":"Quests, lamps and training in one order, from top to bottom.","quests:train":"Skills that are too low for your quests, and a fast way to train each.",
 "team:players":"Each teammate and what they should do next.","team:xp":"How much XP everyone gained lately.","team:act":"Recent drops, levels and quests from the game.",
 "rev:bars":"Copy these onto your action bar, slot by slot.","rev:opt":"The strongest bar for your weapon and the abilities you own.","rev:cmp":"Which combat style suits which situation.","rev:man":"For when you want to press the abilities yourself.","rev:unl":"Abilities you still have to unlock, and whether they are worth it.",
 "gear:path":"Your next upgrades, in order. Press one to see how to get it.","gear:all":"All gear. Press what you own to tick it, the advice follows.","gear:compare":"Put items on and see whether your damage goes up or down.","gear:unlocks":"Permanent bonuses that are not worn, and how to get them."};
@@ -2468,6 +2510,8 @@ $("gearBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches(
 $("eqDlg").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
 $("gearBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
 $("gearBody").addEventListener("click",e=>{const s=e.target.closest("[data-eq]"),g=e.target.closest("[data-bag]"),u=e.target.closest("[data-up]");if(u)upOpen(u.dataset.up);else if(s)eqOpen(s.dataset.eq);else if(g)eqOpen(null,+g.dataset.bag)});
+$("gearBody").addEventListener("click",e=>{const t=e.target.closest("[data-tst]");if(t){TST=t.dataset.tst;try{localStorage.setItem("rs3tst",TST)}catch(x){}renderGear();return}const i=e.target.closest("[data-sv=team] [data-info]");if(i)openInfo(...i.dataset.info.split("|"))});
+$("gearPick").addEventListener("click",e=>{if(e.target.closest("[data-goalx]")){goalSet("");renderGear()}});
 $("gearBody").addEventListener("click",e=>{const b=e.target.closest("[data-cst]");if(!b)return;CST=b.dataset.cst;try{localStorage.setItem("rs3cst",CST)}catch(x){}renderGear()});
 $("gearBody").addEventListener("change",e=>{const c=e.target.closest("[data-own]");if(c)setAll(c.dataset.own,c.checked)});
 $("gearBody").addEventListener("click",e=>{const sk=e.target.closest("[data-skip]");if(sk){setSkip(sk.dataset.skip,sk.getAttribute("aria-pressed")!=="true");return}const g=e.target.closest("[data-goto]");if(g){setSub("gear","all",true);const c=[...document.querySelectorAll("#gearBody .gc")].find(x=>x.dataset.n===g.dataset.goto);if(c){const acc=c.closest("details");if(acc)acc.open=true;c.scrollIntoView({block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}return}const b=e.target.closest(".gp");if(!b)return;const n=b.closest(".gc").dataset.n;setPiece(n,b.dataset.p,b.getAttribute("aria-pressed")!=="true")});
