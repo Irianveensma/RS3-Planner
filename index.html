@@ -621,6 +621,15 @@ section.train{padding-bottom:30px}
 #pGear:not([data-sub=compare]) [data-sv=compare]{display:none!important}
 #pGear:not([data-sub=team]) [data-sv=team]{display:none!important}
 #pGear[data-sub=team] #gFilter{display:none}
+.bswhy{color:var(--gold);font-weight:700;margin:10px 0 0}
+.bpic{width:44px;height:44px;object-fit:contain;vertical-align:middle}
+.tboss h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tboss h3 .rfirst{font-style:normal;margin:0}
+.tboss li{display:flex;gap:10px;align-items:center}.twho{flex:0 0 104px;overflow-wrap:anywhere}
+.titems,.grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.titem{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:1px solid var(--edge);border-radius:2px;padding:6px;cursor:pointer;color:var(--ink)}
+.titem:hover{border-color:var(--gold)}
+.lvc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);padding:4px 8px;min-height:36px}
+.gfig{margin:0;text-align:center;font-size:13px}.gfig.got{outline:2px solid var(--ok)}
 .rgain{display:block;font-style:normal;font-weight:700;color:var(--ok);font-size:14px}
 .rfirst{display:block;background:var(--gold);color:var(--goldink);font-weight:700;font-size:13px;padding:2px 6px;margin-bottom:4px}
 .goal ul,.tboss ul{list-style:none;margin:8px 0;padding:0}
@@ -1710,27 +1719,30 @@ function gainOf(st,sl,r){const d=dmgOf(r),b=laneBest(GEAR[st].filter(x=>x[0]===s
 // Goal item: one per player, kept in this browser
 const goalGet=()=>{try{return localStorage.getItem("rs3goal_"+ownKey())||""}catch(e){return""}};
 const goalSet=v=>{try{v?localStorage.setItem("rs3goal_"+ownKey(),v):localStorage.removeItem("rs3goal_"+ownKey())}catch(e){}};
-function goalHTML(ok,qlink){const [st,name]=goalGet().split("|"),r=GEAR[st]&&GEAR[st].find(x=>x[2]===name);if(!r)return `<p class="sub">Want something specific? Press any item and choose "Make this my goal" to see everything on the way there.</p>`;
- const [sl,t,n,req,how,typ,q]=r,P=piecesOf(n),b=gearBoss(n,how);
- const lv=req.map(([k,v])=>`<li>${esc(k)} ${v}: <b class="${lvl(k)>=v?"up":"down"}">${lvl(k)>=v?"you have it":`you are ${lvl(k)}, ${v-lvl(k)} to go`}</b></li>`).join("");
- const drops=b?P.map(p=>`<li>${esc(p)} ${rateHTML(b,p)}</li>`).join(""):"";
- return `<div class="pick goal"><h3>Your goal: ${esc(n)}</h3><div class="upbig">${P.map(p=>gicon(p,sl)).join("")}</div>${own(n)?`<p class="up">You have it. Pick a new goal.</p>`:`<ul>${lv}${q?`<li>Quest: ${qlink(q)}</li>`:""}<li>${esc(how)}</li>${P.length>1?`<li>Pieces owned: ${ownN(n)} of ${P.length}</li>`:""}${b?`<li>${bossLine(b)}</li>${drops}`:""}</ul>`}<div class="eqacts"><button type="button" class="btn ghost" data-goalx>Remove goal</button></div></div>`}
+const STIC={Ranged:"arrow",Magic:"lamp",Melee:"sword",Necromancy:"ring"};
+const bpic=b=>b&&b.icon?`<img class="bpic" src="${bIcon("bosses",b.slug)}" alt="${esc(b.name)}" title="${esc(b.name)}" loading="lazy">`:ic("flag");
+const lvchip=(k,v,met)=>`<span class="lvc ${met?"up":"down"}" title="${esc(k)} ${v}${met?"":`, you are ${lvl(k)}`}">${sb(k)}<b>${v}</b></span>`;
+function goalHTML(ok,qlink){const [st,name]=goalGet().split("|"),r=GEAR[st]&&GEAR[st].find(x=>x[2]===name);if(!r)return `<p class="sub ghint">${ic("flag")} Press an item, then "Make this my goal".</p>`;
+ const [sl,t,n,req,how,typ,q]=r,P=piecesOf(n),b=gearBoss(n,how),kc=b?(KC[ownKey()]||{})[b.slug]|0:0;
+ return `<div class="pick goal"><h3>${ic("flag")} ${esc(n)}</h3><div class="grow">${P.map(p=>`<figure class="gfig${hasPiece(p,n)?" got":""}">${gicon(p,sl)}<figcaption>${b?((x=>x?esc(x.r||x.h||""):"")(rateOf(b,p))):""}</figcaption></figure>`).join("")}</div>
+ <div class="grow">${req.map(([k,v])=>lvchip(k,v,lvl(k)>=v)).join("")}${b?`<span class="lvc" title="${esc(b.name)}: your kills">${bpic(b)}<b>${kc.toLocaleString("en-GB")} kills</b></span>`:""}${q?`<span class="lvc ${isOpen(q)?"down":"up"}" title="Quest">${ic("flag")}${qlink(q)}</span>`:""}</div>
+ <details><summary>How to get it</summary><p>${esc(how)}</p></details><div class="eqacts"><button type="button" class="btn ghost" data-goalx>Remove goal</button></div></div>`}
 // Team view: every player's next upgrades, grouped by the boss that drops them
 let TST="Ranged";try{TST=localStorage.getItem("rs3tst")||"Ranged"}catch(e){}
 function asPlayer(k,fn){if(k===ownKey())return fn();const keep=[ST,PC,LEG,GSK],read=p=>{try{return JSON.parse(localStorage.getItem(p+k)||"{}")}catch(e){return{}}};
  ST=PL[k];PC=read("rs3own2_");LEG=read("rs3own_");GSK=read("rs3gsk_");try{return fn()}finally{[ST,PC,LEG,GSK]=keep}}
 function teamHTML(){const st=GSTK[TST],bosses=new Map(),other=[];
  for(const k of teamKeys()){const who=PL[k].player||(TEAM.find(t=>t.id===k)||{}).name||k;
-  asPlayer(k,()=>{for(const {sl,n1} of recNext(st).list){if(own(n1[2])||hardness(n1)===4)continue;const b=gearBoss(n1[2],n1[4]),w={who,n:n1[2],sl,need:needTxt(n1[3])};
+  asPlayer(k,()=>{for(const {sl,n1} of recNext(st).list){if(own(n1[2])||hardness(n1)===4)continue;const b=gearBoss(n1[2],n1[4]),w={who,n:n1[2],sl,need:n1[3].filter(([s,v])=>lvl(s)<v).map(([s,v])=>lvchip(s,v,false)).join("")};
    if(b){if(!bosses.has(b.name))bosses.set(b.name,{b,w:[]});bosses.get(b.name).w.push(w)}else other.push(w)}})}
- const btn=w=>`<button type="button" class="lnk" data-info="${st}|${esc(w.n)}">${esc(w.n)}</button>${w.need?` <span class="down">${w.need}</span>`:""}`;
+ const btn=w=>`<button type="button" class="titem" data-info="${st}|${esc(w.n)}" title="${esc(w.n)}" aria-label="${esc(w.n)}">${gicon(faceOf(w.n),w.sl)}${w.need}</button>`;
  const players=W=>new Set(W.map(w=>w.who)).size;
- const group=W=>[...new Set(W.map(w=>w.who))].map(who=>`<li><b>${esc(who)}</b>: ${W.filter(w=>w.who===who).map(btn).join(", ")}</li>`).join("");
+ const group=W=>[...new Set(W.map(w=>w.who))].map(who=>`<li><b class="twho">${esc(who)}</b><span class="titems">${W.filter(w=>w.who===who).map(btn).join("")}</span></li>`).join("");
  const L=[...bosses.values()].sort((a,b)=>players(b.w)-players(a.w)||b.w.length-a.w.length);
- return `<div data-sv="team"><div class="seg" role="group" aria-label="Combat style">${Object.keys(GSTK).map(x=>`<button type="button" data-tst="${x}" aria-pressed="${x===TST}">${x}</button>`).join("")}</div>
- <p class="sub">This uses what is ticked as owned in this browser. Tick each player's gear under All gear to make it accurate.</p>
- ${L.map(({b,w},i)=>`<div class="pick tboss"><h3>${i===0?"Kill this first: ":""}${esc(b.name)}</h3><p>${players(w)} of you want ${w.length} upgrade${w.length>1?"s":""} here.</p><ul>${group(w)}</ul></div>`).join("")||`<p class="empty">No next upgrades come from a boss right now.</p>`}
- ${other.length?`<div class="pick tboss"><h3>Not from a boss</h3><ul>${group(other)}</ul></div>`:""}</div>`}
+ return `<div data-sv="team"><div class="seg" role="group" aria-label="Combat style">${Object.keys(GSTK).map(x=>`<button type="button" data-tst="${x}" aria-pressed="${x===TST}">${ic(STIC[x])} ${x}</button>`).join("")}</div>
+ <p class="sub">Counts only what is ticked in this browser.</p>
+ ${L.map(({b,w},i)=>`<div class="pick tboss"><h3>${bpic(b)}<span>${esc(b.name)}</span>${i===0?`<em class="rfirst">Kill first</em>`:""}</h3><ul>${group(w)}</ul></div>`).join("")||`<p class="empty">No next upgrades come from a boss right now.</p>`}
+ ${other.length?`<div class="pick tboss"><h3>${ic("dumbbell")}<span>Without a boss</span></h3><ul>${group(other)}</ul></div>`:""}</div>`}
 function recHTML(ok,miss,qlink){const fs=$("gStyle").value;
  const styles=[["Ranged","ranged"],["Necromancy","necro"],["Magic","magic"],["Melee","melee"]].filter(([t])=>!fs||fs===t);
  return `<div class="pick"><h3>Recommended next</h3>${styles.map(([title,st])=>{const rows=GEAR[st],row=(sl,n)=>rows.find(r=>r[0]===sl&&r[2]===n);
@@ -2163,9 +2175,11 @@ function bsPick(rows,slot){const L=rows.filter(r=>r[0]===slot&&r[5]!=="Tank");co
  let pos=-1;route.forEach((r,i)=>{if(own(r[2]))pos=i});const have=mine[0];
  const next=route.slice(pos+1).find(r=>!have||slot!=="Weapon"&&slot!=="Armour"||r[1]>=have[1]);
  return {use:have||next,have:!!have,goal:have?next:null}}
+// Corporeal Beast: the best spear you own, else the first one to get
+function spearPick(rows){const L=rows.filter(r=>r[0]==="Weapon"&&/spear|hasta/i.test(r[2])),mine=L.filter(r=>own(r[2])).sort((a,b)=>b[1]-a[1])[0];return{use:mine||L[0],have:!!mine,goal:null}}
 function openSetup(slug){bsSlug=slug;renderSetup();const d=$("bsDlg");if(!d.open)d.showModal()}
 // Backpack for an ironman: only things you can make yourself at your level. Sized to the boss. Empty slots are for loot.
-const INVPIC={"Overload":"overload_4","Super ranging potion":"super_ranging_potion_4","Super strength":"super_strength_4","Super magic potion":"super_magic_potion_4","Super necromancy":"super_necromancy_4","Prayer potion":"prayer_potion_4","Super restore":"super_restore_4","Saradomin brew":"saradomin_brew_4","Antifire":"antifire_4","Super antifire":"super_antifire_4","Necklace for Zemouregal":"amulet_of_souls","Rocktail":"rocktail","Shark":"shark","Monkfish":"monkfish","Lobster":"lobster"};
+const INVPIC={"Overload":"overload_4","Super ranging potion":"super_ranging_potion_4","Super strength":"super_strength_4","Super magic potion":"super_magic_potion_4","Super necromancy":"super_necromancy_4","Prayer potion":"prayer_potion_4","Super restore":"super_restore_4","Saradomin brew":"saradomin_brew_4","Antifire":"antifire_4","Super antifire":"super_antifire_4","Necklace for Zemouregal":"amulet_of_souls","Rocktail":"rocktail","Shark":"shark","Monkfish":"monkfish","Lobster":"lobster","Summer pie":"summer_pie","Stew":"stew","Super antipoison (4)":"super_antipoison_4","Rope":"rope","Ascension Keystone":"ascension_keystone","Key to the Crossing":"key_to_the_crossing","Frozen key":"frozen_key","Barrows totem":"barrows_totem"};
 const DRAGONS=["Zemouregal & Vorkath","King Black Dragon","Queen Black Dragon"];
 let bsKit="budget";try{bsKit=localStorage.getItem("rs3kit")||"budget"}catch(e){}
 function kit(b){const L=k=>lvl(k),best=bsKit==="best";const size={"High tier":2,"Mid tier":1}[b.tier]||0;
@@ -2179,20 +2193,61 @@ function kit(b){const L=k=>lvl(k),best=bsKit==="best";const size={"High tier":2,
  if(b.name==="Zemouregal & Vorkath")add("Necklace for Zemouregal");
  if(food)add(food[2],(best?[6,12,20]:[3,8,16])[size]);
  return inv}
-function renderSetup(){const b=BS.find(x=>x.slug===bsSlug);if(!b)return;const st=ASTY[bsStyle],rows=GEAR[st],undead=UNDEAD.includes(b.name),vork=b.name==="Zemouregal & Vorkath";
+// Per boss: what the current wiki strategy pages say you must do differently (checked 27 Dec 2026)
+const GWD=f=>`You need 40 ${f} kill count in the dungeon before the door opens (not needed with the Totem of Intimidation or War's Blessing 2).`;
+const POISON="Super antipoison (4)";
+const BRULE={
+ "Chaos Elemental":{fill:true,notes:["Keep your backpack completely full. Its madness attack moves your weapon and up to 3 other worn items into your backpack, and it does not use it when there is no room.","Turn off destroying empty containers (Settings, Gameplay, Interfaces, Inventory), so pie dishes and vials stay in their slot.","Free one slot and it can only take your weapon. Make room for drops after the kill.","It is deep in the Wilderness, so only take what you can afford to lose."]},
+ "Hermod, the Spirit of War":{only:["Necromancy"],why:"Only Necromancy can damage Hermod."},
+ "Rasial, the First Necromancer":{only:["Necromancy"],why:"Rasial is immune to every style except Necromancy."},
+ "Kree'arra":{only:["Ranged","Necromancy","Magic"],why:"Kree'arra cannot be hit with melee.",notes:[GWD("Armadyl")]},
+ "Dagannoth Kings":{only:["Ranged","Magic","Melee"],why:"Each king is immune to all but one style, and Necromancy does not work.",swap:()=>["Ranged","Magic","Melee"],bring:[POISON],notes:["Rex is weak to magic, Prime to ranged and Supreme to melee. Take a weapon of all three and switch per king.","Antipoison is for the spinolyps near the water."]},
+ "Kalphite Queen":{swap:st=>st==="Melee"?["Ranged"]:st==="Necromancy"?[]:["Melee"],bring:[["Rope",2]],notes:["First form: immune to magic and ranged, so use melee or necromancy. Second form: immune to melee.","Two ropes are needed on your first visit, one for the hive and one for the queen's room."]},
+ "Corporeal Beast":{spear:true,notes:["Only spears and hastas do full damage. Every other weapon does half.","Do not take a familiar: it eats them to heal.","You need the quest Summer's End."]},
+ "General Graardor":{notes:[GWD("Bandos")]},"Commander Zilyana":{notes:[GWD("Saradomin")]},"K'ril Tsutsaroth":{notes:[GWD("Zamorak"),"One of its attacks drains your prayer."]},
+ "Araxxi":{bring:[POISON],notes:["Araxxor poisons you.","Do not use a scripture while the web shield is up: its damage is reflected back at you."]},
+ "Rex Matriarchs":{bring:[POISON],notes:["The poison patches hurt much less with antipoison or the Venomblood perk."]},
+ "Kalphite King":{bring:[POISON],notes:["Marauders poison you. A keris does extra damage to every form."]},
+ "King Black Dragon":{bring:[POISON],notes:["Bring protection against dragonfire. One of its breaths poisons, another lowers your stats."]},
+ "Queen Black Dragon":{notes:["You need 60 Summoning to enter, and you cannot leave except by winning, dying or teleporting."]},
+ "Gregorovic":{notes:["It poisons you often and wears antipoison off fast. Use the Venomblood perk or irit incense sticks."]},
+ "The Barrows Brothers":{restores:2,notes:["Your prayer drains by itself while you are underground, so take extra restores."]},
+ "The Barrows: Rise of the Six":{bring:["Barrows totem"],notes:["Whoever creates the instance needs a Barrows totem."]},
+ "Legiones":{bring:["Ascension Keystone"],notes:["An Ascension Keystone opens the chamber."]},
+ "The Magister":{bring:["Key to the Crossing"],notes:["A key to the Crossing starts the fight and is used up, also when you lose."]},
+ "Nex":{bring:["Frozen key"],notes:["The frozen key opens the prison and loses one charge per visit."]},
+ "Nex, Angel of Death":{bring:["Frozen key"],notes:["The frozen key opens the prison and loses one charge per visit.","A team fight."]},
+ "Har-Aken":{notes:["The wiki highly recommends taking all four styles for the waves before Har-Aken."]},
+ "The Gate of Elidinis":{skill:true,notes:["A skilling boss with no combat: weapons and armour are not needed.","Do not wear tank armour or use a bonfire boost, because its damage grows with your maximum life points."]},
+ "Croesus":{skill:true,notes:["A skilling boss: bring your best pickaxe, hatchet and fishing rod.","Keep at least 16 slots free for the statue resources."]},
+};
+function bossKit(b,R){const inv=[],add=(n,c=1)=>{for(let i=0;i<c;i++)inv.push(n)};
+ const have=(n)=>n!==POISON||lvl("Herblore")>=48;
+ for(const x of R.bring||[]){const [n,c]=Array.isArray(x)?x:[x,1];if(have(n))add(n,c)}
+ for(const s2 of (R.swap?R.swap(bsStyle):[]).filter(x=>x!==bsStyle)){const p=bsPick(GEAR[ASTY[s2]],"Weapon"),r=p.use||p.goal;if(r)add(r[2])}
+ if(R.skill){const h=lvl("Herblore"),r=h>=63?"Super restore":h>=38?"Prayer potion":"";if(b.name==="The Gate of Elidinis")add(lvl("Fishing")>=76&&lvl("Cooking")>=80?"Shark":"Monkfish",10);else if(r)add(r,3);return inv}
+ const base=kit(b);
+ if(R.restores){const r=lvl("Herblore")>=63?"Super restore":"Prayer potion";if(lvl("Herblore")>=38)add(r,R.restores)}
+ if(R.fill){const pie=lvl("Cooking")>=81?"Summer pie":lvl("Cooking")>=25?"Stew":"";
+  if(pie){inv.push(...base.filter(n=>!/Rocktail|Shark|Monkfish|Lobster/.test(n)));add(pie,28-inv.length)}else inv.push(...base)}
+ else inv.push(...base);
+ return inv.slice(0,28)}
+function renderSetup(){const b=BS.find(x=>x.slug===bsSlug);if(!b)return;const R=BRULE[b.name]||{},want=bsStyle;if(R.only&&!R.only.includes(bsStyle))bsStyle=R.only[0];try{drawSetup(b,R)}finally{bsStyle=want}}
+function drawSetup(b,R){const st=ASTY[bsStyle],rows=GEAR[st],undead=UNDEAD.includes(b.name),vork=b.name==="Zemouregal & Vorkath";
  const tile=(label,r,sub,cls)=>`<li class="rtile"><button type="button" class="rt ${cls||""}" data-info="${st}|${esc(r[2])}" aria-label="${label}: ${esc(r[2])}"><small>${label}</small>${gicon(faceOf(r[2]),r[0])}<span>${esc(r[2])}</span>${sub}</button></li>`;
  const goals=[];
  const slot=sl=>{if(sl==="Amulet"&&undead)return `<li class="rtile"><div class="rt"><small>Amulet</small>${gicon("Salve amulet (e)","Amulet")}<span>Salve amulet (e)</span><em class="up">+20% on undead</em></div></li>`;
-  const p=bsPick(rows,sl);if(!p.use&&!p.goal)return "";if(p.goal&&p.use)goals.push([sl,p.goal]);
+  const p=sl==="Weapon"&&R.spear&&bsStyle==="Melee"?spearPick(rows):bsPick(rows,sl);if(!p.use&&!p.goal)return "";if(p.goal&&p.use)goals.push([sl,p.goal]);
   return p.use?tile(sl,p.use,p.have?`<em class="up">You have it</em>`:`<em class="down">Get this first</em>`):tile(sl,p.goal,`<em class="down">Get this first</em>`)};
  const wear=["Weapon","Armour","Amulet","Ring","Cape","Pocket"].map(slot).join("");
- const inv=kit(b).slice(0,28),free=28-inv.length;
- const notes=[...(undead?["This boss is undead, so the salve amulet (e) and the Undead Slayer perk work."]:[]),...(BNOTE[b.name]||[]).filter(t=>bsStyle==="Ranged"||!/^(Ranged|The wiki notes ranged)/.test(t))];
+ const inv=bossKit(b,R),free=28-inv.length;
+ const notes=[...(undead?["This boss is undead, so the salve amulet (e) and the Undead Slayer perk work."]:[]),...(R.why?[R.why]:[]),...(R.spear&&bsStyle!=="Melee"?["Pick Melee to see a spear: this style does only half damage here."]:[]),...(R.notes||[]),...(BNOTE[b.name]||[]).filter(t=>bsStyle==="Ranged"||!/^(Ranged|The wiki notes ranged)/.test(t))];
  $("bsBody").innerHTML=`<div class="bsh">${b.icon?`<img class="bimg" src="${bIcon("bosses",b.slug)}" alt="">`:""}<h2 id="bsTitle">${esc(b.name)}</h2><button type="button" data-bsclose>Close</button></div>
- <div class="seg" role="group" aria-label="Combat style">${Object.keys(ASTY).map(s=>`<button type="button" data-bsstyle="${s}" aria-pressed="${s===bsStyle}">${s}</button>`).join("")}</div>
- <h3>Wear</h3><ul class="rgrid">${wear}</ul>
- ${goals.length?`<h3>Upgrade next</h3><ul class="rgrid">${goals.map(([sl,r])=>tile(sl,r,"","goal")).join("")}</ul>`:""}
- <h3>Backpack</h3><div class="seg kitseg" role="group" aria-label="Backpack"><button type="button" data-kit="budget" aria-pressed="${bsKit!=="best"}">Budget</button><button type="button" data-kit="best" aria-pressed="${bsKit==="best"}">Optimal</button></div><ol class="bsinv">${inv.map(n=>`<li title="${esc(n)}"><img src="icons/${INVPIC[n]}.png" alt="${esc(n)}"></li>`).join("")}${'<li class="free"></li>'.repeat(free)}</ol><p class="gm">${free} slots free for loot. Leave with your War\'s Retreat teleport.</p>
+ <div class="seg" role="group" aria-label="Combat style">${Object.keys(ASTY).filter(s=>!R.only||R.only.includes(s)).map(s=>`<button type="button" data-bsstyle="${s}" aria-pressed="${s===bsStyle}">${ic(STIC[s])} ${s}</button>`).join("")}</div>
+ ${R.why?`<p class="bswhy">${ic(STIC[bsStyle])} ${esc(R.why)}</p>`:""}
+ ${R.skill?"":`<h3>Wear</h3><ul class="rgrid">${wear}</ul>`}
+ ${goals.length&&!R.skill?`<h3>Upgrade next</h3><ul class="rgrid">${goals.map(([sl,r])=>tile(sl,r,"","goal")).join("")}</ul>`:""}
+ <h3>Backpack</h3><div class="seg kitseg" role="group" aria-label="Backpack"><button type="button" data-kit="budget" aria-pressed="${bsKit!=="best"}">Budget</button><button type="button" data-kit="best" aria-pressed="${bsKit==="best"}">Optimal</button></div><ol class="bsinv">${inv.map(n=>`<li title="${esc(n)}">${INVPIC[n]?`<img src="icons/${INVPIC[n]}.png" alt="${esc(n)}">`:gicon(faceOf(n),"Weapon")}</li>`).join("")}${'<li class="free"></li>'.repeat(free)}</ol><p class="gm">${free?`${free} slots free for loot. `:"Full on purpose, see Boss tips. "}Leave with your War\'s Retreat teleport.</p>
  ${notes.length?`<details class="bsnotes"><summary>Boss tips</summary><ul class="bsn">${notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}`;
  $("bsBody").querySelectorAll(".bsinv img").forEach(i=>i.onerror=()=>i.replaceWith(Object.assign(document.createElement("span"),{textContent:i.alt})));
  $("bsBody").querySelectorAll("img.gi").forEach(i=>{i.onload=()=>i.classList.add("ld");i.onerror=()=>giconFail(i);if(i.complete&&i.naturalWidth)i.classList.add("ld")})}
