@@ -12290,5 +12290,33 @@
   "type": "ammo",
   "style": "Ranged",
   "slot": "Ammunition"
+ },
+ "Tirannwn quiver 1": {
+  "file": "icons/tirannwn_quiver_1.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Tirannwn quiver 2": {
+  "file": "icons/tirannwn_quiver_2.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Tirannwn quiver 3": {
+  "file": "icons/tirannwn_quiver_3.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
+ },
+ "Tirannwn quiver 4": {
+  "file": "icons/tirannwn_quiver_4.png",
+  "tier": 0,
+  "type": "ammo",
+  "style": "Ranged",
+  "slot": "Ammunition"
  }
 }
