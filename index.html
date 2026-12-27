@@ -68,7 +68,21 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .tabs select{min-height:44px;padding:6px 10px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 </style>
 <div id="toast" role="status" aria-live="polite"></div>
-<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tDia" aria-pressed="false">Diaries</button><button id="tBoss" aria-pressed="false">Bosses</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Rev bars</button><button id="tTeam" aria-pressed="false">Team</button></div><select id="who2" aria-label="Player" hidden></select></div></nav>
+<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tDia" aria-pressed="false">Diaries</button><button id="tBoss" aria-pressed="false">Bosses</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Action bars</button><button id="tTeam" aria-pressed="false">Team</button></div><div class="navr"><button type="button" id="helpBtn" aria-expanded="false" aria-controls="help">How it works</button><select id="who2" aria-label="Player" hidden></select></div></div></nav>
+<section id="help" class="help" aria-label="How this website works" hidden><div class="wrap">
+ <div class="helph"><h2>New here? This is how it works</h2><button type="button" data-helpclose>Got it, close</button></div>
+ <p>A planner for our Ironman team in RuneScape 3. It reads your levels and quests from the game and shows what to do next.</p>
+ <ol class="hsteps"><li><b>Pick who you are</b> with the player list at the top or the team cards.</li><li><b>Choose a page</b> below, depending on what you want to know.</li><li><b>Tick what you already have</b> (gear, diaries, kill counts), so the advice fits you. The game does not share these.</li></ol>
+ <ul class="hmap">
+  <li><button type="button" data-go="quests"><b>Quests</b><span>Which quest to do next, where to use XP lamps and what to train</span></button></li>
+  <li><button type="button" data-go="dia"><b>Diaries</b><span>Which achievement diaries you can finish</span></button></li>
+  <li><button type="button" data-go="boss"><b>Bosses</b><span>Which boss fits your level, what it drops and what to bring</span></button></li>
+  <li><button type="button" data-go="gear"><b>Gear</b><span>Your next weapon and armour upgrade, and how to get it</span></button></li>
+  <li><button type="button" data-go="rev"><b>Action bars</b><span>Which abilities to put where in combat</span></button></li>
+  <li><button type="button" data-go="team"><b>Team</b><span>What your teammates are doing and the XP they gain</span></button></li>
+ </ul>
+ <p class="hsmall">You can open this again with "How it works" at the top.</p>
+</div></section>
 <div id="teamBar" class="tbar" aria-label="Team"></div>
 <div id="pQuests">
 <header>
@@ -197,6 +211,11 @@ footer p{margin:0 0 6px}
 <style>
 .pane{padding:28px 0 40px}
 .pane h1{font-size:clamp(30px,5vw,44px);margin-bottom:6px}
+.navr{display:flex;gap:10px;align-items:center}#helpBtn,.helph button{min-height:44px;padding:8px 14px;background:transparent;border:1px solid var(--edge);border-radius:2px;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}#helpBtn[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
+.help{background:var(--card);border-bottom:1px solid var(--edge);padding:20px 0}.helph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.helph h2{margin:0;color:var(--gold)}.help p{max-width:70ch;margin:10px 0}.hsteps{margin:0 0 14px;padding-left:22px}.hsteps li{margin:4px 0}
+.hmap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 24px}.hmap button{width:100%;display:flex;gap:12px;text-align:left;align-items:baseline;background:none;border:0;border-top:1px solid var(--edge);border-radius:0;padding:12px 0;color:var(--ink);font:inherit;cursor:pointer}.hmap b{color:var(--acc);flex:0 0 7.5em}.help .hsmall{color:var(--mute);font-size:14px;margin-bottom:0}
+@media (max-width:400px){.hmap{grid-template-columns:1fr}}
+.subhint{color:var(--mute);margin:8px 0 16px;max-width:70ch}
 .pane .lead2{color:var(--mute);margin:0 0 18px;max-width:70ch}
 .addp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .addp input{flex:1 1 220px;min-height:44px;padding:8px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px}
@@ -511,8 +530,8 @@ img.gi.ld{animation:none}
  <p class="sub">Jagex does not share which tiers are done, so "Done" comes from the ticks here, or from a screenshot of the in-game Area Task Sets tab that Claude fills in. Requirements come from the RuneScape Wiki and refresh every week. Levels, quest points, combat level and quests are checked; other things (music tracks, kudos, items) are shown as text. The dots show the rest of the team: filled is done, ringed can do it, empty still needs something.</p>
 </div></section></div>
 <div id="pRev" hidden><section class="pane"><div class="wrap">
- <h1>Revolution bars</h1>
- <p class="lead2">Which ability goes in which slot of your action bar, per combat style and situation.</p>
+ <h1>Action bars</h1>
+ <p class="lead2">Which ability goes in which slot of your action bar, per combat style. These use Revolution, the game setting that presses abilities for you.</p>
  <div class="snav" role="tablist" aria-label="Revolution views" data-page="rev"><button data-s="bars">Bars</button><button data-s="opt">Best setup</button><button data-s="cmp">Which style</button><button data-s="man">Manual bar</button><button data-s="unl">Ability unlocks</button></div>
  <div class="gbar rbar">
   <div class="seg" role="group" aria-label="Situation" id="rSit"><button data-v="Bossing" aria-pressed="true">Bossing</button><button data-v="AoE" aria-pressed="false">AoE</button><button data-v="AFK" aria-pressed="false">AFK</button><button data-v="Levelling" aria-pressed="false">Levelling</button></div>
@@ -2387,11 +2406,22 @@ $("revBody").addEventListener("error",e=>{if(e.target.matches&&e.target.matches(
 // Sub tabs inside a tab: the page gets data-sub, parts marked data-sv only show for their sub tab
 const SUBD={quests:"next",team:"players",gear:"path",rev:"bars"},PAGEOF={quests:"pQuests",team:"pTeam",gear:"pGear",rev:"pRev"};
 let SUB={};try{SUB=JSON.parse(localStorage.getItem("rs3sub")||"{}")}catch(e){}
-function setSub(t,v,quiet){const p=$(PAGEOF[t]);if(!p)return;if(tab!==t&&!quiet)setTab(t);SUB[t]=v;p.dataset.sub=v;p.querySelectorAll(".snav button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===v)));try{localStorage.setItem("rs3sub",JSON.stringify(SUB))}catch(e){}if(t==="team"&&v==="xp"){try{renderXP()}catch(e){}}if(!quiet){const n=p.querySelector(".snav");if(n&&n.getBoundingClientRect().top<70)scrollTo(0,n.getBoundingClientRect().top+scrollY-80)}}
+// One plain line under each sub-page button row, saying what you see there
+const HINT={"quests:next":"The few quests to start with right now, and where your XP lamps go.","quests:all":"Every quest you still have open. Filter on what you can do now.","quests:route":"Quests, lamps and training in one order, from top to bottom.","quests:train":"Skills that are too low for your quests, and a fast way to train each.",
+"team:players":"Each teammate and what they should do next.","team:xp":"How much XP everyone gained lately.","team:act":"Recent drops, levels and quests from the game.",
+"rev:bars":"Copy these onto your action bar, slot by slot.","rev:opt":"The strongest bar for your weapon and the abilities you own.","rev:cmp":"Which combat style suits which situation.","rev:man":"For when you want to press the abilities yourself.","rev:unl":"Abilities you still have to unlock, and whether they are worth it.",
+"gear:path":"Your next upgrades, in order. Press one to see how to get it.","gear:all":"All gear. Press what you own to tick it, the advice follows.","gear:compare":"Put items on and see whether your damage goes up or down.","gear:unlocks":"Permanent bonuses that are not worn, and how to get them."};
+function setSub(t,v,quiet){const p=$(PAGEOF[t]);if(!p)return;{const n=p.querySelector(".snav");if(n){let h=p.querySelector(".subhint");if(!h){h=document.createElement("p");h.className="subhint";n.after(h)}h.textContent=HINT[t+":"+v]||""}}if(tab!==t&&!quiet)setTab(t);SUB[t]=v;p.dataset.sub=v;p.querySelectorAll(".snav button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===v)));try{localStorage.setItem("rs3sub",JSON.stringify(SUB))}catch(e){}if(t==="team"&&v==="xp"){try{renderXP()}catch(e){}}if(!quiet){const n=p.querySelector(".snav");if(n&&n.getBoundingClientRect().top<70)scrollTo(0,n.getBoundingClientRect().top+scrollY-80)}}
 Object.keys(SUBD).forEach(t=>{const v=SUB[t];setSub(t,v&&$(PAGEOF[t]).querySelector(`.snav [data-s="${v}"]`)?v:SUBD[t],true)});
 document.addEventListener("click",e=>{const b=e.target.closest(".snav button[data-s]");if(b){setSub(b.closest(".snav").dataset.page,b.dataset.s);return}const g=e.target.closest("[data-tosub]");if(g){const [t,v]=g.dataset.tosub.split(":");setSub(t,v)}});
 $("tQuests").addEventListener("click",()=>setTab("quests"));$("tTeam").addEventListener("click",()=>setTab("team"));$("tGear").addEventListener("click",()=>setTab("gear"));
 $("who2").addEventListener("change",e=>setPlayer(e.target.value));
+// The guide opens by itself on a first visit, until it is closed
+function showHelp(on){$("help").hidden=!on;$("helpBtn").setAttribute("aria-expanded",String(on))}
+function closeHelp(){showHelp(false);try{localStorage.setItem("rs3help","seen")}catch(e){}}
+$("helpBtn").addEventListener("click",()=>{if($("help").hidden){showHelp(true);scrollTo(0,0)}else closeHelp()});
+$("help").addEventListener("click",e=>{if(e.target.closest("[data-helpclose]"))closeHelp();const g=e.target.closest("[data-go]");if(g){closeHelp();setTab(g.dataset.go)}});
+try{if(!localStorage.getItem("rs3help"))showHelp(true)}catch(e){showHelp(true)}
 $("teamGrid").addEventListener("click",async e=>{const g=e.target.closest("[data-gear]");if(g){setPlayer(g.dataset.gear);setTab("gear");return}const o=e.target.closest("[data-open]");if(o){setPlayer(o.dataset.open);setTab("quests");return}const d=e.target.closest("[data-del]");if(d&&dbRef){try{await dbRef.doc("team/"+d.dataset.del).delete();if(cur===d.dataset.del)setPlayer("me")}catch(err){alertBox("Removing failed.")}}});
 $("gearBody").addEventListener("load",e=>{if(e.target.matches&&e.target.matches("img.gi"))e.target.classList.add("ld")},true);
 $("eqDlg").addEventListener("error",e=>{if(e.target.matches&&e.target.matches("img.gi"))giconFail(e.target)},true);
