@@ -1,0 +1,21 @@
+name: Boss research (temporary)
+on:
+  push:
+    branches: [research-bosses]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node research/fetch.mjs
+      - run: |
+          git config user.name "rs3-planner research"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/guides.json
+          git commit -m "Research: boss guides [skip ci]"
+          git push
