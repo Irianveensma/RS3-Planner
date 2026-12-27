@@ -68,7 +68,7 @@ header h1{font-size:clamp(34px,6vw,52px)}
 .tabs select{min-height:44px;padding:6px 10px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 </style>
 <div id="toast" role="status" aria-live="polite"></div>
-<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tDia" aria-pressed="false">Diaries</button><button id="tBoss" aria-pressed="false">Bosses</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Action bars</button><button id="tTeam" aria-pressed="false">Team</button></div><div class="navr"><button type="button" id="helpBtn" aria-expanded="false" aria-controls="help">How it works</button><select id="who2" aria-label="Player" hidden></select></div></div></nav>
+<nav class="tabs"><div class="wrap"><div class="seg" role="tablist" aria-label="Sections"><button id="tQuests" aria-pressed="true">Quests</button><button id="tDia" aria-pressed="false">Diaries</button><button id="tBoss" aria-pressed="false">Bosses</button><button id="tGear" aria-pressed="false">Gear</button><button id="tRev" aria-pressed="false">Action bars</button><button id="tTeam" aria-pressed="false">Team</button></div><div class="navr"><div class="find"><input type="search" id="find" placeholder="Search quest, boss, item" aria-label="Search the whole website" role="combobox" aria-expanded="false" aria-controls="findList" autocomplete="off"><ul id="findList" role="listbox" hidden></ul></div><button type="button" id="helpBtn" aria-expanded="false" aria-controls="help">How it works</button><select id="who2" aria-label="Player" hidden></select></div></div></nav>
 <section id="help" class="help" aria-label="How this website works" hidden><div class="wrap">
  <div class="helph"><h2>New here? This is how it works</h2><button type="button" data-helpclose>Got it, close</button></div>
  <p>A planner for our Ironman team in RuneScape 3. It reads your levels and quests from the game and shows what to do next.</p>
@@ -81,6 +81,7 @@ header h1{font-size:clamp(34px,6vw,52px)}
   <li><button type="button" data-go="rev"><b>Action bars</b><span>Which abilities to put where in combat</span></button></li>
   <li><button type="button" data-go="team"><b>Team</b><span>What your teammates are doing and the XP they gain</span></button></li>
  </ul>
+ <p>Looking for something specific? Type its name in the search box at the top.</p>
  <p class="hsmall">You can open this again with "How it works" at the top.</p>
 </div></section>
 <div id="teamBar" class="tbar" aria-label="Team"></div>
@@ -211,7 +212,11 @@ footer p{margin:0 0 6px}
 <style>
 .pane{padding:28px 0 40px}
 .pane h1{font-size:clamp(30px,5vw,44px);margin-bottom:6px}
-.navr{display:flex;gap:10px;align-items:center}#helpBtn,.helph button{min-height:44px;padding:8px 14px;background:transparent;border:1px solid var(--edge);border-radius:2px;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}#helpBtn[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
+.navr{display:flex;gap:10px;align-items:center}.find{position:relative}#find{min-height:44px;width:250px;padding:8px 12px;border:1px solid var(--edge);border-radius:2px;background:var(--card);color:var(--ink);font:inherit}
+#findList{position:absolute;z-index:20;top:calc(100% + 4px);right:0;width:min(380px,calc(100vw - 24px));max-height:60vh;overflow:auto;margin:0;padding:0;list-style:none;background:var(--card);border:1px solid var(--edge)}
+#findList button{width:100%;min-height:44px;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--edge);border-radius:0;padding:8px 12px;color:var(--ink);font:inherit;cursor:pointer}
+#findList li:first-child button{border-top:0}#findList button small{color:var(--mute);flex:none}#findList button.on,#findList button:focus-visible{background:var(--bg);outline:2px solid var(--gold);outline-offset:-2px}#findList .none{padding:12px;color:var(--mute)}
+@media (max-width:760px){.navr{width:100%}.find{flex:1;position:static}#find{width:100%}#findList{left:12px;right:12px;width:auto;top:auto}.navr{position:relative}#findList{left:0;right:0;top:calc(100% + 4px)}}#helpBtn,.helph button{min-height:44px;padding:8px 14px;background:transparent;border:1px solid var(--edge);border-radius:2px;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}#helpBtn[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
 .help{background:var(--card);border-bottom:1px solid var(--edge);padding:20px 0}.helph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.helph h2{margin:0;color:var(--gold)}.help p{max-width:70ch;margin:10px 0}.hsteps{margin:0 0 14px;padding-left:22px}.hsteps li{margin:4px 0}
 .hmap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 24px}.hmap button{width:100%;display:flex;gap:12px;text-align:left;align-items:baseline;background:none;border:0;border-top:1px solid var(--edge);border-radius:0;padding:12px 0;color:var(--ink);font:inherit;cursor:pointer}.hmap b{color:var(--acc);flex:0 0 7.5em}.help .hsmall{color:var(--mute);font-size:14px;margin-bottom:0}
 @media (max-width:400px){.hmap{grid-template-columns:1fr}}
@@ -2416,6 +2421,26 @@ Object.keys(SUBD).forEach(t=>{const v=SUB[t];setSub(t,v&&$(PAGEOF[t]).querySelec
 document.addEventListener("click",e=>{const b=e.target.closest(".snav button[data-s]");if(b){setSub(b.closest(".snav").dataset.page,b.dataset.s);return}const g=e.target.closest("[data-tosub]");if(g){const [t,v]=g.dataset.tosub.split(":");setSub(t,v)}});
 $("tQuests").addEventListener("click",()=>setTab("quests"));$("tTeam").addEventListener("click",()=>setTab("team"));$("tGear").addEventListener("click",()=>setTab("gear"));
 $("who2").addEventListener("change",e=>setPlayer(e.target.value));
+// One search over pages, quests, bosses and their drops, gear, diaries and ability unlocks
+const PAGES=[["quests","Quests"],["dia","Diaries"],["boss","Bosses"],["gear","Gear"],["rev","Action bars"],["team","Team"]];
+function findAll(q){const L=[],add=(name,kind,run,extra)=>{const n=name.toLowerCase(),i=n.indexOf(q);if(i>=0||(extra&&extra.toLowerCase().includes(q)))L.push({name,kind,run,rank:i===0?0:i>0?1:2})};
+ PAGES.forEach(([k,n])=>add(n,"Page",()=>setTab(k)));
+ (BS||[]).forEach(b=>{const d=b.rewards.find(r=>r.toLowerCase().includes(q));add(b.name,d&&!b.name.toLowerCase().includes(q)?"Boss, drops "+d:"Boss",()=>{setTab("boss");$("bTier").value="";$("bAll")&&($("bAll").checked=false);$("bq").value=b.name;$("bq").dispatchEvent(new Event("input",{bubbles:true}))},d)});
+ const seen=new Set();for(const [st,rows] of Object.entries(GEAR))rows.forEach(r=>{if(seen.has(r[2]))return;seen.add(r[2]);add(r[2],"Gear",()=>{setSub("gear","all");openInfo(st,r[2])})});
+ Q.forEach(x=>add(x.n,"Quest",()=>{setTab("quests");go(x.n)}));
+ (DI||[]).forEach(d=>add(d.tier+" "+d.area+" diary","Diary",()=>{setTab("dia");const a=$("dArea");a.value=d.area;a.dispatchEvent(new Event("change",{bubbles:true}))}));
+ (CDX||[]).forEach(c=>(c.abilities||[]).forEach(n=>add(n,"Ability",()=>setSub("rev","unl"))));
+ return L.sort((a,b)=>a.rank-b.rank||a.name.length-b.name.length).slice(0,10)}
+let found=[],fsel=0;
+function findShow(){const q=$("find").value.trim().toLowerCase(),ul=$("findList");found=q.length<2?[]:findAll(q);fsel=0;ul.hidden=q.length<2;$("find").setAttribute("aria-expanded",String(!ul.hidden));
+ ul.innerHTML=found.map((f,i)=>`<li role="option"><button type="button" data-f="${i}" class="${i?"":"on"}"><span>${esc(f.name)}</span><small>${esc(f.kind)}</small></button></li>`).join("")||'<li class="none">Nothing found. Try part of a name.</li>'}
+function findGo(i){const f=found[i];if(!f)return;$("findList").hidden=true;$("find").value="";$("find").blur();closeHelp();f.run()}
+$("find").addEventListener("focus",()=>{Promise.all([loadBoss(),loadDia(),loadRev()]).then(()=>{if(document.activeElement===$("find"))findShow()}).catch(()=>{})});
+$("find").addEventListener("input",findShow);
+$("find").addEventListener("keydown",e=>{if(e.key==="Escape"){$("findList").hidden=true;return}if(e.key==="Enter"){e.preventDefault();findGo(fsel);return}if((e.key==="ArrowDown"||e.key==="ArrowUp")&&found.length){e.preventDefault();fsel=(fsel+(e.key==="ArrowDown"?1:-1)+found.length)%found.length;$("findList").querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i===fsel);if(i===fsel)b.scrollIntoView({block:"nearest"})})}});
+$("findList").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)findGo(+b.dataset.f)});
+document.addEventListener("click",e=>{if(!e.target.closest(".find"))$("findList").hidden=true});
+
 // The guide opens by itself on a first visit, until it is closed
 function showHelp(on){$("help").hidden=!on;$("helpBtn").setAttribute("aria-expanded",String(on))}
 function closeHelp(){showHelp(false);try{localStorage.setItem("rs3help","seen")}catch(e){}}
