@@ -551,6 +551,14 @@
     "text": "After Extinction, three activities next to the Anachronia Dinosaur Farm train Firemaking with no materials, and each produces one of the three components of dinarrows."
    },
    {
+    "from": 83,
+    "to": 110,
+    "name": "Curly roots",
+    "alt": false,
+    "xph": 0,
+    "text": "Curly roots are cut from the curly jade roots that hang from the ceiling of the Jadinko Lair on Karamja, which requires level 83 Woodcutting. 7 Firemaking experience each."
+   },
+   {
     "from": 91,
     "to": 110,
     "name": "Char's training cave",
@@ -632,23 +640,15 @@
     "name": "Bronze",
     "alt": false,
     "xph": 0,
-    "text": "It does not matter which item is smithed in terms of experience, so smith 73 sets of bronze arrowheads or bronze bolts (unf) to help with Fletching. Arrowheads are worth more total Fletching xp than unfinished bolts, but the latter is faster and simpler."
+    "text": "Levels 1 to 40 are set out below as steps to do in order. They keep your Mining level close to your Smithing level, so that you can always mine the ore for the next step."
    },
    {
     "from": 10,
-    "to": 30,
-    "name": "Iron and steel",
-    "alt": false,
-    "xph": 0,
-    "text": "Smith 79 iron bars and 114 steel bars worth of items. It does not matter for bar efficiency what item is made, but making iron/steel platebody + 1s requires the least activity or make arrowheads/unfinished bolts for fletching."
-   },
-   {
-    "from": 30,
     "to": 40,
-    "name": "Mithril",
+    "name": "Quests",
     "alt": false,
     "xph": 0,
-    "text": "Smith 191 mithril bars worth of items. Again, mithril platebody + 2 will require the least activity."
+    "text": "Quests and miniquests cover all of these levels. Level 10 to level 40 takes . The rewards below add up to 35,225, and the few items that the quests ask you to smith give about 2,000 more."
    },
    {
     "from": 40,
@@ -656,7 +656,7 @@
     "name": "Burial sets",
     "alt": false,
     "xph": 0,
-    "text": "At this point the eastern half of the Artisans' Workshop opens up, where burial armour can be made. Making burial items improves the experience per bar by 50% at the cost of destroying the item. 33% (depending on the number of solemn smith upgrades bought)."
+    "text": "The table assumes that you smith only in the Artisans' Workshop from level 40 and spend your respect in the order recommended below."
    }
   ]
  },
@@ -670,63 +670,55 @@
     "name": "Copper and tin",
     "alt": false,
     "xph": 0,
-    "text": "Mine copper rock and tin rock from Burthorpe mine, dumping ore at the furnace outside."
+    "text": "Mine copper and tin rocks at the Burthorpe mine. There is a furnace, a forge and two anvils just outside the cave, so you can smelt and smith what you mine without going anywhere else. Smith a bronze ore box first."
    },
    {
     "from": 10,
-    "to": 20,
-    "name": "Iron",
-    "alt": false,
-    "xph": 0,
-    "text": "Mine iron rock at the Lumbridge south-west mine."
-   },
-   {
-    "from": 20,
     "to": 30,
-    "name": "Coal",
+    "name": "Iron and coal",
     "alt": false,
     "xph": 0,
-    "text": "Mine coal rock at the Lumbridge south-west mine. Switch to iron ore occasionally if you haven't achieved 30 Smithing."
+    "text": "The Burthorpe mine also has nine iron rocks. An iron bar takes two iron ore. Smelt two bars for The Knight's Sword, which needs level 10 Mining and which ironmen can only complete with level 10 Smithing and level 10 Cooking."
    },
    {
     "from": 30,
-    "to": 50,
+    "to": 40,
     "name": "Mithril",
     "alt": false,
     "xph": 0,
-    "text": "Mine mithril rock at the Varrock south-east mine, dumping ore at Varrock east bank. Switch to coal occasionally if you haven't achieved 40 Smithing."
+    "text": "Mine mithril rocks at the Varrock south-west mine or the Varrock south-east mine, each of which has three. If you have level 15 Dungeoneering, the Dwarven Mine resource dungeon has four mithril rocks beside a bank deposit box."
+   },
+   {
+    "from": 40,
+    "to": 50,
+    "name": "Adamantite and luminite",
+    "alt": false,
+    "xph": 0,
+    "text": "Complete Boric's Task II as soon as you reach level 40. It gives and 10,500 charges on the Gofannon amulet."
    },
    {
     "from": 50,
     "to": 70,
-    "name": "Runite",
+    "name": "Runite and luminite",
     "alt": false,
     "xph": 0,
-    "text": "Mine runite rock at the Fight Arena south-east mine, dumping ore at Yanille bank. Switch back to luminite rock occasionally if you haven't achieved 60 Smithing."
+    "text": "Until level 60, mine runite rocks at the Fight Arena south-east mine, which has eight, and bank at the deposit box in Port Khazard or in Yanille."
    },
    {
     "from": 70,
-    "to": 75,
-    "name": "Runite",
+    "to": 80,
+    "name": "Necrite and phasmatite",
     "alt": false,
     "xph": 0,
-    "text": "Optionally, keep mining and smithing runite until 75 to unlock crits on necrite and phasmatite"
+    "text": "The Highweald Ruins mine on Havenhythe has four necrite rocks and four phasmatite rocks in the same cave. It opens partway through Hearts of Sanguine."
    },
    {
-    "from": 70,
-    "to": 81,
-    "name": "Phasmatite and necrite",
-    "alt": false,
-    "xph": 0,
-    "text": "Mine phasmatite rock in the Dwarven Mine resource dungeon (requires 15 dungeoneering and the hard Daemonheim achievements) and use the nearby deposit box or at the Port Phasmatys south mine using War's portal to Araxxor (or Ectophial with 92 Agility)."
-   },
-   {
-    "from": 81,
+    "from": 80,
     "to": 90,
     "name": "Banite",
     "alt": false,
     "xph": 0,
-    "text": "Mine banite rock at Wilderness (level 54) Pirates' Hideout mine in the Wilderness. It's possible to deposit ore at a forge or anvil right next to the rocks. Alternately, mine at the Arctic (azure) habitat mine, banking with a teleport of choice."
+    "text": "The Wilderness Pirates' Hideout mine has six banite rocks beside a forge and an anvil, and needs no quests."
    },
    {
     "from": 90,
@@ -734,47 +726,15 @@
     "name": "Light and dark animica",
     "alt": false,
     "xph": 0,
-    "text": "Mine light and dark animica rock at Prifddinas during the Voice of Seren is active in Trahaearn district. Levels 97-100 - Mine alaea crablets found in Uncharted Isles if you have already achieved 100 Smithing."
+    "text": "Light animica rocks are found at Tumeken's Remnant (eight rocks), the Lletya mine and the Anachronia south-west mine. Dark animica rocks are found only at the Empty Throne Room mine and the Anachronia Swamp mine. Mine the same amount of each."
    },
    {
     "from": 100,
     "to": 110,
-    "name": "Primal rocks",
+    "name": "Primal ores",
     "alt": false,
     "xph": 0,
-    "text": ""
-   },
-   {
-    "from": 1,
-    "to": 99,
-    "name": "Shooting Star",
-    "alt": true,
-    "xph": 0,
-    "text": "Level 99 can be achieved from the Shooting Star D&D while utilising urns to speed up the process. Rewards are no longer capped by day."
-   },
-   {
-    "from": 60,
-    "to": 70,
-    "name": "Everything Is Oresome",
-    "alt": true,
-    "xph": 0,
-    "text": "Orichalkum bars yield very poor smithing experience relative to their durability. Mine 16 for a +3 pickaxe, 2 for a hatchet, 2 for the ore box, and another 30 for the Everything Is Oresome achievement."
-   },
-   {
-    "from": 75,
-    "to": 120,
-    "name": "Seren stones",
-    "alt": true,
-    "xph": 0,
-    "text": "Mine Seren stones in the Trahaearn district of Prifddinas (extremely AFK)."
-   },
-   {
-    "from": 97,
-    "to": 120,
-    "name": "Alaea crablets",
-    "alt": true,
-    "xph": 0,
-    "text": ""
+    "text": "A batch of five primal bars takes one each of the ten primal ores, so mine all ten in equal amounts. The rocks are in small mines spread around the Daemonheim peninsula."
    }
   ]
  },
@@ -812,142 +772,174 @@
   ]
  },
  "Agility": {
-  "page": "Ironman Mode/Guide/Agility",
+  "page": "Agility training",
   "iron": true,
   "methods": [
    {
     "from": 1,
-    "to": 35,
-    "name": "Quests",
+    "to": 25,
+    "name": "Gnome Stronghold Agility Course",
     "alt": false,
     "xph": 0,
-    "text": "The Tourist Trap 9,300xp (2 × 4650) (10 Fletching and 20 Smithing)"
+    "text": "Start training at the basic Gnome Stronghold Agility Course. You will not take damage on the basic course as it is not possible to fail any of the obstacles. 6 seconds including the time taken to run back to the first obstacle."
+   },
+   {
+    "from": 25,
+    "to": 30,
+    "name": "Werewolf Skullball",
+    "alt": false,
+    "xph": 28800,
+    "text": "At level 25 move to playing Werewolf Skullball. You will need to have completed Creature of Fenkenstrain so that you can use the ring of charos to bypass the werewolf to enter the course."
    },
    {
     "from": 30,
-    "to": 52,
-    "name": "Intermediate courses",
+    "to": 35,
+    "name": "Penguin Agility Course",
     "alt": false,
-    "xph": 28000,
-    "text": "Anachronia (North Agility section) – 28k xp/h"
+    "xph": 40500,
+    "text": "With at least level 30 Agility, players can begin training at the Penguin Agility Course. Partial completion of the Cold War quest, up until the point where the player learns how to make a clockwork suit, is required for this method of training."
+   },
+   {
+    "from": 35,
+    "to": 48,
+    "name": "Barbarian Outpost Agility Course",
+    "alt": false,
+    "xph": 42000,
+    "text": "At level 35 Agility switch to the basic Barbarian Outpost Agility Course. You must complete the Bar Crawl miniquest to access the course. Some obstacles on this course can be failed, so you may want to bring some food or another method to restore lifepoints."
+   },
+   {
+    "from": 48,
+    "to": 52,
+    "name": "Ape Atoll Agility Course",
+    "alt": false,
+    "xph": 49200,
+    "text": "At level 48 Agility players can use the Ape Atoll Agility Course if they have partially completed Monkey Madness. A medium or small ninja monkey greegree must be worn while training at the course. Completing the course gives around 49,200 experience an hour."
    },
    {
     "from": 52,
-    "to": 65,
+    "to": 60,
     "name": "Wilderness Agility Course",
     "alt": false,
-    "xph": 40000,
-    "text": ""
+    "xph": 0,
+    "text": "At level 52 Agility, players should start training at the Wilderness Agility Course. Failure is common at these levels, so it is recommended to bring food, or another method to regain life points."
+   },
+   {
+    "from": 60,
+    "to": 65,
+    "name": "Bandos's Throne Room Agility Course",
+    "alt": false,
+    "xph": 60000,
+    "text": "After completing The Chosen Commander quest, you can complete the Bandos's Throne Room Agility Course. The course requires level 60 in Ranged and Strength, as well as Agility, and an enhanced grappling hook or mithril grapple."
    },
    {
     "from": 65,
+    "to": 70,
+    "name": "Het's Oasis Agility Course",
+    "alt": false,
+    "xph": 0,
+    "text": "At level 65 switch to the Het's Oasis Agility Course. Training on this course gives around 70,114 Agility experience an hour. Players can fail obstacles on the course."
+   },
+   {
+    "from": 70,
     "to": 77,
-    "name": "Het's Oasis",
+    "name": "Advanced Anachronia Agility Course",
     "alt": false,
-    "xph": 70000,
-    "text": ""
-   },
-   {
-    "from": 65,
-    "to": 75,
-    "name": "Empty Throne Room",
-    "alt": false,
-    "xph": 67000,
-    "text": "Manual Auto-cycle in The Empty Throne Room – 24.8k xp/h full AFK"
+    "xph": 78000,
+    "text": "At level 70 complete the advanced section of the Anachronia Agility Course. Completing the north-east section (C) is recommended as it the shortest of two advanced sections and has no risk of being stunned by dinosaurs."
    },
    {
     "from": 77,
-    "to": 99,
-    "name": "Prifddinas activities",
+    "to": 80,
+    "name": "Hefin Agility Course",
     "alt": false,
-    "xph": 109000,
-    "text": "Hefin Agility Course – 58k–109k xp/hr depending on familiarity"
+    "xph": 102857,
+    "text": "At level 77 Agility, players can train at the Hefin Agility Course. Completion of the Plague's End quest is required to access it as it is located within Prifddinas."
    },
    {
     "from": 80,
-    "to": 120,
-    "name": "Anachronia full course",
+    "to": 85,
+    "name": "Spirit moths",
     "alt": false,
-    "xph": 150000,
-    "text": "Starting at 80, you can use a daily God banner boost or 1-2 bites of Summer pie to cross the level 85 section."
+    "xph": 0,
+    "text": "Spirit moths in Havenhythe can be caught barehanded with level 80 Agility and 85 Hunter. While catching the moths barehanded 355 Agility experience is gained for each moth caught successfully, but their usual charm drops are greatly reduced."
    },
    {
-    "from": 30,
-    "to": 52,
-    "name": "Clockwork suits",
-    "alt": true,
-    "xph": 0,
-    "text": "Requires completion of Cold War and 30 Agility, 34 Construction, 30 Crafting, 10 Hunter, 15 Thieving"
+    "from": 85,
+    "to": 99,
+    "name": "Island-wide Anachronia Agility Course",
+    "alt": false,
+    "xph": 210000,
+    "text": "At level 85 the complete Anachronia Agility Course can be trained at for around 210,000 experience an hour. Each obstacle on the Agility course provides 22 experience. Finishing each of the course's seven sections gives additional experience."
    }
   ]
  },
  "Thieving": {
-  "page": "Thieving training",
-  "iron": false,
+  "page": "Ironman Mode/Guide/Thieving",
+  "iron": true,
   "methods": [
    {
     "from": 1,
+    "to": 38,
+    "name": "Quests and early pickpocketing",
+    "alt": false,
+    "xph": 0,
+    "text": "Quests can replace most of the early levels (see the full list below):"
+   },
+   {
+    "from": 38,
     "to": 62,
     "name": "Pickpocketing",
     "alt": false,
     "xph": 0,
-    "text": "Pickpocketing is a low-intensity training method in which the player automatically repeats the pickpocket action until they are caught, their inventory becomes full, or they stop the action."
+    "text": "Choose your target based on your level and what you need from the table of targets below. Master Farmers are the best source of seeds, Menaphite marketeers give Menaphos reputation, and trainee archaeologists give chronotes and Archaeology materials."
    },
    {
     "from": 62,
     "to": 76,
     "name": "Safecracking in Misthalin",
     "alt": false,
-    "xph": 400000,
-    "text": "At level 62 Thieving, and with the Thieves' Guild capers completed, players can begin safecracking. First speak to the safe-cracking trainer in the Thieves' Guild to receive a stethoscope and a small loot bag if you haven't already."
+    "xph": 0,
+    "text": "Complete A Guild of Our Own at level 62 for , then speak to the safe-cracking trainer in the Thieves' Guild for a stethoscope and a small loot bag. Crack the three-dial safes in Misthalin and fence your loot bag with Chief Thief Robin when it is full."
    },
    {
     "from": 76,
     "to": 83,
     "name": "Safecracking in Asgarnia",
     "alt": false,
-    "xph": 500000,
-    "text": "At level 76 Thieving, players should continue to crack safes, moving to Asgarnia."
+    "xph": 0,
+    "text": "Move to the safes in Asgarnia at level 76. The main guide's route uses the Skull of Remembrance to reach the Black Knights' Fortress. Without it, fill your rotation with the four safes in Falador."
    },
    {
     "from": 83,
     "to": 90,
     "name": "Safecracking in Kandarin",
     "alt": false,
-    "xph": 600000,
-    "text": "At level 83 Thieving, players should continue to crack safes, moving to Kandarin. At higher levels, Thieving proficiency and success (RNG) may, on your route, take you back to a safe that has not been reset yet."
+    "xph": 0,
+    "text": "Move to the safes in Kandarin at level 83. Camelot Castle, the Ardougne market and Yanille are enough for a five-minute rotation."
    },
    {
     "from": 90,
     "to": 95,
     "name": "Safecracking hidden safes",
     "alt": false,
-    "xph": 950000,
-    "text": "At level 90 Thieving, players should incorporate hidden safes into their route, most notably the safes in the Rogues' Castle in the Wilderness. This is up to around 950,000 experience per hour if the player has completed the hard Wilderness achievements."
+    "xph": 0,
+    "text": "From level 90, add the hidden safes in the Rogues' Castle, Zemouregal's fort and Zanaris to your route. The Rogues' Castle is deep in the Wilderness, so hardcore ironmen should take care there. Level 90 is also the requirement for player-owned ports."
    },
    {
     "from": 95,
     "to": 110,
     "name": "Vault of Hereditas heists",
     "alt": false,
-    "xph": 1440000,
-    "text": "At level 95 Thieving, players can begin heists. Heists are active, route- and timing-focused content where players build up loot by stealing from chests/safes and other sources while avoiding guards, traps, and hazards."
+    "xph": 0,
+    "text": "The Vault of Hereditas needs level 95 Thieving, which cannot be boosted, and the Breaking the Seal mystery at the Kharid-et Dig Site (12 Archaeology). Its safes need level 102, and its crevices need 72 Agility."
    },
    {
     "from": 110,
     "to": 120,
     "name": "Asuran Arsenal heists",
     "alt": false,
-    "xph": 1680000,
-    "text": "The Asuran Arsenal is a heist requiring level 108 Thieving to access; the requirement is not boostable. It is located on the far south-east shore of Anachronia in the Swamp Fortress. Players must speak to Liara outside the entrance to unlock it."
-   },
-   {
-    "from": 62,
-    "to": 120,
-    "name": "Pickpocketing",
-    "alt": true,
     "xph": 0,
-    "text": "For a low-intensity training method you may wish to continue pickpocketing NPCs, progressing to higher level targets as you level up. You will continually pickpocket an NPC until you are caught or until your inventory becomes full."
+    "text": "The Asuran Arsenal on Anachronia opens at level 108, which cannot be boosted, but the main guide recommends staying in the Vault of Hereditas until level 110, when you can boost to the level 114 that the Arsenal's safes need."
    }
   ]
  },
@@ -976,8 +968,8 @@
     "to": 75,
     "name": "Soul Reaper",
     "alt": false,
-    "xph": 250000,
-    "text": "At level 45 (and 50 combat), Soul Reaper is unlocked. At this level, Reaper assignments are much higher experience per hour than normal assignments, even with mediocre gear."
+    "xph": 200000,
+    "text": "At level 45 (and 50 combat), Soul Reaper is unlocked. Until around level 110 combat training Slayer this way is significantly faster than training with normal Slayer assignments."
    },
    {
     "from": 75,
@@ -1567,10 +1559,10 @@
    {
     "from": 1,
     "to": 5,
-    "name": "Archaeology tutorial",
+    "name": "Archaeology 101",
     "alt": false,
     "xph": 0,
-    "text": "Start out by completing the Archaeology tutorial by speaking to Acting Guildmaster Reiniger at the Archaeology Campus. Upon completion players will have obtained level 5 Archaeology and should progress to the Kharid-et Dig Site."
+    "text": "Start out by completing Archaeology 101 by speaking to Acting Guildmaster Reiniger at the Archaeology Campus. Upon completion, players will have obtained level 5 Archaeology and should progress to the Kharid-et Dig Site."
    },
    {
     "from": 5,
