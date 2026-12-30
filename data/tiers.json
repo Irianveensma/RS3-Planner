@@ -66,7 +66,7 @@
  },
  "Elder rune arrow": {
   "page": "Elder rune arrow",
-  "box": "Requirements 90 Class Ranged Slot Tier 90 Offensive attributes Base Ability Damage 864.0 1296 Accuracy - Style Arrows Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 90 280.5 Material Quantity Cost Elder rune arrowheads 15 5,610",
+  "box": "Requirements 90 Class Ranged Slot Tier 90 Offensive attributes Base Ability Damage 864.0 1296 Accuracy - Style Arrows Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 90 280.5 Material Quantity Cost Elder rune arrowheads 15 5,595",
   "lead": "Elder rune arrow Release 20 July 2026 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable Yes Stackable Yes Disassembly Yes Noteable No Dest"
  },
  "Necronium longsword": {
@@ -286,12 +286,12 @@
  },
  "Dinosaurhide gloves": {
   "page": "Dinosaurhide gloves",
-  "box": "Requirements 75 Class Ranged Slot Tier Type Level 75 Tank armour Armour 75 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -127 0 -67 -127 Defensive attributes Armour 84.7 Reduction LP 375 PvM 1.5% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Tool Needle Skill Level Experience Crafting 93 188 Material Quantity Cost Thread 0.2 6 Dinosaur leather 2 6,585,238 Dinos",
+  "box": "Requirements 75 Class Ranged Slot Tier Type Level 75 Tank armour Armour 75 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -127 0 -67 -127 Defensive attributes Armour 84.7 Reduction LP 375 PvM 1.5% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Tool Needle Skill Level Experience Crafting 93 188 Material Quantity Cost Thread 0.2 6 Dinosaur leather 2 6,153,978 Dinos",
   "lead": "Dinosaurhide gloves Release 8 July 2019 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable Yes Stackable No Disassembly Yes Noteable Yes De"
  },
  "Dinosaurhide boots": {
   "page": "Dinosaurhide boots",
-  "box": "Requirements 75 Class Ranged Slot Tier Type Level 75 Tank armour Armour 75 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -127 0 -67 -127 Defensive attributes Armour 84.7 Reduction LP 375 PvM 1.5% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Tool Needle Skill Level Experience Crafting 93 188 Material Quantity Cost Thread 0.2 6 Dinosaur leather 2 6,585,238 Dinos",
+  "box": "Requirements 75 Class Ranged Slot Tier Type Level 75 Tank armour Armour 75 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -127 0 -67 -127 Defensive attributes Armour 84.7 Reduction LP 375 PvM 1.5% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Tool Needle Skill Level Experience Crafting 93 188 Material Quantity Cost Thread 0.2 6 Dinosaur leather 2 6,153,978 Dinos",
   "lead": "Dinosaurhide boots Release 8 July 2019 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable Yes Stackable No Disassembly Yes Noteable Yes Des"
  },
  "Undead dragonhide coif": {
@@ -396,17 +396,17 @@
  },
  "Elite Robin Hood hat": {
   "page": "Elite Robin Hood hat",
-  "box": "Requirements Degrades 82 , 40 60,000 charges Class Ranged Slot Tier Type Level 82 Power armour Armour 77 Damage 82 Style attributes Damage 0.0 20.5 0.0 0.0 Accuracy -534 0 -285 -534 Defensive attributes Armour 356.6 Reduction LP 0 PvM 0% Prayer 0 PvP 1.5375% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Skills unknown edit Material Quantity Cost Robin Hood hat 1 596,18",
+  "box": "Requirements Degrades 82 , 40 60,000 charges Class Ranged Slot Tier Type Level 82 Power armour Armour 77 Damage 82 Style attributes Damage 0.0 20.5 0.0 0.0 Accuracy -534 0 -285 -534 Defensive attributes Armour 356.6 Reduction LP 0 PvM 0% Prayer 0 PvP 1.5375% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Skills unknown edit Material Quantity Cost Robin Hood hat 1 613,98",
   "lead": "new used broken Elite Robin Hood hat Release 26 February 2018 ( Update ) Members Yes Quest item No Properties Tradeable No Stacks in bank Yes GIM storage Yes Eq"
  },
  "Elite Robin Hood tunic": {
   "page": "Elite Robin Hood tunic",
-  "box": "Requirements Degrades 82 , 40 60,000 charges Class Ranged Slot Tier Type Level 82 Power armour Armour 77 Damage 82 Style attributes Damage 0.0 30.7 0.0 0.0 Accuracy -615 0 -328 -615 Defensive attributes Armour 410.0 Reduction LP 0 PvM 0% Prayer 0 PvP 2.46% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Material Quantity Cost Robin Hood tunic 1 560,260 Golden thread 1 2,831,771 Total cost 3,39",
+  "box": "Requirements Degrades 82 , 40 60,000 charges Class Ranged Slot Tier Type Level 82 Power armour Armour 77 Damage 82 Style attributes Damage 0.0 30.7 0.0 0.0 Accuracy -615 0 -328 -615 Defensive attributes Armour 410.0 Reduction LP 0 PvM 0% Prayer 0 PvP 2.46% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Material Quantity Cost Robin Hood tunic 1 522,896 Golden thread 1 2,718,493 Total cost 3,24",
   "lead": "For this item's augmented variant, see augmented Elite Robin Hood tunic . For other variants, see non-elite . new used broken Elite Robin Hood tunic Release 26 "
  },
  "Elite Robin Hood tights": {
   "page": "Elite Robin Hood tights",
-  "box": "Requirements Degrades 82 , 40 60,000 charges Class Ranged Slot Tier Type Level 82 Power armour Armour 77 Damage 82 Style attributes Damage 0.0 25.6 0.0 0.0 Accuracy -588 0 -313 -588 Defensive attributes Armour 392.2 Reduction LP 0 PvM 0% Prayer 0 PvP 2.1525% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Material Quantity Cost Robin Hood tights 1 552,962 Golden thread 1 2,831,771 Total cost 3",
+  "box": "Requirements Degrades 82 , 40 60,000 charges Class Ranged Slot Tier Type Level 82 Power armour Armour 77 Damage 82 Style attributes Damage 0.0 25.6 0.0 0.0 Accuracy -588 0 -313 -588 Defensive attributes Armour 392.2 Reduction LP 0 PvM 0% Prayer 0 PvP 2.1525% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Material Quantity Cost Robin Hood tights 1 552,962 Golden thread 1 2,718,493 Total cost 3",
   "lead": "For this item's augmented variant, see augmented Elite Robin Hood tights . For other variants, see non-elite . new used broken Elite Robin Hood tights Release 2"
  },
  "Elite ranger boots": {
@@ -720,7 +720,7 @@
    },
    {
     "page": "Yew longbow (unstrung)",
-    "box": "Requirements Members Yes Ticks 3 (1.8s) Tool Knife Skill Level Experience Fletching 75 80 Material Quantity Cost Yew logs 1 465 Total cost 465 Output Quantity Cost Yew longbow (unstrung) 1 587 Profit 122 Drop sources [ edit | edit source ] Source Level Quantity Rarity League region Skeleton (Tarn's Lair) Medium level 72; 77 1 3/128 Products [ edit | edit source ] Product Members Skills Experience Materials GE price G",
+    "box": "Requirements Members Yes Ticks 3 (1.8s) Tool Knife Skill Level Experience Fletching 75 80 Material Quantity Cost Yew logs 1 458 Total cost 458 Output Quantity Cost Yew longbow (unstrung) 1 587 Profit 129 Drop sources [ edit | edit source ] Source Level Quantity Rarity League region Skeleton (Tarn's Lair) Medium level 72; 77 1 3/128 Products [ edit | edit source ] Product Members Skills Experience Materials GE price G",
     "lead": "Yew longbow (u) Unstrung Yew Longbow Yew longbow (unstrung) Release 25 March 2002 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable No Sta"
    }
   ]
@@ -753,7 +753,7 @@
   "near": [
    {
     "page": "Yew stock",
-    "box": "Requirements Members Yes Ticks 3 (1.8s) Tool Knife Skill Level Experience Fletching 73 51 Material Quantity Cost Yew logs 1 465 Total cost 465 Output Quantity Cost Yew stock 1 456 Profit −9 Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Necronium crossbow (unstrung) 73 102 1 × Yew stock 1 × Necronium limbs 11,019 0 Shop locations [ edit | edit source ] Seller Locati",
+    "box": "Requirements Members Yes Ticks 3 (1.8s) Tool Knife Skill Level Experience Fletching 73 51 Material Quantity Cost Yew logs 1 458 Total cost 458 Output Quantity Cost Yew stock 1 456 Profit −2 Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Necronium crossbow (unstrung) 73 102 1 × Yew stock 1 × Necronium limbs 11,019 0 Shop locations [ edit | edit source ] Seller Locati",
     "lead": "Yew stock Yew stock Release 31 July 2006 ( Update ) Members No Quest item No Properties Tradeable Yes Equipable No Stackable No Disassembly Yes Noteable Yes Des"
    },
    {
@@ -801,7 +801,7 @@
    "Magic composite bow",
    "Froono",
    "Composite bows",
-   "Magic bow"
+   "Pay-to-play Fletching training"
   ],
   "page": "Magic bow",
   "box": "",
@@ -852,7 +852,7 @@
   "near": [
    {
     "page": "Magic stock",
-    "box": "Requirements Members Yes Ticks 3 (1.8s) Tool Knife Skill Level Experience Fletching 83 57 Material Quantity Cost Magic logs 1 748 Total cost 748 Output Quantity Cost Magic stock 1 299 Profit −449 Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Bane crossbow (unstrung) 83 114 1 × Magic stock 1 × Bane limbs 15,565 0 Drop sources [ edit | edit source ] Source Level Quan",
+    "box": "Requirements Members Yes Ticks 3 (1.8s) Tool Knife Skill Level Experience Fletching 83 57 Material Quantity Cost Magic logs 1 778 Total cost 778 Output Quantity Cost Magic stock 1 299 Profit −479 Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Bane crossbow (unstrung) 83 114 1 × Magic stock 1 × Bane limbs 15,565 0 Drop sources [ edit | edit source ] Source Level Quan",
     "lead": "Magic stock Magic stock Release 20 November 2012 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable No Stackable No Disassembly Yes Noteabl"
    },
    {
@@ -919,7 +919,7 @@
  },
  "Off-hand ascension crossbow": {
   "page": "Off-hand ascension crossbow",
-  "box": "Requirements Degrades 90 30,000 charges Class Ranged Slot Tier 90 Offensive attributes Base Ability Damage 0.0 432 Accuracy 2458 Style Bolts Range 7 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 0 (0s) Facility Ocellus Material Quantity Cost Ascension shard 100 272,000 Ascens",
+  "box": "Requirements Degrades 90 30,000 charges Class Ranged Slot Tier 90 Offensive attributes Base Ability Damage 0.0 432 Accuracy 2458 Style Bolts Range 7 Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 0 (0s) Facility Ocellus Material Quantity Cost Ascension shard 100 264,400 Ascens",
   "lead": "For this item's main hand variant, see Ascension crossbow . For this item's augmented variant, see augmented off-hand ascension crossbow . For this item's dyed "
  },
  "Gloomfire bow": {
@@ -1043,7 +1043,7 @@
    },
    {
     "page": "Rune arrowheads",
-    "box": "Requirements Members No Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 50 130 Material Quantity Cost Rune bar 1 5,003 Total cost 5,003 Output Quantity Cost Rune arrowheads 75 8,100 Profit 3,097 ^ See smithing page for details. Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 15 × Rune arrow 50 187.5 15 × Rune arrowheads 15 × Headless shaft 2,265 6",
+    "box": "Requirements Members No Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 50 130 Material Quantity Cost Rune bar 1 4,954 Total cost 4,954 Output Quantity Cost Rune arrowheads 75 8,250 Profit 3,296 ^ See smithing page for details. Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 15 × Rune arrow 50 187.5 15 × Rune arrowheads 15 × Headless shaft 2,265 5",
     "lead": "Rune arrowtips Rune arrow heads Rune arrowheads Release 25 March 2002 ( Update ) Members No Quest item No Properties Tradeable Yes Equipable No Stackable Yes Di"
    }
   ]
@@ -1071,7 +1071,7 @@
    },
    {
     "page": "Onyx bolt tips",
-    "box": "Requirements Members Yes Ticks 4 (2.4s) Tool Chisel Skill Level Experience Fletching 73 9.4 Material Quantity Cost Onyx 1 1,021,488 Total cost 1,021,488 Output Quantity Cost Onyx bolt tips 24 96,648 Profit −924,840 Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume Profit 1 × Enhanced luck potion 77 178 1 × Luck potion 6 × Onyx bolt tips 49,239 10,777 5,113 10 × Onyx bakrim",
+    "box": "Requirements Members Yes Ticks 4 (2.4s) Tool Chisel Skill Level Experience Fletching 73 9.4 Material Quantity Cost Onyx 1 1,061,168 Total cost 1,061,168 Output Quantity Cost Onyx bolt tips 24 96,048 Profit −965,120 Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume Profit 1 × Enhanced luck potion 77 178 1 × Luck potion 6 × Onyx bolt tips 42,002 4,399 −1,173 10 × Onyx bakrim",
     "lead": "Onyx bolt tips Onyx bolt tips Release 31 July 2006 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable No Stackable Yes Disassembly Yes Note"
    }
   ]
@@ -1100,28 +1100,28 @@
   "missing": true,
   "hits": [
    "Bane ammunition",
-   "Wallasalkibane bolts",
    "Basiliskbane bolts",
+   "Wallasalkibane bolts",
    "Abyssalbane arrow",
    "Wallasalkibane arrow",
    "Dragonbane arrow"
   ],
   "near": [
    {
-    "page": "Wallasalkibane bolts",
-    "box": "Requirements 80 Class Ranged Slot Tier 80 Offensive attributes Base Ability Damage 768.0 1152 Accuracy - Style Bolts Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Damage analysis [ edit | edit source ] The tier 80 bane ammunition provides the player with the following boosts to the appropriately affected target: 40% increase in d",
-    "lead": "Wallasalkibane bolts Release 14 September 2011 ( Update ) Members Yes Quest item No Properties Tradeable No Equipable Yes Stackable Yes Disassembly Yes Noteable"
-   },
-   {
     "page": "Basiliskbane bolts",
     "box": "Requirements 80 Class Ranged Slot Tier 80 Offensive attributes Base Ability Damage 768.0 1152 Accuracy - Style Bolts Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Damage analysis [ edit | edit source ] The tier 80 bane ammunition provides the player with the following boosts to the appropriately affected target: 40% increase in d",
     "lead": "Basiliskbane bolts Release 14 September 2011 ( Update ) Members Yes Quest item No Properties Tradeable No Equipable Yes Stackable Yes Disassembly Yes Noteable N"
+   },
+   {
+    "page": "Wallasalkibane bolts",
+    "box": "Requirements 80 Class Ranged Slot Tier 80 Offensive attributes Base Ability Damage 768.0 1152 Accuracy - Style Bolts Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Damage analysis [ edit | edit source ] The tier 80 bane ammunition provides the player with the following boosts to the appropriately affected target: 40% increase in d",
+    "lead": "Wallasalkibane bolts Release 14 September 2011 ( Update ) Members Yes Quest item No Properties Tradeable No Equipable Yes Stackable Yes Disassembly Yes Noteable"
    }
   ]
  },
  "Stalker arrows": {
   "page": "Stalker arrow",
-  "box": "Requirements 80 Class Ranged Slot Tier 80 Offensive attributes Base Ability Damage 768.0 1152 Accuracy - Style Arrows Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 95 262.5 Material Quantity Cost Dark arrow 15 1,050 Stalker es",
+  "box": "Requirements 80 Class Ranged Slot Tier 80 Offensive attributes Base Ability Damage 768.0 1152 Accuracy - Style Arrows Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 95 262.5 Material Quantity Cost Dark arrow 15 945 Stalker esse",
   "lead": "Stalker arrow Release 8 January 2018 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable Yes Stackable Yes Disassembly Yes Noteable No Destr"
  },
  "Royal bolts": {
@@ -1145,8 +1145,8 @@
    "Araxyte arrow",
    "Arrows",
    "Rune arrow",
-   "Steel arrow",
    "Black stone arrows",
+   "Steel arrow",
    "Araxxi"
   ],
   "near": [
@@ -1157,14 +1157,14 @@
    },
    {
     "page": "Rune arrow",
-    "box": "Requirements 50 Class Ranged Slot Tier 50 Offensive attributes Base Ability Damage 480.0 720 Accuracy - Style Arrows Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members No Ticks 2 (1.2s) Skill Level Experience Fletching 50 187.5 Material Quantity Cost Rune arrowheads 15 1,620 Headles",
+    "box": "Requirements 50 Class Ranged Slot Tier 50 Offensive attributes Base Ability Damage 480.0 720 Accuracy - Style Arrows Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members No Ticks 2 (1.2s) Skill Level Experience Fletching 50 187.5 Material Quantity Cost Rune arrowheads 15 1,650 Headles",
     "lead": "Rune arrow Rune Arrows Rune arrow Release 25 March 2002 ( Update ) Members No Quest item No Properties Tradeable Yes Equipable Yes Stackable Yes Disassembly Yes"
    }
   ]
  },
  "Ascension bolts": {
   "page": "Ascension bolts",
-  "box": "Requirements 90 Class Ranged Slot Tier 90 Offensive attributes Base Ability Damage 864.0 1296 Accuracy - Style Bolts Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 90 200 Material Quantity Cost Ascension shard 10 27,200 Total c",
+  "box": "Requirements 90 Class Ranged Slot Tier 90 Offensive attributes Base Ability Damage 864.0 1296 Accuracy - Style Bolts Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 90 200 Material Quantity Cost Ascension shard 10 26,440 Total c",
   "lead": "Ascension bolts \"Asc bolts\" redirects here. For the hydrix-tipped bolt, see Ascendri bolts . Ascension bolts Release 4 June 2013 ( Update ) Members Yes Quest it"
  },
  "Elder rune arrows and bolts": {
@@ -1190,14 +1190,14 @@
    },
    {
     "page": "Rune arrowheads",
-    "box": "Requirements Members No Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 50 130 Material Quantity Cost Rune bar 1 5,003 Total cost 5,003 Output Quantity Cost Rune arrowheads 75 8,100 Profit 3,097 ^ See smithing page for details. Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 15 × Rune arrow 50 187.5 15 × Rune arrowheads 15 × Headless shaft 2,265 6",
+    "box": "Requirements Members No Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 50 130 Material Quantity Cost Rune bar 1 4,954 Total cost 4,954 Output Quantity Cost Rune arrowheads 75 8,250 Profit 3,296 ^ See smithing page for details. Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 15 × Rune arrow 50 187.5 15 × Rune arrowheads 15 × Headless shaft 2,265 5",
     "lead": "Rune arrowtips Rune arrow heads Rune arrowheads Release 25 March 2002 ( Update ) Members No Quest item No Properties Tradeable Yes Equipable No Stackable Yes Di"
    }
   ]
  },
  "Ascendri bolts": {
   "page": "Ascendri bolts",
-  "box": "Requirements 90 Class Ranged Slot Tier 94 Offensive attributes Base Ability Damage 902.4 1353.6 Accuracy - Style Bolts Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 80 106 Material Quantity Cost Ascension bolts 10 27,650 Hydri",
+  "box": "Requirements 90 Class Ranged Slot Tier 94 Offensive attributes Base Ability Damage 902.4 1353.6 Accuracy - Style Bolts Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 80 106 Material Quantity Cost Ascension bolts 10 28,240 Hydri",
   "lead": "Ascendri bolts Release 18 August 2014 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable Yes Stackable Yes Disassembly Yes Noteable No Dest"
  },
  "Bakriminel bolts (tier 90 enchants)": {
@@ -1223,7 +1223,7 @@
    },
    {
     "page": "Ascendri bolts",
-    "box": "Requirements 90 Class Ranged Slot Tier 94 Offensive attributes Base Ability Damage 902.4 1353.6 Accuracy - Style Bolts Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 80 106 Material Quantity Cost Ascension bolts 10 27,650 Hydri",
+    "box": "Requirements 90 Class Ranged Slot Tier 94 Offensive attributes Base Ability Damage 902.4 1353.6 Accuracy - Style Bolts Range - Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Fletching 80 106 Material Quantity Cost Ascension bolts 10 28,240 Hydri",
     "lead": "Ascendri bolts Release 18 August 2014 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable Yes Stackable Yes Disassembly Yes Noteable No Dest"
    }
   ]
@@ -1314,7 +1314,7 @@
  },
  "Ring of death (i)": {
   "page": "Ring of death (i)",
-  "box": "Requirements Degrades None 100,000 charges Class Hybrid Slot Tier Level None Armour None Damage 88 Style attributes Damage 33.0 33.0 33.0 33.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 3 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 1 (0.6s) Facility Armoursmith Material Quantity Cost Ring of death 1 32,023,689 Teci 15,000 N/A Total cost 32,023,689 Output Qu",
+  "box": "Requirements Degrades None 100,000 charges Class Hybrid Slot Tier Level None Armour None Damage 88 Style attributes Damage 33.0 33.0 33.0 33.0 Accuracy 0 0 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 3 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 1 (0.6s) Facility Armoursmith Material Quantity Cost Ring of death 1 32,177,837 Teci 15,000 N/A Total cost 32,177,837 Output Qu",
   "lead": "For other variants, see base ring , imbued and overcharged , overcharged . new used broken Ring of death (i) Release 3 December 2018 ( Update ) Members Yes Ques"
  },
  "Ring of retribution": {
@@ -1324,7 +1324,7 @@
  },
  "Onyx ring (i)": {
   "page": "Onyx ring (i)",
-  "box": "Requirements None Class All Slot Tier Level None Armour 60 Damage 70 Style attributes Damage 26.2 26.2 26.2 26.2 Accuracy 0 0 0 0 Defensive attributes Armour 22.6 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 1 (0.6s) Facility Reward Shop (Soul Wars) Material Quantity Cost Onyx ring 1 845,945 Zeal 8 N/A Total cost 845,945 Output Quantity Cost Onyx ring (i) 1 N/A ",
+  "box": "Requirements None Class All Slot Tier Level None Armour 60 Damage 70 Style attributes Damage 26.2 26.2 26.2 26.2 Accuracy 0 0 0 0 Defensive attributes Armour 22.6 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 1 (0.6s) Facility Reward Shop (Soul Wars) Material Quantity Cost Onyx ring 1 858,352 Zeal 8 N/A Total cost 858,352 Output Quantity Cost Onyx ring (i) 1 N/A ",
   "lead": "Onyx ring (i) Release 8 July 2009 ( Update ) Members Yes Quest item No Properties Tradeable No GIM storage Yes Equipable Yes Stackable No Disassembly No Noteabl"
  },
  "Sixth-Age circuit": {
@@ -1439,7 +1439,7 @@
  },
  "Farsight sniper necklace": {
   "page": "Farsight sniper necklace",
-  "box": "Requirements 80 Class None Slot Tier Level None Armour None Damage 80 Style attributes Damage 0.0 46.0 0.0 0.0 Accuracy 0 84 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Material Quantity Cost Saradomin's murmur 1 58,968 Chaotic remnant 1 N/A Total cost 58,968 Output Quantity Cost Farsight sniper necklace 1 N/A Produc",
+  "box": "Requirements 80 Class None Slot Tier Level None Armour None Damage 80 Style attributes Damage 0.0 46.0 0.0 0.0 Accuracy 0 84 0 0 Defensive attributes Armour 0.0 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Material Quantity Cost Saradomin's murmur 1 63,221 Chaotic remnant 1 N/A Total cost 63,221 Output Quantity Cost Farsight sniper necklace 1 N/A Produc",
   "lead": "Farsight sniper necklace Release 27 May 2014 ( Update ) Members Yes Quest item No Properties Tradeable No Equipable Yes Stackable No Disassembly No Noteable No "
  },
  "Farsight blood necklace": {
@@ -1569,12 +1569,12 @@
  },
  "Scrimshaw of ranging": {
   "page": "Scrimshaw of ranging",
-  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 95 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,751,900 Total cost 4,751,900 Output Quantity Cost Scrimshaw of ranging 1 3,509,213 Profit −1,242,687 ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula",
+  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 95 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,592,680 Total cost 4,592,680 Output Quantity Cost Scrimshaw of ranging 1 3,509,213 Profit −1,083,467 ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula",
   "lead": "For other variants of this item, see superior . new worn Scrimshaw of ranging Release 11 December 2012 ( Update ) Members Yes Quest item No Properties Tradeable"
  },
  "Superior scrimshaw of ranging": {
   "page": "Superior scrimshaw of ranging",
-  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 95 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,751,900 Total cost 4,751,900 Output Quantity Cost Superior scrimshaw of ranging 1 N/A ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula] max (1/4 Pric",
+  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 95 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,592,680 Total cost 4,592,680 Output Quantity Cost Superior scrimshaw of ranging 1 N/A ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula] max (1/4 Pric",
   "lead": "For other variants of this item, see inferior . new worn Superior scrimshaw of ranging Release 11 December 2012 ( Update ) Members Yes Quest item No Properties "
  },
  "Deathtouch bracelet": {
@@ -1584,12 +1584,12 @@
  },
  "Royal spiky vambraces": {
   "page": "Royal spiky vambraces",
-  "box": "Requirements 65 Class Ranged Slot Tier Type Level 65 Power armour Armour 60 Damage 65 Style attributes Damage 0.0 10.1 0.0 0.0 Accuracy -97 0 -51 -97 Defensive attributes Armour 64.9 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Crafting 32 5.8 Material Quantity Cost Royal dragonhide vambraces 1 2,481 Kebbit claws 1 503 Total cost ",
+  "box": "Requirements 65 Class Ranged Slot Tier Type Level 65 Power armour Armour 60 Damage 65 Style attributes Damage 0.0 10.1 0.0 0.0 Accuracy -97 0 -51 -97 Defensive attributes Armour 64.9 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Crafting 32 5.8 Material Quantity Cost Royal dragonhide vambraces 1 2,506 Kebbit claws 1 503 Total cost ",
   "lead": "Royal spiky vambraces Release 20 November 2012 ( Update ) Members Yes Quest item no Properties Tradeable Yes Equipable Yes Stackable No Disassembly Yes Noteable"
  },
  "Superior spined gloves": {
   "page": "Superior spined gloves",
-  "box": "Requirements Degrades 65 100,000 charges Class Ranged Slot Tier Type Level 65 Power armour Armour 60 Damage 65 Style attributes Damage 0.0 10.1 0.0 0.0 Accuracy -84 0 -45 -84 Defensive attributes Armour 56.6 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 1 (0.6s) Material Quantity Cost Fremennik equipment patch 1 1,161 Spined gloves 1 2,462 Total cost 3,623 Output",
+  "box": "Requirements Degrades 65 100,000 charges Class Ranged Slot Tier Type Level 65 Power armour Armour 60 Damage 65 Style attributes Damage 0.0 10.1 0.0 0.0 Accuracy -84 0 -45 -84 Defensive attributes Armour 56.6 Reduction LP 0 PvM 0% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 1 (0.6s) Material Quantity Cost Fremennik equipment patch 1 1,161 Spined gloves 1 2,171 Total cost 3,332 Output",
   "lead": "For other variants of this item, see inferior . new worn Superior spined gloves Release 26 September 2016 ( Update ) Members Yes Quest item No Properties Tradea"
  },
  "Culinaromancer's gloves 10": {
@@ -1644,7 +1644,7 @@
  },
  "Glaiven boots": {
   "page": "Glaiven boots",
-  "box": "Requirements 85 Class Ranged Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -163 0 -87 -163 Defensive attributes Armour 108.9 Reduction LP 425 PvM 1.7% Prayer 0 PvP 0% Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Flarefrost boots None None 1 × Glaiven boots 2 × Glaiven wing-tip 11,060,748 6 Drop sources [",
+  "box": "Requirements 85 Class Ranged Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -163 0 -87 -163 Defensive attributes Armour 108.9 Reduction LP 425 PvM 1.7% Prayer 0 PvP 0% Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Flarefrost boots None None 1 × Glaiven boots 2 × Glaiven wing-tip 11,060,748 5 Drop sources [",
   "lead": "Pegasian boots Glaiven boots Release 14 September 2011 ( Update ) Members Yes Quest item No Properties Tradeable Yes Lendable Yes Equipable Yes Stackable No Dis"
  },
  "Flarefrost boots": {
@@ -1664,7 +1664,7 @@
  },
  "Black dragonhide shield": {
   "page": "Black dragonhide shield",
-  "box": "Requirements 60 Class Ranged Slot Tier Type 60 Shield Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -339 0 -181 -339 Defensive attributes Armour 226.4 Reduction LP 0 PvM 6% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 3 (1.8s) Tool Needle Skill Level Experience Crafting 60 344 Material Quantity Cost Thread 0.2 6 Black dragon leather 4 5,812 Total cost 5,818 Output Quantity Cost Bl",
+  "box": "Requirements 60 Class Ranged Slot Tier Type 60 Shield Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -339 0 -181 -339 Defensive attributes Armour 226.4 Reduction LP 0 PvM 6% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 3 (1.8s) Tool Needle Skill Level Experience Crafting 60 344 Material Quantity Cost Thread 0.2 6 Black dragon leather 4 5,624 Total cost 5,630 Output Quantity Cost Bl",
   "lead": "Black d'hide shield Black dragonhide shield Release 20 November 2012 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable Yes Stackable No Di"
  },
  "Sacred clay shield (ranged)": {
@@ -1789,7 +1789,7 @@
  },
  "Ganodermic poncho": {
   "page": "Ganodermic poncho",
-  "box": "Requirements Degrades 75 30,000 charges Class Magic Slot Tier Type Level 75 Tank armour Armour 75 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -311 -584 0 -584 Defensive attributes Armour 389.6 Reduction LP 1125 PvM 1.5% Prayer 0 PvP 4.5% Creation [ edit | edit source ] Requirements Members Yes Ticks 5 (3s) Skill Level Experience Crafting 75 1,000 Material Quantity Cost Mycelium poncho web 1 1,213 Gan",
+  "box": "Requirements Degrades 75 30,000 charges Class Magic Slot Tier Type Level 75 Tank armour Armour 75 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -311 -584 0 -584 Defensive attributes Armour 389.6 Reduction LP 1125 PvM 1.5% Prayer 0 PvP 4.5% Creation [ edit | edit source ] Requirements Members Yes Ticks 5 (3s) Skill Level Experience Crafting 75 1,000 Material Quantity Cost Mycelium poncho web 1 1,200 Gan",
   "lead": "For this item's augmented variant, see augmented ganodermic poncho . new used broken Ganodermic poncho Release 28 November 2011 ( Update ) Members Yes Quest ite"
  },
  "Ganodermic leggings": {
@@ -1930,27 +1930,27 @@
  },
  "Starbloom hat": {
   "page": "Starbloom hat",
-  "box": "Requirements 99 Class Magic Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -348 -653 0 -653 Defensive attributes Armour 435.6 Reduction LP 850 PvM 1.7% Prayer 0 PvP 3.1875% Creation [ edit | edit source ] Requirements Members Yes Ticks 240 (144s) Facility Tailoring Skill Level Experience Crafting 100 5,280 Material Quantity Cost Starbloom cloth 2 80,908 Thre",
+  "box": "Requirements 99 Class Magic Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -348 -653 0 -653 Defensive attributes Armour 435.6 Reduction LP 850 PvM 1.7% Prayer 0 PvP 3.1875% Creation [ edit | edit source ] Requirements Members Yes Ticks 240 (144s) Facility Tailoring Skill Level Experience Crafting 100 5,280 Material Quantity Cost Starbloom cloth 2 83,888 Thre",
   "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 , +5 . Starbloom hat Release 16 June 2025 ( Update ) Members Yes Quest item No Properties Tradeable Yes"
  },
  "Starbloom robe top": {
   "page": "Starbloom robe top",
-  "box": "Requirements 99 Class Magic Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -400 -751 0 -751 Defensive attributes Armour 500.9 Reduction LP 1275 PvM 1.7% Prayer 0 PvP 5.1% Creation [ edit | edit source ] Requirements Members Yes Ticks 600 (360s) Facility Tailoring Skill Level Experience Crafting 100 13,200 Material Quantity Cost Starbloom cloth 5 202,270 Thre",
+  "box": "Requirements 99 Class Magic Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -400 -751 0 -751 Defensive attributes Armour 500.9 Reduction LP 1275 PvM 1.7% Prayer 0 PvP 5.1% Creation [ edit | edit source ] Requirements Members Yes Ticks 600 (360s) Facility Tailoring Skill Level Experience Crafting 100 13,200 Material Quantity Cost Starbloom cloth 5 209,720 Thre",
   "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 , +5 . Starbloom robe top Release 16 June 2025 ( Update ) Members Yes Quest item No Properties Tradeabl"
  },
  "Starbloom robe bottom": {
   "page": "Starbloom robe bottom",
-  "box": "Requirements 99 Class Magic Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -383 -718 0 -718 Defensive attributes Armour 479.1 Reduction LP 1275 PvM 1.7% Prayer 0 PvP 4.4625% Creation [ edit | edit source ] Requirements Members Yes Ticks 360 (216s) Facility Tailoring Skill Level Experience Crafting 100 7,920 Material Quantity Cost Starbloom cloth 3 121,362 Th",
+  "box": "Requirements 99 Class Magic Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -383 -718 0 -718 Defensive attributes Armour 479.1 Reduction LP 1275 PvM 1.7% Prayer 0 PvP 4.4625% Creation [ edit | edit source ] Requirements Members Yes Ticks 360 (216s) Facility Tailoring Skill Level Experience Crafting 100 7,920 Material Quantity Cost Starbloom cloth 3 125,832 Th",
   "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 , +5 . Starbloom robe bottom Release 16 June 2025 ( Update ) Members Yes Quest item No Properties Trade"
  },
  "Starbloom gloves": {
   "page": "Starbloom gloves",
-  "box": "Requirements 99 Class Magic Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -87 -163 0 -163 Defensive attributes Armour 108.9 Reduction LP 425 PvM 1.7% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 120 (72s) Facility Tailoring Skill Level Experience Crafting 100 2,640 Material Quantity Cost Starbloom cloth 1 40,454 Thread 16 4",
+  "box": "Requirements 99 Class Magic Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -87 -163 0 -163 Defensive attributes Armour 108.9 Reduction LP 425 PvM 1.7% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 120 (72s) Facility Tailoring Skill Level Experience Crafting 100 2,640 Material Quantity Cost Starbloom cloth 1 41,944 Thread 16 4",
   "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 , +5 . Starbloom gloves Release 16 June 2025 ( Update ) Members Yes Quest item No Properties Tradeable "
  },
  "Starbloom boots": {
   "page": "Starbloom boots",
-  "box": "Requirements 99 Class Magic Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -87 -163 0 -163 Defensive attributes Armour 108.9 Reduction LP 425 PvM 1.7% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 120 (72s) Facility Tailoring Skill Level Experience Crafting 100 2,640 Material Quantity Cost Starbloom cloth 1 40,454 Thread 16 4",
+  "box": "Requirements 99 Class Magic Slot Tier Type Level 85 Tank armour Armour 85 Damage None Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy -87 -163 0 -163 Defensive attributes Armour 108.9 Reduction LP 425 PvM 1.7% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks 120 (72s) Facility Tailoring Skill Level Experience Crafting 100 2,640 Material Quantity Cost Starbloom cloth 1 41,944 Thread 16 4",
   "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 , +5 . Starbloom boots Release 16 June 2025 ( Update ) Members Yes Quest item No Properties Tradeable Y"
  },
  "Refined anima core helm of Seren": {
@@ -1965,7 +1965,7 @@
  },
  "Refined anima core legs of Seren": {
   "page": "Refined anima core legs of Seren",
-  "box": "Requirements Degrades 85 100,000 charges Class Magic Slot Tier Type Level 85 Power armour Armour 80 Damage 85 Style attributes Damage 0.0 0.0 26.5 0.0 Accuracy -338 -634 0 -634 Defensive attributes Armour 423.2 Reduction LP 0 PvM 0% Prayer 0 PvP 2.23125% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Crafting 80 500 Material Quantity Cost Anima core legs of Seren 1 10,0",
+  "box": "Requirements Degrades 85 100,000 charges Class Magic Slot Tier Type Level 85 Power armour Armour 80 Damage 85 Style attributes Damage 0.0 0.0 26.5 0.0 Accuracy -338 -634 0 -634 Defensive attributes Armour 423.2 Reduction LP 0 PvM 0% Prayer 0 PvP 2.23125% Creation [ edit | edit source ] Requirements Members Yes Ticks 2 (1.2s) Skill Level Experience Crafting 80 500 Material Quantity Cost Anima core legs of Seren 1 9,75",
   "lead": "For other variants of this item, see non-refined . For this item's augmented variant, see augmented refined anima core legs of seren . Refined anima core legs o"
  },
  "Superior seasinger's hood": {
@@ -2303,9 +2303,9 @@
    "Virtus equipment",
    "Virtus wand",
    "Virtus book",
+   "Zaros components",
    "Pernix armour",
-   "Frozen Doorway",
-   "Wall Plaque"
+   "Frozen Doorway"
   ],
   "page": "Virtus equipment",
   "box": "",
@@ -2696,22 +2696,22 @@
  },
  "Scrimshaw of the elements": {
   "page": "Scrimshaw of the elements",
-  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 92 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,751,900 Total cost 4,751,900 Output Quantity Cost Scrimshaw of the elements 1 316,910 Profit −4,434,990 ^ Calculated value given on the article (generally based on GE prices of products): [show/hide form",
+  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 92 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,592,680 Total cost 4,592,680 Output Quantity Cost Scrimshaw of the elements 1 316,910 Profit −4,275,770 ^ Calculated value given on the article (generally based on GE prices of products): [show/hide form",
   "lead": "For other variants of this item, see superior . new worn Scrimshaw of the elements Release 11 December 2012 ( Update ) Members Yes Quest item No Properties Trad"
  },
  "Scrimshaw of magic": {
   "page": "Scrimshaw of magic",
-  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 95 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,751,900 Total cost 4,751,900 Output Quantity Cost Scrimshaw of magic 1 4,144,078 Profit −607,822 ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula] ma",
+  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 95 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,592,680 Total cost 4,592,680 Output Quantity Cost Scrimshaw of magic 1 4,144,078 Profit −448,602 ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula] ma",
   "lead": "For other variants of this item, see superior . new worn Scrimshaw of magic Release 11 December 2012 ( Update ) Members Yes Quest item No League region Asgarnia"
  },
  "Berserk blood essence": {
   "page": "Berserk blood essence",
-  "box": "Requirements Members Yes Ticks ? (edit) Skill Level Experience Skills unknown edit Other requirements Fully completed River of Blood Cremated 400 vyre corpses Material Quantity Cost Weapon poison++ (4) 1 33,345 Congealed blood 100 19,300 Total cost 52,645 Output Quantity Cost Berserk blood essence 1 N/A Combat stats [ edit | edit source ] Requirements None Class None Slot Tier None Style attributes Damage 0.0 0.0 0.0",
+  "box": "Requirements Members Yes Ticks ? (edit) Skill Level Experience Skills unknown edit Other requirements Fully completed River of Blood Cremated 400 vyre corpses Material Quantity Cost Weapon poison++ (4) 1 29,590 Congealed blood 100 19,400 Total cost 48,990 Output Quantity Cost Berserk blood essence 1 N/A Combat stats [ edit | edit source ] Requirements None Class None Slot Tier None Style attributes Damage 0.0 0.0 0.0",
   "lead": "Berserk blood essence Release 25 April 2016 ( Update ) Members Yes Quest item River of Blood Properties Tradeable No GIM storage Yes Equipable Yes Stackable No "
  },
  "Tireless blood essence": {
   "page": "Tireless blood essence",
-  "box": "Requirements Members Yes Ticks ? (edit) Skill Level Experience Skills unknown edit Other requirements Fully completed River of Blood Cremated 500 vyre corpses Material Quantity Cost Super restore (4) 1 1,808 Congealed blood 100 19,300 Total cost 21,108 Output Quantity Cost Tireless blood essence 1 N/A Combat stats [ edit | edit source ] Requirements None Class None Slot Tier None Style attributes Damage 0.0 0.0 0.0 0",
+  "box": "Requirements Members Yes Ticks ? (edit) Skill Level Experience Skills unknown edit Other requirements Fully completed River of Blood Cremated 500 vyre corpses Material Quantity Cost Super restore (4) 1 1,807 Congealed blood 100 19,400 Total cost 21,207 Output Quantity Cost Tireless blood essence 1 N/A Combat stats [ edit | edit source ] Requirements None Class None Slot Tier None Style attributes Damage 0.0 0.0 0.0 0",
   "lead": "Tireless blood essence Release 25 April 2016 ( Update ) Members Yes Quest item River of Blood Properties Tradeable No GIM storage Yes Equipable Yes Stackable No"
  },
  "Adrenaline urn": {
@@ -2966,7 +2966,7 @@
  },
  "Statius's full helm": {
   "page": "Statius's full helm",
-  "box": "Requirements Degrades 78 100,000 charges Class Melee Slot Tier Type 80 PvP armour Style attributes Damage 20.0 0.0 0.0 0.0 Accuracy 0 -307 -577 -577 Defensive attributes Armour 384.8 Reduction LP 0 PvM 0% Prayer 0 PvP 2.925% Usage cost [ edit | edit source ] Combat charges 100,000 Method Replace Item(s) consumed 1 x Statius's full helm Total GE price 237,480 Per hour Average rate 4,275 High rate 8,549 Maximum rate 14",
+  "box": "Requirements Degrades 78 100,000 charges Class Melee Slot Tier Type 80 PvP armour Style attributes Damage 20.0 0.0 0.0 0.0 Accuracy 0 -307 -577 -577 Defensive attributes Armour 384.8 Reduction LP 0 PvM 0% Prayer 0 PvP 2.925% Usage cost [ edit | edit source ] Combat charges 100,000 Method Replace Item(s) consumed 1 x Statius's full helm Total GE price 267,740 Per hour Average rate 4,819 High rate 9,639 Maximum rate 16",
   "lead": "Statius's full helm (bh) For other variants of this item, see superior . For other variants, see corrupt . new degraded Statius's full helm Release 15 October 2"
  },
  "Statius's platebody": {
@@ -3066,17 +3066,17 @@
  },
  "Refined anima core helm of Zaros": {
   "page": "Refined anima core helm of Zaros",
-  "box": "Requirements Degrades 85 100,000 charges Class Melee Slot Tier Type Level 85 Power armour Armour 80 Damage 85 Style attributes Damage 21.2 0.0 0.0 0.0 Accuracy 0 -307 -577 -577 Defensive attributes Armour 384.8 Reduction LP 0 PvM 0% Prayer 0 PvP 1.59375% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Crafting 80 500 Material Quantity Cost Anima core helm of Zaros 1 8,55",
+  "box": "Requirements Degrades 85 100,000 charges Class Melee Slot Tier Type Level 85 Power armour Armour 80 Damage 85 Style attributes Damage 21.2 0.0 0.0 0.0 Accuracy 0 -307 -577 -577 Defensive attributes Armour 384.8 Reduction LP 0 PvM 0% Prayer 0 PvP 1.59375% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Crafting 80 500 Material Quantity Cost Anima core helm of Zaros 1 8,44",
   "lead": "For other variants of this item, see non-refined . Refined anima core helm of Zaros Release 29 March 2016 ( Update ) Members Yes Quest item No Properties Tradea"
  },
  "Refined anima core body of Zaros": {
   "page": "Refined anima core body of Zaros",
-  "box": "Requirements Degrades 85 100,000 charges Class Melee Slot Tier Type Level 85 Power armour Armour 80 Damage 85 Style attributes Damage 31.8 0.0 0.0 0.0 Accuracy 0 -354 -663 -663 Defensive attributes Armour 442.5 Reduction LP 0 PvM 0% Prayer 0 PvP 2.55% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Crafting 80 500 Material Quantity Cost Anima core body of Zaros 1 8,040,2",
+  "box": "Requirements Degrades 85 100,000 charges Class Melee Slot Tier Type Level 85 Power armour Armour 80 Damage 85 Style attributes Damage 31.8 0.0 0.0 0.0 Accuracy 0 -354 -663 -663 Defensive attributes Armour 442.5 Reduction LP 0 PvM 0% Prayer 0 PvP 2.55% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Crafting 80 500 Material Quantity Cost Anima core body of Zaros 1 8,118,6",
   "lead": "For other variants of this item, see non-refined . For this item's augmented variant, see augmented refined anima core body of Zaros . Refined anima core body o"
  },
  "Refined anima core legs of Zaros": {
   "page": "Refined anima core legs of Zaros",
-  "box": "Requirements Degrades 85 100,000 charges Class Melee Slot Tier Type Level 85 Power armour Armour 80 Damage 85 Style attributes Damage 26.5 0.0 0.0 0.0 Accuracy 0 -338 -634 -634 Defensive attributes Armour 423.2 Reduction LP 0 PvM 0% Prayer 0 PvP 2.23125% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Crafting 80 500 Material Quantity Cost Anima core legs of Zaros 1 8,44",
+  "box": "Requirements Degrades 85 100,000 charges Class Melee Slot Tier Type Level 85 Power armour Armour 80 Damage 85 Style attributes Damage 26.5 0.0 0.0 0.0 Accuracy 0 -338 -634 -634 Defensive attributes Armour 423.2 Reduction LP 0 PvM 0% Prayer 0 PvP 2.23125% Creation [ edit | edit source ] Requirements Members Yes Ticks ? (edit) Skill Level Experience Crafting 80 500 Material Quantity Cost Anima core legs of Zaros 1 8,31",
   "lead": "For other variants of this item, see non-refined . For this item's augmented variant, see augmented refined anima core legs of Zaros . Refined anima core legs o"
  },
  "Superior tetsu helm": {
@@ -3166,7 +3166,7 @@
  },
  "Superior Statius's full helm": {
   "page": "Superior Statius's full helm",
-  "box": "Requirements Degrades 88 100,000 charges Class Melee Slot Tier Type Level 88 Power armour Armour 83 Damage 88 Style attributes Damage 22.0 0.0 0.0 0.0 Accuracy 0 -331 -622 -622 Defensive attributes Armour 414.8 Reduction LP 0 PvM 0% Prayer 0 PvP 1.65% Creation [ edit | edit source ] Requirements Members Yes Ticks 1 (0.6s) Material Quantity Cost Ancient warriors' equipment patch 1 18,898 Statius's full helm 1 237,480 ",
+  "box": "Requirements Degrades 88 100,000 charges Class Melee Slot Tier Type Level 88 Power armour Armour 83 Damage 88 Style attributes Damage 22.0 0.0 0.0 0.0 Accuracy 0 -331 -622 -622 Defensive attributes Armour 414.8 Reduction LP 0 PvM 0% Prayer 0 PvP 1.65% Creation [ edit | edit source ] Requirements Members Yes Ticks 1 (0.6s) Material Quantity Cost Ancient warriors' equipment patch 1 18,898 Statius's full helm 1 267,740 ",
   "lead": "For other variants of this item, see inferior . new used Superior Statius's full helm Release 14 November 2016 ( Update ) Members Yes Quest item No Properties T"
  },
  "Superior Statius's platebody": {
@@ -3368,7 +3368,7 @@
   "near": [
    {
     "page": "Necronium bar",
-    "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Furnace Skill Level Experience Smithing 70 17 Material Quantity Cost Necrite ore 1 4,681 Phasmatite 1 4,239 Total cost 8,920 Output Quantity Cost Necronium bar 1 9,915 Profit 995 ^ Superheat Form will reduce this by 1 tick. Requirements Members Yes Ticks 3 (1.8s) Process Superheat Item Skill Level Experience Smithing 70 17 Magic 43 53 Material Quantity Cost Necrite ore",
+    "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Furnace Skill Level Experience Smithing 70 17 Material Quantity Cost Necrite ore 1 4,752 Phasmatite 1 3,964 Total cost 8,716 Output Quantity Cost Necronium bar 1 9,982 Profit 1,266 ^ Superheat Form will reduce this by 1 tick. Requirements Members Yes Ticks 3 (1.8s) Process Superheat Item Skill Level Experience Smithing 70 17 Magic 43 53 Material Quantity Cost Necrite o",
     "lead": "Necronium bar Release 7 January 2019 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable No Stackable No Disassembly Yes Noteable Yes Destro"
    },
    {
@@ -3382,8 +3382,8 @@
   "missing": true,
   "hits": [
    "Blisterwood polearm",
-   "Barrows dye/Gallery",
    "Barrows equipment",
+   "Barrows dye/Gallery",
    "Catalyst League/Melee",
    "Attack",
    "Replica Barrows (Torag)"
@@ -3722,7 +3722,7 @@
   "near": [
    {
     "page": "Glorious bar",
-    "box": "Requirements Members Yes Ticks 2,004 (1,202.4s) Facility Anvil Skill Level Experience Smithing 99 1,001 Material Quantity Cost Partially folded alloy bar 1 3,421,756 Total cost 3,421,756 Output Quantity Cost Glorious bar 1 5,949,537 Profit 2,527,781 ^ Estimated cost given on the item page (generally based on GE prices of ingredients). Creation [ edit | edit source ] The following table shows the required materials to",
+    "box": "Requirements Members Yes Ticks 2,004 (1,202.4s) Facility Anvil Skill Level Experience Smithing 99 1,001 Material Quantity Cost Partially folded alloy bar 1 3,421,756 Total cost 3,421,756 Output Quantity Cost Glorious bar 1 6,103,703 Profit 2,681,947 ^ Estimated cost given on the item page (generally based on GE prices of ingredients). Creation [ edit | edit source ] The following table shows the required materials to",
     "lead": "\"Masterwork bar\" redirects here. For other bars used in the creation of masterwork armour, see Alloy bar . Glorious bar Release 7 January 2019 ( Update ) Member"
    }
   ]
@@ -3854,7 +3854,7 @@
   "near": [
    {
     "page": "Elder rune bar",
-    "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Furnace Skill Level Experience Smithing 90 26 Material Quantity Cost Rune bar 1 5,003 Light animica 1 5,033 Dark animica 1 5,084 Total cost 15,120 Output Quantity Cost Elder rune bar 1 14,846 Profit −274 ^ Superheat Form will reduce this by 1 tick. Requirements Members Yes Ticks 3 (1.8s) Process Superheat Item Skill Level Experience Smithing 90 26 Magic 43 53 Material ",
+    "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Furnace Skill Level Experience Smithing 90 26 Material Quantity Cost Rune bar 1 4,954 Light animica 1 4,950 Dark animica 1 5,092 Total cost 14,996 Output Quantity Cost Elder rune bar 1 15,031 Profit 35 ^ Superheat Form will reduce this by 1 tick. Requirements Members Yes Ticks 3 (1.8s) Process Superheat Item Skill Level Experience Smithing 90 26 Magic 43 53 Material Qu",
     "lead": "Elder rune bar Release 7 January 2019 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable No Stackable No Disassembly Yes Noteable Yes Destr"
    },
    {
@@ -3887,23 +3887,23 @@
  "Khopesh of Tumeken and Khopesh of Elidinis": {
   "missing": true,
   "hits": [
-   "Blessing of the Sky",
    "Blessing of the Sea",
+   "Blessing of the Sky",
    "Blessing of the Sand",
    "Academy of Heroes",
-   "Equilibrium League/Regions/Kharidian Desert",
-   "Melee weapons"
+   "Melee weapons",
+   "Equilibrium League/Regions/Kharidian Desert"
   ],
   "near": [
-   {
-    "page": "Blessing of the Sky",
-    "box": "Requirements Members Yes Ticks 0 (0s) Skill Level Experience Crafting 92 1,000 Material Quantity Cost Scrap of scripture 100 N/A Total cost N/A Output Quantity Cost Blessing of the Sky 1 N/A Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Khopesh of Elidinis 92 1,000 1 × Off-hand khopesh of the Kharidian 1 × Blessing of the Sand 1 × Blessing of the Sky 1 × Blessing o",
-    "lead": "Blessing of the Sky Release 3 July 2017 ( Update ) Members Yes Quest item No Properties Tradeable No GIM storage Yes Equipable No Stackable No Disassembly Yes N"
-   },
    {
     "page": "Blessing of the Sea",
     "box": "Requirements Members Yes Ticks 0 (0s) Skill Level Experience Crafting 92 1,000 Material Quantity Cost Scrap of scripture 100 N/A Total cost N/A Output Quantity Cost Blessing of the Sea 1 N/A Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Khopesh of Elidinis 92 1,000 1 × Off-hand khopesh of the Kharidian 1 × Blessing of the Sand 1 × Blessing of the Sky 1 × Blessing o",
     "lead": "Blessing of the Sea Release 3 July 2017 ( Update ) Members Yes Quest item No Properties Tradeable No GIM storage Yes Equipable No Stackable No Disassembly Yes N"
+   },
+   {
+    "page": "Blessing of the Sky",
+    "box": "Requirements Members Yes Ticks 0 (0s) Skill Level Experience Crafting 92 1,000 Material Quantity Cost Scrap of scripture 100 N/A Total cost N/A Output Quantity Cost Blessing of the Sky 1 N/A Products [ edit | edit source ] Product Members Skills Experience Materials GE price GE volume 1 × Khopesh of Elidinis 92 1,000 1 × Off-hand khopesh of the Kharidian 1 × Blessing of the Sand 1 × Blessing of the Sky 1 × Blessing o",
+    "lead": "Blessing of the Sky Release 3 July 2017 ( Update ) Members Yes Quest item No Properties Tradeable No GIM storage Yes Equipable No Stackable No Disassembly Yes N"
    },
    {
     "page": "Blessing of the Sand",
@@ -4075,22 +4075,22 @@
  },
  "Sign of life": {
   "page": "Sign of life",
-  "box": "Requirements Members Yes Ticks 4 (2.4s) Skill Level Experience Divination 78 16 Material Quantity Cost Lustrous energy 100 20,000 Diamond ring 1 2,828 Total cost 22,828 Output Quantity Cost Sign of life 1 21,572 Profit −1,256 Requirements Members Yes Ticks 4 (2.4s) Skill Level Experience Divination 78 16 Material Quantity Cost Memory shard 30 N/A Total cost N/A Output Quantity Cost Sign of life 1 21,572 Profit 21,572",
+  "box": "Requirements Members Yes Ticks 4 (2.4s) Skill Level Experience Divination 78 16 Material Quantity Cost Lustrous energy 100 19,600 Diamond ring 1 2,594 Total cost 22,194 Output Quantity Cost Sign of life 1 22,160 Profit −34 Requirements Members Yes Ticks 4 (2.4s) Skill Level Experience Divination 78 16 Material Quantity Cost Memory shard 30 N/A Total cost N/A Output Quantity Cost Sign of life 1 22,160 Profit 22,160 Re",
   "lead": "Sign of life Release 20 August 2013 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable Yes Stackable No Disassembly Yes Noteable Yes Destro"
  },
  "Scrimshaw of vampyrism": {
   "page": "Scrimshaw of vampyrism",
-  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 92 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,751,900 Total cost 4,751,900 Output Quantity Cost Scrimshaw of vampyrism 1 4,751,901 Profit 1 ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula] max (",
+  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 92 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,592,680 Total cost 4,592,680 Output Quantity Cost Scrimshaw of vampyrism 1 4,592,677 Profit −3 ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula] max ",
   "lead": "For other variants of this item, see superior . new worn Scrimshaw of vampyrism Release 11 December 2012 ( Update ) Members Yes Quest item No Properties Tradeab"
  },
  "Superior scrimshaw of vampyrism": {
   "page": "Superior scrimshaw of vampyrism",
-  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 92 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,751,900 Total cost 4,751,900 Output Quantity Cost Superior scrimshaw of vampyrism 1 N/A ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula] max (1/4 Pr",
+  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 92 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,592,680 Total cost 4,592,680 Output Quantity Cost Superior scrimshaw of vampyrism 1 N/A ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula] max (1/4 Pr",
   "lead": "For other variants of this item, see inferior . new worn Superior scrimshaw of vampyrism Release 11 December 2012 ( Update ) Members Yes Quest item No Propertie"
  },
  "Scrimshaw of attack": {
   "page": "Scrimshaw of attack",
-  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 95 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,751,900 Total cost 4,751,900 Output Quantity Cost Scrimshaw of attack 1 4,045,923 Profit −705,977 ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula] m",
+  "box": "Requirements Members Yes Ticks 3 (1.8s) Facility Scrimshaw Crafter Skill Level Experience Fletching 95 4,000 Other requirements Must have unlocked the relevant eastern scroll Material Quantity Cost Ancient bones 10 4,592,680 Total cost 4,592,680 Output Quantity Cost Scrimshaw of attack 1 4,045,923 Profit −546,757 ^ Calculated value given on the article (generally based on GE prices of products): [show/hide formula] m",
   "lead": "For other variants of this item, see superior . new worn Scrimshaw of attack Release 11 December 2012 ( Update ) Members Yes Quest item No Properties Tradeable "
  },
  "Dragon gauntlets": {
@@ -4160,7 +4160,7 @@
  },
  "Necronium kiteshield": {
   "page": "Necronium kiteshield",
-  "box": "Requirements Degrades 70 10,000 charges Class Melee Slot Tier Type 70 Shield Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 -237 -445 -445 Defensive attributes Armour 297.2 Reduction LP 35 PvM 7% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 70 1,000 Material Quantity Cost Necronium bar 2 19,830 Total cost 19,830 Ou",
+  "box": "Requirements Degrades 70 10,000 charges Class Melee Slot Tier Type 70 Shield Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 -237 -445 -445 Defensive attributes Armour 297.2 Reduction LP 35 PvM 7% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 70 1,000 Material Quantity Cost Necronium bar 2 19,964 Total cost 19,964 Ou",
   "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 . new used broken Necronium kiteshield Release 7 January 2019 ( Update ) Members Yes Quest item No Prop"
  },
  "Dragonfire shield": {
@@ -4175,7 +4175,7 @@
  },
  "Bane square shield": {
   "page": "Bane square shield",
-  "box": "Requirements Degrades 80 10,000 charges Class Melee Slot Tier Type 75 Shield Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 -271 -508 -508 Defensive attributes Armour 338.8 Reduction LP 210 PvM 7.5% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 80 1,400 Material Quantity Cost Bane bar 2 21,880 Total cost 21,880 Outp",
+  "box": "Requirements Degrades 80 10,000 charges Class Melee Slot Tier Type 75 Shield Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 -271 -508 -508 Defensive attributes Armour 338.8 Reduction LP 210 PvM 7.5% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 80 1,400 Material Quantity Cost Bane bar 2 21,970 Total cost 21,970 Outp",
   "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 . new used broken Bane square shield Release 7 January 2019 ( Update ) Members Yes Quest item No Proper"
  },
  "Chaotic kiteshield": {
@@ -4185,12 +4185,12 @@
  },
  "Elder rune round shield": {
   "page": "Elder rune round shield",
-  "box": "Requirements Degrades 90 10,000 charges Class Melee Slot Tier Type 80 Shield Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 -307 -577 -577 Defensive attributes Armour 384.8 Reduction LP 385 PvM 8% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 90 2,000 Material Quantity Cost Elder rune bar 2 29,692 Total cost 29,692 ",
+  "box": "Requirements Degrades 90 10,000 charges Class Melee Slot Tier Type 80 Shield Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 -307 -577 -577 Defensive attributes Armour 384.8 Reduction LP 385 PvM 8% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 90 2,000 Material Quantity Cost Elder rune bar 2 30,062 Total cost 30,062 ",
   "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 , +5 . new used broken Elder rune round shield Release 7 January 2019 ( Update ) Members Yes Quest item"
  },
  "Primal kiteshield": {
   "page": "Primal kiteshield",
-  "box": "Requirements Degrades 99 10,000 charges Class Melee Slot Tier Type 85 Shield Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 -348 -653 -653 Defensive attributes Armour 435.6 Reduction LP 560 PvM 8.5% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 100 2,800 Material Quantity Cost Primal bar 2 46,344 Total cost 46,344 O",
+  "box": "Requirements Degrades 99 10,000 charges Class Melee Slot Tier Type 85 Shield Style attributes Damage 0.0 0.0 0.0 0.0 Accuracy 0 -348 -653 -653 Defensive attributes Armour 435.6 Reduction LP 560 PvM 8.5% Prayer 0 PvP 0% Creation [ edit | edit source ] Requirements Members Yes Ticks Varies Tool Hammer Facility Anvil Skill Level Experience Smithing 100 2,800 Material Quantity Cost Primal bar 2 46,758 Total cost 46,758 O",
   "lead": "For this item's upgraded variants, see +1 , +2 , +3 , +4 , +5 . For the Dungeoneering variant, see Primal kiteshield (Dungeoneering) . new used broken Primal ki"
  },
  "Nodon spike harness": {
@@ -4422,7 +4422,7 @@
    "Equilibrium League/Skills/Necromancy",
    "Frosty",
    "Spirit cape",
-   "Chaotic lantern"
+   "Mini-Blink"
   ],
   "near": [
    {
