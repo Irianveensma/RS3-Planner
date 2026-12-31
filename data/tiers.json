@@ -120,8 +120,8 @@
    "Marketplace",
    "Dungeoneering token",
    "Spirit cape",
-   "Furniture plans: Ritual marker",
-   "Furniture plans: Tied ritual marker"
+   "Chaotic crossbow",
+   "Furniture plans: Ritual marker"
   ]
  },
  "Death guard (tier 70)": {
@@ -1033,7 +1033,7 @@
    "Broad arrowheads",
    "Headless shaft",
    "Bane arrow",
-   "Feather"
+   "Rune bolts (unf)"
   ],
   "near": [
    {
@@ -1061,7 +1061,7 @@
    "Onyx bolt tips",
    "Cosmic rune",
    "Enchanted bolts",
-   "Fletching"
+   "Dragon bolts (e)"
   ],
   "near": [
    {
@@ -1145,8 +1145,8 @@
    "Araxyte arrow",
    "Arrows",
    "Rune arrow",
-   "Black stone arrows",
    "Steel arrow",
+   "Black stone arrows",
    "Araxxi"
   ],
   "near": [
@@ -1876,8 +1876,8 @@
   "missing": true,
   "hits": [
    "Grand Exchange",
-   "Treasure Trail collection log",
    "Second-age mage set",
+   "Treasure Trail collection log",
    "Ancient ceremonial robes set",
    "Third age mage set",
    "Virtus armour set"
@@ -2218,8 +2218,8 @@
    "Magic weapons",
    "Make-X",
    "Crafting",
-   "Magic",
-   "Rune essence"
+   "Rune essence",
+   "Magic"
   ],
   "near": [
    {
@@ -2236,8 +2236,8 @@
    "Blisterwood logs",
    "Abyssal wand",
    "Magic weapons",
-   "Abyssal orb",
-   "Wand"
+   "Wand",
+   "Abyssal orb"
   ],
   "near": [
    {
@@ -2338,8 +2338,8 @@
   "hits": [
    "Crystalline essence",
    "Nonexistence",
-   "Magic",
    "Augmentor",
+   "Magic",
    "Virtus equipment",
    "Attuned crystal staff"
   ],
@@ -2350,9 +2350,9 @@
     "lead": "Crystalline essence Release 3 March 2025 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable No Stackable No Disassembly No Noteable Yes Des"
    },
    {
-    "page": "Magic",
-    "box": "Requirements Notes Wizard's mind bomb +2 + 2% None Also reduces Attack, Defence, and Strength by 1 + 5% Wizard's mind bomb (m) +3 + 2% None Also reduces Attack, Defence, and Strength by 2 + 5% Vecna skull +2 + 10% None One use every seven minutes, but it can be used only when the boost has worn out. Cannot be used in the Wilderness. Wolpertinger scroll (Magic Focus) +7 92 Dominion marker Varies 110 Non-tradeable. Boo",
-    "lead": "Magic Magic Magic For a list of all requirements and unlockables within the Magic skill, see Magic/Level up table . For the study and use of magic by NPCs, see "
+    "page": "Augmentor",
+    "box": "Requirements Members Yes Ticks 5 (3s) Facility Inventor's workbench Discovery Augmentor Skill Level Experience Invention 2 495 Divination 80 100 Material Quantity Cost Pale energy 2,000 558,000 Base parts 45 80,235 Flexible parts 45 32,625 Tensile parts 45 32,355 Enhancing components 8 23,992 Powerful components 7 40,306 Total cost 767,513 Output Quantity Cost Augmentor 1 307,977 Profit −459,536 ^ Price based on the ",
+    "lead": "Augmentor Release 25 January 2016 ( Update ) Members Yes Quest item No Properties Tradeable Yes Equipable No Stackable Yes Disassembly No Noteable No Destroy Yo"
    }
   ]
  },
@@ -2676,7 +2676,7 @@
    "Illuminated Book of Wisdom",
    "Illuminated Book of Chaos",
    "Illuminated Book of War",
-   "Illuminated Book of Balance"
+   "Illuminated God Book (Shield)"
   ],
   "page": "Illuminated god book",
   "box": "",
@@ -3382,8 +3382,8 @@
   "missing": true,
   "hits": [
    "Blisterwood polearm",
-   "Barrows equipment",
    "Barrows dye/Gallery",
+   "Barrows equipment",
    "Catalyst League/Melee",
    "Attack",
    "Replica Barrows (Torag)"
@@ -3427,7 +3427,7 @@
    "Superior dragon claw",
    "Superior dragon scimitar",
    "Wilderness hilt",
-   "Dragon longsword"
+   "Superior dragon dagger"
   ],
   "page": "Superior dragon weapons",
   "box": "",
@@ -3556,7 +3556,7 @@
    "Vesta's plateskirt",
    "Ancient warriors' equipment patch",
    "Ancient Warriors' equipment",
-   "Melee"
+   "Superior Statius's platelegs"
   ],
   "near": [
    {
@@ -3627,8 +3627,8 @@
    "Passive effect",
    "Passive effect/Weapons",
    "Melee",
-   "Defence",
-   "Attuned crystal halberd"
+   "Attuned crystal halberd",
+   "Defence"
   ],
   "near": [
    {
@@ -3891,7 +3891,7 @@
    "Blessing of the Sky",
    "Blessing of the Sand",
    "Academy of Heroes",
-   "Melee weapons",
+   "Phylactery",
    "Equilibrium League/Regions/Kharidian Desert"
   ],
   "near": [
@@ -3945,7 +3945,7 @@
    "Fletching",
    "Smithing",
    "Mining",
-   "Cooking"
+   "Primal stone spirit"
   ],
   "page": "Primal equipment",
   "box": "",
@@ -4422,7 +4422,7 @@
    "Equilibrium League/Skills/Necromancy",
    "Frosty",
    "Spirit cape",
-   "Mini-Blink"
+   "Chaotic lantern"
   ],
   "near": [
    {
