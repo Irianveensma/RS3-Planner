@@ -16,7 +16,7 @@ async function api(params) {
   throw new Error("API failed: " + url);
 }
 
-const AREAS = ["Ardougne", "Daemonheim", "Desert", "Falador", "Fremennik", "Karamja", "Lumbridge", "Morytania", "Seers' Village", "Tirannwn", "Varrock", "Wilderness"];
+const AREAS = ["Ardougne", "Daemonheim", "Desert", "Falador", "Fremennik", "Karamja", "Lumbridge", "Morytania", "Seers' Village", "Tirannwn", "Underworld", "Varrock", "Wilderness"];
 const TIERS = ["Beginner", "Easy", "Medium", "Hard", "Elite"];
 
 export function parseDiary(wt) {
