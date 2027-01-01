@@ -923,7 +923,7 @@
     "name": "Safecracking hidden safes",
     "alt": false,
     "xph": 0,
-    "text": "From level 90, add the hidden safes in the Rogues' Castle, Zemouregal's fort and Zanaris to your route. The Rogues' Castle is deep in the Wilderness, so hardcore ironmen should take care there. Level 90 is also the requirement for player-owned ports."
+    "text": "From level 90, add the hidden safes in the Rogues' Castle, Zemouregal's fort and Zanaris to your route. The Rogues' Castle is deep in the Wilderness, and the Chaos Elemental roams outside, so low-level hardcore ironmen should take care there."
    },
    {
     "from": 95,
@@ -931,7 +931,7 @@
     "name": "Vault of Hereditas heists",
     "alt": false,
     "xph": 0,
-    "text": "The Vault of Hereditas needs level 95 Thieving, which cannot be boosted, and the Breaking the Seal mystery at the Kharid-et Dig Site (12 Archaeology). Its safes need level 102, and its crevices need 72 Agility."
+    "text": "Entering the Vault of Hereditas requires level 95 Thieving and the Breaking the Seal mystery (12 Archaeology) at the Kharid-et Dig Site."
    },
    {
     "from": 110,
@@ -939,7 +939,7 @@
     "name": "Asuran Arsenal heists",
     "alt": false,
     "xph": 0,
-    "text": "The Asuran Arsenal on Anachronia opens at level 108, which cannot be boosted, but the main guide recommends staying in the Vault of Hereditas until level 110, when you can boost to the level 114 that the Arsenal's safes need."
+    "text": "The Asuran Arsenal on Anachronia opens at level 108 but the safes require 114 Thieving, so you may wish to stick with the Vault of Hereditas until level 110, when you can use the +4 boost from an Abyssal Lurker scroll to boost to level 114."
    }
   ]
  },
@@ -1770,7 +1770,7 @@
     "name": "Dominion Games stadium excavation site",
     "alt": false,
     "xph": 0,
-    "text": "Return to the Dominion Games stadium excavation site and excavate the dominion games podium hotspots. Obtain three bronze dominion medals, three dominion torchs, and three silver dominion medals for collections."
+    "text": "Return to the Dominion Games stadium excavation site and excavate the dominion games podium hotspots. Obtain three bronze dominion medals, three dominion torches, and three silver dominion medals for collections."
    },
    {
     "from": 70,

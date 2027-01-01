@@ -3320,6 +3320,299 @@
   "reward": "Tirannwn quiver 4"
  },
  {
+  "area": "Underworld",
+  "tier": "Easy",
+  "page": "Easy Underworld achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Prayer",
+      10
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Necromancy",
+      24
+     ]
+    ]
+   },
+   {
+    "any": [
+     [
+      "Crafting",
+      15
+     ],
+     [
+      "Smithing",
+      15
+     ]
+    ]
+   },
+   {
+    "q": "Kili Row"
+   },
+   {
+    "q": "Rune Mythos"
+   }
+  ],
+  "iron": [],
+  "reward": "Underworld Grimoire 1"
+ },
+ {
+  "area": "Underworld",
+  "tier": "Medium",
+  "page": "Medium Underworld achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Herblore",
+      11
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Necromancy",
+      50
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      40
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Defence",
+      37
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Slayer",
+      32
+     ]
+    ]
+   },
+   {
+    "any": [
+     [
+      "Crafting",
+      45
+     ],
+     [
+      "Smithing",
+      45
+     ]
+    ]
+   },
+   {
+    "q": "Rune Mythos"
+   },
+   {
+    "q": "Kili's Knowledge III"
+   },
+   {
+    "note": "Ability unlocked: Command Skeleton Warrior"
+   },
+   {
+    "note": "Ability unlocked: Conjure Vengeful Ghost or Conjure Putrid Zombie"
+   }
+  ],
+  "iron": [],
+  "reward": "Underworld Grimoire 2"
+ },
+ {
+  "area": "Underworld",
+  "tier": "Hard",
+  "page": "Hard Underworld achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Fletching",
+      82
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Farming",
+      74
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Necromancy",
+      80
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Fishing",
+      66
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Cooking",
+      66
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Magic",
+      68
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Smithing",
+      70
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      60
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Crafting",
+      79
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Hunter",
+      68
+     ]
+    ]
+   },
+   {
+    "q": "Curse of the Empty Lord (miniquest)"
+   },
+   {
+    "q": "Kili Row"
+   },
+   {
+    "note": "Mystical Moonstone achievement"
+   },
+   {
+    "q": "That Old Black Magic"
+   }
+  ],
+  "iron": [
+   "70 Mining",
+   "Extinction"
+  ],
+  "reward": "Underworld Grimoire 3"
+ },
+ {
+  "area": "Underworld",
+  "tier": "Elite",
+  "page": "Elite Underworld achievements",
+  "reqs": [
+   {
+    "all": [
+     [
+      "Archaeology",
+      86
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Herblore",
+      96
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Necromancy",
+      90
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Prayer",
+      95
+     ]
+    ]
+   },
+   {
+    "all": [
+     [
+      "Runecrafting",
+      90
+     ]
+    ]
+   },
+   {
+    "q": "Housing of Parliament"
+   },
+   {
+    "q": "Icthlarin's Little Helper"
+   },
+   {
+    "q": "Kili's Knowledge VII"
+   },
+   {
+    "q": "Nomad's Elegy"
+   },
+   {
+    "q": "'Phite Club"
+   },
+   {
+    "q": "Requiem for a Dragon"
+   },
+   {
+    "q": "Soul Searching"
+   },
+   {
+    "q": "The Temple at Senntisten"
+   }
+  ],
+  "iron": [],
+  "reward": "Underworld Grimoire 4"
+ },
+ {
   "area": "Varrock",
   "tier": "Easy",
   "page": "Easy Varrock achievements",
